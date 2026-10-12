@@ -72,7 +72,8 @@ Changes made in this repository on top of the original MAD-Simulations upload (2
   - Symlink `FA_A320` into `X-Plane 12/Aircraft`.
   - Lua changes: reload with Plugins → XLua → *Reload Scripts* (command `laminar/xlua/reload_all_scripts`).
   - `.obj` / `.acf` changes: reload the aircraft.
-- **Lint:** `make pre_commit_tests`. Needs `pre-commit` and `luarocks`.
+- **Lint:** `make pre_commit_tests`. Needs `pre-commit` and `luacheck` in `PATH` (e.g. `luarocks install luacheck`).
+  - Windows: run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It installs Python, `pre-commit`, the standalone `luacheck.exe` and the git hook for the current user. Then, in a new terminal, run `pre-commit run --all-files`.
 - **Cockpit inventory:** `python3 tools/cockpit_inventory.py [--commands-txt "<X-Plane 12>/Resources/plugins/Commands.txt"]`.
 - **Release:**
   - Tag a commit on `main` as `vX.Y.Z` and push the tag (`git tag v1.2.0 && git push origin v1.2.0`).

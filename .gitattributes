@@ -1,2 +1,19 @@
 # Files left out of the release zip (git archive), see tools/build-release.sh.
 FA_A320/Paintkit export-ignore
+
+# Hand-written files are LF, also on Windows checkouts with core.autocrlf=true
+# (the mixed-line-ending pre-commit hook enforces LF for the same file set).
+*.lua text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
+.gitignore text eol=lf
+.luacheckrc text eol=lf
+# X-Plane text files (panels, config, EFIS maps, FMS data): LF + UTF-8 for Linux.
+*.txt text eol=lf
+# Vendored XLua files, kept as shipped (CRLF).
+FA_A320/plugins/xlua/init.lua -text
+FA_A320/plugins/xlua/StackTracePlus.lua -text
