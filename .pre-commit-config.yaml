@@ -21,11 +21,14 @@ repos:
       - id: end-of-file-fixer
         files: *handwritten
         exclude: *vendored
+      # .txt files are LF too (.gitattributes), so X-Plane on Linux reads them.
       - id: mixed-line-ending
         args:
           - --fix=lf
-        files: *handwritten
+        files: '(\.(lua|md|ya?ml|sh|py|txt)|^Makefile|^\.gitignore|^\.luacheckrc)$'
         exclude: *vendored
+      - id: fix-byte-order-marker
+        files: '\.txt$'
       - id: check-shebang-scripts-are-executable
       - id: check-executables-have-shebangs
         exclude: '\.xpl$'
@@ -38,12 +41,18 @@ repos:
 
   - repo: local
     hooks:
+      - id: check-utf8
+        name: check text files are UTF-8
+        language: python
+        entry: python tools/check-utf8.py
+        files: '\.txt$'
       - id: luacheck-xlua
         name: luacheck (per XLua module)
         description: Lint the XLua scripts with .luacheckrc, one module directory at a time.
-        language: lua
-        additional_dependencies:
-          - luacheck
+        # luacheck from PATH: pre-commit's lua language needs luarocks and a C
+        # compiler, which Windows rarely has (tools/setup-windows.ps1 installs
+        # the standalone luacheck.exe instead).
+        language: system
         entry: tools/luacheck-xlua.sh
         # one invocation with every file, so each module is checked only once
         require_serial: true
