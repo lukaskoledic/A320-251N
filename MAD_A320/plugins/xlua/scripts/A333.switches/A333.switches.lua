@@ -2241,7 +2241,7 @@ function A333_ext_powerA_toggle_CMDhandler(phase, duration)
 		if simDR_ext_a_status == 0 then
 			if A333_status_GPU_avail == 1 then
 				simCMD_gpu_on:once()
-			elseif GPU_avail == 0 then
+			elseif A333_status_GPU_avail == 0 then
 			end
 		elseif simDR_ext_a_status == 1 then
 			simCMD_gpu_off:once()

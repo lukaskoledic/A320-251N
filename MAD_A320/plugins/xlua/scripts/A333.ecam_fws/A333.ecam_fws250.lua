@@ -494,7 +494,7 @@ function A333_ecp_ProcessCLR()
 		for _, msg in ipairs(A333_ewd_msg_cue_L) do
 			if msg.Ftype == 1 or msg.Ftype == 2 then
 				if A333_ewd_msg[msg.Name].Monitor.video.OUT == 1 then
-					ewdZone1HasNoMoreMsgsToClear = false
+					ewdZone0HasNoMoreMsgsToClear = false
 				end
 			end
 		end
@@ -505,7 +505,7 @@ function A333_ecp_ProcessCLR()
 		-- CLR LIGHT REMAINS ON
 		-- STS LIGHT COMES ON
 		if ewdZone0HasNoMoreMsgsToClear
-			and not EWDzone1HasMsgsToClear
+			and not EWDzone1hasMsgsToClear()
 			and SDhasMsgsForAutoShow()
 		then
 			ZASTSPD = true

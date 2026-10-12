@@ -55,6 +55,7 @@ IN_REPLAY - evaluates to 0 if replay is off, 1 if replay mode is on
 --*************************************************************************************--
 
 simDR_et_running			= find_dataref("sim/cockpit2/clock_timer/elapsed_running[0]")
+simDR_startup_running		= find_dataref("sim/operation/prefs/startup_running")
 
 --*************************************************************************************--
 --** 				               FIND X-PLANE COMMANDS                   	    	 **--

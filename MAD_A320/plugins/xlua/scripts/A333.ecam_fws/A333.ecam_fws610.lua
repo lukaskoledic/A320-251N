@@ -165,7 +165,7 @@ function A333_fws_sts_msg_cue_L()
 	sort_on_values_ascending(sts_msg_cue_L, 'Sequence')
 
 	A333_sts_msg_cue_L = {}
-	A333_sts_msg_cue_L = deepTableCopyT(sts_msg_cue_L, seen)
+	A333_sts_msg_cue_L = deepTableCopyT(sts_msg_cue_L, nil)
 
 end
 
@@ -188,7 +188,7 @@ function A333_fws_sts_msg_cue_R()
 	sort_on_values_ascending(sts_msg_cue_R, 'Sequence')
 
 	A333_sts_msg_cue_R = {}
-	A333_sts_msg_cue_R = deepTableCopyT(sts_msg_cue_R, seen)
+	A333_sts_msg_cue_R = deepTableCopyT(sts_msg_cue_R, nil)
 
 	-- NOTE: A333_sts_msg_cue_R DOES NOT CURRENTLY INCLUDE MAINTENANCE MESSAGES
 

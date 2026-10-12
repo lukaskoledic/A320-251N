@@ -784,9 +784,9 @@ function newSlopeThreshold(name, operator, threshold, unit)
 			local curRate = (self.input - self.lastIn) / SIM_PERIOD
 			if self.operator == '>' then
 				self.out = curRate > self.threshold
-			elseif slef.operator == '>=' then
+			elseif self.operator == '>=' then
 				self.out = curRate >= self.threshold
-			elseif self.operstor == '<' then
+			elseif self.operator == '<' then
 				self.out = curRate < self.threshold
 			elseif self.operator == '<=' then
 				self.out = curRate <= self.threshold

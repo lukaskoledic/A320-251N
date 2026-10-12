@@ -1302,6 +1302,15 @@ ZSTSRPSD			= false 		-- STS REM PULSING IN SINGLE DISPLAY
 ZSTSUP              = false         -- STS PULSE UP
 ZSYSPCI				= false			-- SYS PAGE CALL INHIB
 ZTOMEMC				= false			-- T.O MEMO COMPUTED
+
+-- Signals referenced by the FWS logic but never computed by any script. They used
+-- to be undefined (nil), which the logic treats as false; declaring them keeps that
+-- behaviour explicit. TODO: implement them or drop them from the logic.
+STALLW				= false			-- STALL WARNING				(A333.ecam_fws210.lua)
+SALLGSSI			= false			-- GND SPLR SIGNAL				(A333.ecam_fws300.lua)
+ZLDGMEM				= false			-- LDG MEMO					(A333.ecam_fws300.lua)
+GASF				= false			-- ANTI SKID FAULT				(A333.ecam_fws370.lua)
+ZDGND				= false			-- GROUND					(A333.ecam_fws370.lua)
 ZWHLUP 				= false         -- WHEEL PULSE UP
 
 

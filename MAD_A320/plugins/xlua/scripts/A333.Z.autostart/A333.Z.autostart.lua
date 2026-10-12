@@ -241,7 +241,7 @@ A333CMD_ai_autopilot_quick_start		= find_command("laminar/A333/ai/autopilot_quic
 A333CMD_ai_chrono_quick_start			= find_command("laminar/A333/ai/chrono_quick_start")
 A333CMD_ai_comms_quick_start			= find_command("laminar/A333/ai/comms_quick_start")
 A333CMD_ai_fire_quick_start				= find_command("laminar/A333/ai/fire_quick_start")
-A333CND_ai_switches_quick_start			= find_command("laminar/A333/ai/switches_quick_start")
+A333CMD_ai_switches_quick_start			= find_command("laminar/A333/ai/switches_quick_start")
 A333CMD_ai_systems_quick_start			= find_command("laminar/A333/ai/systems_quick_start")
 A333CMD_ai_transponder_quick_start		= find_command("laminar/A333/ai/transponder_quick_start")
 

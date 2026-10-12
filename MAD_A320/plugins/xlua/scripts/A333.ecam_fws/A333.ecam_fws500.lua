@@ -418,7 +418,7 @@ function A333_ewd_msg.ENG_2_FIRE.Action()
 	local f = {E1 = bNOT(UE2ABLP), E2 = eng2FireActVL02.s2}
 	f.S = bAND(f.E1, f.E2)
 
-	local g = {E1 = ZGND, E2 = JML21ON}
+	local g = {E1 = ZGND, E2 = JML1ON}
 	g.S = bAND(g.E1, g.E2)
 
 	local h = {E1 = eng2FireActVL01.s2, E2 = bNOT(ZGND), E3 = bNOT(UE2FBLP)}

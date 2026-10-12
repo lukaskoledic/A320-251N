@@ -1861,7 +1861,7 @@ function A333_fuel_system()
 				end
 				if simDR_tank_level_aux_right >= 5 then
 					simDR_tank_pressure_right_aux = 50
-				elseif imDR_tank_level_aux_right < 5 then
+				elseif simDR_tank_level_aux_right < 5 then
 					simDR_tank_pressure_right_aux = 33
 				end
 			elseif simDR_tank_level_center < 75 then

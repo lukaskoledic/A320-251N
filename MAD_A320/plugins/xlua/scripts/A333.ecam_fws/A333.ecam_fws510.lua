@@ -164,7 +164,7 @@ function A333_fws_build_msg_cue_L()
 	sort_on_values_ascending(ewd_msg_cue_L, 'Priority')
 
 	A333_ewd_msg_cue_L = {}
-	A333_ewd_msg_cue_L = deepTableCopyT(ewd_msg_cue_L, seen)
+	A333_ewd_msg_cue_L = deepTableCopyT(ewd_msg_cue_L, nil)
 
 end
 
@@ -209,7 +209,7 @@ function A333_fws_build_msg_cue_R()
 	A333_ewd_sort_msg_cue_R(ewd_msg_cue_R, 'Ftype', 'Level', 'Priority')
 
 	A333_ewd_msg_cue_R = {}
-	A333_ewd_msg_cue_R = deepTableCopyT(ewd_msg_cue_R, seen)
+	A333_ewd_msg_cue_R = deepTableCopyT(ewd_msg_cue_R, nil)
 
 end
 
