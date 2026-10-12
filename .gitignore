@@ -18,6 +18,8 @@ Log.txt
 .luacheckcache
 luacov.*.out
 .cache/
+__pycache__/
+*.pyc
 lua_modules/
 .luarocks/
 

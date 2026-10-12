@@ -16,7 +16,7 @@ repos:
       # .obj, .snd and EFIS .txt files are written by Plane Maker, Blender and
       # X-Plane, which would put the whitespace straight back on the next save.
       - id: trailing-whitespace
-        files: &handwritten '(\.(lua|md|ya?ml|sh)|^Makefile|^\.gitignore|^\.luacheckrc)$'
+        files: &handwritten '(\.(lua|md|ya?ml|sh|py)|^Makefile|^\.gitignore|^\.luacheckrc)$'
         exclude: &vendored '^MAD_A320/plugins/xlua/(init|StackTracePlus)\.lua$'
       - id: end-of-file-fixer
         files: *handwritten
