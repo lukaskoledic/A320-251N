@@ -17,7 +17,7 @@ repos:
       # X-Plane, which would put the whitespace straight back on the next save.
       - id: trailing-whitespace
         files: &handwritten '(\.(lua|md|ya?ml|sh|py)|^Makefile|^\.gitignore|^\.luacheckrc)$'
-        exclude: &vendored '^MAD_A320/plugins/xlua/(init|StackTracePlus)\.lua$'
+        exclude: &vendored '^FA_A320/plugins/xlua/(init|StackTracePlus)\.lua$'
       - id: end-of-file-fixer
         files: *handwritten
         exclude: *vendored
@@ -47,4 +47,4 @@ repos:
         entry: tools/luacheck-xlua.sh
         # one invocation with every file, so each module is checked only once
         require_serial: true
-        files: '^MAD_A320/plugins/xlua/scripts/.*\.lua$'
+        files: '^FA_A320/plugins/xlua/scripts/.*\.lua$'

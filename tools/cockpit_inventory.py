@@ -22,7 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ACF_DIR = ROOT / "MAD_A320"
+ACF_DIR = ROOT / "FA_A320"
 COCKPIT_OBJ = ACF_DIR / "Cockpit.obj"
 SCRIPTS_DIR = ACF_DIR / "plugins" / "xlua" / "scripts"
 OUT_MD = ROOT / "docs" / "cockpit-inventory.md"
@@ -454,7 +454,7 @@ def write_markdown(rows, unbound, sim_checked):
     w("")
     w("Generálta: `tools/cockpit_inventory.py`. Ne szerkeszd kézzel, futtasd újra a szkriptet.")
     w("")
-    w("Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlua/scripts` (Lua parancsok), "
+    w("Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/scripts` (Lua parancsok), "
       "az összes `.obj` és az `A320.acf` (datarefek használata).")
     if not sim_checked:
         w("")
@@ -498,7 +498,7 @@ def write_markdown(rows, unbound, sim_checked):
     for r in sorted(problems, key=lambda r: (min(order.get(f, 9) for f in r["fix"]), r["area"], r["panel"], r["n"])):
         w(f"| {r['n']} | {r['area'][2:]} | {r['panel']} | {md_escape(r['tooltip'])} | "
           f"{'<br>'.join('`'+t+'`' for t in r['targets'])} | {md_escape('; '.join(r['notes']))} | "
-          f"{'; '.join(r['fix'])} | [{r['line']}](../MAD_A320/Cockpit.obj#L{r['line']}) |")
+          f"{'; '.join(r['fix'])} | [{r['line']}](../FA_A320/Cockpit.obj#L{r['line']}) |")
     w("")
 
     w("## Összes kattintható terület, terület és panel szerint")
@@ -512,7 +512,7 @@ def write_markdown(rows, unbound, sim_checked):
         for r in sorted(area_rows, key=lambda r: (r["panel"], r["pos"][2], r["pos"][0])):
             w(f"| {r['n']} | {r['panel']} | {md_escape(r['tooltip'])} | {r['kind']} | "
               f"{'<br>'.join('`'+t+'`' for t in r['targets'])} | {r['source']} | {r['feedback']} | "
-              f"{'; '.join(r['fix']) or '–'} | [{r['line']}](../MAD_A320/Cockpit.obj#L{r['line']}) |")
+              f"{'; '.join(r['fix']) or '–'} | [{r['line']}](../FA_A320/Cockpit.obj#L{r['line']}) |")
     w("")
 
     w(f"## Lua parancsok gomb nélkül ({len(unbound)})")

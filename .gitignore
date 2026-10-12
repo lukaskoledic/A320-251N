@@ -1,7 +1,7 @@
 # --- X-Plane runtime state (rewritten by the sim after every flight) ---------
-MAD_A320/*_prefs.txt
-MAD_A320/saved_state.ini
-MAD_A320/**/*_prefs.txt
+FA_A320/*_prefs.txt
+FA_A320/saved_state.ini
+FA_A320/**/*_prefs.txt
 Log.txt
 
 # --- Plane Maker / X-Plane backups -------------------------------------------

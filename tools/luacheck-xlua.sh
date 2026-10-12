@@ -11,7 +11,7 @@
 #   without arguments every module is checked.
 set -euo pipefail
 
-SCRIPTS_DIR="MAD_A320/plugins/xlua/scripts"
+SCRIPTS_DIR="FA_A320/plugins/xlua/scripts"
 
 declare -A modules=()
 if [ "$#" -gt 0 ]; then

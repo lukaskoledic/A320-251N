@@ -57,6 +57,6 @@ ignore = {
 
 -- XLua framework files shipped by Laminar Research, not maintained here.
 exclude_files = {
-	"MAD_A320/plugins/xlua/init.lua",
-	"MAD_A320/plugins/xlua/StackTracePlus.lua",
+	"FA_A320/plugins/xlua/init.lua",
+	"FA_A320/plugins/xlua/StackTracePlus.lua",
 }

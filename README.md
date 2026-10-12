@@ -1,7 +1,7 @@
 # A320
 This is the repository for the A320 for X-Plane 12.
 
-To install, download `A320-<version>.zip` from the project's **Releases** page, unpack it into your X-Plane `Aircraft` directory (it contains the `MAD_A320` aircraft folder) and start X-Plane to fly.
+To install, download `A320-<version>.zip` from the project's **Releases** page, unpack it into your X-Plane `Aircraft` directory (it contains the `FA_A320` aircraft folder) and start X-Plane to fly.
 
 This A320 comes with 8 liveries, Avitab tablet and you can change the liveries from the tablet inside the cockpit. This version is the A320-251N (A320 Neo with CFM Leap engines).
 The Exterior and interior come from Flightgear, instrument screens from Laminar. Most buttons already work, all exterior animations work and the aircraft has XP12 exterior lightning.
@@ -28,6 +28,7 @@ Changes made in this repository on top of the original MAD-Simulations upload (2
   - `FDMain.obj`
   - updated models, liveries and flight model
 - `Paintkit/` is kept in the repository but is not part of the aircraft package.
+- The aircraft folder was renamed from `MAD_A320` to `FA_A320`. If you symlinked or installed the old folder, replace it with the new one.
 
 **Lua fixes** (found by `luacheck`)
 - ECAM: a rate-threshold helper used `slef`/`operstor`, so its `>=` and `<` operators never worked.
@@ -68,12 +69,12 @@ Changes made in this repository on top of the original MAD-Simulations upload (2
 ## Development
 
 - **Testing in a running X-Plane:**
-  - Symlink `MAD_A320` into `X-Plane 12/Aircraft`.
+  - Symlink `FA_A320` into `X-Plane 12/Aircraft`.
   - Lua changes: reload with Plugins → XLua → *Reload Scripts* (command `laminar/xlua/reload_all_scripts`).
   - `.obj` / `.acf` changes: reload the aircraft.
 - **Lint:** `make pre_commit_tests`. Needs `pre-commit` and `luarocks`.
 - **Cockpit inventory:** `python3 tools/cockpit_inventory.py [--commands-txt "<X-Plane 12>/Resources/plugins/Commands.txt"]`.
 - **Release:**
   - Tag a commit on `main` as `vX.Y.Z` and push the tag (`git tag v1.2.0 && git push origin v1.2.0`).
-  - CI builds `A320-vX.Y.Z.zip`, which contains the `MAD_A320` folder without the paint kit, and publishes it as a GitLab release.
+  - CI builds `A320-vX.Y.Z.zip`, which contains the `FA_A320` folder without the paint kit, and publishes it as a GitLab release.
   - `make release_zip` builds the same zip locally from `HEAD`.

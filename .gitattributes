@@ -1,2 +1,2 @@
 # Files left out of the release zip (git archive), see tools/build-release.sh.
-MAD_A320/Paintkit export-ignore
+FA_A320/Paintkit export-ignore
