@@ -4,6 +4,9 @@ OBJ
 
 GLOBAL_cockpit_lit
 TEXTURE	engine-leap1a.png
+TEXTURE_NORMAL	engine-leap1a_NRM.png
+NORMAL_METALNESS
+GLOBAL_specular	1
 POINT_COUNTS	75066	0	0	75066
 
 VT	6.6935711	-2.8316638	12.591114	0.80071646	-0.5973801	-0.044610709	0.67856097	0.61739802
@@ -82586,18 +82589,12 @@ IDX	75063
 IDX	75064
 IDX	75065
 
-	ATTR_shiny_rat	0.60000002
 	TRIS	0 480
-	ATTR_shiny_rat	0.88200003
 	TRIS	480 6069
-	ATTR_shiny_rat	0.5
 	TRIS	6549 6810
-	ATTR_shiny_rat	0.88200003
 	TRIS	13359 6069
-	ATTR_shiny_rat	0.5
 	TRIS	19428 6
 	TRIS	19434 6810
-	ATTR_shiny_rat	0.88200003
 	TRIS	26244 264
 	TRIS	26508 264
 	TRIS	26772 3834
@@ -82630,7 +82627,6 @@ IDX	75065
 	ANIM_trans_end
 	TRIS	67236 3267
 	ANIM_end
-	ATTR_shiny_rat	0.5
 	TRIS	70503 648
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
@@ -82638,10 +82634,8 @@ IDX	75065
 	ANIM_trans_key	0.5	0	-0.65088999	0.2
 	ANIM_trans_key	1	0	-0.65088999	0.40000001
 	ANIM_trans_end
-	ATTR_shiny_rat	0.88200003
 	TRIS	71151 3267
 	ANIM_end
-	ATTR_shiny_rat	0.5
 	TRIS	74418 648
 
 # Build with Blender 2.83.20 (build b'a56e2faeb7a9'). Exported with XPlane2Blender 4.2.0-rc.3+117.20230225221007
