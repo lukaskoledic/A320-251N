@@ -1194,7 +1194,7 @@ function A333_annunciators_ADIRS()
 		end
 
 	-- ON BAT ANNUN --
-		
+
 
 
 
@@ -1547,6 +1547,3 @@ function after_replay()
 	A333_ALL_annunciators()
 
 end
-
-
-

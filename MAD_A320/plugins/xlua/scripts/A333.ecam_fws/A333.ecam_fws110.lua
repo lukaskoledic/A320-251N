@@ -1881,10 +1881,3 @@ simCMD_master_caut_canx	= wrap_command("sim/annunciator/clear_master_caution", A
 --*************************************************************************************--
 
 -- dofile("fileName.lua")
-
-
-
-
-
-
-

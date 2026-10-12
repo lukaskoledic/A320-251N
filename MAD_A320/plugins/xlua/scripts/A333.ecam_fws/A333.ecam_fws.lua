@@ -74,7 +74,3 @@ dofile("A333.ecam_fws810.lua")	-- STATUS GENERIC INSTRUMENTS
 
 --| EVENT PROCESSING
 dofile("A333.ecam_fws999.lua")
-
-
-
-

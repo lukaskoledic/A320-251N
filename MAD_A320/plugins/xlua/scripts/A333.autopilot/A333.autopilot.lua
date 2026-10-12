@@ -958,6 +958,3 @@ function after_replay()
 	A333_autothrust()
 
 end
-
-
-

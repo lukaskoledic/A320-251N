@@ -1,0 +1,50 @@
+exclude: (\.lock|\.lock.hcl)$
+repos:
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-yaml
+        exclude: '(ci-files|templates)/.*'
+      - id: detect-private-key
+      - id: pretty-format-json
+        args:
+          - --autofix
+      # Whitespace/line-ending fixers only touch files edited by hand. The .acf,
+      # .obj, .snd and EFIS .txt files are written by Plane Maker, Blender and
+      # X-Plane, which would put the whitespace straight back on the next save.
+      - id: trailing-whitespace
+        files: &handwritten '(\.(lua|md|ya?ml|sh)|^Makefile|^\.gitignore|^\.luacheckrc)$'
+        exclude: &vendored '^MAD_A320/plugins/xlua/(init|StackTracePlus)\.lua$'
+      - id: end-of-file-fixer
+        files: *handwritten
+        exclude: *vendored
+      - id: mixed-line-ending
+        args:
+          - --fix=lf
+        files: *handwritten
+        exclude: *vendored
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs
+        exclude: '\.xpl$'
+      # X-Plane on Linux is case sensitive, Windows/macOS are not.
+      - id: check-case-conflict
+      # FDMain.obj is ~80 MB; GitLab.com rejects files above 100 MB.
+      - id: check-added-large-files
+        args:
+          - --maxkb=102400
+
+  - repo: local
+    hooks:
+      - id: luacheck-xlua
+        name: luacheck (per XLua module)
+        description: Lint the XLua scripts with .luacheckrc, one module directory at a time.
+        language: lua
+        additional_dependencies:
+          - luacheck
+        entry: tools/luacheck-xlua.sh
+        # one invocation with every file, so each module is checked only once
+        require_serial: true
+        files: '^MAD_A320/plugins/xlua/scripts/.*\.lua$'

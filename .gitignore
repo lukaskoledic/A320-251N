@@ -1,0 +1,39 @@
+# --- X-Plane runtime state (rewritten by the sim after every flight) ---------
+MAD_A320/*_prefs.txt
+MAD_A320/saved_state.ini
+MAD_A320/**/*_prefs.txt
+Log.txt
+
+# --- Plane Maker / X-Plane backups -------------------------------------------
+*.acf.bak
+*.acf~
+*.bak
+*~
+
+# --- Blender -----------------------------------------------------------------
+*.blend1
+*.blend2
+
+# --- Lua tooling ---------------------------------------------------------------
+.luacheckcache
+luacov.*.out
+.cache/
+lua_modules/
+.luarocks/
+
+# --- OS / editors --------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# --- Local env -----------------------------------------------------------------
+.env
+.env.*
+.claude/settings.local.json

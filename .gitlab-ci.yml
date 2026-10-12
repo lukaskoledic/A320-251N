@@ -1,0 +1,35 @@
+stages:
+  - lint
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+pre-commit:
+  stage: lint
+  image: python:3.13-slim
+  variables:
+    PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
+    PIP_CACHE_DIR: ${CI_PROJECT_DIR}/.cache/pip
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  cache:
+    key:
+      files:
+        - .pre-commit-config.yaml
+    paths:
+      - .cache/pre-commit
+      - .cache/pip
+  before_script:
+    # git for pre-commit itself, lua + luarocks + a C toolchain for the luacheck hook
+    - apt-get update -qq
+    - >-
+      apt-get install -y -qq --no-install-recommends
+      git ca-certificates curl unzip gcc libc6-dev make
+      lua5.1 liblua5.1-0-dev luarocks
+    - pip install -q pre-commit
+  script:
+    - pre-commit run --all-files --show-diff-on-failure

@@ -5985,18 +5985,18 @@ function A333_FMAs()
 			if (simDR_throttle_loc_eng1 >= 2 and simDR_throttle_loc_eng2 >= 2) or simDR_throttle_loc_eng1 == 0 or simDR_throttle_loc_eng2 == 0 then
 				A333_lvr_clb_status = 1
 				A333_lvr_mct_status = 0
-			else 
+			else
 				A333_lvr_clb_status = 0
 			end
 		elseif single_engine_status == 1 then
 			if (simDR_throttle_loc_eng1 == 3 or simDR_throttle_loc_eng2 == 3) or simDR_throttle_loc_eng1 == 0 or simDR_throttle_loc_eng2 == 0 then
 				A333_lvr_mct_status = 1
 				A333_lvr_clb_status = 0
-			else 
+			else
 				A333_lvr_mct_status = 0
 			end
 		end
-	else 
+	else
 		A333_lvr_mct_status = 0
 		A333_lvr_clb_status = 0
 	end
@@ -6350,5 +6350,3 @@ function after_replay()
 	A333_ALL_systems()
 
 end
-
-

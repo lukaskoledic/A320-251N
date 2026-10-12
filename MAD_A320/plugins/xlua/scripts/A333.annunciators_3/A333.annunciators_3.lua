@@ -995,23 +995,23 @@ end
 function A333_annunciators_extras()
 
 	if A333_ann_light_switch_pos <= 1 then
-	
+
 		annun_north_ref_target = simDR_north_ref
-		
+
 	elseif A333_ann_light_switch_pos == 2 then
-	
+
 		annun_north_ref_target = 1
-	
+
 	end
-	
+
 -- annunciator fade in --
 
-	annun_north_ref = A333_set_animation_position(annun_north_ref, annun_north_ref_target, 0, 1, 13)	
+	annun_north_ref = A333_set_animation_position(annun_north_ref, annun_north_ref_target, 0, 1, 13)
 
 -- annunciator brightness --
 
 	A333_annun_true_north = annun_north_ref * simDR_annun_brightness
-	
+
 end
 
 
@@ -1212,7 +1212,7 @@ function A333_ALL_annunciators_3()
 	A333_annunciators_FIRE()
 	A333_annunciators_RADIOS()
 	A333_annunciators_extras()
-	
+
 end
 
 --function aircraft_load() end

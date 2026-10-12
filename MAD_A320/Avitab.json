@@ -1,9 +1,9 @@
 {
-    "panel": {
-        "left":     0,
-        "bottom":   1048,
-        "width":    800,
-        "height":   600,
-        "enabled": true
-    }
+  "panel": {
+    "bottom": 1048,
+    "enabled": true,
+    "height": 600,
+    "left": 0,
+    "width": 800
+  }
 }

@@ -626,7 +626,7 @@ function A333_beacons_strobes()
 	elseif simDR_bus1_volts <= 20 then
 		bus1_status = A333_rescale(4, 0, 20, 1, simDR_bus1_volts)
 	end
-	
+
 	if simDR_bus2_volts > 20 then
 		bus2_status = 1
 	elseif simDR_bus2_volts <= 20 then
@@ -696,6 +696,3 @@ function after_replay()
 	A333_ALL_lighting()
 
 end
-
-
-

@@ -1050,6 +1050,3 @@ function after_replay()
 	A333_comms_monitor_AI()
 
 end
-
-
-

@@ -553,6 +553,3 @@ function after_replay()
 	A333_ALL_transponder()
 
 end
-
-
-

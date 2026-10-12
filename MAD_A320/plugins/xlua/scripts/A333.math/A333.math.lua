@@ -468,6 +468,3 @@ function after_replay()
 	A333_ALL_math()
 
 end
-
-
-

@@ -5270,7 +5270,7 @@ function A333_annunciator_brightness_set()
 		end
 		annun_flag = 0
 	end
-	
+
 end
 
 
@@ -5303,7 +5303,7 @@ function A333_set_switches_all_modes()
 
 	A333_capt_baro_knob_pos = simDR_captain_barometer
 	A333_fo_baro_knob_pos = simDR_first_officer_barometer
-	
+
 	simDR_EFIS_airport_on_capt = 0
 	simDR_EFIS_fix_on_capt = 0
 	simDR_EFIS_vor_on_capt = 0
@@ -5778,6 +5778,3 @@ function after_replay()
 	A333_ALL_switches()
 
 end
-
-
-
