@@ -131572,17 +131572,17 @@ IDX	119588
 	TRIS	108 54
 	ANIM_begin
 	ANIM_trans	-14.78671	0.35337001	20.77342	-14.78671	0.35337001	20.77342
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[0]
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[4]
 	ANIM_rotate_key	25	19.694278
 	ANIM_rotate_key	0	19.694278
 	ANIM_rotate_key	-25	19.694278
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[0]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[4]
 	ANIM_rotate_key	25	5.3325182
 	ANIM_rotate_key	0	5.3325182
 	ANIM_rotate_key	-25	5.3325182
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[0]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[4]
 	ANIM_rotate_key	25	26.905526
 	ANIM_rotate_key	0	1.9050847
 	ANIM_rotate_key	-25	-23.094782
@@ -131591,17 +131591,17 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	14.7843	0.38154	20.771441	14.7843	0.38154	20.771441
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[1]
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[5]
 	ANIM_rotate_key	25	-19.611199
 	ANIM_rotate_key	0	-19.611199
 	ANIM_rotate_key	-25	-19.611199
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[1]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[5]
 	ANIM_rotate_key	25	-5.2694927
 	ANIM_rotate_key	0	-5.2694927
 	ANIM_rotate_key	-25	-5.2694927
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[1]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[5]
 	ANIM_rotate_key	25	26.874585
 	ANIM_rotate_key	0	1.874145
 	ANIM_rotate_key	-25	-23.125723

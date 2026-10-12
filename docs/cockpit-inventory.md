@@ -9,8 +9,9 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 ## Összesítés
 
 - Kattintható területek: **317**
-  - X-Plane: 231
+  - X-Plane: 180
   - Lua: 82
+  - X-Plane + Lua: 51
   - X-Plane dataref: 2
   - HIÁNYZIK: 1
   - AviTab plugin: 1
@@ -18,7 +19,7 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 
 **Oszlopok:**
 
-- *Forrás*: honnan jön a parancs (Lua modul, X-Plane beépített, plugin, vagy HIÁNYZIK).
+- *Forrás*: honnan jön a parancs (Lua modul, X-Plane beépített, plugin, vagy HIÁNYZIK). `X-Plane + Lua` = beépített parancs, amelyet egy szkript `replace_command`-dal felülír vagy `wrap_command`-dal kiegészít.
 - *Visszajelzés*: a Lua handler által állított datarefet használja-e valamelyik `.obj` vagy az `.acf` (animáció, fény, kijelző). `valószínű` = nem a handler datarefje, de egy hasonló nevű (pl. `annun/...`) igen. Ez név alapú becslés, X-Plane-ben kell megerősíteni.
 - *Javítás*:
   - `Szöveg (obj)`: elég a `Cockpit.obj` szöveges szerkesztése (parancsnév csere).
@@ -26,7 +27,7 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
   - `Lua`: a szkriptet kell módosítani.
   - `X-Plane-ben ellenőrizni`: a gomb nem mozgat semmit az OBJ-okban. Ha a modellen sincs animáció vagy lámpa, az Blender munka; ha a hatás máshol látszik (pl. ECAM oldalváltás a kijelzőn), akkor rendben lehet.
 
-## Teendők (56 gomb)
+## Teendők (83 gomb)
 
 | # | Terület | Panel | Tooltip | Parancs | Probléma | Javítás | Sor |
 |---|---|---|---|---|---|---|---|
@@ -38,15 +39,15 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 315 | Overhead | LIGHTS / SIGNS | Strobe Light Switch | `sim/systems/wipers_up`<br>`sim/systems/wipers_dn` | tooltip és parancs nem egyezik | Ellenőrizni | [4440](../MAD_A320/Cockpit.obj#L4440) |
 | 316 | Overhead | LIGHTS / SIGNS | Strobe Light Switch | `sim/systems/wipers2_up`<br>`sim/systems/wipers2_dn` | tooltip és parancs nem egyezik | Ellenőrizni | [4458](../MAD_A320/Cockpit.obj#L4458) |
 | 4 | Glareshield (FCU/EFIS) | FCU / EFIS | Vertical Speed Hold | `sim/autopilot/alt_vs` | tooltip és parancs nem egyezik | Ellenőrizni | [3725](../MAD_A320/Cockpit.obj#L3725) |
-| 5 | Glareshield (FCU/EFIS) | FCU / EFIS | Exped | `sim/autopilot/altitude_hold` | tooltip és parancs nem egyezik | Ellenőrizni | [3727](../MAD_A320/Cockpit.obj#L3727) |
+| 5 | Glareshield (FCU/EFIS) | FCU / EFIS | Exped | `sim/autopilot/altitude_hold` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3727](../MAD_A320/Cockpit.obj#L3727) |
 | 9 | Glareshield (FCU/EFIS) | FCU / EFIS | AT Speed Mode | `sim/autopilot/autothrottle_on` | tooltip és parancs nem egyezik | Ellenőrizni | [3735](../MAD_A320/Cockpit.obj#L3735) |
-| 12 | Glareshield (FCU/EFIS) | FCU / EFIS | Localizer | `sim/autopilot/NAV` | tooltip és parancs nem egyezik | Ellenőrizni | [3741](../MAD_A320/Cockpit.obj#L3741) |
+| 12 | Glareshield (FCU/EFIS) | FCU / EFIS | Localizer | `sim/autopilot/NAV` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3741](../MAD_A320/Cockpit.obj#L3741) |
 | 15 | Glareshield (FCU/EFIS) | FCU / EFIS | Heading Mode | `sim/autopilot/gpss` | tooltip és parancs nem egyezik | Ellenőrizni | [3747](../MAD_A320/Cockpit.obj#L3747) |
 | 18 | Glareshield (FCU/EFIS) | FCU / EFIS | AT Vnav Mode | `sim/autopilot/spd_intv` | tooltip és parancs nem egyezik | Ellenőrizni | [3753](../MAD_A320/Cockpit.obj#L3753) |
 | 88 | Glareshield (FCU/EFIS) | FCU / EFIS | MFD Mode Up/Down | `laminar/A333/knobs/fo_EFIS_knob_right`<br>`laminar/A333/knobs/fo_EFIS_knob_left` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3909](../MAD_A320/Cockpit.obj#L3909) |
 | 91 | Glareshield (FCU/EFIS) | FCU / EFIS | MFD Mode Up/Down | `laminar/A333/knobs/capt_EFIS_knob_right`<br>`laminar/A333/knobs/capt_EFIS_knob_left` | tooltip és parancs nem egyezik | Ellenőrizni | [3915](../MAD_A320/Cockpit.obj#L3915) |
-| 86 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_terr` | tooltip és parancs nem egyezik | Ellenőrizni | [3905](../MAD_A320/Cockpit.obj#L3905) |
-| 90 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_copilot_terr` | tooltip és parancs nem egyezik | Ellenőrizni | [3913](../MAD_A320/Cockpit.obj#L3913) |
+| 86 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_terr` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3905](../MAD_A320/Cockpit.obj#L3905) |
+| 90 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_copilot_terr` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3913](../MAD_A320/Cockpit.obj#L3913) |
 | 277 | Main panel | GEAR / BRAKES | Nosewheel Steering On/Off | `sim/flight_controls/nwheel_steer_on`<br>`sim/flight_controls/nwheel_steer_off` | tooltip és parancs nem egyezik | Ellenőrizni | [4312](../MAD_A320/Cockpit.obj#L4312) |
 | 281 | Main panel | LIGHTS / SIGNS | PFD Brightness Down | `sim/instruments/instrument_bright_down[1]` | tooltip és parancs nem egyezik | Ellenőrizni | [4345](../MAD_A320/Cockpit.obj#L4345) |
 | 282 | Main panel | LIGHTS / SIGNS | PFD Brightness Up | `sim/instruments/instrument_bright_up[1]` | tooltip és parancs nem egyezik | Ellenőrizni | [4347](../MAD_A320/Cockpit.obj#L4347) |
@@ -54,13 +55,17 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 105 | Pedestal | ENG | Engine Mode | `laminar/A333/switch/eng_mode_right`<br>`laminar/A333/switch/eng_mode_left` | tooltip és parancs nem egyezik | Ellenőrizni | [3943](../MAD_A320/Cockpit.obj#L3943) |
 | 293 | Pedestal | ENG | Engine Mode | `laminar/A333/switch/eng_mode_right`<br>`laminar/A333/switch/eng_mode_left` | tooltip és parancs nem egyezik | Ellenőrizni | [4377](../MAD_A320/Cockpit.obj#L4377) |
 | 296 | Pedestal | GEAR / BRAKES | Speedbrake | `sim/flight_controls/speed_brakes_up_one`<br>`sim/flight_controls/speed_brakes_down_one` | tooltip és parancs nem egyezik | Ellenőrizni | [4383](../MAD_A320/Cockpit.obj#L4383) |
-| 33 | Overhead | APU | APU Starter | `sim/electrical/APU_start` | Lua megfelelő lehet: `laminar/A333/buttons/APU_start` | Szöveg (obj): Lua parancsra cserélni? | [3783](../MAD_A320/Cockpit.obj#L3783) |
+| 98 | Overhead | AIR COND / BLEED | Engine 1 Bleed Air | `sim/bleed_air/engine_1_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3929](../MAD_A320/Cockpit.obj#L3929) |
+| 101 | Overhead | AIR COND / BLEED | Engine 2 Bleed Air | `sim/bleed_air/engine_2_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3935](../MAD_A320/Cockpit.obj#L3935) |
 | 130 | Overhead | AIR COND / BLEED | Cargo Ventilation | `laminar/A333/buttons/cargo_cond/fwd_isol_valve_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4017](../MAD_A320/Cockpit.obj#L4017) |
 | 131 | Overhead | AIR COND / BLEED | Aft Iso Valve | `laminar/A333/buttons/cargo_cond/bulk_isol_valve_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4019](../MAD_A320/Cockpit.obj#L4019) |
 | 288 | Overhead | ANTI ICE | Probe and Window Heat | `laminar/A333/buttons/probe_window_heat_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4359](../MAD_A320/Cockpit.obj#L4359) |
 | 93 | Overhead | CALLS / EVAC | Emergency Call On/Off | `laminar/A333/buttons/call/emergency_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3919](../MAD_A320/Cockpit.obj#L3919) |
 | 106 | Overhead | CALLS / EVAC | Captain Evac Command | `laminar/A333/buttons/evac_command_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3945](../MAD_A320/Cockpit.obj#L3945) |
 | 1 | Overhead | ELEC | Ac Ess Feed Alternate | `laminar/A333/buttons/ACESSFeed_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3719](../MAD_A320/Cockpit.obj#L3719) |
+| 66 | Overhead | ELEC | Cross Tie electrical busses | `sim/electrical/cross_tie_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3849](../MAD_A320/Cockpit.obj#L3849) |
+| 127 | Overhead | ELEC | Engine 1 Generator On/Off | `sim/electrical/generator_1_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4011](../MAD_A320/Cockpit.obj#L4011) |
+| 128 | Overhead | ELEC | Engine 2 Generator On/Off | `sim/electrical/generator_2_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4013](../MAD_A320/Cockpit.obj#L4013) |
 | 116 | Overhead | FUEL | Center Left Fuel Pump On/Off | `laminar/A333/switches/center_left_pump_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3981](../MAD_A320/Cockpit.obj#L3981) |
 | 117 | Overhead | FUEL | Center Right Fuel Pump On/Off | `laminar/A333/switches/center_right_pump_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3983](../MAD_A320/Cockpit.obj#L3983) |
 | 118 | Overhead | FUEL | Right 1 Fuel Pump On/Off | `laminar/A333/switches/right1_pump_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3985](../MAD_A320/Cockpit.obj#L3985) |
@@ -69,7 +74,29 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 121 | Overhead | FUEL | Left 2 Fuel Pump On/Off | `laminar/A333/switches/left2_pump_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3991](../MAD_A320/Cockpit.obj#L3991) |
 | 122 | Overhead | FUEL | Trim Fuel tank fwd xfer On/Off | `laminar/A333/switches/trim_xfr_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3993](../MAD_A320/Cockpit.obj#L3993) |
 | 124 | Overhead | GPWS | GPWS GS Mode | `laminar/A333/buttons/gpws/gs_mode_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3997](../MAD_A320/Cockpit.obj#L3997) |
+| 99 | Overhead | HYD | Engine 1 Hydraulic Pump On/Off | `sim/flight_controls/hydraulic_eng1A_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3931](../MAD_A320/Cockpit.obj#L3931) |
+| 102 | Overhead | HYD | Engine 2 Hydraulic Pump On/Off | `sim/flight_controls/hydraulic_eng2B_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3937](../MAD_A320/Cockpit.obj#L3937) |
+| 65 | Overhead | OXY | Crew Oxygen On/Off | `sim/oxy/crew_valve_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3847](../MAD_A320/Cockpit.obj#L3847) |
+| 2 | Glareshield (FCU/EFIS) | FCU / EFIS | AP1 Switch | `sim/autopilot/servos_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3721](../MAD_A320/Cockpit.obj#L3721) |
+| 3 | Glareshield (FCU/EFIS) | FCU / EFIS | AP2 Switch | `sim/autopilot/servos2_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3723](../MAD_A320/Cockpit.obj#L3723) |
+| 6 | Glareshield (FCU/EFIS) | FCU / EFIS | Select Alt | `sim/autopilot/altitude_up`<br>`sim/autopilot/altitude_down` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3729](../MAD_A320/Cockpit.obj#L3729) |
+| 17 | Glareshield (FCU/EFIS) | FCU / EFIS | Knots / Mach mode | `sim/autopilot/knots_mach_toggle` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3751](../MAD_A320/Cockpit.obj#L3751) |
+| 19 | Glareshield (FCU/EFIS) | FCU / EFIS | Approach Mode | `sim/autopilot/approach` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3755](../MAD_A320/Cockpit.obj#L3755) |
+| 42 | Glareshield (FCU/EFIS) | FCU / EFIS | Baro Up/Down | `sim/instruments/barometer_up`<br>`sim/instruments/barometer_down` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3801](../MAD_A320/Cockpit.obj#L3801) |
+| 43 | Glareshield (FCU/EFIS) | FCU / EFIS | Baro Up/Down | `sim/instruments/barometer_copilot_up`<br>`sim/instruments/barometer_copilot_down` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3803](../MAD_A320/Cockpit.obj#L3803) |
+| 297 | Glareshield (FCU/EFIS) | FCU / EFIS | Select Speed | `sim/autopilot/airspeed_up`<br>`sim/autopilot/airspeed_down` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4385](../MAD_A320/Cockpit.obj#L4385) |
+| 275 | Glareshield (FCU/EFIS) | LIGHTS / SIGNS |  | `sim/annunciator/clear_master_caution` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4308](../MAD_A320/Cockpit.obj#L4308) |
+| 276 | Glareshield (FCU/EFIS) | LIGHTS / SIGNS |  | `sim/annunciator/clear_master_warning` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4310](../MAD_A320/Cockpit.obj#L4310) |
 | 48 | Main panel | GEAR / BRAKES | Brake Cooling Fan | `laminar/A333/buttons/gear/brake_fan_tog` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3813](../MAD_A320/Cockpit.obj#L3813) |
+| 304 | Pedestal | ATC / XPDR | 0 | `sim/transponder/transponder_digit_0` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4418](../MAD_A320/Cockpit.obj#L4418) |
+| 305 | Pedestal | ATC / XPDR | 1 | `sim/transponder/transponder_digit_1` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4420](../MAD_A320/Cockpit.obj#L4420) |
+| 306 | Pedestal | ATC / XPDR | 2 | `sim/transponder/transponder_digit_2` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4422](../MAD_A320/Cockpit.obj#L4422) |
+| 307 | Pedestal | ATC / XPDR | 3 | `sim/transponder/transponder_digit_3` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4424](../MAD_A320/Cockpit.obj#L4424) |
+| 308 | Pedestal | ATC / XPDR | 4 | `sim/transponder/transponder_digit_4` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4426](../MAD_A320/Cockpit.obj#L4426) |
+| 309 | Pedestal | ATC / XPDR | 5 | `sim/transponder/transponder_digit_5` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4428](../MAD_A320/Cockpit.obj#L4428) |
+| 310 | Pedestal | ATC / XPDR | 6 | `sim/transponder/transponder_digit_6` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4430](../MAD_A320/Cockpit.obj#L4430) |
+| 311 | Pedestal | ATC / XPDR | 7 | `sim/transponder/transponder_digit_7` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4432](../MAD_A320/Cockpit.obj#L4432) |
+| 314 | Pedestal | ATC / XPDR | IDENT | `sim/transponder/transponder_ident` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4438](../MAD_A320/Cockpit.obj#L4438) |
 | 68 | Pedestal | ECAM CP | All | `laminar/A333/button/ecam/all_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3869](../MAD_A320/Cockpit.obj#L3869) |
 | 70 | Pedestal | ECAM CP | Bleed | `laminar/A333/button/ecam/bleed_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3873](../MAD_A320/Cockpit.obj#L3873) |
 | 71 | Pedestal | ECAM CP | Clr Capt | `laminar/A333/button/ecam/clr_capt` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3875](../MAD_A320/Cockpit.obj#L3875) |
@@ -86,6 +113,7 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 83 | Pedestal | ECAM CP | STS | `laminar/A333/button/ecam/sts_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3899](../MAD_A320/Cockpit.obj#L3899) |
 | 84 | Pedestal | ECAM CP | TO Config | `laminar/A333/button/ecam/to_config_test` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3901](../MAD_A320/Cockpit.obj#L3901) |
 | 85 | Pedestal | ECAM CP | Wheel | `laminar/A333/button/ecam/wheel_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3903](../MAD_A320/Cockpit.obj#L3903) |
+| 67 | Other | GEAR / BRAKES | Parking Brake On/Off | `sim/flight_controls/brakes_toggle_max` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3857](../MAD_A320/Cockpit.obj#L3857) |
 
 ## Összes kattintható terület, terület és panel szerint
 
@@ -102,12 +130,12 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 25 | ADIRS | Ir 2 Toggle | command | `laminar/A333/buttons/adirs/ir2_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3767](../MAD_A320/Cockpit.obj#L3767) |
 | 28 | ADIRS | Ir 3 Toggle | command | `laminar/A333/buttons/adirs/ir3_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3773](../MAD_A320/Cockpit.obj#L3773) |
 | 22 | ADIRS | Ir 1 Toggle | command | `laminar/A333/buttons/adirs/ir1_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3761](../MAD_A320/Cockpit.obj#L3761) |
-| 98 | AIR COND / BLEED | Engine 1 Bleed Air | command | `sim/bleed_air/engine_1_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3929](../MAD_A320/Cockpit.obj#L3929) |
+| 98 | AIR COND / BLEED | Engine 1 Bleed Air | command | `sim/bleed_air/engine_1_toggle` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3929](../MAD_A320/Cockpit.obj#L3929) |
 | 292 | AIR COND / BLEED | Ram Air | command | `laminar/A333/switches/ram_air_toggle` | Lua: A333.switches | igen (A320.acf) | – | [4367](../MAD_A320/Cockpit.obj#L4367) |
-| 101 | AIR COND / BLEED | Engine 2 Bleed Air | command | `sim/bleed_air/engine_2_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3935](../MAD_A320/Cockpit.obj#L3935) |
+| 101 | AIR COND / BLEED | Engine 2 Bleed Air | command | `sim/bleed_air/engine_2_toggle` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3935](../MAD_A320/Cockpit.obj#L3935) |
 | 49 | AIR COND / BLEED | Cabine Fans On/Off | command | `laminar/A333/buttons/cabin_fan_tog` | Lua: A333.switches | valószínű, kapcsolódó dataref (A320.acf) | – | [3815](../MAD_A320/Cockpit.obj#L3815) |
-| 284 | AIR COND / BLEED | Pack 1 On/Off | command | `sim/bleed_air/pack_left_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4351](../MAD_A320/Cockpit.obj#L4351) |
-| 283 | AIR COND / BLEED | Pack 2 On/Off | command | `sim/bleed_air/pack_right_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4349](../MAD_A320/Cockpit.obj#L4349) |
+| 284 | AIR COND / BLEED | Pack 1 On/Off | command | `sim/bleed_air/pack_left_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [4351](../MAD_A320/Cockpit.obj#L4351) |
+| 283 | AIR COND / BLEED | Pack 2 On/Off | command | `sim/bleed_air/pack_right_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [4349](../MAD_A320/Cockpit.obj#L4349) |
 | 129 | AIR COND / BLEED | Hot Air On/Off | command | `laminar/A333/switches/hot_air1_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [4015](../MAD_A320/Cockpit.obj#L4015) |
 | 130 | AIR COND / BLEED | Cargo Ventilation | command | `laminar/A333/buttons/cargo_cond/fwd_isol_valve_tog` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4017](../MAD_A320/Cockpit.obj#L4017) |
 | 131 | AIR COND / BLEED | Aft Iso Valve | command | `laminar/A333/buttons/cargo_cond/bulk_isol_valve_tog` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4019](../MAD_A320/Cockpit.obj#L4019) |
@@ -115,20 +143,20 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 290 | ANTI ICE | Engine 1 Heat | command | `sim/ice/inlet_eai0_tog` | X-Plane: nem ellenőrzött | X-Plane | – | [4363](../MAD_A320/Cockpit.obj#L4363) |
 | 291 | ANTI ICE | Engine 1 Heat | command | `sim/ice/inlet_eai1_tog` | X-Plane: nem ellenőrzött | X-Plane | – | [4365](../MAD_A320/Cockpit.obj#L4365) |
 | 288 | ANTI ICE | Probe and Window Heat | command | `laminar/A333/buttons/probe_window_heat_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4359](../MAD_A320/Cockpit.obj#L4359) |
-| 33 | APU | APU Starter | command | `sim/electrical/APU_start` | X-Plane: nem ellenőrzött | X-Plane | Szöveg (obj): Lua parancsra cserélni? | [3783](../MAD_A320/Cockpit.obj#L3783) |
-| 32 | APU | APU Master | switch_ud | `sim/electrical/APU_on`<br>`sim/electrical/APU_off` | X-Plane: nem ellenőrzött | X-Plane | – | [3781](../MAD_A320/Cockpit.obj#L3781) |
-| 30 | APU | APU Bleed | command | `sim/bleed_air/apu_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3777](../MAD_A320/Cockpit.obj#L3777) |
+| 33 | APU | APU Starter | command | `sim/electrical/APU_start` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [3783](../MAD_A320/Cockpit.obj#L3783) |
+| 32 | APU | APU Master | switch_ud | `sim/electrical/APU_on`<br>`sim/electrical/APU_off` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [3781](../MAD_A320/Cockpit.obj#L3781) |
+| 30 | APU | APU Bleed | command | `sim/bleed_air/apu_toggle` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3777](../MAD_A320/Cockpit.obj#L3777) |
 | 31 | APU | Apu Generator On/Off | command | `laminar/A333/buttons/APU_gen_toggle` | Lua: A333.switches | igen (A320.acf) | – | [3779](../MAD_A320/Cockpit.obj#L3779) |
 | 93 | CALLS / EVAC | Emergency Call On/Off | command | `laminar/A333/buttons/call/emergency_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3919](../MAD_A320/Cockpit.obj#L3919) |
 | 106 | CALLS / EVAC | Captain Evac Command | command | `laminar/A333/buttons/evac_command_tog` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3945](../MAD_A320/Cockpit.obj#L3945) |
-| 127 | ELEC | Engine 1 Generator On/Off | command | `sim/electrical/generator_1_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4011](../MAD_A320/Cockpit.obj#L4011) |
+| 127 | ELEC | Engine 1 Generator On/Off | command | `sim/electrical/generator_1_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4011](../MAD_A320/Cockpit.obj#L4011) |
 | 107 | ELEC | External GPU Power | command | `laminar/A333/buttons/external_powerA_toggle` | Lua: A333.switches | igen (A320.acf) | – | [3947](../MAD_A320/Cockpit.obj#L3947) |
-| 128 | ELEC | Engine 2 Generator On/Off | command | `sim/electrical/generator_2_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4013](../MAD_A320/Cockpit.obj#L4013) |
-| 66 | ELEC | Cross Tie electrical busses | command | `sim/electrical/cross_tie_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3849](../MAD_A320/Cockpit.obj#L3849) |
+| 128 | ELEC | Engine 2 Generator On/Off | command | `sim/electrical/generator_2_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4013](../MAD_A320/Cockpit.obj#L4013) |
+| 66 | ELEC | Cross Tie electrical busses | command | `sim/electrical/cross_tie_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3849](../MAD_A320/Cockpit.obj#L3849) |
 | 125 | ELEC | Galley & Cabine Elec | command | `laminar/A333/buttons/galley_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3999](../MAD_A320/Cockpit.obj#L3999) |
 | 1 | ELEC | Ac Ess Feed Alternate | command | `laminar/A333/buttons/ACESSFeed_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3719](../MAD_A320/Cockpit.obj#L3719) |
-| 44 | ELEC | Battery 1 Switch | command | `sim/electrical/battery_1_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3805](../MAD_A320/Cockpit.obj#L3805) |
-| 45 | ELEC | Battery 2 Switch | command | `sim/electrical/battery_2_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3807](../MAD_A320/Cockpit.obj#L3807) |
+| 44 | ELEC | Battery 1 Switch | command | `sim/electrical/battery_1_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [3805](../MAD_A320/Cockpit.obj#L3805) |
+| 45 | ELEC | Battery 2 Switch | command | `sim/electrical/battery_2_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (A320.acf) | – | [3807](../MAD_A320/Cockpit.obj#L3807) |
 | 64 | ELEC | Commercial Elec | command | `laminar/A333/buttons/commercial_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3845](../MAD_A320/Cockpit.obj#L3845) |
 | 303 | FCU / EFIS | GPWS Terrain | command | `laminar/A333/buttons/gpws/terr_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [4397](../MAD_A320/Cockpit.obj#L4397) |
 | 110 | FLAPS / SPEEDBRAKE | GPWS Flap Mode | command | `laminar/A333/buttons/gpws/flap_mode_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3953](../MAD_A320/Cockpit.obj#L3953) |
@@ -137,7 +165,7 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 132 | FLT CTL | Fac 2 | command | `laminar/A333/buttons/fcc/prim3_toggle` | Lua: A333.switches | igen (A320.acf, objects/FDButtons.obj) | Ellenőrizni | [4021](../MAD_A320/Cockpit.obj#L4021) |
 | 113 | FLT CTL | Flight Computer Prim 1 On/Off | command | `laminar/A333/buttons/fcc/prim1_toggle` | Lua: A333.switches | igen (A320.acf) | – | [3975](../MAD_A320/Cockpit.obj#L3975) |
 | 112 | FLT CTL | Flight Computer Sec 1 On/Off | command | `laminar/A333/buttons/fcc/sec1_toggle` | Lua: A333.switches | igen (A320.acf) | – | [3973](../MAD_A320/Cockpit.obj#L3973) |
-| 317 | FLT CTL | Yaw Damper On/Off | command | `sim/systems/yaw_damper_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4460](../MAD_A320/Cockpit.obj#L4460) |
+| 317 | FLT CTL | Yaw Damper On/Off | command | `sim/systems/yaw_damper_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (objects/FDButtons.obj) | – | [4460](../MAD_A320/Cockpit.obj#L4460) |
 | 119 | FUEL | Left 1 Fuel Pump On/Off | command | `laminar/A333/switches/left1_pump_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3987](../MAD_A320/Cockpit.obj#L3987) |
 | 118 | FUEL | Right 1 Fuel Pump On/Off | command | `laminar/A333/switches/right1_pump_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3985](../MAD_A320/Cockpit.obj#L3985) |
 | 116 | FUEL | Center Left Fuel Pump On/Off | command | `laminar/A333/switches/center_left_pump_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3981](../MAD_A320/Cockpit.obj#L3981) |
@@ -148,9 +176,9 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 123 | FUEL | Wing XFeed On/Off | command | `laminar/A333/switches/wing_x_feed_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [3995](../MAD_A320/Cockpit.obj#L3995) |
 | 300 | GPWS | GPWS Sys | command | `laminar/A333/buttons/gpws/sys_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (objects/FDButtons.obj) | – | [4391](../MAD_A320/Cockpit.obj#L4391) |
 | 124 | GPWS | GPWS GS Mode | command | `laminar/A333/buttons/gpws/gs_mode_toggle` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3997](../MAD_A320/Cockpit.obj#L3997) |
-| 99 | HYD | Engine 1 Hydraulic Pump On/Off | command | `sim/flight_controls/hydraulic_tog` | X-Plane: nem ellenőrzött | X-Plane | – | [3931](../MAD_A320/Cockpit.obj#L3931) |
+| 99 | HYD | Engine 1 Hydraulic Pump On/Off | command | `sim/flight_controls/hydraulic_eng1A_tog` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3931](../MAD_A320/Cockpit.obj#L3931) |
 | 104 | HYD | Blue Electric Hydraulic Pump On/Off | command | `laminar/A330/buttons/hyd/elec_blue_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj) | – | [3941](../MAD_A320/Cockpit.obj#L3941) |
-| 102 | HYD | Engine 2 Hydraulic Pump On/Off | command | `sim/flight_controls/hydraulic_tog` | X-Plane: nem ellenőrzött | X-Plane | – | [3937](../MAD_A320/Cockpit.obj#L3937) |
+| 102 | HYD | Engine 2 Hydraulic Pump On/Off | command | `sim/flight_controls/hydraulic_eng2B_tog` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3937](../MAD_A320/Cockpit.obj#L3937) |
 | 97 | HYD | Yellow Electric Hydraulic Pump On/Off | command | `laminar/A330/buttons/hyd/elec_yellow_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj) | – | [3927](../MAD_A320/Cockpit.obj#L3927) |
 | 96 | HYD | Green Electric Hydraulic Pump On/Off | command | `laminar/A330/buttons/hyd/elec_green_toggle` | Lua: A333.switches | valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj) | – | [3925](../MAD_A320/Cockpit.obj#L3925) |
 | 94 | LIGHTS / SIGNS | Emer Exit Light Down | command | `laminar/A333/toggle_switch/emer_exit_lt_dn` | Lua: A333.lighting | igen (objects/FDButtons.obj) | – | [3921](../MAD_A320/Cockpit.obj#L3921) |
@@ -162,13 +190,13 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 280 | LIGHTS / SIGNS | NoSmoke Switch Up | command | `laminar/A333/switches/smoking_signs_up` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4318](../MAD_A320/Cockpit.obj#L4318) |
 | 295 | LIGHTS / SIGNS | Seatbelt Switch Up | command | `laminar/A333/switches/seatbelt_signs_up` | Lua: A333.switches | igen (objects/FDButtons.obj) | – | [4381](../MAD_A320/Cockpit.obj#L4381) |
 | 298 | LIGHTS / SIGNS | Strobe Light Switch | command | `laminar/A333/toggle_switch/strobe_pos_dn` | Lua: A333.lighting | igen (objects/FDButtons.obj) | – | [4387](../MAD_A320/Cockpit.obj#L4387) |
-| 316 | LIGHTS / SIGNS | Strobe Light Switch | knob | `sim/systems/wipers2_up`<br>`sim/systems/wipers2_dn` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4458](../MAD_A320/Cockpit.obj#L4458) |
-| 315 | LIGHTS / SIGNS | Strobe Light Switch | knob | `sim/systems/wipers_up`<br>`sim/systems/wipers_dn` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4440](../MAD_A320/Cockpit.obj#L4440) |
+| 316 | LIGHTS / SIGNS | Strobe Light Switch | knob | `sim/systems/wipers2_up`<br>`sim/systems/wipers2_dn` | X-Plane + Lua: felülírja (A333.switches) | igen (objects/FDButtons.obj) | Ellenőrizni | [4458](../MAD_A320/Cockpit.obj#L4458) |
+| 315 | LIGHTS / SIGNS | Strobe Light Switch | knob | `sim/systems/wipers_up`<br>`sim/systems/wipers_dn` | X-Plane + Lua: felülírja (A333.switches) | igen (objects/FDButtons.obj) | Ellenőrizni | [4440](../MAD_A320/Cockpit.obj#L4440) |
 | 47 | LIGHTS / SIGNS | Nav and Logo Light Switch | command | `laminar/A333/toggle_switch/nav_light_pos_dn` | Lua: A333.lighting | igen (objects/FDButtons.obj) | – | [3811](../MAD_A320/Cockpit.obj#L3811) |
 | 46 | LIGHTS / SIGNS | Beacon Light Switch | command | `sim/lights/beacon_lights_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3809](../MAD_A320/Cockpit.obj#L3809) |
 | 278 | LIGHTS / SIGNS | Nav and Logo Light Switch | command | `laminar/A333/toggle_switch/nav_light_pos_up` | Lua: A333.lighting | igen (objects/FDButtons.obj) | – | [4314](../MAD_A320/Cockpit.obj#L4314) |
 | 299 | LIGHTS / SIGNS | Strobe Light Switch Up | command | `laminar/A333/toggle_switch/strobe_pos_up` | Lua: A333.lighting | igen (objects/FDButtons.obj) | – | [4389](../MAD_A320/Cockpit.obj#L4389) |
-| 65 | OXY | Crew Oxygen On/Off | command | `sim/oxy/crew_valve_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3847](../MAD_A320/Cockpit.obj#L3847) |
+| 65 | OXY | Crew Oxygen On/Off | command | `sim/oxy/crew_valve_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3847](../MAD_A320/Cockpit.obj#L3847) |
 
 ### Glareshield (FCU/EFIS) (37)
 
@@ -176,41 +204,41 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 |---|---|---|---|---|---|---|---|---|
 | 51 | CLOCK | Chrono Cycle | command | `sim/instruments/chrono3_cycle` | X-Plane: nem ellenőrzött | X-Plane | – | [3819](../MAD_A320/Cockpit.obj#L3819) |
 | 50 | CLOCK | Chrono Cycle | command | `sim/instruments/chrono2_cycle` | X-Plane: nem ellenőrzött | X-Plane | – | [3817](../MAD_A320/Cockpit.obj#L3817) |
-| 17 | FCU / EFIS | Knots / Mach mode | command | `sim/autopilot/knots_mach_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3751](../MAD_A320/Cockpit.obj#L3751) |
-| 2 | FCU / EFIS | AP1 Switch | command | `sim/autopilot/servos_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3721](../MAD_A320/Cockpit.obj#L3721) |
-| 3 | FCU / EFIS | AP2 Switch | command | `sim/autopilot/servos2_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3723](../MAD_A320/Cockpit.obj#L3723) |
+| 17 | FCU / EFIS | Knots / Mach mode | command | `sim/autopilot/knots_mach_toggle` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3751](../MAD_A320/Cockpit.obj#L3751) |
+| 2 | FCU / EFIS | AP1 Switch | command | `sim/autopilot/servos_toggle` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3721](../MAD_A320/Cockpit.obj#L3721) |
+| 3 | FCU / EFIS | AP2 Switch | command | `sim/autopilot/servos2_toggle` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3723](../MAD_A320/Cockpit.obj#L3723) |
 | 38 | FCU / EFIS | Baro InHg / Hpa | knob | `laminar/A333/knob/baro/capt_inHg`<br>`laminar/A333/knob/baro/capt_hPa` | Lua: A333.switches | igen (A320.acf) | – | [3793](../MAD_A320/Cockpit.obj#L3793) |
 | 39 | FCU / EFIS | Baro InHg / Hpa | knob | `laminar/A333/knob/baro/capt_hPa`<br>`laminar/A333/knob/baro/capt_inHg` | Lua: A333.switches | igen (A320.acf) | – | [3795](../MAD_A320/Cockpit.obj#L3795) |
-| 12 | FCU / EFIS | Localizer | command | `sim/autopilot/NAV` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3741](../MAD_A320/Cockpit.obj#L3741) |
+| 12 | FCU / EFIS | Localizer | command | `sim/autopilot/NAV` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3741](../MAD_A320/Cockpit.obj#L3741) |
 | 37 | FCU / EFIS | Auto Throttle Switch | command | `laminar/A333/autopilot/a_thr_toggle` | Lua: A333.autopilot | igen (A320.acf) | – | [3791](../MAD_A320/Cockpit.obj#L3791) |
-| 5 | FCU / EFIS | Exped | command | `sim/autopilot/altitude_hold` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3727](../MAD_A320/Cockpit.obj#L3727) |
-| 19 | FCU / EFIS | Approach Mode | command | `sim/autopilot/approach` | X-Plane: nem ellenőrzött | X-Plane | – | [3755](../MAD_A320/Cockpit.obj#L3755) |
-| 108 | FCU / EFIS | FD bars On/Off | command | `sim/autopilot/fdir_command_bars_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3949](../MAD_A320/Cockpit.obj#L3949) |
-| 109 | FCU / EFIS | FD 2 bars On/Off | command | `sim/autopilot/fdir2_command_bars_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [3951](../MAD_A320/Cockpit.obj#L3951) |
+| 5 | FCU / EFIS | Exped | command | `sim/autopilot/altitude_hold` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3727](../MAD_A320/Cockpit.obj#L3727) |
+| 19 | FCU / EFIS | Approach Mode | command | `sim/autopilot/approach` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3755](../MAD_A320/Cockpit.obj#L3755) |
+| 108 | FCU / EFIS | FD bars On/Off | command | `sim/autopilot/fdir_command_bars_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (objects/FDButtons.obj) | – | [3949](../MAD_A320/Cockpit.obj#L3949) |
+| 109 | FCU / EFIS | FD 2 bars On/Off | command | `sim/autopilot/fdir2_command_bars_toggle` | X-Plane + Lua: kiegészíti (A333.switches) | igen (objects/FDButtons.obj) | – | [3951](../MAD_A320/Cockpit.obj#L3951) |
 | 10 | FCU / EFIS | Glidescope Mode Toggle | command | `laminar/A333/buttons/capt_ils_bars_push` | Lua: A333.switches | igen (A320.acf) | – | [3737](../MAD_A320/Cockpit.obj#L3737) |
 | 11 | FCU / EFIS | Glidescope Mode Toggle | command | `laminar/A333/buttons/fo_ils_bars_push` | Lua: A333.switches | igen (A320.acf) | – | [3739](../MAD_A320/Cockpit.obj#L3739) |
 | 91 | FCU / EFIS | MFD Mode Up/Down | knob | `laminar/A333/knobs/capt_EFIS_knob_right`<br>`laminar/A333/knobs/capt_EFIS_knob_left` | Lua: A333.switches | igen (objects/FDButtons.obj) | Ellenőrizni | [3915](../MAD_A320/Cockpit.obj#L3915) |
 | 92 | FCU / EFIS | MFD Zoom In/Out | knob | `sim/instruments/map_zoom_out`<br>`sim/instruments/map_zoom_in` | X-Plane: nem ellenőrzött | X-Plane | – | [3917](../MAD_A320/Cockpit.obj#L3917) |
 | 89 | FCU / EFIS | MFD Zoom In/Out | knob | `sim/instruments/map_copilot_zoom_out`<br>`sim/instruments/map_copilot_zoom_in` | X-Plane: nem ellenőrzött | X-Plane | – | [3911](../MAD_A320/Cockpit.obj#L3911) |
 | 88 | FCU / EFIS | MFD Mode Up/Down | knob | `laminar/A333/knobs/fo_EFIS_knob_right`<br>`laminar/A333/knobs/fo_EFIS_knob_left` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3909](../MAD_A320/Cockpit.obj#L3909) |
-| 20 | FCU / EFIS | Select Vertical Speed | switch_lr | `sim/autopilot/vertical_speed_up`<br>`sim/autopilot/vertical_speed_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3757](../MAD_A320/Cockpit.obj#L3757) |
-| 14 | FCU / EFIS | Select Heading | switch_lr | `sim/autopilot/heading_up`<br>`sim/autopilot/heading_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3745](../MAD_A320/Cockpit.obj#L3745) |
+| 20 | FCU / EFIS | Select Vertical Speed | switch_lr | `sim/autopilot/vertical_speed_up`<br>`sim/autopilot/vertical_speed_down` | X-Plane + Lua: kiegészíti (A333.autopilot) | igen (A320.acf) | – | [3757](../MAD_A320/Cockpit.obj#L3757) |
+| 14 | FCU / EFIS | Select Heading | switch_lr | `sim/autopilot/heading_up`<br>`sim/autopilot/heading_down` | X-Plane + Lua: kiegészíti (A333.autopilot) | igen (A320.acf) | – | [3745](../MAD_A320/Cockpit.obj#L3745) |
 | 16 | FCU / EFIS | VS / FPA Mode | command | `sim/autopilot/alt_vs` | X-Plane: nem ellenőrzött | X-Plane | – | [3749](../MAD_A320/Cockpit.obj#L3749) |
-| 297 | FCU / EFIS | Select Speed | switch_lr | `sim/autopilot/airspeed_up`<br>`sim/autopilot/airspeed_down` | X-Plane: nem ellenőrzött | X-Plane | – | [4385](../MAD_A320/Cockpit.obj#L4385) |
-| 6 | FCU / EFIS | Select Alt | switch_lr | `sim/autopilot/altitude_up`<br>`sim/autopilot/altitude_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3729](../MAD_A320/Cockpit.obj#L3729) |
+| 297 | FCU / EFIS | Select Speed | switch_lr | `sim/autopilot/airspeed_up`<br>`sim/autopilot/airspeed_down` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4385](../MAD_A320/Cockpit.obj#L4385) |
+| 6 | FCU / EFIS | Select Alt | switch_lr | `sim/autopilot/altitude_up`<br>`sim/autopilot/altitude_down` | X-Plane + Lua: kiegészíti (A333.autopilot) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3729](../MAD_A320/Cockpit.obj#L3729) |
 | 18 | FCU / EFIS | AT Vnav Mode | command | `sim/autopilot/spd_intv` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3753](../MAD_A320/Cockpit.obj#L3753) |
 | 7 | FCU / EFIS | FMS Mode | command | `sim/autopilot/FMS` | X-Plane: nem ellenőrzött | X-Plane | – | [3731](../MAD_A320/Cockpit.obj#L3731) |
 | 4 | FCU / EFIS | Vertical Speed Hold | command | `sim/autopilot/alt_vs` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3725](../MAD_A320/Cockpit.obj#L3725) |
 | 9 | FCU / EFIS | AT Speed Mode | command | `sim/autopilot/autothrottle_on` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3735](../MAD_A320/Cockpit.obj#L3735) |
 | 13 | FCU / EFIS | Heading Mode | command | `sim/autopilot/heading` | X-Plane: nem ellenőrzött | X-Plane | – | [3743](../MAD_A320/Cockpit.obj#L3743) |
 | 15 | FCU / EFIS | Heading Mode | command | `sim/autopilot/gpss` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3747](../MAD_A320/Cockpit.obj#L3747) |
-| 42 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_up`<br>`sim/instruments/barometer_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3801](../MAD_A320/Cockpit.obj#L3801) |
-| 43 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_copilot_up`<br>`sim/instruments/barometer_copilot_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3803](../MAD_A320/Cockpit.obj#L3803) |
+| 42 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_up`<br>`sim/instruments/barometer_down` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3801](../MAD_A320/Cockpit.obj#L3801) |
+| 43 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_copilot_up`<br>`sim/instruments/barometer_copilot_down` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3803](../MAD_A320/Cockpit.obj#L3803) |
 | 40 | FCU / EFIS | Baro STD | command | `sim/instruments/barometer_std` | X-Plane: nem ellenőrzött | X-Plane | – | [3797](../MAD_A320/Cockpit.obj#L3797) |
 | 41 | FCU / EFIS | Baro STD | command | `sim/instruments/barometer_copliot_std` | X-Plane: nem ellenőrzött | X-Plane | – | [3799](../MAD_A320/Cockpit.obj#L3799) |
 | 8 | FCU / EFIS | Level Change | command | `sim/autopilot/level_change` | X-Plane: nem ellenőrzött | X-Plane | – | [3733](../MAD_A320/Cockpit.obj#L3733) |
-| 276 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_warning` | X-Plane: nem ellenőrzött | X-Plane | – | [4310](../MAD_A320/Cockpit.obj#L4310) |
-| 275 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_caution` | X-Plane: nem ellenőrzött | X-Plane | – | [4308](../MAD_A320/Cockpit.obj#L4308) |
+| 276 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_warning` | X-Plane + Lua: kiegészíti (A333.ecam_fws) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4310](../MAD_A320/Cockpit.obj#L4310) |
+| 275 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_caution` | X-Plane + Lua: kiegészíti (A333.ecam_fws) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4308](../MAD_A320/Cockpit.obj#L4308) |
 
 ### Main panel (18)
 
@@ -222,14 +250,14 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 52 | CLOCK | Chrono Date Show | command | `sim/instruments/timer_show_date` | X-Plane: nem ellenőrzött | X-Plane | – | [3821](../MAD_A320/Cockpit.obj#L3821) |
 | 54 | CLOCK | Chrono Start/Stop | command | `laminar/A333/clock/ET_run_stop_reset_dn` | Lua: A333.chronos | igen (A320.acf) | – | [3825](../MAD_A320/Cockpit.obj#L3825) |
 | 53 | CLOCK | Chrono Start/Stop | command | `laminar/A333/clock/ET_run_stop_reset_up` | Lua: A333.chronos | igen (A320.acf) | – | [3823](../MAD_A320/Cockpit.obj#L3823) |
-| 90 | FCU / EFIS | Terrain MFD On/Off | command | `sim/instruments/EFIS_copilot_terr` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3913](../MAD_A320/Cockpit.obj#L3913) |
+| 90 | FCU / EFIS | Terrain MFD On/Off | command | `sim/instruments/EFIS_copilot_terr` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3913](../MAD_A320/Cockpit.obj#L3913) |
 | 87 | FCU / EFIS | Stby Baro Change | knob | `sim/instruments/barometer_stby_up`<br>`sim/instruments/barometer_stby_down` | X-Plane: nem ellenőrzött | X-Plane | – | [3907](../MAD_A320/Cockpit.obj#L3907) |
-| 86 | FCU / EFIS | Terrain MFD On/Off | command | `sim/instruments/EFIS_terr` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [3905](../MAD_A320/Cockpit.obj#L3905) |
+| 86 | FCU / EFIS | Terrain MFD On/Off | command | `sim/instruments/EFIS_terr` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3905](../MAD_A320/Cockpit.obj#L3905) |
 | 48 | GEAR / BRAKES | Brake Cooling Fan | command | `laminar/A333/buttons/gear/brake_fan_tog` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3813](../MAD_A320/Cockpit.obj#L3813) |
 | 277 | GEAR / BRAKES | Nosewheel Steering On/Off | switch_ud | `sim/flight_controls/nwheel_steer_on`<br>`sim/flight_controls/nwheel_steer_off` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4312](../MAD_A320/Cockpit.obj#L4312) |
-| 36 | GEAR / BRAKES | AutoBrake Lo | command | `sim/flight_controls/brakes_1_auto` | X-Plane: nem ellenőrzött | X-Plane | – | [3789](../MAD_A320/Cockpit.obj#L3789) |
-| 35 | GEAR / BRAKES | AutoBrake Med | command | `sim/flight_controls/brakes_2_auto` | X-Plane: nem ellenőrzött | X-Plane | – | [3787](../MAD_A320/Cockpit.obj#L3787) |
-| 34 | GEAR / BRAKES | AutoBrake Max | command | `sim/flight_controls/brakes_rto_auto` | X-Plane: nem ellenőrzött | X-Plane | – | [3785](../MAD_A320/Cockpit.obj#L3785) |
+| 36 | GEAR / BRAKES | AutoBrake Lo | command | `sim/flight_controls/brakes_1_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3789](../MAD_A320/Cockpit.obj#L3789) |
+| 35 | GEAR / BRAKES | AutoBrake Med | command | `sim/flight_controls/brakes_2_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3787](../MAD_A320/Cockpit.obj#L3787) |
+| 34 | GEAR / BRAKES | AutoBrake Max | command | `sim/flight_controls/brakes_rto_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3785](../MAD_A320/Cockpit.obj#L3785) |
 | 281 | LIGHTS / SIGNS | PFD Brightness Down | command | `sim/instruments/instrument_bright_down[1]` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4345](../MAD_A320/Cockpit.obj#L4345) |
 | 282 | LIGHTS / SIGNS | PFD Brightness Up | command | `sim/instruments/instrument_bright_up[1]` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4347](../MAD_A320/Cockpit.obj#L4347) |
 | 286 | LIVERY | Next Livery | command | `sim/operation/next_livery` | X-Plane: nem ellenőrzött | X-Plane | – | [4355](../MAD_A320/Cockpit.obj#L4355) |
@@ -239,16 +267,16 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 
 | # | Panel | Tooltip | Típus | Parancs / dataref | Forrás | Visszajelzés | Javítás | Sor |
 |---|---|---|---|---|---|---|---|---|
-| 305 | ATC / XPDR | 1 | command | `sim/transponder/transponder_digit_1` | X-Plane: nem ellenőrzött | X-Plane | – | [4420](../MAD_A320/Cockpit.obj#L4420) |
-| 306 | ATC / XPDR | 2 | command | `sim/transponder/transponder_digit_2` | X-Plane: nem ellenőrzött | X-Plane | – | [4422](../MAD_A320/Cockpit.obj#L4422) |
-| 307 | ATC / XPDR | 3 | command | `sim/transponder/transponder_digit_3` | X-Plane: nem ellenőrzött | X-Plane | – | [4424](../MAD_A320/Cockpit.obj#L4424) |
-| 314 | ATC / XPDR | IDENT | command | `sim/transponder/transponder_ident` | X-Plane: nem ellenőrzött | X-Plane | – | [4438](../MAD_A320/Cockpit.obj#L4438) |
-| 308 | ATC / XPDR | 4 | command | `sim/transponder/transponder_digit_4` | X-Plane: nem ellenőrzött | X-Plane | – | [4426](../MAD_A320/Cockpit.obj#L4426) |
-| 309 | ATC / XPDR | 5 | command | `sim/transponder/transponder_digit_5` | X-Plane: nem ellenőrzött | X-Plane | – | [4428](../MAD_A320/Cockpit.obj#L4428) |
-| 310 | ATC / XPDR | 6 | command | `sim/transponder/transponder_digit_6` | X-Plane: nem ellenőrzött | X-Plane | – | [4430](../MAD_A320/Cockpit.obj#L4430) |
-| 304 | ATC / XPDR | 0 | command | `sim/transponder/transponder_digit_0` | X-Plane: nem ellenőrzött | X-Plane | – | [4418](../MAD_A320/Cockpit.obj#L4418) |
+| 305 | ATC / XPDR | 1 | command | `sim/transponder/transponder_digit_1` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4420](../MAD_A320/Cockpit.obj#L4420) |
+| 306 | ATC / XPDR | 2 | command | `sim/transponder/transponder_digit_2` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4422](../MAD_A320/Cockpit.obj#L4422) |
+| 307 | ATC / XPDR | 3 | command | `sim/transponder/transponder_digit_3` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4424](../MAD_A320/Cockpit.obj#L4424) |
+| 314 | ATC / XPDR | IDENT | command | `sim/transponder/transponder_ident` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4438](../MAD_A320/Cockpit.obj#L4438) |
+| 308 | ATC / XPDR | 4 | command | `sim/transponder/transponder_digit_4` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4426](../MAD_A320/Cockpit.obj#L4426) |
+| 309 | ATC / XPDR | 5 | command | `sim/transponder/transponder_digit_5` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4428](../MAD_A320/Cockpit.obj#L4428) |
+| 310 | ATC / XPDR | 6 | command | `sim/transponder/transponder_digit_6` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4430](../MAD_A320/Cockpit.obj#L4430) |
+| 304 | ATC / XPDR | 0 | command | `sim/transponder/transponder_digit_0` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4418](../MAD_A320/Cockpit.obj#L4418) |
 | 312 | ATC / XPDR | CLR | command | `sim/transponder/transponder_digit_CLR` | X-Plane: nem ellenőrzött | X-Plane | – | [4434](../MAD_A320/Cockpit.obj#L4434) |
-| 311 | ATC / XPDR | 7 | command | `sim/transponder/transponder_digit_7` | X-Plane: nem ellenőrzött | X-Plane | – | [4432](../MAD_A320/Cockpit.obj#L4432) |
+| 311 | ATC / XPDR | 7 | command | `sim/transponder/transponder_digit_7` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4432](../MAD_A320/Cockpit.obj#L4432) |
 | 313 | ATC / XPDR | Transponder Mode Up/Down | knob | `sim/transponder/transponder_up`<br>`sim/transponder/transponder_dn` | X-Plane: nem ellenőrzött | X-Plane | – | [4436](../MAD_A320/Cockpit.obj#L4436) |
 | 57 | DOOR | Cockpit Door | switch_ud | `laminar/A333/switches/cockpit_door_lock_up`<br>`laminar/A333/switches/cockpit_door_lock_dn` | Lua: A333.switches | igen (objects/FDButtons.obj) | – | [3831](../MAD_A320/Cockpit.obj#L3831) |
 | 84 | ECAM CP | TO Config | command | `laminar/A333/button/ecam/to_config_test` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3901](../MAD_A320/Cockpit.obj#L3901) |
@@ -269,8 +297,8 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | 83 | ECAM CP | STS | command | `laminar/A333/button/ecam/sts_mode` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3899](../MAD_A320/Cockpit.obj#L3899) |
 | 82 | ECAM CP | RCL | command | `laminar/A333/button/ecam/rcl_mode` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3897](../MAD_A320/Cockpit.obj#L3897) |
 | 72 | ECAM CP | Clr FO | command | `laminar/A333/button/ecam/clr_fo` | Lua: A333.switches | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3877](../MAD_A320/Cockpit.obj#L3877) |
-| 100 | ENG | Engine 1 Start / Shutdown | knob | `sim/starters/engage_starter_1`<br>`sim/starters/shut_down_1` | X-Plane: nem ellenőrzött | X-Plane | – | [3933](../MAD_A320/Cockpit.obj#L3933) |
-| 103 | ENG | Engine 2 Start / Shutdown | knob | `sim/starters/engage_starter_2`<br>`sim/starters/shut_down_2` | X-Plane: nem ellenőrzött | X-Plane | – | [3939](../MAD_A320/Cockpit.obj#L3939) |
+| 100 | ENG | Engine 1 Start / Shutdown | knob | `sim/starters/engage_starter_1`<br>`sim/starters/shut_down_1` | X-Plane + Lua: kiegészíti (A333.switches) | igen (objects/FDMain.obj) | – | [3933](../MAD_A320/Cockpit.obj#L3933) |
+| 103 | ENG | Engine 2 Start / Shutdown | knob | `sim/starters/engage_starter_2`<br>`sim/starters/shut_down_2` | X-Plane + Lua: kiegészíti (A333.switches) | igen (objects/FDMain.obj) | – | [3939](../MAD_A320/Cockpit.obj#L3939) |
 | 105 | ENG | Engine Mode | knob | `laminar/A333/switch/eng_mode_right`<br>`laminar/A333/switch/eng_mode_left` | Lua: A333.switches | igen (objects/FDButtons.obj) | Ellenőrizni | [3943](../MAD_A320/Cockpit.obj#L3943) |
 | 293 | ENG | Engine Mode | knob | `laminar/A333/switch/eng_mode_right`<br>`laminar/A333/switch/eng_mode_left` | Lua: A333.switches | igen (objects/FDButtons.obj) | Ellenőrizni | [4377](../MAD_A320/Cockpit.obj#L4377) |
 | 296 | GEAR / BRAKES | Speedbrake | knob | `sim/flight_controls/speed_brakes_up_one`<br>`sim/flight_controls/speed_brakes_down_one` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4383](../MAD_A320/Cockpit.obj#L4383) |
@@ -428,7 +456,7 @@ Forrás: `MAD_A320/Cockpit.obj` (kattintható területek), `MAD_A320/plugins/xlu
 | # | Panel | Tooltip | Típus | Parancs / dataref | Forrás | Visszajelzés | Javítás | Sor |
 |---|---|---|---|---|---|---|---|---|
 | 111 | FLAPS / SPEEDBRAKE | Flaps Up/Down Notch | knob | `sim/flight_controls/flaps_down`<br>`sim/flight_controls/flaps_up` | X-Plane: nem ellenőrzött | X-Plane | – | [3970](../MAD_A320/Cockpit.obj#L3970) |
-| 67 | GEAR / BRAKES | Parking Brake On/Off | switch_lr2 | `sim/flight_controls/brakes_toggle_max` | X-Plane: nem ellenőrzött | X-Plane | – | [3857](../MAD_A320/Cockpit.obj#L3857) |
+| 67 | GEAR / BRAKES | Parking Brake On/Off | switch_lr2 | `sim/flight_controls/brakes_toggle_max` | X-Plane + Lua: kiegészíti (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3857](../MAD_A320/Cockpit.obj#L3857) |
 | 126 | LIGHTS / SIGNS | Gear Up/Down | switch_ud2 | `sim/flight_controls/landing_gear_toggle` | X-Plane: nem ellenőrzött | X-Plane | – | [4008](../MAD_A320/Cockpit.obj#L4008) |
 
 ## Lua parancsok gomb nélkül (221)

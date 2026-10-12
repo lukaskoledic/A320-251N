@@ -3928,13 +3928,13 @@ IDX	3365
 	TRIS	870 6
 	ATTR_manip_command	hand	sim/bleed_air/engine_1_toggle	Engine 1 Bleed Air
 	TRIS	876 6
-	ATTR_manip_command	hand	sim/flight_controls/hydraulic_tog	Engine 1 Hydraulic Pump On/Off
+	ATTR_manip_command	hand	sim/flight_controls/hydraulic_eng1A_tog	Engine 1 Hydraulic Pump On/Off
 	TRIS	882 6
 	ATTR_manip_command_knob	hand	sim/starters/engage_starter_1	sim/starters/shut_down_1	Engine 1 Start / Shutdown
 	TRIS	888 30
 	ATTR_manip_command	hand	sim/bleed_air/engine_2_toggle	Engine 2 Bleed Air
 	TRIS	918 6
-	ATTR_manip_command	hand	sim/flight_controls/hydraulic_tog	Engine 2 Hydraulic Pump On/Off
+	ATTR_manip_command	hand	sim/flight_controls/hydraulic_eng2B_tog	Engine 2 Hydraulic Pump On/Off
 	TRIS	924 6
 	ATTR_manip_command_knob	hand	sim/starters/engage_starter_2	sim/starters/shut_down_2	Engine 2 Start / Shutdown
 	TRIS	930 30

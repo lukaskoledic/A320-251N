@@ -240,6 +240,8 @@ CMD_STATIC_RE = re.compile(
 CMD_DYNAMIC_RE = re.compile(
     r'create_command\(\s*"([^"]+)"\s*\.\.\s*string\.format\([^)]*\)\s*,\s*"([^"]*)"')
 DREF_DEF_RE = re.compile(r'^\s*(\w+)\s*=\s*(create_dataref|find_dataref)\(\s*"([^"]+)"', re.M)
+REPLACE_CMD_RE = re.compile(r'replace_command\(\s*"([^"]+)"\s*,\s*([\w.]+)\s*\)')
+WRAP_CMD_RE = re.compile(r'wrap_command\(\s*"([^"]+)"\s*,\s*([\w.]+)\s*,\s*([\w.]+)\s*\)')
 FIND_CMD_RE = re.compile(r'^\s*(\w+)\s*=\s*find_command\(\s*"([^"]+)"', re.M)
 IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 
@@ -253,8 +255,31 @@ def function_body(source, name):
     return source[m.end(): m.end() + end.start()] if end else source[m.end():]
 
 
+def handler_info(source, handlers, drefs, sim_cmds):
+    """What the given handler function(s) touch: datarefs, X-Plane commands, emptiness."""
+    bodies = [function_body(source, h) for h in handlers]
+    touched_vars = set()
+    for body in bodies:
+        for ident in IDENT_RE.findall(body or ""):
+            touched_vars.add(ident)
+            if ident.endswith("_target"):
+                touched_vars.add(ident[: -len("_target")])
+    statements = [l for body in bodies for l in (body or "").splitlines()
+                  if l.strip()
+                  and not re.match(r"^\s*((else)?if\s+phase\s*==\s*\d\s+then|end|else)\s*$", l)]
+    found = any(b is not None for b in bodies)
+    return {
+        "handler": ", ".join(handlers),
+        "datarefs": sorted({drefs[v] for v in touched_vars if v in drefs}),
+        "calls": sorted({sim_cmds[v] for v in touched_vars if v in sim_cmds}),
+        "empty": found and not statements,
+        "found_handler": found,
+    }
+
+
 def parse_lua(scripts_dir):
-    commands = {}        # name -> info
+    commands = {}        # name -> info, commands created by the scripts
+    overrides = {}       # name -> info, X-Plane commands replaced or wrapped by the scripts
     dynamic = []         # (prefix, desc, module)
     for module_dir in sorted(p for p in scripts_dir.iterdir() if p.is_dir()):
         module = module_dir.name
@@ -263,37 +288,27 @@ def parse_lua(scripts_dir):
         drefs = {var: path for var, _, path in DREF_DEF_RE.findall(source)}
         sim_cmds = dict(FIND_CMD_RE.findall(source))
         for var, name, desc, handler in CMD_STATIC_RE.findall(source):
-            body = function_body(source, handler)
-            touched_vars = set()
-            if body is not None:
-                for ident in IDENT_RE.findall(body):
-                    touched_vars.add(ident)
-                    if ident.endswith("_target"):
-                        touched_vars.add(ident[: -len("_target")])
-            touched = sorted({drefs[v] for v in touched_vars if v in drefs})
-            calls = sorted({sim_cmds[v] for v in touched_vars if v in sim_cmds})
-            statements = [l for l in (body or "").splitlines()
-                          if l.strip()
-                          and not re.match(r"^\s*((else)?if\s+phase\s*==\s*\d\s+then|end|else)\s*$", l)]
-            commands[name] = {
-                "module": module,
-                "desc": desc,
-                "handler": handler,
-                "datarefs": touched,
-                "calls": calls,
-                "empty": body is not None and not statements,
-                "found_handler": body is not None,
-            }
+            commands[name] = {"module": module, "desc": desc,
+                              **handler_info(source, [handler], drefs, sim_cmds)}
+        for name, handler in REPLACE_CMD_RE.findall(source):
+            overrides[name] = {"module": module, "desc": "replace_command", "kind": "felülírja",
+                               **handler_info(source, [handler], drefs, sim_cmds)}
+        for name, before, after in WRAP_CMD_RE.findall(source):
+            overrides[name] = {"module": module, "desc": "wrap_command", "kind": "kiegészíti",
+                               **handler_info(source, [before, after], drefs, sim_cmds)}
         for prefix, desc in CMD_DYNAMIC_RE.findall(source):
             dynamic.append((prefix, desc, module))
-    return commands, dynamic
+    return commands, overrides, dynamic
 
 
 # --------------------------------------------------------------------------- analysis
 
-def classify_target(target, lua_cmds, dynamic, sim_known):
+def classify_target(target, lua_cmds, overrides, dynamic, sim_known):
     if target in lua_cmds:
         return "Lua", lua_cmds[target]["module"]
+    if target in overrides:
+        o = overrides[target]
+        return "X-Plane + Lua", f"{o['kind']} ({o['module']})"
     for prefix, _, module in dynamic:
         if re.fullmatch(re.escape(prefix) + r"\d\d", target):
             return "Lua", module + " (dinamikus)"
@@ -324,7 +339,7 @@ def suggest_lua(target, lua_cmds):
     return sorted(hits)[:3]
 
 
-def analyse(manips, lua_cmds, dynamic, obj_refs, sim_known):
+def analyse(manips, lua_cmds, overrides, dynamic, obj_refs, sim_known):
     rows = []
     for n, m in enumerate(manips, 1):
         sources, notes, feedback = [], [], []
@@ -335,13 +350,13 @@ def analyse(manips, lua_cmds, dynamic, obj_refs, sim_known):
                 origin = "X-Plane dataref" if t.startswith("sim/") else ("AviTab plugin" if t.startswith("avitab/") else "Lua dataref")
                 sources.append(origin)
                 continue
-            origin, detail = classify_target(t, lua_cmds, dynamic, sim_known)
+            origin, detail = classify_target(t, lua_cmds, overrides, dynamic, sim_known)
             sources.append(origin + (f": {detail}" if detail else ""))
             if origin == "HIÁNYZIK":
                 notes.append(f"`{t}` parancs nem létezik")
                 fix.add("Szöveg (obj): parancsnév")
-            elif origin == "Lua" and t in lua_cmds:
-                info = lua_cmds[t]
+            elif (origin == "Lua" and t in lua_cmds) or origin == "X-Plane + Lua":
+                info = lua_cmds.get(t) or overrides[t]
                 if info["empty"]:
                     notes.append(f"`{info['handler']}` handler üres")
                     fix.add("Lua: handler")
@@ -458,7 +473,9 @@ def write_markdown(rows, unbound, sim_checked):
     w("")
     w("**Oszlopok:**")
     w("")
-    w("- *Forrás*: honnan jön a parancs (Lua modul, X-Plane beépített, plugin, vagy HIÁNYZIK).")
+    w("- *Forrás*: honnan jön a parancs (Lua modul, X-Plane beépített, plugin, vagy HIÁNYZIK). "
+      "`X-Plane + Lua` = beépített parancs, amelyet egy szkript `replace_command`-dal felülír vagy "
+      "`wrap_command`-dal kiegészít.")
     w("- *Visszajelzés*: a Lua handler által állított datarefet használja-e valamelyik `.obj` vagy az `.acf` "
       "(animáció, fény, kijelző). `valószínű` = nem a handler datarefje, de egy hasonló nevű (pl. `annun/...`) "
       "igen. Ez név alapú becslés, X-Plane-ben kell megerősíteni.")
@@ -541,9 +558,9 @@ def main():
         sim_known = {l.split()[0] for l in args.commands_txt.read_text(errors="replace").splitlines() if l.strip()}
 
     manips = parse_cockpit_obj(COCKPIT_OBJ)
-    lua_cmds, dynamic = parse_lua(SCRIPTS_DIR)
+    lua_cmds, overrides, dynamic = parse_lua(SCRIPTS_DIR)
     obj_refs = datarefs_used_by_objs(ACF_DIR)
-    rows = analyse(manips, lua_cmds, dynamic, obj_refs, sim_known)
+    rows = analyse(manips, lua_cmds, overrides, dynamic, obj_refs, sim_known)
     unbound = unbound_commands(lua_cmds, dynamic, manips, obj_refs)
     write_markdown(rows, unbound, sim_known is not None)
     write_csv(rows)
