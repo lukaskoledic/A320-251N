@@ -506,6 +506,7 @@ A333_buttons_extA_pos				= create_dataref("laminar/A333/buttons/ext_power_A_pos"
 A333_buttons_extB_pos				= create_dataref("laminar/A333/buttons/ext_power_B_pos", "number")
 
 A333_status_GPU_avail				= create_dataref("laminar/A333/status/GPU_avail", "number")
+A333_status_GPU_connected			= create_dataref("laminar/A333/status/GPU_connected", "number")
 
 ---- BLEED AIR --------------------------------------------------------------------------
 
@@ -1623,6 +1624,14 @@ function simCMD_fo_wiper_dn_CMDhandler(phase, duration)
 	end
 end
 
+-- X-Plane ground services (Flight > Ground services) requesting / releasing ground power
+function sim_gpu_request_beforeCMDhandler(phase, duration) end
+function sim_gpu_request_afterCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_GPU_connect_toggle()
+	end
+end
+
 --*************************************************************************************--
 --** 				               FIND X-PLANE COMMANDS                   	         **--
 --*************************************************************************************--
@@ -1650,6 +1659,10 @@ simCMD_ldg_gear_emer_off	= find_command("sim/flight_controls/landing_gear_emer_o
 simCMD_auto_brake_off		= find_command("simCMD_auto_brakes_off")
 
 simCMD_gpu_on				= find_command("sim/electrical/GPU_on")
+
+-- LAND L / LAND R are X-Plane landing lights 0 and 2 (light 1 is the nose taxi light)
+simCMD_landing_L_tog		= find_command("sim/lights/landing_01_light_tog")
+simCMD_landing_R_tog		= find_command("sim/lights/landing_03_light_tog")
 simCMD_gpu_off				= find_command("sim/electrical/GPU_off")
 
 --*************************************************************************************--
@@ -1735,6 +1748,8 @@ simCMD_generator1_toggle	= wrap_command("sim/electrical/generator_1_toggle", sim
 simCMD_generator2_toggle	= wrap_command("sim/electrical/generator_2_toggle", sim_generator2_toggle_beforeCMDhandler, sim_generator2_toggle_afterCMDhandler)
 
 simCMD_bus_tie				= wrap_command("sim/electrical/cross_tie_toggle", sim_bus_tie_beforeCMDhandler, sim_bus_tie_afterCMDhandler)
+
+simCMD_gpu_request			= wrap_command("sim/ground_ops/toggle_gpu_request", sim_gpu_request_beforeCMDhandler, sim_gpu_request_afterCMDhandler)
 
 -- BLEED AIR
 
@@ -2248,6 +2263,12 @@ function A333_ext_powerA_toggle_CMDhandler(phase, duration)
 		end
 	elseif phase == 2 then
 		A333_buttons_extA_pos = 0
+	end
+end
+
+function A333_GPU_connect_toggle_CMDhandler(phase, duration)
+	if phase == 0 then
+		A333_GPU_connect_toggle()
 	end
 end
 
@@ -4004,6 +4025,18 @@ function A333_taxi_light_up_CMDhandler(phase, duration)
 	end
 end
 
+function A333_landing_light_L_toggle_CMDhandler(phase, duration)
+	if phase == 0 then
+		simCMD_landing_L_tog:once()
+	end
+end
+
+function A333_landing_light_R_toggle_CMDhandler(phase, duration)
+	if phase == 0 then
+		simCMD_landing_R_tog:once()
+	end
+end
+
 function A333_taxi_light_dn_CMDhandler(phase, duration)
 	if phase == 0 then
 		if simDR_landing_light_brightness[1] == 1 then
@@ -4133,6 +4166,7 @@ A333CMD_idg_disconnect2_toggle			= create_command("laminar/A333/buttons/IDG2_dis
 
 A333CMD_ext_powerA_toggle				= create_command("laminar/A333/buttons/external_powerA_toggle", "External Power A", A333_ext_powerA_toggle_CMDhandler)
 A333CMD_ext_powerB_toggle				= create_command("laminar/A333/buttons/external_powerB_toggle", "External Power B", A333_ext_powerB_toggle_CMDhandler)
+A333CMD_GPU_connect_toggle				= create_command("laminar/A333/ground/GPU_connect_toggle", "Ground Power Unit Connect / Disconnect", A333_GPU_connect_toggle_CMDhandler)
 A333CMD_AC_ESS_feed_toggle				= create_command("laminar/A333/buttons/ACESSFeed_toggle", "AC ESS Feed", A333_ac_ess_feed_toggle_CMDhandler)
 A333CMD_galley_pwr_toggle				= create_command("laminar/A333/buttons/galley_toggle", "Galley Power", A333_galley_pwr_toggle_CMDhandler)
 A333CMD_commercial_pwr_toggle			= create_command("laminar/A333/buttons/commercial_toggle", "Commercial Power", A333_commercial_pwr_toggle_CMDhandler)
@@ -4323,6 +4357,8 @@ A333CMD_fo_console_light_up				= create_command("laminar/A333/switch/lighting/fo
 A333CMD_fo_console_light_dn				= create_command("laminar/A333/switch/lighting/fo_console_light_dn", "First Officer Console Light DOWN", A333_fo_console_light_dn_CMDhandler)
 A333CMD_taxi_light_up					= create_command("laminar/A333/switch/lighting/taxi_light_up", "Taxi Light UP", A333_taxi_light_up_CMDhandler)
 A333CMD_taxi_light_dn					= create_command("laminar/A333/switch/lighting/taxi_light_dn", "Taxi Light DOWN", A333_taxi_light_dn_CMDhandler)
+A333CMD_landing_light_L_toggle			= create_command("laminar/A333/switch/lighting/landing_light_L_toggle", "Landing Light L (LAND L) toggle", A333_landing_light_L_toggle_CMDhandler)
+A333CMD_landing_light_R_toggle			= create_command("laminar/A333/switch/lighting/landing_light_R_toggle", "Landing Light R (LAND R) toggle", A333_landing_light_R_toggle_CMDhandler)
 
 -- ENG MODE SELECTOR
 
@@ -5076,13 +5112,28 @@ function A333_flight_recorders()
 
 end
 
+function A333_aircraft_is_parked()
+	return simDR_gear_on_ground == 1 and simDR_aircraft_groundspeed < 0.05
+end
+
+-- A GPU can only be connected while parked; it stays connected until it is
+-- disconnected or the aircraft moves.
+function A333_GPU_connect_toggle()
+	if A333_status_GPU_connected == 1 then
+		A333_status_GPU_connected = 0
+	elseif A333_aircraft_is_parked() then
+		A333_status_GPU_connected = 1
+	end
+	A333_GPU_avail()
+end
+
 function A333_GPU_avail()
 
-	if simDR_gear_on_ground == 1 and simDR_aircraft_groundspeed < 0.05
-		then A333_status_GPU_avail = 1
-	elseif simDR_gear_on_ground == 0 or simDR_aircraft_groundspeed >= 0.05
-		then A333_status_GPU_avail = 0
+	if not A333_aircraft_is_parked() then
+		A333_status_GPU_connected = 0
 	end
+
+	A333_status_GPU_avail = A333_status_GPU_connected
 
 	if A333_status_GPU_avail == 0 then
 		simDR_ext_a_status = 0

@@ -217939,7 +217939,7 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.071659997	1.01171	2.14568	-0.071659997	1.01171	2.14568
-	ANIM_rotate_begin	1	0	-0	sim/cockpit2/switches/landing_lights_on
+	ANIM_rotate_begin	1	0	-0	sim/cockpit2/switches/landing_lights_switch[2]
 	ANIM_rotate_key	0	20.000238
 	ANIM_rotate_key	1	-20.000238
 	ANIM_rotate_end
@@ -217947,7 +217947,7 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.1008	1.0117	2.14569	-0.1008	1.0117	2.14569
-	ANIM_rotate_begin	1	0	-0	sim/cockpit2/switches/landing_lights_on
+	ANIM_rotate_begin	1	0	-0	sim/cockpit2/switches/landing_lights_switch[0]
 	ANIM_rotate_key	0	20.000238
 	ANIM_rotate_key	1	-20.000238
 	ANIM_rotate_end
@@ -218792,13 +218792,13 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	TRIS	163680 954
 	TRIS	164634 36
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit2/controls/gear_handle_animation
-	ANIM_hide	0	0	sim/cockpit2/controls/gear_handle_animation
+	ANIM_show	1	0	laminar/A333/annun/gear/down_L
+	ANIM_hide	0	0	laminar/A333/annun/gear/down_L
 	TRIS	164670 6
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit/warnings/annunciators/gear_unsafe
-	ANIM_hide	0	0	sim/cockpit/warnings/annunciators/gear_unsafe
+	ANIM_show	1	0	laminar/A333/annun/gear/unlk_L
+	ANIM_hide	0	0	laminar/A333/annun/gear/unlk_L
 	TRIS	164676 6
 	ANIM_end
 	TRIS	166110 72
@@ -218827,13 +218827,13 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	TRIS	168114 402
 	TRIS	169068 36
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit2/controls/gear_handle_animation
-	ANIM_hide	0	0	sim/cockpit2/controls/gear_handle_animation
+	ANIM_show	1	0	laminar/A333/annun/gear/down_N
+	ANIM_hide	0	0	laminar/A333/annun/gear/down_N
 	TRIS	169104 6
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit/warnings/annunciators/gear_unsafe
-	ANIM_hide	0	0	sim/cockpit/warnings/annunciators/gear_unsafe
+	ANIM_show	1	0	laminar/A333/annun/gear/unlk_N
+	ANIM_hide	0	0	laminar/A333/annun/gear/unlk_N
 	TRIS	169110 6
 	ANIM_end
 	TRIS	170484 1368
@@ -218885,13 +218885,13 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	TRIS	185202 48
 	TRIS	185250 36
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit2/controls/gear_handle_animation
-	ANIM_hide	0	0	sim/cockpit2/controls/gear_handle_animation
+	ANIM_show	1	0	laminar/A333/annun/gear/down_R
+	ANIM_hide	0	0	laminar/A333/annun/gear/down_R
 	TRIS	185286 6
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit/warnings/annunciators/gear_unsafe
-	ANIM_hide	0	0	sim/cockpit/warnings/annunciators/gear_unsafe
+	ANIM_show	1	0	laminar/A333/annun/gear/unlk_R
+	ANIM_hide	0	0	laminar/A333/annun/gear/unlk_R
 	TRIS	185292 6
 	ANIM_end
 	TRIS	186966 1368

@@ -37,7 +37,7 @@ Changes made in this repository on top of the original MAD-Simulations upload (2
 
 ## 2.2 Lua fixes
 
-Found by `luacheck`:
+Found by `luacheck` and by reviewing the scripts:
 
 - ECAM: a rate-threshold helper used `slef`/`operstor`, so its `>=` and `<` operators never worked.
 - Quick start (autostart): a typo left the switches quick-start command undefined, so the quick start stopped before the systems and transponder steps ran.
@@ -46,13 +46,33 @@ Found by `luacheck`:
 - The chronometer cold & dark initialisation never ran.
 - ENG 2 FIRE checklist: the "ENG MASTER 1 OFF" line used a non-existent signal.
 - ECAM CLR / automatic STS page logic checked the wrong variables.
+- ENG 1/2 FIRE checklists:
+  - the in-flight ".IF FIRE AFTER 30S" timer never started;
+  - the on-ground "THR LEVERS IDLE" line checked only one thrust lever;
+  - the ENG 2 FIRE "AGENT 1 AFT 10S" countdown started on the ENG 1 FIRE pushbutton.
+  - The on-ground ENG 1 FIRE checklist asking for ENG MASTER 2 OFF is intended: on-ground engine fire leads to evacuation with all engines shut down.
 
 ## 2.3 Hydraulics and controls
 
 - The ENG 1 and ENG 2 hydraulic pump pushbuttons toggled a single generic X-Plane command. Each button now toggles its own pump: ENG 1 the green pump, ENG 2 the yellow pump.
 - The aileron animation follows the hydraulically powered ailerons (acf wings 4/5) instead of an inner wing section without ailerons. Without hydraulic pressure the ailerons should no longer move.
+- The spoiler animation follows the actual surface deflection instead of the speedbrake handle: inner panels the acf wing 0/1 speedbrakes, outer panels the wing 2/3 spoilers. Without hydraulic pressure they stay down, and the outer panels also move as roll spoilers. The left inner panel no longer stops at about 40° (a keyframe typo).
+- The ailerons no longer deflect up with the speedbrake on the ground (acf `_ailn1_sbrk` / `_ailn2_sbrk` -35° → 0, an A330 setting). X-Plane applied that deflection even without hydraulic pressure.
 
-## 2.4 Tooling
+## 2.4 Ground power, landing lights and cockpit sounds
+
+- **Ground power (GPU):** EXT PWR showed AVAIL whenever the aircraft stood still, anywhere. A GPU now has to be connected first:
+  - X-Plane *Flight → Ground services* ground power request (`sim/ground_ops/toggle_gpu_request`), or
+  - the `laminar/A333/ground/GPU_connect_toggle` command (bindable to a key).
+  - It can only be connected while parked and disconnects when the aircraft moves. The autostart "autoboard" sequence connects it.
+- **MASTER WARN / MASTER CAUT pushbuttons** click when pressed.
+- **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
+- **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
+- **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.
+  - LAND L drives X-Plane landing light 0 (left lights), LAND R landing light 2 (right lights). Landing light 1 stays the nose taxi/T.O. light of the A330 logic.
+  - For key bindings use *Landing Light L (LAND L) toggle* / *Landing Light R (LAND R) toggle* (`laminar/A333/switch/lighting/landing_light_L_toggle` / `_R_toggle`). X-Plane's own "Landing light 02" command is the nose light, not LAND R; LAND R is "Landing light 03".
+
+## 2.5 Tooling
 
 - `pre-commit` hooks and a GitLab CI lint job, including `luacheck` run per XLua module (`.luacheckrc`, `tools/luacheck-xlua.sh`).
 - A cockpit button inventory: `tools/cockpit_inventory.py` generates `docs/cockpit-inventory.md` and `.csv`. For every clickable area it lists the command it calls, where that command is handled and whether anything visibly reacts.
@@ -63,7 +83,7 @@ Found by `luacheck`:
 
 ## 3.1 Not yet verified in X-Plane
 
-The hydraulic pump button and aileron changes (2.3).
+The hydraulic pump button and aileron changes (2.3), and the ground power, landing light and pushbutton click changes (2.4).
 
 ## 3.2 Hydraulics are still A330-shaped
 
@@ -74,7 +94,7 @@ The hydraulic pump button and aileron changes (2.3).
 
 ## 3.3 Spoilers and thrust reversers
 
-- **Spoilers** animate from the speedbrake handle position. They move without hydraulic pressure and do not act as roll spoilers.
+- **Spoilers:** the model has two animated groups per wing (an inner panel and the outer panels on one hinge), while the flight model has five spoilers per wing.
 - **Thrust reversers** deploy without hydraulic pressure.
 
 ## 3.4 Cockpit buttons
@@ -89,6 +109,10 @@ See `docs/cockpit-inventory.md`.
 ## 3.5 APU
 
 The cockpit uses the X-Plane APU commands, which the Lua scripts wrap. Do not switch them to `laminar/A333/buttons/APU_master`: that command also requires the A330's separate APU battery, which this cockpit does not have.
+
+## 3.6 Sounds
+
+The FMOD sound bank has no Airbus aural alerts: no continuous repetitive chime (master warning), single chime (master caution), cavalry charge, C-chord, cricket or triple click. The Lua scripts already compute them (`laminar/A333/sound/*` datarefs), but adding them needs new events in the bank, and the FMOD Studio project is not in this repository.
 
 # 4. Development
 

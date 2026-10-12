@@ -123,7 +123,8 @@ END_SOUND_ATTACHMENT
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/OvhSw
 	VEH_XYZ -0.04 1.6 -15.67
-	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_on
+	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[0]
+	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[2]
 	EVENT_START_COND DELTA=sim/cockpit2/switches/taxi_light_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/strobe_lights_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/navigation_lights_on
@@ -170,6 +171,19 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_1_selection_pilot
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_2_selection_pilot
+END_SOUND_ATTACHMENT
+
+# Master warning / caution pushbuttons (button position set by A333.ecam_fws110)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_master_warn_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_master_caut_pos == 1
 END_SOUND_ATTACHMENT
 
 #  Interior Engines ##################################################

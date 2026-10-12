@@ -149,6 +149,7 @@ A333DR_init_transponder_CD				= find_dataref("laminar/A333/init_CD/transponder")
 A333DR_eng_master1_lift					= find_dataref("laminar/A333/switches/engine1_start_lift")
 A333DR_eng_master2_lift					= find_dataref("laminar/A333/switches/engine2_start_lift")
 A333DR_galley_pos						= find_dataref("laminar/A333/buttons/galley_pos")
+A333DR_GPU_connected					= find_dataref("laminar/A333/status/GPU_connected")
 A333DR_commercial_pos					= find_dataref("laminar/A333/buttons/commercial_pos")
 A333DR_pax_sys_pos						= find_dataref("laminar/A333/buttons/pax_sys_pos")
 
@@ -249,6 +250,7 @@ A333CMD_ai_transponder_quick_start		= find_command("laminar/A333/ai/transponder_
 
 A333CMD_apu_battery_toggle				= find_command("laminar/A333/buttons/APU_batt_toggle")
 A333CMD_ground_power_toggle				= find_command("laminar/A333/buttons/external_powerA_toggle")
+A333CMD_GPU_connect_toggle				= find_command("laminar/A333/ground/GPU_connect_toggle")
 A333CMD_galley_power					= find_command("laminar/A333/buttons/galley_toggle")
 A333CMD_commercial_power				= find_command("laminar/A333/buttons/commercial_toggle")
 A333CMD_pax_system_power				= find_command("laminar/A333/buttons/pax_sys_toggle")
@@ -538,6 +540,9 @@ end
 
 	A333_gpu_toggle = function()
 		if simDR_gpu_on == 0 then
+		if A333DR_GPU_connected == 0 then
+			A333CMD_GPU_connect_toggle:once()
+		end
 		A333CMD_ground_power_toggle:once()
 		end
 	end

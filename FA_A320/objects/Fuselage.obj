@@ -132051,31 +132051,29 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	5.3290901	-0.49397001	17.58362	5.3290901	-0.49397001	17.58362
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	-8.6803107
-	ANIM_rotate_key	0.75	-8.6803107
-	ANIM_rotate_key	1	-8.6803107
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/speedbrake1_deg[1]
+	ANIM_rotate_key	0	-8.68031
+	ANIM_rotate_key	60	-8.68031
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/speedbrake1_deg[1]
 	ANIM_rotate_key	0	0
-	ANIM_rotate_key	0.75	-39.999903
-	ANIM_rotate_key	1	-60.000138
+	ANIM_rotate_key	60	-60
 	ANIM_rotate_end
 		TRIS	106455 1230
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	19.800276
-	ANIM_rotate_key	1	19.800276
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_key	0	19.8003
+	ANIM_rotate_key	60	19.8003
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	5.0552066
-	ANIM_rotate_key	1	5.0552066
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_key	0	5.05521
+	ANIM_rotate_key	60	5.05521
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	1.8168491
-	ANIM_rotate_key	1	-58.182721
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_key	0	1.81685
+	ANIM_rotate_key	60	-58.1832
 	ANIM_rotate_end
 		TRIS	101571 1224
 		TRIS	102795 1224
@@ -132084,31 +132082,29 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-5.33217	-0.49831	17.582951	-5.33217	-0.49831	17.582951
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	8.6665598
-	ANIM_rotate_key	0.75	8.6665598
-	ANIM_rotate_key	60	8.6665598
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/speedbrake1_deg[0]
+	ANIM_rotate_key	0	8.66656
+	ANIM_rotate_key	60	8.66656
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/speedbrake1_deg[0]
 	ANIM_rotate_key	0	0
-	ANIM_rotate_key	0.75	-39.999903
-	ANIM_rotate_key	60	-60.000138
+	ANIM_rotate_key	60	-60
 	ANIM_rotate_end
 		TRIS	100341 1230
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	-20.041491
-	ANIM_rotate_key	1	-20.041491
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_key	0	-20.0415
+	ANIM_rotate_key	60	-20.0415
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	-5.2121972
-	ANIM_rotate_key	1	-5.2121972
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_key	0	-5.2122
+	ANIM_rotate_key	60	-5.2122
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
-	ANIM_rotate_key	0	1.8982092
-	ANIM_rotate_key	1	-58.101933
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_key	0	1.89821
+	ANIM_rotate_key	60	-58.1018
 	ANIM_rotate_end
 		TRIS	107685 1224
 		TRIS	108909 1224
