@@ -56,7 +56,7 @@ Found by `luacheck`:
 
 - `pre-commit` hooks and a GitLab CI lint job, including `luacheck` run per XLua module (`.luacheckrc`, `tools/luacheck-xlua.sh`).
 - A cockpit button inventory: `tools/cockpit_inventory.py` generates `docs/cockpit-inventory.md` and `.csv`. For every clickable area it lists the command it calls, where that command is handled and whether anything visibly reacts.
-- A GitLab release job that builds the installable zip when a `vX.Y.Z` tag is pushed on `main`.
+- A GitLab release job that builds the installable zip when a `vX.Y.Z` (or `vX.Y.Z-preview`) tag is pushed on `main`.
 - X-Plane runtime state (`A320_prefs.txt`, `saved_state.ini`) is no longer tracked.
 
 # 3. Caveats
@@ -117,6 +117,6 @@ Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It 
 
 ## 4.4 Release
 
-- Tag a commit on `main` as `vX.Y.Z` and push the tag (`git tag v1.2.0 && git push origin v1.2.0`).
+- Tag a commit on `main` as `vX.Y.Z` (or a pre-release such as `vX.Y.Z-preview`) and push the tag (`git tag v1.2.0 && git push origin v1.2.0`).
 - CI builds `A320-vX.Y.Z.zip`, which contains the `FA_A320` folder without the paint kit, and publishes it as a GitLab release.
 - `make release_zip` builds the same zip locally from `HEAD`.
