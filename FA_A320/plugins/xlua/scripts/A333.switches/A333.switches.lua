@@ -190,6 +190,7 @@ simDR_main_gear_R_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[2]
 simDR_main_gear_L_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[1]")
 simDR_main_gear_R_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[2]")
 simDR_gear_handle_down				= find_dataref("sim/cockpit2/controls/gear_handle_down")
+simDR_aileron_trim					= find_dataref("sim/cockpit2/controls/aileron_trim")
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
 simDR_EFIS_map_HSI_mode				= find_dataref("sim/cockpit2/EFIS/map_mode_is_HSI")
@@ -1641,6 +1642,9 @@ function sim_gpu_request_afterCMDhandler(phase, duration)
 	end
 end
 
+-- ROLL TRIM: not on the A320 (fly-by-wire); see A333_no_roll_trim()
+function sim_no_roll_trim_CMDhandler(phase, duration) end
+
 -- LANDING GEAR LEVER: locked down while a main gear is on the ground
 -- Weight on wheels needs an extended gear: X-Plane also reports a retracted gear
 -- as on the ground after a gear-up landing, which must not move the lever.
@@ -1733,6 +1737,14 @@ simCMD_fo_wiper_dn			= replace_command("sim/systems/wipers2_dn", simCMD_fo_wiper
 simCMD_apu_bleed_toggle		= replace_command("sim/bleed_air/apu_toggle", sim_apu_bleed_toggle_CMDhandler)
 simCMD_eng1_bleed_toggle	= replace_command("sim/bleed_air/engine_1_toggle", sim_eng1_bleed_toggle_CMDhandler)
 simCMD_eng2_bleed_toggle	= replace_command("sim/bleed_air/engine_2_toggle", sim_eng2_bleed_toggle_CMDhandler)
+
+-- The A320 has no roll trim: X-Plane's roll trim commands do nothing
+simCMD_aileron_trim_left	= replace_command("sim/flight_controls/aileron_trim_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trim_right	= replace_command("sim/flight_controls/aileron_trim_right", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimA_left	= replace_command("sim/flight_controls/aileron_trimA_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimA_right	= replace_command("sim/flight_controls/aileron_trimA_right", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimB_left	= replace_command("sim/flight_controls/aileron_trimB_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimB_right	= replace_command("sim/flight_controls/aileron_trimB_right", sim_no_roll_trim_CMDhandler)
 
 simCMD_landing_gear_up		= replace_command("sim/flight_controls/landing_gear_up", sim_landing_gear_up_CMDhandler)
 simCMD_landing_gear_toggle	= replace_command("sim/flight_controls/landing_gear_toggle", sim_landing_gear_toggle_CMDhandler)
@@ -5183,6 +5195,13 @@ function A333_hyd_elec_pumps()
 	end
 end
 
+-- Keeps roll trim at zero whatever sets it (trim axis, other plugins).
+function A333_no_roll_trim()
+	if simDR_aileron_trim ~= 0 then
+		simDR_aileron_trim = 0
+	end
+end
+
 -- Catches a gear lever moved up on the ground by anything other than the
 -- replaced commands (hardware lever, other plugins).
 function A333_gear_lever_lock()
@@ -5876,6 +5895,7 @@ function A333_ALL_switches()
 	A333_flight_recorders()
 	A333_GPU_avail()
 	A333_gear_lever_lock()
+	A333_no_roll_trim()
 	A333_hyd_elec_pumps()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()
