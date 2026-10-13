@@ -45,7 +45,6 @@ ignore = {
 	"221", -- local variable is accessed but never set
 	"231", -- local variable is set but never accessed
 	"311", -- value assigned to a local variable is unused
-	"314", -- value of a field in a table literal is unused
 	"542", -- empty if branch (used as placeholders throughout the Laminar code)
 	"611", -- line contains only whitespace
 	"612", -- line contains trailing whitespace

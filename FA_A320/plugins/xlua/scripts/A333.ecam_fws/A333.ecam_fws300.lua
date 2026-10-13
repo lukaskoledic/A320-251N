@@ -3475,8 +3475,8 @@ function A333_ewd_msg.SPEED_BRAKE.WarningMonitor()
 	local a = {E1 = SSPBR_1, E2 = SSPBR_2}
 	a.S = bOR(a.E1, a.E2)
 
-	local b = {E1 = ZPH1, E2 = ZPH8, E2 = ZPH9, E4 = ZPH10}
-	bOR4(b.E1, b.E2, b.E3, b.E4)
+	local b = {E1 = ZPH1, E2 = ZPH8, E3 = ZPH9, E4 = ZPH10}
+	b.S = bOR4(b.E1, b.E2, b.E3, b.E4)
 
 	local c = {E1 = a.S, E2 = bNOT(b.S)}
 	c.S = bAND(c.E1, c.E2)

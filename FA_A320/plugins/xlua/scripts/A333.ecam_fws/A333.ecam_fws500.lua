@@ -890,10 +890,10 @@ end
 
 function A333_ewd_msg.ENG_1_SHUT_DOWN.Action()
 
-	local a = {E1 = bNOT(BXFVFC_1), E1 = BXFVFC_1_VAL}
+	local a = {E1 = bNOT(BXFVFC_1), E2 = BXFVFC_1_VAL}
 	a.S = bAND(a.E1, a.E2)
 
-	local b = {E1 = bNOT(BXFVFC_2), E1 = BXFVFC_2_VAL}
+	local b = {E1 = bNOT(BXFVFC_2), E2 = BXFVFC_2_VAL}
 	b.S = bAND(b.E1, b.E2)
 
 	local c = {E1 = ZPH4, E2 = ZPH5}
@@ -1028,10 +1028,10 @@ end
 
 function A333_ewd_msg.ENG_2_SHUT_DOWN.Action()
 
-	local a = {E1 = bNOT(BXFVFC_1), E1 = BXFVFC_1_VAL}
+	local a = {E1 = bNOT(BXFVFC_1), E2 = BXFVFC_1_VAL}
 	a.S = bAND(a.E1, a.E2)
 
-	local b = {E1 = bNOT(BXFVFC_2), E1 = BXFVFC_2_VAL}
+	local b = {E1 = bNOT(BXFVFC_2), E2 = BXFVFC_2_VAL}
 	b.S = bAND(b.E1, b.E2)
 
 	local bb = {E1 = WETOPS, E2 = EEMER}
