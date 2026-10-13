@@ -95,6 +95,8 @@ simDR_engine_n1_pct 					=  find_dataref("sim/flightmodel2/engines/N1_percent")
 simDR_airspeed_kts_pilot 				=  find_dataref("sim/cockpit2/gauges/indicators/airspeed_kts_pilot")
 simDR_airspeed_kts_copilot 				=  find_dataref("sim/cockpit2/gauges/indicators/airspeed_kts_copilot")
 simDR_airspeed_kts_stby 				=  find_dataref("sim/cockpit2/gauges/indicators/airspeed_kts_stby")
+simDR_mach_pilot 						=  find_dataref("sim/cockpit2/gauges/indicators/mach_pilot")
+simDR_mach_copilot 						=  find_dataref("sim/cockpit2/gauges/indicators/mach_copilot")
 simDR_airspeed_fail_pilot 				=  find_dataref("sim/operation/failures/rel_ss_asi")
 simDR_airspeed_fail_copilot 			=  find_dataref("sim/operation/failures/rel_cop_asi")
 
@@ -387,6 +389,7 @@ A333DR_fws_aco_priority_right = create_dataref("laminar/A333/fws/aco_priority_ri
 A333DR_fws_aco_dual_input = create_dataref("laminar/A333/fws/aco_dual_input", "number")
 
 A333DR_fws_aco_ap_off = create_dataref("laminar/A333/fws/aco_ap_off", "number")
+A333DR_fws_overspeed = create_dataref("laminar/A333/fws/overspeed", "number")		-- VMO/MMO OVERSPEED AURAL (A320.snd /Warning/OSpeed)
 
 A333_apu_avail							= find_dataref("laminar/A333/annun/apu_avail")
 A333_apu_fire_handle_pos				= find_dataref("laminar/A333/fire/switches/apu_handle")

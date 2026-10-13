@@ -609,6 +609,26 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_END_COND sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot < 1
 END_SOUND_ATTACHMENT
 
+# RETARD callout. The event is in Master Bank.bank; the FWS script
+# (A333.ecam_fws700.lua) holds laminar/A333/fws/aco_retard at 1 while the
+# thrust levers should be retarded on landing.
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Warning/Retrd
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/fws/aco_retard == 1
+	EVENT_END_COND laminar/A333/fws/aco_retard == 0
+END_SOUND_ATTACHMENT
+
+# Overspeed (VMO 350 KT / MMO 0.82). The event is in Master Bank.bank; the FWS
+# script (A333.ecam_fws300.lua) holds laminar/A333/fws/overspeed at 1 while the
+# OVER SPEED VMO/MMO warning sounds.
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Warning/OSpeed
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/fws/overspeed == 1
+	EVENT_END_COND laminar/A333/fws/overspeed == 0
+END_SOUND_ATTACHMENT
+
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Warning/GSlop
 	VEH_XYZ 0 1.1 -15.7

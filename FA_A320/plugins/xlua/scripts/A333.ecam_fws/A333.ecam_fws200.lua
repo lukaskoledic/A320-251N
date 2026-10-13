@@ -471,7 +471,9 @@ function A333_fws_global_variable_assignment()
     NSFCONF3NS      = ternary(simDR_CONF_sel == 7, false, true)
     NSTALL1         = ternary(simDR_stall_warning == 1, true, false)
     NTCASINIB       = toboolean(A333_audio_tcas_alert == 1)
-    NVMOW_1         = (simDR_airspeed_kts_pilot > 330.0) or (simDR_airspeed_kts_copilot > 330.0) or (simDR_airspeed_kts_stby > 330.0)
+    -- A320: VMO 350 KT / MMO 0.82 (the A330 code used 330 KT and no Mach limit)
+    NVMOW_1         = (simDR_airspeed_kts_pilot > 350.0) or (simDR_airspeed_kts_copilot > 350.0) or (simDR_airspeed_kts_stby > 350.0)
+                        or (simDR_mach_pilot > 0.82) or (simDR_mach_copilot > 0.82)
 
     PALTI           = simDR_pressure_altitude
     PAS12F          = toboolean(A333DR_pack1_fault == 1 and A333DR_pack2_fault == 1)

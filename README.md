@@ -72,6 +72,9 @@ Found by `luacheck` and by reviewing the scripts:
   - LAND L drives X-Plane landing light 0 (left lights), LAND R landing light 2 (right lights). Landing light 1 stays the nose taxi/T.O. light of the A330 logic.
   - For key bindings use *Landing Light L (LAND L) toggle* / *Landing Light R (LAND R) toggle* (`laminar/A333/switch/lighting/landing_light_L_toggle` / `_R_toggle`). X-Plane's own "Landing light 02" command is the nose light, not LAND R; LAND R is "Landing light 03".
 
+- **RETARD callout:** `Master Bank.bank` already had a RETARD event (`/Warning/Retrd`), but `A320.snd` never played it. It now plays while the FWS script asks for it (`laminar/A333/fws/aco_retard`), i.e. on landing until the thrust levers are at idle.
+- **Overspeed aural alert:** the bank's `/Warning/OSpeed` event was unused too. It now plays with the OVER SPEED VMO/MMO warning (`laminar/A333/fws/overspeed`). The warning threshold was the A330's 330 kt with no Mach limit; it is now the A320's VMO 350 kt / MMO 0.82.
+
 ## 2.5 Tooling
 
 - `pre-commit` hooks and a GitLab CI lint job, including `luacheck` run per XLua module (`.luacheckrc`, `tools/luacheck-xlua.sh`).
@@ -83,7 +86,7 @@ Found by `luacheck` and by reviewing the scripts:
 
 ## 3.1 Not yet verified in X-Plane
 
-The hydraulic pump button and aileron changes (2.3), and the ground power, landing light and pushbutton click changes (2.4).
+The changes in sections 2.2–2.4 have not been tried in the simulator yet. See section 5 for the list and how to test each one.
 
 ## 3.2 Hydraulics are still A330-shaped
 
@@ -113,6 +116,8 @@ The cockpit uses the X-Plane APU commands, which the Lua scripts wrap. Do not sw
 ## 3.6 Sounds
 
 The FMOD sound bank has no Airbus aural alerts: no continuous repetitive chime (master warning), single chime (master caution), cavalry charge, C-chord, cricket or triple click. The Lua scripts already compute them (`laminar/A333/sound/*` datarefs), but adding them needs new events in the bank, and the FMOD Studio project is not in this repository.
+
+Sound files cannot be added to the aircraft directly: X-Plane 12 plays only events from the compiled FMOD banks, so new sounds need FMOD Studio and a rebuilt bank. The RETARD and overspeed sounds were already in the bank and only needed wiring in `A320.snd`.
 
 # 4. Development
 
@@ -144,3 +149,55 @@ Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It 
 - Tag a commit on `main` as `vX.Y.Z` (or a pre-release such as `vX.Y.Z-preview`) and push the tag (`git tag v1.2.0 && git push origin v1.2.0`).
 - CI builds `A320-vX.Y.Z.zip`, which contains the `FA_A320` folder without the paint kit, and publishes it as a GitLab release.
 - `make release_zip` builds the same zip locally from `HEAD`.
+
+# 5. Waiting for testing in X-Plane
+
+Changes that are implemented but not yet tried in the simulator. Tick an item when it behaves as expected; if not, open an issue with what you saw.
+
+Before testing: Lua changes need *Plugins → XLua → Reload Scripts*, `.obj` / `.acf` / `.snd` changes need the aircraft reloaded (see 4.1). "Cold & dark" means engines and APU off, no hydraulic pressure.
+
+## 5.1 Hydraulics and flight controls (2.3)
+
+- [ ] **ENG 1 / ENG 2 PUMP pushbuttons:** cold & dark, press ENG 1 PUMP, then ENG 2 PUMP.
+  Expected: ENG 1 switches only the green pump, ENG 2 only the yellow pump; each button's OFF light follows its own pump.
+- [ ] **Ailerons without hydraulics:** cold & dark, move the stick left and right.
+  Expected: the ailerons do not move (they may droop).
+- [ ] **Ailerons with hydraulics:** one engine running, move the stick left and right.
+  Expected: the ailerons move, the correct one up and the other down.
+- [ ] **Spoilers without hydraulics:** cold & dark, pull the speedbrake lever.
+  Expected: the spoilers stay down.
+- [ ] **Spoilers with hydraulics:** engines running, speedbrake lever out, then full stick left / right.
+  Expected: spoilers extend with the lever; the outer panels also rise on the side of the roll (roll spoilers); the left inner panel opens as far as the right one.
+- [ ] **Ailerons and speedbrake on the ground:** cold & dark, speedbrake lever out.
+  Expected: the ailerons do not deflect up.
+
+## 5.2 Electrical and lights (2.4)
+
+- [ ] **Ground power:** parked, batteries on.
+  Expected: EXT PWR shows no AVAIL until a GPU is requested (*Flight → Ground services* or `laminar/A333/ground/GPU_connect_toggle`); AVAIL appears after the request; the GPU disconnects when the aircraft starts to roll. Autostart "autoboard" connects it.
+- [ ] **LAND L / LAND R:** switch each one separately.
+  Expected: LAND L lights the left landing light and moves only the left switch, LAND R the right one. The nose light is not affected. The switches click.
+- [ ] **LDG GEAR indicator:** check without electrical power, with power, in ANN LT TEST, and during gear retraction and extension.
+  Expected: dark without power; all lights on in ANN LT TEST; each gear green when down and locked; red UNLK while a gear is in transit or not locked where the lever says.
+- [ ] **Rudder trim knob:** turn it left and right.
+  Expected: rudder trim changes; the ENG MODE selector is not affected. The knob itself does not move (no animation in the model).
+- [ ] **MASTER WARN / MASTER CAUT:** press them.
+  Expected: they click.
+
+## 5.3 Sounds (2.4)
+
+- [ ] **RETARD callout:** manual landing with autothrust on.
+  Expected: "RETARD" from about 20 ft (10 ft with the autopilot engaged) until the thrust levers are at idle, then silence.
+- [ ] **Overspeed:** accelerate above 350 kt at low altitude, and above Mach 0.82 at high altitude.
+  Expected: the overspeed sound and the ECAM OVER SPEED warning both times; nothing between 330 and 350 kt.
+
+## 5.4 ECAM and Lua fixes (2.2)
+
+- [ ] **Quick start / autostart:** run the quick start.
+  Expected: it completes; switches, systems and transponder are all set (before the fix it stopped after the switches step).
+- [ ] **Chronometer:** start a cold & dark flight.
+  Expected: the chrono starts in its cold & dark state.
+- [ ] **ENG FIRE checklists:** trigger an engine fire (X-Plane failures) in flight, and ENG 2 FIRE on the ground.
+  Expected: the ".IF FIRE AFTER 30S" line appears after 30 s; THR LEVERS IDLE checks both levers; the ENG 2 FIRE "AGENT 1 AFT 10S" countdown starts with the ENG 2 FIRE pushbutton; ENG 2 FIRE on the ground asks for ENG MASTER 1 OFF.
+- [ ] **ECAM CLR / STS:** with several warnings, press CLR until the E/WD is empty.
+  Expected: the STATUS page comes up automatically when the last warning is cleared (unless STATUS only has cancelled cautions / maintenance items).

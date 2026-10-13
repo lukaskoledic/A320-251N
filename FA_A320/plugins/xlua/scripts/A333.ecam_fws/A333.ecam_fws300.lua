@@ -502,6 +502,7 @@ function A333_ewd_msg.OVER_SPEED_VMO_MMO.WarningMonitor()
 
 	A333_ewd_msg.OVER_SPEED_VMO_MMO.Monitor.audio.IN = bool2logic(g.S)
 	A333_ewd_msg.OVER_SPEED_VMO_MMO.Monitor.video.IN = bool2logic(e.S)
+	A333DR_fws_overspeed = bool2logic(g.S)
 
 end
 
