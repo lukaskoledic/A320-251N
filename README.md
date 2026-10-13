@@ -51,7 +51,7 @@ Found by `luacheck` and by reviewing the scripts:
   - the on-ground "THR LEVERS IDLE" line checked only one thrust lever;
   - the ENG 2 FIRE "AGENT 1 AFT 10S" countdown started on the ENG 1 FIRE pushbutton.
   - The on-ground ENG 1 FIRE checklist asking for ENG MASTER 2 OFF is intended: on-ground engine fire leads to evacuation with all engines shut down.
-- Duplicated table keys (`{E1 = …, E1 = …}`) left one input of a condition empty, so it was always false: pitch trim disagree logic (3×) and the ENG 1/2 SHUT DOWN crossfeed valve lines (4×).
+- Duplicated table keys (`{E1 = …, E1 = …}`) left one input of a condition empty, so it was always false: pitch trim ECAM logic (`ecam_fws210`, 3×) and the ENG 1/2 SHUT DOWN crossfeed valve lines (4×).
 - SPEED BRK memo: the flight phase inhibit was never stored, so the memo also showed on the ground (phases 1, 8, 9, 10).
 - `luacheck` now reports duplicated table keys (W314 is no longer ignored).
 
