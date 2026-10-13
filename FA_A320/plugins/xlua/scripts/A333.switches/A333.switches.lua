@@ -187,6 +187,8 @@ simDR_gear_on_ground				= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspeed")
 simDR_main_gear_L_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 simDR_main_gear_R_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[2]")
+simDR_main_gear_L_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[1]")
+simDR_main_gear_R_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[2]")
 simDR_gear_handle_down				= find_dataref("sim/cockpit2/controls/gear_handle_down")
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
@@ -1640,8 +1642,11 @@ function sim_gpu_request_afterCMDhandler(phase, duration)
 end
 
 -- LANDING GEAR LEVER: locked down while a main gear is on the ground
+-- Weight on wheels needs an extended gear: X-Plane also reports a retracted gear
+-- as on the ground after a gear-up landing, which must not move the lever.
 function A333_gear_lever_locked_down()
-	return simDR_main_gear_L_on_ground == 1 or simDR_main_gear_R_on_ground == 1
+	return (simDR_main_gear_L_on_ground == 1 and simDR_main_gear_L_deploy > 0.99)
+		or (simDR_main_gear_R_on_ground == 1 and simDR_main_gear_R_deploy > 0.99)
 end
 
 function sim_landing_gear_up_CMDhandler(phase, duration)
