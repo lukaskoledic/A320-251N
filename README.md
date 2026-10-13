@@ -53,6 +53,7 @@ Found by `luacheck` and by reviewing the scripts:
   - The on-ground ENG 1 FIRE checklist asking for ENG MASTER 2 OFF is intended: on-ground engine fire leads to evacuation with all engines shut down.
 - Duplicated table keys (`{E1 = …, E1 = …}`) left one input of a condition empty, so it was always false: pitch trim ECAM logic (`ecam_fws210`, 3×) and the ENG 1/2 SHUT DOWN crossfeed valve lines (4×).
 - SPEED BRK memo: the flight phase inhibit was never stored, so the memo also showed on the ground (phases 1, 8, 9, 10).
+- A pre-commit/CI hook compiles every XLua script with LuaJIT (`tools/lua-compile-check.sh`). It catches errors `luacheck` misses that make XLua skip a whole module at load time, such as more than 200 file-level locals.
 - `luacheck` now reports duplicated table keys (W314 is no longer ignored).
 
 ## 2.3 Hydraulics and controls
@@ -139,11 +140,11 @@ Hand-written files and all `.txt` files must use LF line endings, and `.txt` fil
 
 ### 4.2.1 Linux
 
-`make pre_commit_tests`. Needs `pre-commit` and `luacheck` in `PATH` (e.g. `luarocks install luacheck`).
+`make pre_commit_tests`. Needs `pre-commit`, `luacheck` (e.g. `luarocks install luacheck`) and `luajit` in `PATH`.
 
 ### 4.2.2 Windows
 
-Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It installs Python, `pre-commit`, the standalone `luacheck.exe` and the git hook for the current user. Then, in a new terminal, run `pre-commit run --all-files`.
+Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It installs Python, `pre-commit`, the standalone `luacheck.exe`, LuaJIT and the git hook for the current user. Then, in a new terminal, run `pre-commit run --all-files`.
 
 ## 4.3 Cockpit inventory
 
