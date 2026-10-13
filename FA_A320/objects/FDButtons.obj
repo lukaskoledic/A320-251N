@@ -217806,8 +217806,8 @@ IDX10	197270	197271	197272	197273	197274	197275	197276	197277	197278	197279
 	ATTR_shiny_rat	0.2
 	TRIS	32460 36
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/hyd/eng2_green_fault
-	ANIM_hide	0	0	laminar/A333/annun/hyd/eng2_green_fault
+	ANIM_show	1	0	laminar/A333/annun/hyd/eng1_green_fault
+	ANIM_hide	0	0	laminar/A333/annun/hyd/eng1_green_fault
 	ATTR_shiny_rat	0.40000001
 	TRIS	32496 6
 	ANIM_end

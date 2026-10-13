@@ -60,6 +60,13 @@ Found by `luacheck` and by reviewing the scripts:
 
 - The ENG 1 and ENG 2 hydraulic pump pushbuttons toggled a single generic X-Plane command. Each button now toggles its own pump: ENG 1 the green pump, ENG 2 the yellow pump.
 - The aileron animation follows the hydraulically powered ailerons (acf wings 4/5) instead of an inner wing section without ailerons. Without hydraulic pressure the ailerons should no longer move.
+- **A320 hydraulic layout** (acf and Lua):
+  - ENG 1 pump → green, ENG 2 pump → yellow (A330: green+blue and green+yellow).
+  - Bidirectional green ↔ yellow PTU, always armed. RAT → blue.
+  - No green electric pump. Blue electric pump in AUTO runs when an engine runs and AC power is available. Yellow electric pump runs when its pushbutton is ON (off in the engines-running state).
+  - Spoilers 1–5 G / Y / B / Y / G, right elevator Y+B, brakes G+Y, nose wheel steering Y, reversers REV 1 G / REV 2 Y.
+  - The ENG 1 pump FAULT light showed the ENG 2 green pump fault; the A330's ENG 1 blue and ENG 2 green pumps no longer report faults.
+  - ECAM flap status tested blue pressure instead of yellow.
 - The spoiler animation follows the actual surface deflection instead of the speedbrake handle: inner panels the acf wing 0/1 speedbrakes, outer panels the wing 2/3 spoilers. Without hydraulic pressure they stay down, and the outer panels also move as roll spoilers. The left inner panel no longer stops at about 40° (a keyframe typo).
 - Thrust reversers: X-Plane deployed them without hydraulic pressure. Reverse is now locked out (`reverse_lockout`) while the reverser's hydraulic system is below 1500 psi.
 - The ailerons no longer deflect up with the speedbrake on the ground (acf `_ailn1_sbrk` / `_ailn2_sbrk` -35° → 0, an A330 setting). X-Plane applied that deflection even without hydraulic pressure.
@@ -98,12 +105,13 @@ Found by `luacheck` and by reviewing the scripts:
 
 The hydraulic pump button and aileron changes (2.3), and the ground power, landing light and pushbutton click changes (2.4).
 
-## 3.2 Hydraulics are still A330-shaped
+## 3.2 Hydraulics: A330 leftovers
 
-- The aircraft logic comes from the Laminar Research A330 (`A333.*` scripts), and the acf hydraulic layout matches it.
-- ENG 1 drives the green and blue systems and ENG 2 the green and yellow systems. On the A320, ENG 1 drives green only and ENG 2 yellow only.
-- There are three electric pumps; the A320 has blue and yellow electric pumps plus a PTU.
-- The flight control surfaces use A330 hydraulic assignments.
+The acf and pump logic follow the A320 (2.3), but parts of the A330 logic remain:
+- The ECAM HYD page is the A330 drawing: it still shows an ENG 1 blue and an ENG 2 green pump (always off) and a green electric pump.
+- The PTU, RAT MAN ON and BLUE PUMP OVRD pushbuttons are not in the model; the PTU is always in AUTO.
+- Some ECAM hydraulic checklists keep A330 lines (e.g. "YELLOW ENG 2 PUMP OFF").
+- The FCTL ECAM page and the unused `A333.controlSurface` power factors still use A330 surface assignments.
 
 ## 3.3 Spoilers and thrust reversers
 

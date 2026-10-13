@@ -309,6 +309,9 @@ simDR_elec_hyd_yellow				= find_dataref("sim/cockpit2/hydraulics/actuators/elect
 simDR_elec_hyd_blue					= find_dataref("sim/cockpit2/hydraulics/actuators/electric_hydraulic_pump2_on")
 
 simDR_ram_air_turbine				= find_dataref("sim/cockpit2/hydraulics/actuators/ram_air_turbine_on")
+simDR_hyd_PTU						= find_dataref("sim/cockpit2/hydraulics/actuators/PTU")
+simDR_eng1_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[0]")
+simDR_eng2_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
 simDR_crew_oxy						= find_dataref("sim/cockpit2/oxygen/actuators/o2_valve_on")
 simDR_pax_oxy_fail					= find_dataref("sim/operation/failures/rel_pass_o2_on")
 
@@ -5158,6 +5161,23 @@ function A333_flight_recorders()
 
 end
 
+-- A320 HYDRAULIC PUMPS (acf: ENG 1 pump green, ENG 2 pump yellow, PTU green <-> yellow)
+-- There is no green elec pump. The BLUE elec pump runs in AUTO when an engine
+-- runs and AC power is available; the YELLOW elec pump runs when its P/B is ON.
+function A333_hyd_elec_pumps()
+	local ac_power = simDR_bus1_volts > 20 or simDR_bus2_volts > 20
+	local engine_running = simDR_eng1_burning_fuel == 1 or simDR_eng2_burning_fuel == 1
+
+	simDR_elec_hyd_green = 0
+	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and engine_running, 1, 0)
+	simDR_elec_hyd_yellow = ternary(A333_elec_pump_yellow_tog_pos >= 1 and ac_power, 1, 0)
+
+	-- PTU P/B is not in the model: always AUTO (armed; X-Plane sets 2 while it runs)
+	if simDR_hyd_PTU == 0 then
+		simDR_hyd_PTU = 1
+	end
+end
+
 -- Catches a gear lever moved up on the ground by anything other than the
 -- replaced commands (hardware lever, other plugins).
 function A333_gear_lever_lock()
@@ -5682,7 +5702,7 @@ function A333_set_switches_ER()
 
 	A333_elec_pump_green_tog_pos = 1
 	A333_elec_pump_blue_tog_pos = 1
-	A333_elec_pump_yellow_tog_pos = 1
+	A333_elec_pump_yellow_tog_pos = 0	-- A320: yellow elec pump is normally off
 
 	A333_left_pump1_pos = 1
 	A333_left_pump2_pos = 1
@@ -5851,6 +5871,7 @@ function A333_ALL_switches()
 	A333_flight_recorders()
 	A333_GPU_avail()
 	A333_gear_lever_lock()
+	A333_hyd_elec_pumps()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()
 	A333_bleed_switching_mgmt()
