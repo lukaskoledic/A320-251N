@@ -77,6 +77,7 @@ Found by `luacheck` and by reviewing the scripts:
   - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
 - **ECAM ELEC key** called a command that did not exist. The A320 has one ELEC key for the A330's EL/AC and EL/DC pages: it now shows the AC page, then the DC page, then returns to automatic (`laminar/A333/button/ecam/elec_mode`).
 - Tooltips: the ECAM APU key was labelled "Eng", the two wiper knobs "Strobe Light Switch".
+- **DOME light switch** had no clickable area. It now has up/down areas like the STROBE switch (`laminar/A333/toggle_switch/dome_bright_up` / `_dn`, OFF / DIM / BRT).
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
 - **Gear lever** is locked down while a main gear is on the ground, as on the real aircraft. Before, gear up on the ground moved the lever and lit the red UNLK lights. `sim/flight_controls/landing_gear_up` / `_toggle` are replaced, and a lever moved up by anything else (hardware lever, plugins) is put back down.
 - **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
@@ -115,7 +116,7 @@ See `docs/cockpit-inventory.md`.
 
 - Some FCU buttons use X-Plane autopilot commands that only approximate the Airbus function (e.g. EXPED calls altitude hold, the HDG knob calls GPSS).
 - The fire handles and agent pushbuttons have Lua commands but no clickable area.
-- About 60 Lua functions have a model part but no clickable area. Adding clickable areas needs the Blender source, which is not in this repository.
+- The cockpit inventory lists about 60 Lua commands as having a model part but no clickable area. That match is by name only: checked by geometry, the DOME switch was the only animated 3D control without one (fixed). The rest are X-Plane commands used instead (e.g. APU, 3.5), panel graphics, or parts missing from the model. New 3D parts need the Blender source, which is not in this repository.
 
 ## 3.5 APU
 
