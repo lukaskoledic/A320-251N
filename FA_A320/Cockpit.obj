@@ -3808,7 +3808,7 @@ IDX	3371
 	TRIS	228 6
 	ATTR_manip_command	hand	sim/instruments/barometer_std	Baro STD
 	TRIS	234 6
-	ATTR_manip_command	hand	sim/instruments/barometer_copliot_std	Baro STD
+	ATTR_manip_command	hand	sim/instruments/barometer_copilot_std	Baro STD
 	TRIS	240 6
 	ATTR_manip_command_knob	rotate_medium	sim/instruments/barometer_up	sim/instruments/barometer_down	Baro Up/Down
 	TRIS	246 6
@@ -4044,51 +4044,51 @@ IDX	3371
 	TRIS	1350 24
 	ATTR_manip_command	hand	sim/FMS/ls_1l	L1
 	TRIS	1374 6
-	ATTR_manip_command	hand	sim/FMS/ls_12	L2
+	ATTR_manip_command	hand	sim/FMS/ls_2l	L2
 	TRIS	1380 6
-	ATTR_manip_command	hand	sim/FMS/ls_13	L3
+	ATTR_manip_command	hand	sim/FMS/ls_3l	L3
 	TRIS	1386 6
-	ATTR_manip_command	hand	sim/FMS/ls_14	L4
+	ATTR_manip_command	hand	sim/FMS/ls_4l	L4
 	TRIS	1392 6
-	ATTR_manip_command	hand	sim/FMS/ls_15	L5
+	ATTR_manip_command	hand	sim/FMS/ls_5l	L5
 	TRIS	1398 6
-	ATTR_manip_command	hand	sim/FMS/ls_16	L6
+	ATTR_manip_command	hand	sim/FMS/ls_6l	L6
 	TRIS	1404 6
-	ATTR_manip_command	hand	sim/FMS/ls_rl	R1
+	ATTR_manip_command	hand	sim/FMS/ls_1r	R1
 	TRIS	1410 6
-	ATTR_manip_command	hand	sim/FMS/ls_r2	R2
+	ATTR_manip_command	hand	sim/FMS/ls_2r	R2
 	TRIS	1416 6
-	ATTR_manip_command	hand	sim/FMS/ls_r3	R3
+	ATTR_manip_command	hand	sim/FMS/ls_3r	R3
 	TRIS	1422 6
-	ATTR_manip_command	hand	sim/FMS/ls_r4	R4
+	ATTR_manip_command	hand	sim/FMS/ls_4r	R4
 	TRIS	1428 6
-	ATTR_manip_command	hand	sim/FMS/ls_r5	R5
+	ATTR_manip_command	hand	sim/FMS/ls_5r	R5
 	TRIS	1434 6
-	ATTR_manip_command	hand	sim/FMS/ls_r6	R6
+	ATTR_manip_command	hand	sim/FMS/ls_6r	R6
 	TRIS	1440 6
 	ATTR_manip_command	hand	sim/FMS2/ls_1l	L1
 	TRIS	1446 6
-	ATTR_manip_command	hand	sim/FMS2/ls_12	L2
+	ATTR_manip_command	hand	sim/FMS2/ls_2l	L2
 	TRIS	1452 6
-	ATTR_manip_command	hand	sim/FMS2/ls_13	L3
+	ATTR_manip_command	hand	sim/FMS2/ls_3l	L3
 	TRIS	1458 6
-	ATTR_manip_command	hand	sim/FMS2/ls_14	L4
+	ATTR_manip_command	hand	sim/FMS2/ls_4l	L4
 	TRIS	1464 6
-	ATTR_manip_command	hand	sim/FMS2/ls_15	L5
+	ATTR_manip_command	hand	sim/FMS2/ls_5l	L5
 	TRIS	1470 6
-	ATTR_manip_command	hand	sim/FMS2/ls_16	L6
+	ATTR_manip_command	hand	sim/FMS2/ls_6l	L6
 	TRIS	1476 6
-	ATTR_manip_command	hand	sim/FMS2/ls_rl	R1
+	ATTR_manip_command	hand	sim/FMS2/ls_1r	R1
 	TRIS	1482 6
-	ATTR_manip_command	hand	sim/FMS2/ls_r2	R2
+	ATTR_manip_command	hand	sim/FMS2/ls_2r	R2
 	TRIS	1488 6
-	ATTR_manip_command	hand	sim/FMS2/ls_r3	R3
+	ATTR_manip_command	hand	sim/FMS2/ls_3r	R3
 	TRIS	1494 6
-	ATTR_manip_command	hand	sim/FMS2/ls_r4	R4
+	ATTR_manip_command	hand	sim/FMS2/ls_4r	R4
 	TRIS	1500 6
-	ATTR_manip_command	hand	sim/FMS2/ls_r5	R5
+	ATTR_manip_command	hand	sim/FMS2/ls_5r	R5
 	TRIS	1506 6
-	ATTR_manip_command	hand	sim/FMS2/ls_r6	R6
+	ATTR_manip_command	hand	sim/FMS2/ls_6r	R6
 	TRIS	1512 6
 	ATTR_manip_command	hand	sim/FMS/dir_intc	DIR
 	TRIS	1518 6
@@ -4244,7 +4244,7 @@ IDX	3371
 	TRIS	1968 6
 	ATTR_manip_command	hand	sim/FMS2/key_6	6
 	TRIS	1974 6
-	ATTR_manip_command	hand	sim/FMS2key_9	9
+	ATTR_manip_command	hand	sim/FMS2/key_9	9
 	TRIS	1980 6
 	ATTR_manip_command	hand	sim/FMS2/key_3	3
 	TRIS	1986 6
@@ -4354,9 +4354,9 @@ IDX	3371
 	ANIM_rotate_end
 	ATTR_manip_none
 	ANIM_end
-	ATTR_manip_command	hand	sim/instruments/instrument_bright_down[1]	PFD Brightness Down
+	ATTR_manip_command	hand	laminar/A333/buttons/capt_pfd_brightness_dn	PFD Brightness Down
 	TRIS	2244 6
-	ATTR_manip_command	hand	sim/instruments/instrument_bright_up[1]	PFD Brightness Up
+	ATTR_manip_command	hand	laminar/A333/buttons/capt_pfd_brightness_up	PFD Brightness Up
 	TRIS	2250 6
 	ATTR_manip_command	hand	sim/bleed_air/pack_right_toggle	Pack 2 On/Off
 	TRIS	2256 6
@@ -4445,7 +4445,7 @@ IDX	3371
 	TRIS	2484 6
 	ATTR_manip_command	hand	sim/transponder/transponder_digit_7	7
 	TRIS	2490 6
-	ATTR_manip_command	hand	sim/transponder/transponder_digit_CLR	CLR
+	ATTR_manip_command	hand	sim/transponder/transponder_CLR	CLR
 	TRIS	2496 6
 	ATTR_manip_command_knob	hand	sim/transponder/transponder_up	sim/transponder/transponder_dn	Transponder Mode Up/Down
 	TRIS	2502 6

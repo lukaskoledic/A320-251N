@@ -66,6 +66,10 @@ Found by `luacheck` and by reviewing the scripts:
   - the `laminar/A333/ground/GPU_connect_toggle` command (bindable to a key).
   - It can only be connected while parked and disconnects when the aircraft moves. The autostart "autoboard" sequence connects it.
 - **MASTER WARN / MASTER CAUT pushbuttons** click when pressed.
+- **Misspelled X-Plane commands:** 27 clickable areas called commands that do not exist, so they did nothing:
+  - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
+  - F/O baro STD, transponder CLR;
+  - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
 - **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
 - **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.

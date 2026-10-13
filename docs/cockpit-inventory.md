@@ -9,9 +9,9 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 ## Összesítés
 
 - Kattintható területek: **318**
-  - X-Plane: 181
-  - Lua: 81
-  - X-Plane + Lua: 52
+  - X-Plane: 178
+  - Lua: 83
+  - X-Plane + Lua: 53
   - X-Plane dataref: 2
   - HIÁNYZIK: 1
   - AviTab plugin: 1
@@ -27,7 +27,7 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
   - `Lua`: a szkriptet kell módosítani.
   - `X-Plane-ben ellenőrizni`: a gomb nem mozgat semmit az OBJ-okban. Ha a modellen sincs animáció vagy lámpa, az Blender munka; ha a hatás máshol látszik (pl. ECAM oldalváltás a kijelzőn), akkor rendben lehet.
 
-## Teendők (82 gomb)
+## Teendők (81 gomb)
 
 | # | Terület | Panel | Tooltip | Parancs | Probléma | Javítás | Sor |
 |---|---|---|---|---|---|---|---|
@@ -49,8 +49,6 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 86 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_terr` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3917](../FA_A320/Cockpit.obj#L3917) |
 | 90 | Main panel | FCU / EFIS | Terrain MFD On/Off | `sim/instruments/EFIS_copilot_terr` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3925](../FA_A320/Cockpit.obj#L3925) |
 | 277 | Main panel | GEAR / BRAKES | Nosewheel Steering On/Off | `sim/flight_controls/nwheel_steer_on`<br>`sim/flight_controls/nwheel_steer_off` | tooltip és parancs nem egyezik | Ellenőrizni | [4324](../FA_A320/Cockpit.obj#L4324) |
-| 281 | Main panel | LIGHTS / SIGNS | PFD Brightness Down | `sim/instruments/instrument_bright_down[1]` | tooltip és parancs nem egyezik | Ellenőrizni | [4357](../FA_A320/Cockpit.obj#L4357) |
-| 282 | Main panel | LIGHTS / SIGNS | PFD Brightness Up | `sim/instruments/instrument_bright_up[1]` | tooltip és parancs nem egyezik | Ellenőrizni | [4359](../FA_A320/Cockpit.obj#L4359) |
 | 69 | Pedestal | ECAM CP | Eng | `laminar/A333/button/ecam/apu_mode` | tooltip és parancs nem egyezik | Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3883](../FA_A320/Cockpit.obj#L3883) |
 | 105 | Pedestal | ENG | Engine Mode | `laminar/A333/switch/eng_mode_right`<br>`laminar/A333/switch/eng_mode_left` | tooltip és parancs nem egyezik | Ellenőrizni | [3955](../FA_A320/Cockpit.obj#L3955) |
 | 296 | Pedestal | GEAR / BRAKES | Speedbrake | `sim/flight_controls/speed_brakes_up_one`<br>`sim/flight_controls/speed_brakes_down_one` | tooltip és parancs nem egyezik | Ellenőrizni | [4395](../FA_A320/Cockpit.obj#L4395) |
@@ -95,6 +93,7 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 310 | Pedestal | ATC / XPDR | 5 | `sim/transponder/transponder_digit_5` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4442](../FA_A320/Cockpit.obj#L4442) |
 | 311 | Pedestal | ATC / XPDR | 6 | `sim/transponder/transponder_digit_6` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4444](../FA_A320/Cockpit.obj#L4444) |
 | 312 | Pedestal | ATC / XPDR | 7 | `sim/transponder/transponder_digit_7` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4446](../FA_A320/Cockpit.obj#L4446) |
+| 313 | Pedestal | ATC / XPDR | CLR | `sim/transponder/transponder_CLR` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4448](../FA_A320/Cockpit.obj#L4448) |
 | 315 | Pedestal | ATC / XPDR | IDENT | `sim/transponder/transponder_ident` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4452](../FA_A320/Cockpit.obj#L4452) |
 | 68 | Pedestal | ECAM CP | All | `laminar/A333/button/ecam/all_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3881](../FA_A320/Cockpit.obj#L3881) |
 | 70 | Pedestal | ECAM CP | Bleed | `laminar/A333/button/ecam/bleed_mode` |  | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3885](../FA_A320/Cockpit.obj#L3885) |
@@ -235,7 +234,7 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 42 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_up`<br>`sim/instruments/barometer_down` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3813](../FA_A320/Cockpit.obj#L3813) |
 | 43 | FCU / EFIS | Baro Up/Down | knob | `sim/instruments/barometer_copilot_up`<br>`sim/instruments/barometer_copilot_down` | X-Plane + Lua: felülírja (A333.switches) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [3815](../FA_A320/Cockpit.obj#L3815) |
 | 40 | FCU / EFIS | Baro STD | command | `sim/instruments/barometer_std` | X-Plane: nem ellenőrzött | X-Plane | – | [3809](../FA_A320/Cockpit.obj#L3809) |
-| 41 | FCU / EFIS | Baro STD | command | `sim/instruments/barometer_copliot_std` | X-Plane: nem ellenőrzött | X-Plane | – | [3811](../FA_A320/Cockpit.obj#L3811) |
+| 41 | FCU / EFIS | Baro STD | command | `sim/instruments/barometer_copilot_std` | X-Plane: nem ellenőrzött | X-Plane | – | [3811](../FA_A320/Cockpit.obj#L3811) |
 | 8 | FCU / EFIS | Level Change | command | `sim/autopilot/level_change` | X-Plane: nem ellenőrzött | X-Plane | – | [3745](../FA_A320/Cockpit.obj#L3745) |
 | 276 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_warning` | X-Plane + Lua: kiegészíti (A333.ecam_fws) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4322](../FA_A320/Cockpit.obj#L4322) |
 | 275 | LIGHTS / SIGNS |  | command | `sim/annunciator/clear_master_caution` | X-Plane + Lua: kiegészíti (A333.ecam_fws) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4320](../FA_A320/Cockpit.obj#L4320) |
@@ -258,8 +257,8 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 36 | GEAR / BRAKES | AutoBrake Lo | command | `sim/flight_controls/brakes_1_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3801](../FA_A320/Cockpit.obj#L3801) |
 | 35 | GEAR / BRAKES | AutoBrake Med | command | `sim/flight_controls/brakes_2_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3799](../FA_A320/Cockpit.obj#L3799) |
 | 34 | GEAR / BRAKES | AutoBrake Max | command | `sim/flight_controls/brakes_rto_auto` | X-Plane + Lua: felülírja (A333.switches) | igen (A320.acf) | – | [3797](../FA_A320/Cockpit.obj#L3797) |
-| 281 | LIGHTS / SIGNS | PFD Brightness Down | command | `sim/instruments/instrument_bright_down[1]` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4357](../FA_A320/Cockpit.obj#L4357) |
-| 282 | LIGHTS / SIGNS | PFD Brightness Up | command | `sim/instruments/instrument_bright_up[1]` | X-Plane: nem ellenőrzött | X-Plane | Ellenőrizni | [4359](../FA_A320/Cockpit.obj#L4359) |
+| 281 | LIGHTS / SIGNS | PFD Brightness Down | command | `laminar/A333/buttons/capt_pfd_brightness_dn` | Lua: A333.lighting | igen (objects/FDButtons.obj, objects/FDMain.obj) | – | [4357](../FA_A320/Cockpit.obj#L4357) |
+| 282 | LIGHTS / SIGNS | PFD Brightness Up | command | `laminar/A333/buttons/capt_pfd_brightness_up` | Lua: A333.lighting | igen (objects/FDButtons.obj, objects/FDMain.obj) | – | [4359](../FA_A320/Cockpit.obj#L4359) |
 | 286 | LIVERY | Next Livery | command | `sim/operation/next_livery` | X-Plane: nem ellenőrzött | X-Plane | – | [4367](../FA_A320/Cockpit.obj#L4367) |
 | 285 | LIVERY | Previous Livery | command | `sim/operation/prev_livery` | X-Plane: nem ellenőrzött | X-Plane | – | [4365](../FA_A320/Cockpit.obj#L4365) |
 
@@ -275,7 +274,7 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 310 | ATC / XPDR | 5 | command | `sim/transponder/transponder_digit_5` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4442](../FA_A320/Cockpit.obj#L4442) |
 | 311 | ATC / XPDR | 6 | command | `sim/transponder/transponder_digit_6` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4444](../FA_A320/Cockpit.obj#L4444) |
 | 305 | ATC / XPDR | 0 | command | `sim/transponder/transponder_digit_0` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4432](../FA_A320/Cockpit.obj#L4432) |
-| 313 | ATC / XPDR | CLR | command | `sim/transponder/transponder_digit_CLR` | X-Plane: nem ellenőrzött | X-Plane | – | [4448](../FA_A320/Cockpit.obj#L4448) |
+| 313 | ATC / XPDR | CLR | command | `sim/transponder/transponder_CLR` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4448](../FA_A320/Cockpit.obj#L4448) |
 | 312 | ATC / XPDR | 7 | command | `sim/transponder/transponder_digit_7` | X-Plane + Lua: kiegészíti (A333.transponder) | nincs: a datarefjeit egy OBJ sem használja | X-Plane-ben ellenőrizni (animáció/fény hiányozhat) | [4446](../FA_A320/Cockpit.obj#L4446) |
 | 314 | ATC / XPDR | Transponder Mode Up/Down | knob | `sim/transponder/transponder_up`<br>`sim/transponder/transponder_dn` | X-Plane: nem ellenőrzött | X-Plane | – | [4450](../FA_A320/Cockpit.obj#L4450) |
 | 57 | DOOR | Cockpit Door | switch_ud | `laminar/A333/switches/cockpit_door_lock_up`<br>`laminar/A333/switches/cockpit_door_lock_dn` | Lua: A333.switches | igen (objects/FDButtons.obj) | – | [3843](../FA_A320/Cockpit.obj#L3843) |
@@ -304,18 +303,18 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 114 | LIGHTS / SIGNS | FloodLight Main Panel | drag_axis | `sim/cockpit2/switches/panel_brightness_ratio[1]` | X-Plane dataref | X-Plane | – | [3989](../FA_A320/Cockpit.obj#L3989) |
 | 115 | LIGHTS / SIGNS | FloodLight Pedestal | drag_axis | `sim/cockpit2/switches/panel_brightness_ratio[2]` | X-Plane dataref | X-Plane | – | [3991](../FA_A320/Cockpit.obj#L3991) |
 | 138 | MCDU 1 | L1 | command | `sim/FMS/ls_1l` | X-Plane: nem ellenőrzött | X-Plane | – | [4045](../FA_A320/Cockpit.obj#L4045) |
-| 144 | MCDU 1 | R1 | command | `sim/FMS/ls_rl` | X-Plane: nem ellenőrzött | X-Plane | – | [4057](../FA_A320/Cockpit.obj#L4057) |
-| 139 | MCDU 1 | L2 | command | `sim/FMS/ls_12` | X-Plane: nem ellenőrzött | X-Plane | – | [4047](../FA_A320/Cockpit.obj#L4047) |
-| 145 | MCDU 1 | R2 | command | `sim/FMS/ls_r2` | X-Plane: nem ellenőrzött | X-Plane | – | [4059](../FA_A320/Cockpit.obj#L4059) |
-| 140 | MCDU 1 | L3 | command | `sim/FMS/ls_13` | X-Plane: nem ellenőrzött | X-Plane | – | [4049](../FA_A320/Cockpit.obj#L4049) |
-| 146 | MCDU 1 | R3 | command | `sim/FMS/ls_r3` | X-Plane: nem ellenőrzött | X-Plane | – | [4061](../FA_A320/Cockpit.obj#L4061) |
+| 144 | MCDU 1 | R1 | command | `sim/FMS/ls_1r` | X-Plane: nem ellenőrzött | X-Plane | – | [4057](../FA_A320/Cockpit.obj#L4057) |
+| 139 | MCDU 1 | L2 | command | `sim/FMS/ls_2l` | X-Plane: nem ellenőrzött | X-Plane | – | [4047](../FA_A320/Cockpit.obj#L4047) |
+| 145 | MCDU 1 | R2 | command | `sim/FMS/ls_2r` | X-Plane: nem ellenőrzött | X-Plane | – | [4059](../FA_A320/Cockpit.obj#L4059) |
+| 140 | MCDU 1 | L3 | command | `sim/FMS/ls_3l` | X-Plane: nem ellenőrzött | X-Plane | – | [4049](../FA_A320/Cockpit.obj#L4049) |
+| 146 | MCDU 1 | R3 | command | `sim/FMS/ls_3r` | X-Plane: nem ellenőrzött | X-Plane | – | [4061](../FA_A320/Cockpit.obj#L4061) |
 | 135 | MCDU 1 | Popup MCDU | command | `sim/FMS/CDU_popup` | X-Plane: nem ellenőrzött | X-Plane | – | [4039](../FA_A320/Cockpit.obj#L4039) |
-| 141 | MCDU 1 | L4 | command | `sim/FMS/ls_14` | X-Plane: nem ellenőrzött | X-Plane | – | [4051](../FA_A320/Cockpit.obj#L4051) |
-| 147 | MCDU 1 | R4 | command | `sim/FMS/ls_r4` | X-Plane: nem ellenőrzött | X-Plane | – | [4063](../FA_A320/Cockpit.obj#L4063) |
-| 142 | MCDU 1 | L5 | command | `sim/FMS/ls_15` | X-Plane: nem ellenőrzött | X-Plane | – | [4053](../FA_A320/Cockpit.obj#L4053) |
-| 148 | MCDU 1 | R5 | command | `sim/FMS/ls_r5` | X-Plane: nem ellenőrzött | X-Plane | – | [4065](../FA_A320/Cockpit.obj#L4065) |
-| 143 | MCDU 1 | L6 | command | `sim/FMS/ls_16` | X-Plane: nem ellenőrzött | X-Plane | – | [4055](../FA_A320/Cockpit.obj#L4055) |
-| 149 | MCDU 1 | R6 | command | `sim/FMS/ls_r6` | X-Plane: nem ellenőrzött | X-Plane | – | [4067](../FA_A320/Cockpit.obj#L4067) |
+| 141 | MCDU 1 | L4 | command | `sim/FMS/ls_4l` | X-Plane: nem ellenőrzött | X-Plane | – | [4051](../FA_A320/Cockpit.obj#L4051) |
+| 147 | MCDU 1 | R4 | command | `sim/FMS/ls_4r` | X-Plane: nem ellenőrzött | X-Plane | – | [4063](../FA_A320/Cockpit.obj#L4063) |
+| 142 | MCDU 1 | L5 | command | `sim/FMS/ls_5l` | X-Plane: nem ellenőrzött | X-Plane | – | [4053](../FA_A320/Cockpit.obj#L4053) |
+| 148 | MCDU 1 | R5 | command | `sim/FMS/ls_5r` | X-Plane: nem ellenőrzött | X-Plane | – | [4065](../FA_A320/Cockpit.obj#L4065) |
+| 143 | MCDU 1 | L6 | command | `sim/FMS/ls_6l` | X-Plane: nem ellenőrzött | X-Plane | – | [4055](../FA_A320/Cockpit.obj#L4055) |
+| 149 | MCDU 1 | R6 | command | `sim/FMS/ls_6r` | X-Plane: nem ellenőrzött | X-Plane | – | [4067](../FA_A320/Cockpit.obj#L4067) |
 | 162 | MCDU 1 | DIR | command | `sim/FMS/dir_intc` | X-Plane: nem ellenőrzött | X-Plane | – | [4093](../FA_A320/Cockpit.obj#L4093) |
 | 163 | MCDU 1 | PROG | command | `sim/FMS/prog` | X-Plane: nem ellenőrzött | X-Plane | – | [4095](../FA_A320/Cockpit.obj#L4095) |
 | 164 | MCDU 1 | PERF | command | `sim/FMS/perf` | X-Plane: nem ellenőrzött | X-Plane | – | [4097](../FA_A320/Cockpit.obj#L4097) |
@@ -373,18 +372,18 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 199 | MCDU 1 | 0 | command | `sim/FMS/key_0` | X-Plane: nem ellenőrzött | X-Plane | – | [4167](../FA_A320/Cockpit.obj#L4167) |
 | 200 | MCDU 1 | Plus Minus | command | `sim/FMS/key_minus` | X-Plane: nem ellenőrzött | X-Plane | – | [4169](../FA_A320/Cockpit.obj#L4169) |
 | 150 | MCDU 2 | L1 | command | `sim/FMS2/ls_1l` | X-Plane: nem ellenőrzött | X-Plane | – | [4069](../FA_A320/Cockpit.obj#L4069) |
-| 156 | MCDU 2 | R1 | command | `sim/FMS2/ls_rl` | X-Plane: nem ellenőrzött | X-Plane | – | [4081](../FA_A320/Cockpit.obj#L4081) |
-| 151 | MCDU 2 | L2 | command | `sim/FMS2/ls_12` | X-Plane: nem ellenőrzött | X-Plane | – | [4071](../FA_A320/Cockpit.obj#L4071) |
-| 157 | MCDU 2 | R2 | command | `sim/FMS2/ls_r2` | X-Plane: nem ellenőrzött | X-Plane | – | [4083](../FA_A320/Cockpit.obj#L4083) |
-| 152 | MCDU 2 | L3 | command | `sim/FMS2/ls_13` | X-Plane: nem ellenőrzött | X-Plane | – | [4073](../FA_A320/Cockpit.obj#L4073) |
-| 158 | MCDU 2 | R3 | command | `sim/FMS2/ls_r3` | X-Plane: nem ellenőrzött | X-Plane | – | [4085](../FA_A320/Cockpit.obj#L4085) |
+| 156 | MCDU 2 | R1 | command | `sim/FMS2/ls_1r` | X-Plane: nem ellenőrzött | X-Plane | – | [4081](../FA_A320/Cockpit.obj#L4081) |
+| 151 | MCDU 2 | L2 | command | `sim/FMS2/ls_2l` | X-Plane: nem ellenőrzött | X-Plane | – | [4071](../FA_A320/Cockpit.obj#L4071) |
+| 157 | MCDU 2 | R2 | command | `sim/FMS2/ls_2r` | X-Plane: nem ellenőrzött | X-Plane | – | [4083](../FA_A320/Cockpit.obj#L4083) |
+| 152 | MCDU 2 | L3 | command | `sim/FMS2/ls_3l` | X-Plane: nem ellenőrzött | X-Plane | – | [4073](../FA_A320/Cockpit.obj#L4073) |
+| 158 | MCDU 2 | R3 | command | `sim/FMS2/ls_3r` | X-Plane: nem ellenőrzött | X-Plane | – | [4085](../FA_A320/Cockpit.obj#L4085) |
 | 274 | MCDU 2 | Popup MCDU CoPilot | command | `sim/FMS2/CDU_popup` | X-Plane: nem ellenőrzött | X-Plane | – | [4317](../FA_A320/Cockpit.obj#L4317) |
-| 153 | MCDU 2 | L4 | command | `sim/FMS2/ls_14` | X-Plane: nem ellenőrzött | X-Plane | – | [4075](../FA_A320/Cockpit.obj#L4075) |
-| 159 | MCDU 2 | R4 | command | `sim/FMS2/ls_r4` | X-Plane: nem ellenőrzött | X-Plane | – | [4087](../FA_A320/Cockpit.obj#L4087) |
-| 154 | MCDU 2 | L5 | command | `sim/FMS2/ls_15` | X-Plane: nem ellenőrzött | X-Plane | – | [4077](../FA_A320/Cockpit.obj#L4077) |
-| 160 | MCDU 2 | R5 | command | `sim/FMS2/ls_r5` | X-Plane: nem ellenőrzött | X-Plane | – | [4089](../FA_A320/Cockpit.obj#L4089) |
-| 155 | MCDU 2 | L6 | command | `sim/FMS2/ls_16` | X-Plane: nem ellenőrzött | X-Plane | – | [4079](../FA_A320/Cockpit.obj#L4079) |
-| 161 | MCDU 2 | R6 | command | `sim/FMS2/ls_r6` | X-Plane: nem ellenőrzött | X-Plane | – | [4091](../FA_A320/Cockpit.obj#L4091) |
+| 153 | MCDU 2 | L4 | command | `sim/FMS2/ls_4l` | X-Plane: nem ellenőrzött | X-Plane | – | [4075](../FA_A320/Cockpit.obj#L4075) |
+| 159 | MCDU 2 | R4 | command | `sim/FMS2/ls_4r` | X-Plane: nem ellenőrzött | X-Plane | – | [4087](../FA_A320/Cockpit.obj#L4087) |
+| 154 | MCDU 2 | L5 | command | `sim/FMS2/ls_5l` | X-Plane: nem ellenőrzött | X-Plane | – | [4077](../FA_A320/Cockpit.obj#L4077) |
+| 160 | MCDU 2 | R5 | command | `sim/FMS2/ls_5r` | X-Plane: nem ellenőrzött | X-Plane | – | [4089](../FA_A320/Cockpit.obj#L4089) |
+| 155 | MCDU 2 | L6 | command | `sim/FMS2/ls_6l` | X-Plane: nem ellenőrzött | X-Plane | – | [4079](../FA_A320/Cockpit.obj#L4079) |
+| 161 | MCDU 2 | R6 | command | `sim/FMS2/ls_6r` | X-Plane: nem ellenőrzött | X-Plane | – | [4091](../FA_A320/Cockpit.obj#L4091) |
 | 176 | MCDU 2 | DIR | command | `sim/FMS2/dir_intc` | X-Plane: nem ellenőrzött | X-Plane | – | [4121](../FA_A320/Cockpit.obj#L4121) |
 | 177 | MCDU 2 | PROG | command | `sim/FMS2/prog` | X-Plane: nem ellenőrzött | X-Plane | – | [4123](../FA_A320/Cockpit.obj#L4123) |
 | 178 | MCDU 2 | PERF | command | `sim/FMS2/perf` | X-Plane: nem ellenőrzött | X-Plane | – | [4125](../FA_A320/Cockpit.obj#L4125) |
@@ -432,7 +431,7 @@ Forrás: `FA_A320/Cockpit.obj` (kattintható területek), `FA_A320/plugins/xlua/
 | 253 | MCDU 2 | Y | command | `sim/FMS2/key_Y` | X-Plane: nem ellenőrzött | X-Plane | – | [4275](../FA_A320/Cockpit.obj#L4275) |
 | 233 | MCDU 2 | 7 | command | `sim/FMS2/key_7` | X-Plane: nem ellenőrzött | X-Plane | – | [4235](../FA_A320/Cockpit.obj#L4235) |
 | 236 | MCDU 2 | 8 | command | `sim/FMS2/key_8` | X-Plane: nem ellenőrzött | X-Plane | – | [4241](../FA_A320/Cockpit.obj#L4241) |
-| 239 | MCDU 2 | 9 | command | `sim/FMS2key_9` | X-Plane: nem ellenőrzött | X-Plane | – | [4247](../FA_A320/Cockpit.obj#L4247) |
+| 239 | MCDU 2 | 9 | command | `sim/FMS2/key_9` | X-Plane: nem ellenőrzött | X-Plane | – | [4247](../FA_A320/Cockpit.obj#L4247) |
 | 246 | MCDU 2 | Z | command | `sim/FMS2/key_Z` | X-Plane: nem ellenőrzött | X-Plane | – | [4261](../FA_A320/Cockpit.obj#L4261) |
 | 244 | MCDU 2 | SLASH | command | `sim/FMS2/key_slash` | X-Plane: nem ellenőrzött | X-Plane | – | [4257](../FA_A320/Cockpit.obj#L4257) |
 | 245 | MCDU 2 | SPACE | command | `sim/FMS2/key_space` | X-Plane: nem ellenőrzött | X-Plane | – | [4259](../FA_A320/Cockpit.obj#L4259) |
