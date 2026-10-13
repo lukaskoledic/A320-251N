@@ -185,6 +185,12 @@ simDR_startup_running               = find_dataref("sim/operation/prefs/startup_
 
 simDR_gear_on_ground				= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspeed")
+simDR_main_gear_L_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
+simDR_main_gear_R_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[2]")
+simDR_main_gear_L_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[1]")
+simDR_main_gear_R_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[2]")
+simDR_gear_handle_down				= find_dataref("sim/cockpit2/controls/gear_handle_down")
+simDR_aileron_trim					= find_dataref("sim/cockpit2/controls/aileron_trim")
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
 simDR_EFIS_map_HSI_mode				= find_dataref("sim/cockpit2/EFIS/map_mode_is_HSI")
@@ -306,6 +312,9 @@ simDR_elec_hyd_yellow				= find_dataref("sim/cockpit2/hydraulics/actuators/elect
 simDR_elec_hyd_blue					= find_dataref("sim/cockpit2/hydraulics/actuators/electric_hydraulic_pump2_on")
 
 simDR_ram_air_turbine				= find_dataref("sim/cockpit2/hydraulics/actuators/ram_air_turbine_on")
+simDR_hyd_PTU						= find_dataref("sim/cockpit2/hydraulics/actuators/PTU")
+simDR_eng1_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[0]")
+simDR_eng2_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
 simDR_crew_oxy						= find_dataref("sim/cockpit2/oxygen/actuators/o2_valve_on")
 simDR_pax_oxy_fail					= find_dataref("sim/operation/failures/rel_pass_o2_on")
 
@@ -705,6 +714,7 @@ A333_ecam_button_rcl_pos			= create_dataref("laminar/A333/buttons/ecam/rcl_pos",
 A333_ecam_button_emer_cancel_pos	= create_dataref("laminar/A333/buttons/ecam/emer_cancel_pos", "number")
 
 A333DR_ecp_pushbutton_process_step = create_dataref("laminar/A333/ecp/pb_process_step", "array[21]")
+A333DR_ecp_sys_page_pushbutton_annun = find_dataref("laminar/A333/ecp/annun/sys_page_pushbutton")
 
 A333_switches_park_brake_pos		= create_dataref("laminar/A333/switches/park_brake_pos", "number")
 A333_switches_park_brake_lift		= create_dataref("laminar/A333/switches/park_brake_lift", "number")
@@ -1632,6 +1642,33 @@ function sim_gpu_request_afterCMDhandler(phase, duration)
 	end
 end
 
+-- ROLL TRIM: not on the A320 (fly-by-wire); see A333_no_roll_trim()
+function sim_no_roll_trim_CMDhandler(phase, duration) end
+
+-- LANDING GEAR LEVER: locked down while a main gear is on the ground
+-- Weight on wheels needs an extended gear: X-Plane also reports a retracted gear
+-- as on the ground after a gear-up landing, which must not move the lever.
+function A333_gear_lever_locked_down()
+	return (simDR_main_gear_L_on_ground == 1 and simDR_main_gear_L_deploy > 0.99)
+		or (simDR_main_gear_R_on_ground == 1 and simDR_main_gear_R_deploy > 0.99)
+end
+
+function sim_landing_gear_up_CMDhandler(phase, duration)
+	if phase == 0 and not A333_gear_lever_locked_down() then
+		simDR_gear_handle_down = 0
+	end
+end
+
+function sim_landing_gear_toggle_CMDhandler(phase, duration)
+	if phase == 0 then
+		if simDR_gear_handle_down == 0 then
+			simDR_gear_handle_down = 1
+		elseif not A333_gear_lever_locked_down() then
+			simDR_gear_handle_down = 0
+		end
+	end
+end
+
 --*************************************************************************************--
 --** 				               FIND X-PLANE COMMANDS                   	         **--
 --*************************************************************************************--
@@ -1700,6 +1737,17 @@ simCMD_fo_wiper_dn			= replace_command("sim/systems/wipers2_dn", simCMD_fo_wiper
 simCMD_apu_bleed_toggle		= replace_command("sim/bleed_air/apu_toggle", sim_apu_bleed_toggle_CMDhandler)
 simCMD_eng1_bleed_toggle	= replace_command("sim/bleed_air/engine_1_toggle", sim_eng1_bleed_toggle_CMDhandler)
 simCMD_eng2_bleed_toggle	= replace_command("sim/bleed_air/engine_2_toggle", sim_eng2_bleed_toggle_CMDhandler)
+
+-- The A320 has no roll trim: X-Plane's roll trim commands do nothing
+simCMD_aileron_trim_left	= replace_command("sim/flight_controls/aileron_trim_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trim_right	= replace_command("sim/flight_controls/aileron_trim_right", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimA_left	= replace_command("sim/flight_controls/aileron_trimA_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimA_right	= replace_command("sim/flight_controls/aileron_trimA_right", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimB_left	= replace_command("sim/flight_controls/aileron_trimB_left", sim_no_roll_trim_CMDhandler)
+simCMD_aileron_trimB_right	= replace_command("sim/flight_controls/aileron_trimB_right", sim_no_roll_trim_CMDhandler)
+
+simCMD_landing_gear_up		= replace_command("sim/flight_controls/landing_gear_up", sim_landing_gear_up_CMDhandler)
+simCMD_landing_gear_toggle	= replace_command("sim/flight_controls/landing_gear_toggle", sim_landing_gear_toggle_CMDhandler)
 
 --*************************************************************************************--
 --** 				               WRAP X-PLANE COMMANDS                   	     	 **--
@@ -3614,6 +3662,23 @@ function A333_ecam_button_el_dc_CMDhandler(phase, duration)
 	end
 end
 
+-- The A320 has one ELEC key for the A330's EL/AC and EL/DC pages:
+-- first press AC page, second press DC page, third press back to automatic.
+function A333_ecam_button_elec_CMDhandler(phase, duration)
+	if phase == 0 then
+		A333_ecam_button_el_ac_pos = 1
+		local systemPage = 4
+		if A333DR_ecp_sys_page_pushbutton_annun[3] == 1 or A333DR_ecp_sys_page_pushbutton_annun[4] == 1 then
+			systemPage = 5
+		end
+		if A333DR_ecp_pushbutton_process_step[systemPage] == 0 then
+			A333DR_ecp_pushbutton_process_step[systemPage] = 1
+		end
+	elseif phase == 2 then
+		A333_ecam_button_el_ac_pos = 0
+	end
+end
+
 function A333_ecam_button_hyd_CMDhandler(phase, duration)
 	if phase == 0 then
 		A333_ecam_button_hyd_pos = 1
@@ -4318,6 +4383,7 @@ A333CMD_ecam_button_bleed				= create_command("laminar/A333/button/ecam/bleed_mo
 A333CMD_ecam_button_press				= create_command("laminar/A333/button/ecam/press_mode", "ECAM Pressurization Screen", A333_ecam_button_press_CMDhandler)
 A333CMD_ecam_button_el_ac				= create_command("laminar/A333/button/ecam/el_ac_mode", "ECAM Electrical AC Screen", A333_ecam_button_el_ac_CMDhandler)
 A333CMD_ecam_button_el_dc				= create_command("laminar/A333/button/ecam/el_dc_mode", "ECAM Electrical DC Screen", A333_ecam_button_el_dc_CMDhandler)
+A333CMD_ecam_button_elec				= create_command("laminar/A333/button/ecam/elec_mode", "ECAM Electrical Screen (AC, DC, auto)", A333_ecam_button_elec_CMDhandler)
 A333CMD_ecam_button_hyd					= create_command("laminar/A333/button/ecam/hyd_mode", "ECAM Hydraulics Screen", A333_ecam_button_hyd_CMDhandler)
 A333CMD_ecam_button_cbs					= create_command("laminar/A333/button/ecam/cbs_mode", "ECAM Circuit Breakers Screen", A333_ecam_button_cbs_CMDhandler)
 A333CMD_ecam_button_apu					= create_command("laminar/A333/button/ecam/apu_mode", "ECAM APU Screen", A333_ecam_button_apu_CMDhandler)
@@ -5112,6 +5178,38 @@ function A333_flight_recorders()
 
 end
 
+-- A320 HYDRAULIC PUMPS (acf: ENG 1 pump green, ENG 2 pump yellow, PTU green <-> yellow)
+-- There is no green elec pump. The BLUE elec pump runs in AUTO when an engine
+-- runs and AC power is available; the YELLOW elec pump runs when its P/B is ON.
+function A333_hyd_elec_pumps()
+	local ac_power = simDR_bus1_volts > 20 or simDR_bus2_volts > 20
+	local engine_running = simDR_eng1_burning_fuel == 1 or simDR_eng2_burning_fuel == 1
+
+	simDR_elec_hyd_green = 0
+	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and engine_running, 1, 0)
+	simDR_elec_hyd_yellow = ternary(A333_elec_pump_yellow_tog_pos >= 1 and ac_power, 1, 0)
+
+	-- PTU P/B is not in the model: always AUTO (armed; X-Plane sets 2 while it runs)
+	if simDR_hyd_PTU == 0 then
+		simDR_hyd_PTU = 1
+	end
+end
+
+-- Keeps roll trim at zero whatever sets it (trim axis, other plugins).
+function A333_no_roll_trim()
+	if simDR_aileron_trim ~= 0 then
+		simDR_aileron_trim = 0
+	end
+end
+
+-- Catches a gear lever moved up on the ground by anything other than the
+-- replaced commands (hardware lever, other plugins).
+function A333_gear_lever_lock()
+	if simDR_gear_handle_down == 0 and A333_gear_lever_locked_down() then
+		simDR_gear_handle_down = 1
+	end
+end
+
 function A333_aircraft_is_parked()
 	return simDR_gear_on_ground == 1 and simDR_aircraft_groundspeed < 0.05
 end
@@ -5628,7 +5726,7 @@ function A333_set_switches_ER()
 
 	A333_elec_pump_green_tog_pos = 1
 	A333_elec_pump_blue_tog_pos = 1
-	A333_elec_pump_yellow_tog_pos = 1
+	A333_elec_pump_yellow_tog_pos = 0	-- A320: yellow elec pump is normally off
 
 	A333_left_pump1_pos = 1
 	A333_left_pump2_pos = 1
@@ -5796,6 +5894,9 @@ function A333_ALL_switches()
 	A333_EFIS_wxr_radar()
 	A333_flight_recorders()
 	A333_GPU_avail()
+	A333_gear_lever_lock()
+	A333_no_roll_trim()
+	A333_hyd_elec_pumps()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()
 	A333_bleed_switching_mgmt()

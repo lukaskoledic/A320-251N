@@ -1134,6 +1134,12 @@ function A333_annunciators_HYD()
 
 		end
 
+		-- A320: ENG 1 drives green only and ENG 2 yellow only, so the A330's
+		-- ENG 1 blue and ENG 2 green pumps do not exist and never report a fault
+		-- (they also feed the FWS through A333_fws_hyd_pump_fault).
+		annun_hyd_eng1_blue_fault_target = 0
+		annun_hyd_eng2_green_fault_target = 0
+
 
 	elseif A333_ann_light_switch_pos == 2 then
 

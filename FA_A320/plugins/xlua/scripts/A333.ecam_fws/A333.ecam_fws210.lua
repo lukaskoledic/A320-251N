@@ -1630,16 +1630,16 @@ function A333_fws.fto_mode()
 	local f = {E1 = a.S, E2 = b.S}
 		f.S = bOR(f.E1, f.E2)
 
-	local g = {E1 = JR1TRMDB19_1B, E1 = bNOT(JR1TRMDB20_1B), E3 = JR1TRMDB21_1B}
+	local g = {E1 = JR1TRMDB19_1B, E2 = bNOT(JR1TRMDB20_1B), E3 = JR1TRMDB21_1B}
 		g.S = bAND3(g.E1, g.E2, g.E3)
 
-	local h = {E1 = JR2TRMDB19_2A, E1 = bNOT(JR2TRMDB20_2A), E3 = JR2TRMDB21_2A}
+	local h = {E1 = JR2TRMDB19_2A, E2 = bNOT(JR2TRMDB20_2A), E3 = JR2TRMDB21_2A}
 		h.S = bAND3(h.E1, h.E2, h.E3)
 
 	local i = {E1 = c.S, E2 = d.S}
 		i.S = bOR(i.E1, i.E2)
 
-	local j = {E1 = JR2TRMDB19_2B, E1 = bNOT(JR2TRMDB20_2B), E3 = JR2TRMDB21_2B}
+	local j = {E1 = JR2TRMDB19_2B, E2 = bNOT(JR2TRMDB20_2B), E3 = JR2TRMDB21_2B}
 		j.S = bAND3(j.E1, j.E2, j.E3)
 
 	local k = {E1 = e.S, E2 = g.S}

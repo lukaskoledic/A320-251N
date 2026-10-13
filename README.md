@@ -51,12 +51,25 @@ Found by `luacheck` and by reviewing the scripts:
   - the on-ground "THR LEVERS IDLE" line checked only one thrust lever;
   - the ENG 2 FIRE "AGENT 1 AFT 10S" countdown started on the ENG 1 FIRE pushbutton.
   - The on-ground ENG 1 FIRE checklist asking for ENG MASTER 2 OFF is intended: on-ground engine fire leads to evacuation with all engines shut down.
+- Duplicated table keys (`{E1 = …, E1 = …}`) left one input of a condition empty, so it was always false: pitch trim ECAM logic (`ecam_fws210`, 3×) and the ENG 1/2 SHUT DOWN crossfeed valve lines (4×).
+- AP OFF cavalry charge: MASTER WARN (or the instinctive disconnect P/B) pushed during the first 1.5 s put the light out but the aural kept going until a second push. The push is now kept and silences the aural once the 1.5 s minimum is over.
+- SPEED BRK memo: the flight phase inhibit was never stored, so the memo also showed on the ground (phases 1, 8, 9, 10).
+- A pre-commit/CI hook compiles every XLua script with LuaJIT (`tools/lua-compile-check.sh`). It catches errors `luacheck` misses that make XLua skip a whole module at load time, such as more than 200 file-level locals.
+- `luacheck` now reports duplicated table keys (W314 is no longer ignored).
 
 ## 2.3 Hydraulics and controls
 
 - The ENG 1 and ENG 2 hydraulic pump pushbuttons toggled a single generic X-Plane command. Each button now toggles its own pump: ENG 1 the green pump, ENG 2 the yellow pump.
 - The aileron animation follows the hydraulically powered ailerons (acf wings 4/5) instead of an inner wing section without ailerons. Without hydraulic pressure the ailerons should no longer move.
+- **A320 hydraulic layout** (acf and Lua):
+  - ENG 1 pump → green, ENG 2 pump → yellow (A330: green+blue and green+yellow).
+  - Bidirectional green ↔ yellow PTU, always armed. RAT → blue.
+  - No green electric pump. Blue electric pump in AUTO runs when an engine runs and AC power is available. Yellow electric pump runs when its pushbutton is ON (off in the engines-running state).
+  - Spoilers 1–5 G / Y / B / Y / G, right elevator Y+B, brakes G+Y, nose wheel steering Y, reversers REV 1 G / REV 2 Y.
+  - The ENG 1 pump FAULT light showed the ENG 2 green pump fault; the A330's ENG 1 blue and ENG 2 green pumps no longer report faults.
+  - ECAM flap status tested blue pressure instead of yellow.
 - The spoiler animation follows the actual surface deflection instead of the speedbrake handle: inner panels the acf wing 0/1 speedbrakes, outer panels the wing 2/3 spoilers. Without hydraulic pressure they stay down, and the outer panels also move as roll spoilers. The left inner panel no longer stops at about 40° (a keyframe typo).
+- Thrust reversers: X-Plane deployed them without hydraulic pressure. Reverse is now locked out (`reverse_lockout`) while the reverser's hydraulic system is below 1500 psi.
 - The ailerons no longer deflect up with the speedbrake on the ground (acf `_ailn1_sbrk` / `_ailn2_sbrk` -35° → 0, an A330 setting). X-Plane applied that deflection even without hydraulic pressure.
 
 ## 2.4 Ground power, landing lights and cockpit sounds
@@ -65,8 +78,22 @@ Found by `luacheck` and by reviewing the scripts:
   - X-Plane *Flight → Ground services* ground power request (`sim/ground_ops/toggle_gpu_request`), or
   - the `laminar/A333/ground/GPU_connect_toggle` command (bindable to a key).
   - It can only be connected while parked and disconnects when the aircraft moves. The autostart "autoboard" sequence connects it.
+- **Airbus aural alerts** (CRC, single chime, cavalry charge, C-chord, TCAS, MINIMUMS, ...) from the Laminar A330 bank, see 3.6.
 - **MASTER WARN / MASTER CAUT pushbuttons** click when pressed.
+- **Misspelled X-Plane commands:** 27 clickable areas called commands that do not exist, so they did nothing:
+  - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
+  - F/O baro STD, transponder CLR;
+  - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
+- **ECAM ELEC key** called a command that did not exist. The A320 has one ELEC key for the A330's EL/AC and EL/DC pages: it now shows the AC page, then the DC page, then returns to automatic (`laminar/A333/button/ecam/elec_mode`).
+- Tooltips: the ECAM APU key was labelled "Eng", the two wiper knobs "Strobe Light Switch".
+- **SEAT BELTS / NO SMOKING / STROBE / DOME switches:** the up/down clickable areas sat on the labels around the lever, so the lever itself could not be clicked. They now cover the lever like the LAND switches (upper half up, lower half down).
+- **DOME light switch** had no clickable area. It now has up/down areas like the STROBE switch (`laminar/A333/toggle_switch/dome_bright_up` / `_dn`, OFF / DIM / BRT).
+- **Roll trim removed**, as the A320 has none (fly-by-wire). X-Plane's roll trim commands do nothing and the roll trim is held at zero. With roll trim the ailerons hardly moved: the fly-by-wire holds the bank, so the trim shifted the bank instead of deflecting the ailerons.
+- **Tablet power button:** the on/off clickable area sat on the USB port below the button, so only the USB port switched the tablet. It now covers only the power button above it. The F/O tablet area was 4.5 cm inside the tablet body; it is now the mirror image of the captain one.
+- **Tablet BRT / DIM buttons** (below the power and USB buttons, both tablets) step the AviTab brightness by 0.1, down to 0.1 (`laminar/A333/buttons/tablet_brightness_up` / `_dn`, writing `avitab/brightness`).
+- Removed the red "Max. UP TRIM LIMITATION: 2.5°" placard on the pedestal in front of the thrust levers: its area of `fd_other.png` (used only by that placard) is painted the pedestal grey, RGB 70/81/90. Hiding the placard instead left a black spot, as the pedestal under it is unpainted.
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
+- **Gear lever** is locked down while an extended main gear is on the ground (weight on wheels), as on the real aircraft. A gear-up landing does not move it. Before, gear up on the ground moved the lever and lit the red UNLK lights. `sim/flight_controls/landing_gear_up` / `_toggle` are replaced, and a lever moved up by anything else (hardware lever, plugins) is put back down.
 - **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
 - **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.
   - LAND L drives X-Plane landing light 0 (left lights), LAND R landing light 2 (right lights). Landing light 1 stays the nose taxi/T.O. light of the A330 logic.
@@ -88,26 +115,26 @@ Found by `luacheck` and by reviewing the scripts:
 
 The changes in sections 2.2–2.4 have not been tried in the simulator yet. See section 5 for the list and how to test each one.
 
-## 3.2 Hydraulics are still A330-shaped
+## 3.2 Hydraulics: A330 leftovers
 
-- The aircraft logic comes from the Laminar Research A330 (`A333.*` scripts), and the acf hydraulic layout matches it.
-- ENG 1 drives the green and blue systems and ENG 2 the green and yellow systems. On the A320, ENG 1 drives green only and ENG 2 yellow only.
-- There are three electric pumps; the A320 has blue and yellow electric pumps plus a PTU.
-- The flight control surfaces use A330 hydraulic assignments.
+The acf and pump logic follow the A320 (2.3), but parts of the A330 logic remain:
+- The ECAM HYD page is the A330 drawing: it still shows an ENG 1 blue and an ENG 2 green pump (always off) and a green electric pump.
+- The PTU, RAT MAN ON and BLUE PUMP OVRD pushbuttons are not in the model; the PTU is always in AUTO.
+- Some ECAM hydraulic checklists keep A330 lines (e.g. "YELLOW ENG 2 PUMP OFF").
+- The FCTL ECAM page and the unused `A333.controlSurface` power factors still use A330 surface assignments.
 
 ## 3.3 Spoilers and thrust reversers
 
 - **Spoilers:** the model has two animated groups per wing (an inner panel and the outer panels on one hinge), while the flight model has five spoilers per wing.
-- **Thrust reversers** deploy without hydraulic pressure.
+- **Thrust reversers** use the A330 hydraulic assignment from the acf: REV 1 blue, REV 2 yellow (A320: green and yellow).
 
 ## 3.4 Cockpit buttons
 
 See `docs/cockpit-inventory.md`.
 
-- The ECAM ELEC key calls a command that does not exist.
-- The ECAM key labelled "Eng" opens the APU page.
-- Some FCU and wiper buttons are wired to commands that do not match their labels.
-- About 60 Lua functions have a model part but no clickable area. Adding clickable areas needs the Blender source, which is not in this repository.
+- Some FCU buttons use X-Plane autopilot commands that only approximate the Airbus function (e.g. EXPED calls altitude hold, the HDG knob calls GPSS).
+- The fire handles and agent pushbuttons have Lua commands but no clickable area.
+- The cockpit inventory lists about 60 Lua commands as having a model part but no clickable area. That match is by name only: checked by geometry, the DOME switch was the only animated 3D control without one (fixed). The rest are X-Plane commands used instead (e.g. APU, 3.5), panel graphics, or parts missing from the model. New 3D parts need the Blender source, which is not in this repository.
 
 ## 3.5 APU
 
@@ -115,7 +142,10 @@ The cockpit uses the X-Plane APU commands, which the Lua scripts wrap. Do not sw
 
 ## 3.6 Sounds
 
-The FMOD sound bank has no Airbus aural alerts: no continuous repetitive chime (master warning), single chime (master caution), cavalry charge, C-chord, cricket or triple click. The Lua scripts already compute them (`laminar/A333/sound/*` datarefs), but adding them needs new events in the bank, and the FMOD Studio project is not in this repository.
+- The aircraft's own FMOD bank has no Airbus aural alerts. They come from the **Laminar A330 bank that ships with X-Plane 12** (`REQUIRES_BANK ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank` in `A320.snd`, event GUIDs in `GUIDs.txt`). Nothing of the A330 is copied into this repository.
+  - Needs the default A330 at `Aircraft/Laminar Research/Airbus A330-300` and this aircraft directly in `Aircraft/`.
+  - Covered: CRC and single chime, cavalry charge, C-chord, triple click, engine fire, cabin dong, CPDLC, HUNDRED ABOVE, MINIMUMS, WINDSHEAR, BANK ANGLE, PRIORITY LEFT/RIGHT, DUAL INPUT, all TCAS callouts.
+- Not wired, because the datarefs that drive them do not exist in this aircraft: cabin call ding-dong, cockpit door buzzer, ELT tone.
 
 Sound files cannot be added to the aircraft directly: X-Plane 12 plays only events from the compiled FMOD banks, so new sounds need FMOD Studio and a rebuilt bank. The RETARD and overspeed sounds were already in the bank and only needed wiring in `A320.snd`.
 
@@ -134,11 +164,11 @@ Hand-written files and all `.txt` files must use LF line endings, and `.txt` fil
 
 ### 4.2.1 Linux
 
-`make pre_commit_tests`. Needs `pre-commit` and `luacheck` in `PATH` (e.g. `luarocks install luacheck`).
+`make pre_commit_tests`. Needs `pre-commit`, `luacheck` (e.g. `luarocks install luacheck`) and `luajit` in `PATH`.
 
 ### 4.2.2 Windows
 
-Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It installs Python, `pre-commit`, the standalone `luacheck.exe` and the git hook for the current user. Then, in a new terminal, run `pre-commit run --all-files`.
+Run `powershell -ExecutionPolicy Bypass -File tools\setup-windows.ps1` once. It installs Python, `pre-commit`, the standalone `luacheck.exe`, LuaJIT and the git hook for the current user. Then, in a new terminal, run `pre-commit run --all-files`.
 
 ## 4.3 Cockpit inventory
 

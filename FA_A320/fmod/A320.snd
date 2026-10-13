@@ -21,6 +21,10 @@ DISABLE_LEGACY_ALERT_SOUNDS
 REQUIRES_BANK PWEngines.bank
 REQUIRES_BANK Dynamics.bank
 REQUIRES_BANK Weather.bank
+# Airbus aural alerts (chimes, cavalry charge, C-chord, TCAS, MINIMUMS, ...) come from the
+# Laminar A330 that ships with every X-Plane 12 install. Nothing of it is copied into this
+# aircraft; the events used are listed in GUIDs.txt.
+REQUIRES_BANK ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank
 
 # Mixers ###################################################
 
@@ -723,3 +727,246 @@ BEGIN_SOUND_ATTACHMENT
 END_SOUND_ATTACHMENT
 
 #######################################################################
+
+# Airbus aural alerts from the Laminar A330 bank (see REQUIRES_BANK) #############
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/engines/engine_fire
+	VEH_PART engine 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/operation/failures/rel_engfir0 == 6
+	EVENT_END_COND sim/operation/failures/rel_engfir0 != 6
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/engines/engine_fire
+	VEH_PART engine 1
+	PARAM_DREF_IDX 1
+	EVENT_START_COND sim/operation/failures/rel_engfir1 == 6
+	EVENT_END_COND sim/operation/failures/rel_engfir1 != 6
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/dong
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND ABS_DELTA=sim/cockpit2/annunciators/fasten_seatbelt > 0
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/dong
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND ABS_DELTA=sim/cockpit2/annunciators/no_smoking > 0
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/c_chord
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/c_chord == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/cavalry_charge
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/cavalry_charge == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/cavalry_charge_cont
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/cavalry_charge_cont == 1
+	EVENT_END_COND laminar/A333/sound/cavalry_charge_cont != 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/chime
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/chime == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/chime_cont
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/chime_cont == 1
+	EVENT_END_COND laminar/A333/sound/chime_cont != 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/triple_click
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/sound/triple_click == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/cpdlc_ring
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND sim/atc/unread_cpdlc_msg == 1
+	EVENT_END_COND sim/atc/unread_cpdlc_msg != 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/windshear
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 110
+	EVENT_END_COND laminar/gpws/message != 110
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/hundred_above
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 130
+	EVENT_END_COND laminar/gpws/message != 130
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/minimums
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 140
+	EVENT_END_COND laminar/gpws/message != 140
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/bank_angle
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 380
+	EVENT_END_COND laminar/gpws/message != 380
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/prio_left
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 400
+	EVENT_END_COND laminar/gpws/message != 400
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/prio_right
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 410
+	EVENT_END_COND laminar/gpws/message != 410
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/dual_input
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 420
+	EVENT_END_COND laminar/gpws/message != 420
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/climb_climb
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/climb_xing
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 2
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/increase_climb
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 3
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/climb_now
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 4
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/clear_of_conflict
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/descend_descend
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 6
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/descend_xing
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 7
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/increase_descend
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 8
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/descend_now
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 9
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/monitor_vs
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 10
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/maintain_vs
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 11
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/maintain_vs_xing
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 12
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/level_off
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 13
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/traffic_traffic
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 14
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/tcas_test_pass
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 15
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/tcas/tcas_test_fail
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND sim/cockpit2/tcas/indicators/tcas_message == 16
+END_SOUND_ATTACHMENT

@@ -1,319 +1,323 @@
 n,obj_line,area,panel,tooltip,type,targets,source,feedback,moves_with_datarefs,notes,fix,x,y,z
-1,3731,Overhead,ELEC,Ac Ess Feed Alternate,command,laminar/A333/buttons/ACESSFeed_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.069,1.123,2.436
-2,3733,Glareshield (FCU/EFIS),FCU / EFIS,AP1 Switch,command,sim/autopilot/servos_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.012,0.592,1.966
-3,3735,Glareshield (FCU/EFIS),FCU / EFIS,AP2 Switch,command,sim/autopilot/servos2_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.011,0.592,1.966
-4,3737,Glareshield (FCU/EFIS),FCU / EFIS,Vertical Speed Hold,command,sim/autopilot/alt_vs,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,0.094,0.600,1.990
-5,3739,Glareshield (FCU/EFIS),FCU / EFIS,Exped,command,sim/autopilot/altitude_hold,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.046,0.572,1.972
-6,3741,Glareshield (FCU/EFIS),FCU / EFIS,Select Alt,switch_lr,sim/autopilot/altitude_up | sim/autopilot/altitude_down,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.045,0.602,1.987
-7,3743,Glareshield (FCU/EFIS),FCU / EFIS,FMS Mode,command,sim/autopilot/FMS,X-Plane: nem ellenőrzött,X-Plane,,,,0.044,0.607,1.989
-8,3745,Glareshield (FCU/EFIS),FCU / EFIS,Level Change,command,sim/autopilot/level_change,X-Plane: nem ellenőrzött,X-Plane,,,,0.044,0.599,1.992
-9,3747,Glareshield (FCU/EFIS),FCU / EFIS,AT Speed Mode,command,sim/autopilot/autothrottle_on,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.090,0.600,1.990
-10,3749,Glareshield (FCU/EFIS),FCU / EFIS,Glidescope Mode Toggle,command,laminar/A333/buttons/capt_ils_bars_push,Lua: A333.switches,igen (A320.acf),,,,-0.242,0.567,1.973
-11,3751,Glareshield (FCU/EFIS),FCU / EFIS,Glidescope Mode Toggle,command,laminar/A333/buttons/fo_ils_bars_push,Lua: A333.switches,igen (A320.acf),,,,0.241,0.567,1.973
-12,3753,Glareshield (FCU/EFIS),FCU / EFIS,Localizer,command,sim/autopilot/NAV,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.048,0.572,1.972
-13,3755,Glareshield (FCU/EFIS),FCU / EFIS,Heading Mode,command,sim/autopilot/heading,X-Plane: nem ellenőrzött,X-Plane,,,,-0.048,0.599,1.990
-14,3757,Glareshield (FCU/EFIS),FCU / EFIS,Select Heading,switch_lr,sim/autopilot/heading_up | sim/autopilot/heading_down,X-Plane + Lua: kiegészíti (A333.autopilot),igen (A320.acf),,,,-0.048,0.601,1.981
-15,3759,Glareshield (FCU/EFIS),FCU / EFIS,Heading Mode,command,sim/autopilot/gpss,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.048,0.608,1.990
-16,3761,Glareshield (FCU/EFIS),FCU / EFIS,VS / FPA Mode,command,sim/autopilot/alt_vs,X-Plane: nem ellenőrzött,X-Plane,,,,0.096,0.605,1.983
-17,3763,Glareshield (FCU/EFIS),FCU / EFIS,Knots / Mach mode,command,sim/autopilot/knots_mach_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.116,0.606,1.961
-18,3765,Glareshield (FCU/EFIS),FCU / EFIS,AT Vnav Mode,command,sim/autopilot/spd_intv,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.090,0.606,1.988
-19,3767,Glareshield (FCU/EFIS),FCU / EFIS,Approach Mode,command,sim/autopilot/approach,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.098,0.572,1.972
-20,3769,Glareshield (FCU/EFIS),FCU / EFIS,Select Vertical Speed,switch_lr,sim/autopilot/vertical_speed_up | sim/autopilot/vertical_speed_down,X-Plane + Lua: kiegészíti (A333.autopilot),igen (A320.acf),,,,0.096,0.601,1.980
-21,3771,Overhead,ADIRS,Adir 1 Toggle,command,laminar/A333/buttons/adirs/adr1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.281,1.160,2.575
-22,3773,Overhead,ADIRS,Ir 1 Toggle,command,laminar/A333/buttons/adirs/ir1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.281,1.187,2.644
-23,3775,Overhead,ADIRS,Adir 1 Knob,knob,laminar/A333/knobs/adirs/ir1_knob_right | laminar/A333/knobs/adirs/ir1_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.281,1.158,2.615
-24,3777,Overhead,ADIRS,Adir 2 Toggle,command,laminar/A333/buttons/adirs/adr2_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.191,1.171,2.571
-25,3779,Overhead,ADIRS,Ir 2 Toggle,command,laminar/A333/buttons/adirs/ir2_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.191,1.198,2.641
-26,3781,Overhead,ADIRS,Adir 2 Knob,knob,laminar/A333/knobs/adirs/ir2_knob_right | laminar/A333/knobs/adirs/ir2_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.188,1.170,2.612
-27,3783,Overhead,ADIRS,Adir 3 Toggle,command,laminar/A333/buttons/adirs/adr3_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.236,1.166,2.574
-28,3785,Overhead,ADIRS,Ir 3 Toggle,command,laminar/A333/buttons/adirs/ir3_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.236,1.193,2.644
-29,3787,Overhead,ADIRS,Adir 3 Knob,knob,laminar/A333/knobs/adirs/ir3_knob_right | laminar/A333/knobs/adirs/ir3_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.236,1.164,2.615
-30,3789,Overhead,APU,APU Bleed,command,sim/bleed_air/apu_toggle,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.000,1.060,2.278
-31,3791,Overhead,APU,Apu Generator On/Off,command,laminar/A333/buttons/APU_gen_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.042,1.103,2.386
-32,3793,Overhead,APU,APU Master,switch_ud,sim/electrical/APU_on | sim/electrical/APU_off,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.000,1.027,2.192
-33,3795,Overhead,APU,APU Starter,command,sim/electrical/APU_start,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.000,1.009,2.146
-34,3797,Main panel,GEAR / BRAKES,AutoBrake Max,command,sim/flight_controls/brakes_rto_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.197,0.385,1.763
-35,3799,Main panel,GEAR / BRAKES,AutoBrake Med,command,sim/flight_controls/brakes_2_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.170,0.385,1.763
-36,3801,Main panel,GEAR / BRAKES,AutoBrake Lo,command,sim/flight_controls/brakes_1_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.149,0.385,1.763
-37,3803,Glareshield (FCU/EFIS),FCU / EFIS,Auto Throttle Switch,command,laminar/A333/autopilot/a_thr_toggle,Lua: A333.autopilot,igen (A320.acf),,,,-0.000,0.572,1.972
-38,3805,Glareshield (FCU/EFIS),FCU / EFIS,Baro InHg / Hpa,knob,laminar/A333/knob/baro/capt_inHg | laminar/A333/knob/baro/capt_hPa,Lua: A333.switches,igen (A320.acf),,,,-0.252,0.601,1.966
-39,3807,Glareshield (FCU/EFIS),FCU / EFIS,Baro InHg / Hpa,knob,laminar/A333/knob/baro/capt_hPa | laminar/A333/knob/baro/capt_inHg,Lua: A333.switches,igen (A320.acf),,,,0.251,0.601,1.966
-40,3809,Glareshield (FCU/EFIS),FCU / EFIS,Baro STD,command,sim/instruments/barometer_std,X-Plane: nem ellenőrzött,X-Plane,,,,-0.252,0.597,1.992
-41,3811,Glareshield (FCU/EFIS),FCU / EFIS,Baro STD,command,sim/instruments/barometer_copliot_std,X-Plane: nem ellenőrzött,X-Plane,,,,0.251,0.597,1.992
-42,3813,Glareshield (FCU/EFIS),FCU / EFIS,Baro Up/Down,knob,sim/instruments/barometer_up | sim/instruments/barometer_down,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.252,0.596,1.990
-43,3815,Glareshield (FCU/EFIS),FCU / EFIS,Baro Up/Down,knob,sim/instruments/barometer_copilot_up | sim/instruments/barometer_copilot_down,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.251,0.596,1.990
-44,3817,Overhead,ELEC,Battery 1 Switch,command,sim/electrical/battery_1_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,-0.021,1.126,2.444
-45,3819,Overhead,ELEC,Battery 2 Switch,command,sim/electrical/battery_2_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.002,1.126,2.444
-46,3821,Overhead,LIGHTS / SIGNS,Beacon Light Switch,command,sim/lights/beacon_lights_toggle,X-Plane: nem ellenőrzött,X-Plane,,,,-0.102,1.026,2.194
-47,3823,Overhead,LIGHTS / SIGNS,Nav and Logo Light Switch,command,laminar/A333/toggle_switch/nav_light_pos_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.043,1.024,2.186
-48,3825,Main panel,GEAR / BRAKES,Brake Cooling Fan,command,laminar/A333/buttons/gear/brake_fan_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.225,0.423,1.752
-49,3827,Overhead,AIR COND / BLEED,Cabine Fans On/Off,command,laminar/A333/buttons/cabin_fan_tog,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf)",,,,0.288,1.045,2.284
-50,3829,Glareshield (FCU/EFIS),CLOCK,Chrono Cycle,command,sim/instruments/chrono2_cycle,X-Plane: nem ellenőrzött,X-Plane,,,,0.086,0.606,1.964
-51,3831,Glareshield (FCU/EFIS),CLOCK,Chrono Cycle,command,sim/instruments/chrono3_cycle,X-Plane: nem ellenőrzött,X-Plane,,,,0.710,0.606,1.962
-52,3833,Main panel,CLOCK,Chrono Date Show,command,sim/instruments/timer_show_date,X-Plane: nem ellenőrzött,X-Plane,,,,0.129,0.325,1.790
-53,3835,Main panel,CLOCK,Chrono Start/Stop,command,laminar/A333/clock/ET_run_stop_reset_up,Lua: A333.chronos,igen (A320.acf),,,,0.197,0.301,1.792
-54,3837,Main panel,CLOCK,Chrono Start/Stop,command,laminar/A333/clock/ET_run_stop_reset_dn,Lua: A333.chronos,igen (A320.acf),,,,0.187,0.301,1.792
-55,3839,Main panel,CLOCK,Chrono Reset,command,sim/instruments/chrono1_reset,X-Plane: nem ellenőrzött,X-Plane,,,,0.129,0.344,1.783
-56,3841,Main panel,CLOCK,Chrono Start/Stop,command,sim/instruments/chrono1_start_stop,X-Plane: nem ellenőrzött,X-Plane,,,,0.191,0.344,1.783
-57,3843,Pedestal,DOOR,Cockpit Door,switch_ud,laminar/A333/switches/cockpit_door_lock_up | laminar/A333/switches/cockpit_door_lock_dn,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.141,0.008,2.500
-58,3845,Pedestal,RMP / RADIO,Standby Flip,command,sim/radios/com1_standy_flip,X-Plane: nem ellenőrzött,X-Plane,,,,-0.183,0.033,2.101
-59,3847,Pedestal,RMP / RADIO,Stby Comm Inner Change,knob,sim/radios/stby_com1_fine_down_833 | sim/radios/stby_com1_fine_up_833,X-Plane: nem ellenőrzött,X-Plane,,,,-0.155,0.046,2.134
-60,3849,Pedestal,RMP / RADIO,Stby Comm Outer change,knob,sim/radios/stby_com1_coarse_down | sim/radios/stby_com1_coarse_up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.154,0.037,2.134
-61,3851,Pedestal,RMP / RADIO,Stadby Flip,command,sim/radios/com2_standy_flip,X-Plane: nem ellenőrzött,X-Plane,,,,0.182,0.033,2.101
-62,3853,Pedestal,RMP / RADIO,Stby Comm Inner Change,knob,sim/radios/stby_com2_fine_down_833 | sim/radios/stby_com2_fine_up_833,X-Plane: nem ellenőrzött,X-Plane,,,,0.209,0.046,2.134
-63,3855,Pedestal,RMP / RADIO,Stby Comm Outer Change,knob,sim/radios/stby_com2_coarse_down | sim/radios/stby_com2_coarse_up,X-Plane: nem ellenőrzött,X-Plane,,,,0.211,0.037,2.134
-64,3857,Overhead,ELEC,Commercial Elec,command,laminar/A333/buttons/commercial_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.135,1.128,2.449
-65,3859,Overhead,OXY,Crew Oxygen On/Off,command,sim/oxy/crew_valve_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.191,1.054,2.276
-66,3861,Overhead,ELEC,Cross Tie electrical busses,command,sim/electrical/cross_tie_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,1.109,2.401
-67,3869,Other,GEAR / BRAKES,Parking Brake On/Off,switch_lr2,sim/flight_controls/brakes_toggle_max,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,sim/cockpit2/controls/parking_brake_ratio,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.000,0.033,0.007
-68,3881,Pedestal,ECAM CP,All,command,laminar/A333/button/ecam/all_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.056,1.967
-69,3883,Pedestal,ECAM CP,Eng,command,laminar/A333/button/ecam/apu_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.052,0.056,1.967
-70,3885,Pedestal,ECAM CP,Bleed,command,laminar/A333/button/ecam/bleed_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.059,1.952
-71,3887,Pedestal,ECAM CP,Clr Capt,command,laminar/A333/button/ecam/clr_capt,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.051,0.053,1.985
-72,3889,Pedestal,ECAM CP,Clr FO,command,laminar/A333/button/ecam/clr_fo,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.053,1.985
-73,3891,Pedestal,ECAM CP,Cond,command,laminar/A333/button/ecam/cond_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.056,1.967
-74,3893,Pedestal,ECAM CP,Door,command,laminar/A333/button/ecam/door_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.056,1.967
-75,3895,Pedestal,ECAM CP,Elec,command,laminar/A333/button/ecam/elec_mode,HIÁNYZIK,,,`laminar/A333/button/ecam/elec_mode` parancs nem létezik,Szöveg (obj): parancsnév,0.013,0.059,1.952
-76,3897,Pedestal,ECAM CP,Emer Cancel,command,laminar/A333/button/ecam/emer_cancel,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.064,1.936
-77,3899,Pedestal,ECAM CP,Eng,command,laminar/A333/button/ecam/eng_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.052,0.059,1.952
-78,3901,Pedestal,ECAM CP,F/Ctl,command,laminar/A333/button/ecam/f_ctl_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.056,1.967
-79,3903,Pedestal,ECAM CP,Fuel,command,laminar/A333/button/ecam/fuel_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.059,1.952
-80,3905,Pedestal,ECAM CP,Hyd,command,laminar/A333/button/ecam/hyd_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.059,1.952
-81,3907,Pedestal,ECAM CP,Press,command,laminar/A333/button/ecam/press_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.059,1.952
-82,3909,Pedestal,ECAM CP,RCL,command,laminar/A333/button/ecam/rcl_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.014,0.053,1.985
-83,3911,Pedestal,ECAM CP,STS,command,laminar/A333/button/ecam/sts_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.053,1.985
-84,3913,Pedestal,ECAM CP,TO Config,command,laminar/A333/button/ecam/to_config_test,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.061,1.936
-85,3915,Pedestal,ECAM CP,Wheel,command,laminar/A333/button/ecam/wheel_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.013,0.056,1.967
-86,3917,Main panel,FCU / EFIS,Terrain MFD On/Off,command,sim/instruments/EFIS_terr,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.222,0.288,1.793
-87,3919,Main panel,FCU / EFIS,Stby Baro Change,knob,sim/instruments/barometer_stby_up | sim/instruments/barometer_stby_down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.105,0.293,1.792
-88,3921,Glareshield (FCU/EFIS),FCU / EFIS,MFD Mode Up/Down,knob,laminar/A333/knobs/fo_EFIS_knob_right | laminar/A333/knobs/fo_EFIS_knob_left,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.205,0.599,1.978
-89,3923,Glareshield (FCU/EFIS),FCU / EFIS,MFD Zoom In/Out,knob,sim/instruments/map_copilot_zoom_out | sim/instruments/map_copilot_zoom_in,X-Plane: nem ellenőrzött,X-Plane,,,,0.156,0.599,1.978
-90,3925,Main panel,FCU / EFIS,Terrain MFD On/Off,command,sim/instruments/EFIS_copilot_terr,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.228,0.337,1.779
-91,3927,Glareshield (FCU/EFIS),FCU / EFIS,MFD Mode Up/Down,knob,laminar/A333/knobs/capt_EFIS_knob_right | laminar/A333/knobs/capt_EFIS_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,-0.200,0.599,1.978
-92,3929,Glareshield (FCU/EFIS),FCU / EFIS,MFD Zoom In/Out,knob,sim/instruments/map_zoom_out | sim/instruments/map_zoom_in,X-Plane: nem ellenőrzött,X-Plane,,,,-0.155,0.599,1.978
-93,3931,Overhead,CALLS / EVAC,Emergency Call On/Off,command,laminar/A333/buttons/call/emergency_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.190,1.040,2.240
-94,3933,Overhead,LIGHTS / SIGNS,Emer Exit Light Down,command,laminar/A333/toggle_switch/emer_exit_lt_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,0.131,1.006,2.138
-95,3935,Overhead,LIGHTS / SIGNS,Emer Exit Light Up,command,laminar/A333/toggle_switch/emer_exit_lt_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,0.131,1.014,2.158
-96,3937,Overhead,HYD,Green Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_green_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.051,1.174,2.565
-97,3939,Overhead,HYD,Yellow Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_yellow_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.136,1.169,2.553
-98,3941,Overhead,AIR COND / BLEED,Engine 1 Bleed Air,command,sim/bleed_air/engine_1_toggle,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.098,1.060,2.278
-99,3943,Overhead,HYD,Engine 1 Hydraulic Pump On/Off,command,sim/flight_controls/hydraulic_eng1A_tog,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.100,1.165,2.546
-100,3945,Pedestal,ENG,Engine 1 Start / Shutdown,knob,sim/starters/engage_starter_1 | sim/starters/shut_down_1,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDMain.obj),,,,-0.026,0.010,2.311
-101,3947,Overhead,AIR COND / BLEED,Engine 2 Bleed Air,command,sim/bleed_air/engine_2_toggle,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.100,1.060,2.278
-102,3949,Overhead,HYD,Engine 2 Hydraulic Pump On/Off,command,sim/flight_controls/hydraulic_eng2B_tog,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.102,1.165,2.546
-103,3951,Pedestal,ENG,Engine 2 Start / Shutdown,knob,sim/starters/engage_starter_2 | sim/starters/shut_down_2,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDMain.obj),,,,0.025,0.010,2.311
-104,3953,Overhead,HYD,Blue Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_blue_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.000,1.165,2.546
-105,3955,Pedestal,ENG,Engine Mode,knob,laminar/A333/switch/eng_mode_right | laminar/A333/switch/eng_mode_left,Lua: A333.switches,igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,-0.001,-0.002,2.346
-106,3957,Overhead,CALLS / EVAC,Captain Evac Command,command,laminar/A333/buttons/evac_command_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.255,1.111,2.446
-107,3959,Overhead,ELEC,External GPU Power,command,laminar/A333/buttons/external_powerA_toggle,Lua: A333.switches,igen (A320.acf),,,,0.043,1.103,2.386
-108,3961,Glareshield (FCU/EFIS),FCU / EFIS,FD bars On/Off,command,sim/autopilot/fdir_command_bars_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,-0.263,0.567,1.973
-109,3963,Glareshield (FCU/EFIS),FCU / EFIS,FD 2 bars On/Off,command,sim/autopilot/fdir2_command_bars_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,0.263,0.567,1.973
-110,3965,Overhead,FLAPS / SPEEDBRAKE,GPWS Flap Mode,command,laminar/A333/buttons/gpws/flap_mode_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.213,1.081,2.349
-111,3982,Other,FLAPS / SPEEDBRAKE,Flaps Up/Down Notch,knob,sim/flight_controls/flaps_down | sim/flight_controls/flaps_up,X-Plane: nem ellenőrzött,X-Plane,sim/cockpit2/controls/flap_handle_request_ratio,,,-0.000,0.022,-0.014
-112,3985,Overhead,FLT CTL,Flight Computer Sec 1 On/Off,command,laminar/A333/buttons/fcc/sec1_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.227,1.132,2.486
-113,3987,Overhead,FLT CTL,Flight Computer Prim 1 On/Off,command,laminar/A333/buttons/fcc/prim1_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.197,1.135,2.485
-114,3989,Pedestal,LIGHTS / SIGNS,FloodLight Main Panel,drag_axis,sim/cockpit2/switches/panel_brightness_ratio[1],X-Plane dataref,X-Plane,,,,-0.223,0.009,2.276
-115,3991,Pedestal,LIGHTS / SIGNS,FloodLight Pedestal,drag_axis,sim/cockpit2/switches/panel_brightness_ratio[2],X-Plane dataref,X-Plane,,,,0.142,0.009,2.276
-116,3993,Overhead,FUEL,Center Left Fuel Pump On/Off,command,laminar/A333/switches/center_left_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.031,1.141,2.483
-117,3995,Overhead,FUEL,Center Right Fuel Pump On/Off,command,laminar/A333/switches/center_right_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.032,1.141,2.483
-118,3997,Overhead,FUEL,Right 1 Fuel Pump On/Off,command,laminar/A333/switches/right1_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.086,1.141,2.483
-119,3999,Overhead,FUEL,Left 1 Fuel Pump On/Off,command,laminar/A333/switches/left1_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.117,1.141,2.483
-120,4001,Overhead,FUEL,Right 2 Fuel Pump On/Off,command,laminar/A333/switches/right2_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.118,1.141,2.483
-121,4003,Overhead,FUEL,Left 2 Fuel Pump On/Off,command,laminar/A333/switches/left2_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.086,1.141,2.483
-122,4005,Overhead,FUEL,Trim Fuel tank fwd xfer On/Off,command,laminar/A333/switches/trim_xfr_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.000,1.141,2.483
-123,4007,Overhead,FUEL,Wing XFeed On/Off,command,laminar/A333/switches/wing_x_feed_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.000,1.154,2.516
-124,4009,Overhead,GPWS,GPWS GS Mode,command,laminar/A333/buttons/gpws/gs_mode_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.236,1.077,2.351
-125,4011,Overhead,ELEC,Galley & Cabine Elec,command,laminar/A333/buttons/galley_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.135,1.117,2.421
-126,4020,Other,LIGHTS / SIGNS,Gear Up/Down,switch_ud2,sim/flight_controls/landing_gear_toggle,X-Plane: nem ellenőrzött,X-Plane,sim/cockpit2/controls/gear_handle_animation,,,-0.000,0.040,0.055
-127,4023,Overhead,ELEC,Engine 1 Generator On/Off,command,sim/electrical/generator_1_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.102,1.103,2.386
-128,4025,Overhead,ELEC,Engine 2 Generator On/Off,command,sim/electrical/generator_2_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.103,1.103,2.386
-129,4027,Overhead,AIR COND / BLEED,Hot Air On/Off,command,laminar/A333/switches/hot_air1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,0.126,1.086,2.341
-130,4029,Overhead,AIR COND / BLEED,Cargo Ventilation,command,laminar/A333/buttons/cargo_cond/fwd_isol_valve_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.248,1.094,2.395
-131,4031,Overhead,AIR COND / BLEED,Aft Iso Valve,command,laminar/A333/buttons/cargo_cond/bulk_isol_valve_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.283,1.089,2.396
-132,4033,Overhead,FLT CTL,Fac 2,command,laminar/A333/buttons/fcc/prim3_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,tooltip és parancs nem egyezik,Ellenőrizni,0.283,1.107,2.442
-133,4035,Overhead,FLT CTL,Elac 2,command,laminar/A333/buttons/fcc/prim2_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,tooltip és parancs nem egyezik,Ellenőrizni,0.192,1.117,2.437
-134,4037,Overhead,FLT CTL,Sec 2,command,laminar/A333/buttons/fcc/sec2_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,,,0.221,1.113,2.438
-135,4039,Pedestal,MCDU 1,Popup MCDU,command,sim/FMS/CDU_popup,X-Plane: nem ellenőrzött,X-Plane,,,,-0.183,0.061,1.918
-136,4041,Pedestal,TRIM,Pitch Trim UP,command,sim/flight_controls/pitch_trim_up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.005,0.099,2.235
-137,4043,Pedestal,TRIM,Pitch Trim Down,command,sim/flight_controls/pitch_trim_down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.005,0.116,2.150
-138,4045,Pedestal,MCDU 1,L1,command,sim/FMS/ls_1l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.070,1.891
-139,4047,Pedestal,MCDU 1,L2,command,sim/FMS/ls_12,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.068,1.904
-140,4049,Pedestal,MCDU 1,L3,command,sim/FMS/ls_13,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.065,1.916
-141,4051,Pedestal,MCDU 1,L4,command,sim/FMS/ls_14,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.063,1.928
-142,4053,Pedestal,MCDU 1,L5,command,sim/FMS/ls_15,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.061,1.941
-143,4055,Pedestal,MCDU 1,L6,command,sim/FMS/ls_16,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.059,1.953
-144,4057,Pedestal,MCDU 1,R1,command,sim/FMS/ls_rl,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.070,1.891
-145,4059,Pedestal,MCDU 1,R2,command,sim/FMS/ls_r2,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.068,1.904
-146,4061,Pedestal,MCDU 1,R3,command,sim/FMS/ls_r3,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.065,1.916
-147,4063,Pedestal,MCDU 1,R4,command,sim/FMS/ls_r4,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.063,1.928
-148,4065,Pedestal,MCDU 1,R5,command,sim/FMS/ls_r5,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.061,1.941
-149,4067,Pedestal,MCDU 1,R6,command,sim/FMS/ls_r6,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.059,1.953
-150,4069,Pedestal,MCDU 2,L1,command,sim/FMS2/ls_1l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.070,1.891
-151,4071,Pedestal,MCDU 2,L2,command,sim/FMS2/ls_12,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.068,1.904
-152,4073,Pedestal,MCDU 2,L3,command,sim/FMS2/ls_13,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.065,1.916
-153,4075,Pedestal,MCDU 2,L4,command,sim/FMS2/ls_14,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.063,1.928
-154,4077,Pedestal,MCDU 2,L5,command,sim/FMS2/ls_15,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.061,1.941
-155,4079,Pedestal,MCDU 2,L6,command,sim/FMS2/ls_16,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.059,1.953
-156,4081,Pedestal,MCDU 2,R1,command,sim/FMS2/ls_rl,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.070,1.891
-157,4083,Pedestal,MCDU 2,R2,command,sim/FMS2/ls_r2,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.068,1.904
-158,4085,Pedestal,MCDU 2,R3,command,sim/FMS2/ls_r3,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.065,1.916
-159,4087,Pedestal,MCDU 2,R4,command,sim/FMS2/ls_r4,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.063,1.928
-160,4089,Pedestal,MCDU 2,R5,command,sim/FMS2/ls_r5,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.061,1.941
-161,4091,Pedestal,MCDU 2,R6,command,sim/FMS2/ls_r6,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.059,1.953
-162,4093,Pedestal,MCDU 1,DIR,command,sim/FMS/dir_intc,X-Plane: nem ellenőrzött,X-Plane,,,,-0.232,0.056,1.975
-163,4095,Pedestal,MCDU 1,PROG,command,sim/FMS/prog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.056,1.975
-164,4097,Pedestal,MCDU 1,PERF,command,sim/FMS/perf,X-Plane: nem ellenőrzött,X-Plane,,,,-0.196,0.056,1.975
-165,4099,Pedestal,MCDU 1,INIT,command,sim/FMS/index,X-Plane: nem ellenőrzött,X-Plane,,,,-0.178,0.056,1.975
-166,4101,Pedestal,MCDU 1,DATA,command,sim/FMS/data,X-Plane: nem ellenőrzött,X-Plane,,,,-0.160,0.056,1.975
-167,4103,Pedestal,MCDU 1,FPLN,command,sim/FMS/legs,X-Plane: nem ellenőrzött,X-Plane,,,,-0.232,0.054,1.987
-168,4105,Pedestal,MCDU 1,RAD NAV,command,sim/FMS/navrad,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.054,1.987
-169,4107,Pedestal,MCDU 1,FUEL PRED,command,sim/FMS/fuel_pred,X-Plane: nem ellenőrzött,X-Plane,,,,-0.196,0.054,1.987
-170,4109,Pedestal,MCDU 1,MCDU Menu,command,sim/FMS/menu,X-Plane: nem ellenőrzött,X-Plane,,,,-0.142,0.054,1.987
-171,4111,Pedestal,MCDU 1,UP,command,sim/FMS/up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.050,2.011
-172,4113,Pedestal,MCDU 1,PREV,command,sim/FMS/prev,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.050,2.011
-173,4115,Pedestal,MCDU 1,DOWN,command,sim/FMS/down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.048,2.022
-174,4117,Pedestal,MCDU 1,NEXT,command,sim/FMS/next,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.048,2.022
-175,4119,Pedestal,MCDU 1,AIRPORT,command,sim/FMS/airport,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.052,2.000
-176,4121,Pedestal,MCDU 2,DIR,command,sim/FMS2/dir_intc,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.056,1.975
-177,4123,Pedestal,MCDU 2,PROG,command,sim/FMS2/prog,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.056,1.975
-178,4125,Pedestal,MCDU 2,PERF,command,sim/FMS2/perf,X-Plane: nem ellenőrzött,X-Plane,,,,0.169,0.056,1.975
-179,4127,Pedestal,MCDU 2,INIT,command,sim/FMS2/index,X-Plane: nem ellenőrzött,X-Plane,,,,0.187,0.056,1.975
-180,4129,Pedestal,MCDU 2,DATA,command,sim/FMS2/data,X-Plane: nem ellenőrzött,X-Plane,,,,0.205,0.056,1.975
-181,4131,Pedestal,MCDU 2,FPLN,command,sim/FMS2/legs,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.054,1.987
-182,4133,Pedestal,MCDU 2,RAD NAV,command,sim/FMS2/navrad,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.054,1.987
-183,4135,Pedestal,MCDU 2,FUEL PRED,command,sim/FMS2/fuel_pred,X-Plane: nem ellenőrzött,X-Plane,,,,0.169,0.054,1.987
-184,4137,Pedestal,MCDU 2,MCDU Menu,command,sim/FMS2/menu,X-Plane: nem ellenőrzött,X-Plane,,,,0.223,0.054,1.987
-185,4139,Pedestal,MCDU 2,UP,command,sim/FMS2/up,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.050,2.011
-186,4141,Pedestal,MCDU 2,PREV,command,sim/FMS2/prev,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.050,2.011
-187,4143,Pedestal,MCDU 2,DOWN,command,sim/FMS2/down,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.048,2.022
-188,4145,Pedestal,MCDU 2,NEXT,command,sim/FMS2/next,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.048,2.022
-189,4147,Pedestal,MCDU 2,AIRPORT,command,sim/FMS2/airport,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.052,2.000
-190,4149,Pedestal,MCDU 1,4,command,sim/FMS/key_4,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.043,2.047
-191,4151,Pedestal,MCDU 1,7,command,sim/FMS/key_7,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.041,2.059
-192,4153,Pedestal,MCDU 1,1,command,sim/FMS/key_1,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.045,2.036
-193,4155,Pedestal,MCDU 1,5,command,sim/FMS/key_5,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.043,2.047
-194,4157,Pedestal,MCDU 1,8,command,sim/FMS/key_8,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.041,2.059
-195,4159,Pedestal,MCDU 1,2,command,sim/FMS/key_2,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.045,2.036
-196,4161,Pedestal,MCDU 1,6,command,sim/FMS/key_6,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.043,2.047
-197,4163,Pedestal,MCDU 1,9,command,sim/FMS/key_9,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.041,2.059
-198,4165,Pedestal,MCDU 1,3,command,sim/FMS/key_3,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.045,2.036
-199,4167,Pedestal,MCDU 1,0,command,sim/FMS/key_0,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.039,2.070
-200,4169,Pedestal,MCDU 1,Plus Minus,command,sim/FMS/key_minus,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.039,2.070
-201,4171,Pedestal,MCDU 1,Period,command,sim/FMS/key_period,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.039,2.070
-202,4173,Pedestal,MCDU 1,SLASH,command,sim/FMS/key_slash,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.040,2.069
-203,4175,Pedestal,MCDU 1,SPACE,command,sim/FMS/key_space,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.040,2.069
-204,4177,Pedestal,MCDU 1,Z,command,sim/FMS/key_Z,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.040,2.069
-205,4179,Pedestal,MCDU 1,OVERFLY,command,sim/FMS/key_overfly,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.040,2.069
-206,4181,Pedestal,MCDU 1,CLR,command,sim/FMS/key_clear,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.040,2.069
-207,4183,Pedestal,MCDU 1,V,command,sim/FMS/key_V,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.041,2.056
-208,4185,Pedestal,MCDU 1,W,command,sim/FMS/key_W,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.041,2.056
-209,4187,Pedestal,MCDU 1,U,command,sim/FMS/key_U,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.041,2.056
-210,4189,Pedestal,MCDU 1,X,command,sim/FMS/key_X,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.041,2.056
-211,4191,Pedestal,MCDU 1,Y,command,sim/FMS/key_Y,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.041,2.056
-212,4193,Pedestal,MCDU 1,Q,command,sim/FMS/key_Q,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.044,2.043
-213,4195,Pedestal,MCDU 1,R,command,sim/FMS/key_R,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.044,2.043
-214,4197,Pedestal,MCDU 1,P,command,sim/FMS/key_P,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.044,2.043
-215,4199,Pedestal,MCDU 1,S,command,sim/FMS/key_S,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.044,2.043
-216,4201,Pedestal,MCDU 1,T,command,sim/FMS/key_T,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.044,2.043
-217,4203,Pedestal,MCDU 1,L,command,sim/FMS/key_L,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.046,2.029
-218,4205,Pedestal,MCDU 1,M,command,sim/FMS/key_M,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.046,2.029
-219,4207,Pedestal,MCDU 1,K,command,sim/FMS/key_K,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.046,2.029
-220,4209,Pedestal,MCDU 1,N,command,sim/FMS/key_N,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.046,2.029
-221,4211,Pedestal,MCDU 1,O,command,sim/FMS/key_O,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.046,2.029
-222,4213,Pedestal,MCDU 1,G,command,sim/FMS/key_G,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.048,2.016
-223,4215,Pedestal,MCDU 1,H,command,sim/FMS/key_H,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.048,2.016
-224,4217,Pedestal,MCDU 1,F,command,sim/FMS/key_F,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.048,2.016
-225,4219,Pedestal,MCDU 1,I,command,sim/FMS/key_I,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.048,2.016
-226,4221,Pedestal,MCDU 1,J,command,sim/FMS/key_J,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.048,2.016
-227,4223,Pedestal,MCDU 1,B,command,sim/FMS/key_B,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.050,2.003
-228,4225,Pedestal,MCDU 1,C,command,sim/FMS/key_C,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.050,2.003
-229,4227,Pedestal,MCDU 1,A,command,sim/FMS/key_A,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.050,2.003
-230,4229,Pedestal,MCDU 1,D,command,sim/FMS/key_D,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.050,2.003
-231,4231,Pedestal,MCDU 1,E,command,sim/FMS/key_E,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.050,2.003
-232,4233,Pedestal,MCDU 2,4,command,sim/FMS2/key_4,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.043,2.047
-233,4235,Pedestal,MCDU 2,7,command,sim/FMS2/key_7,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.041,2.059
-234,4237,Pedestal,MCDU 2,1,command,sim/FMS2/key_1,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.045,2.036
-235,4239,Pedestal,MCDU 2,5,command,sim/FMS2/key_5,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.043,2.047
-236,4241,Pedestal,MCDU 2,8,command,sim/FMS2/key_8,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.041,2.059
-237,4243,Pedestal,MCDU 2,2,command,sim/FMS2/key_2,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.045,2.036
-238,4245,Pedestal,MCDU 2,6,command,sim/FMS2/key_6,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.043,2.047
-239,4247,Pedestal,MCDU 2,9,command,sim/FMS2key_9,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.041,2.059
-240,4249,Pedestal,MCDU 2,3,command,sim/FMS2/key_3,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.045,2.036
-241,4251,Pedestal,MCDU 2,0,command,sim/FMS2/key_0,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.039,2.070
-242,4253,Pedestal,MCDU 2,Plus Minus,command,sim/FMS2/key_minus,X-Plane: nem ellenőrzött,X-Plane,,,,0.159,0.039,2.070
-243,4255,Pedestal,MCDU 2,Period,command,sim/FMS2/key_period,X-Plane: nem ellenőrzött,X-Plane,,,,0.130,0.039,2.070
-244,4257,Pedestal,MCDU 2,SLASH,command,sim/FMS2/key_slash,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.040,2.069
-245,4259,Pedestal,MCDU 2,SPACE,command,sim/FMS2/key_space,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.040,2.069
-246,4261,Pedestal,MCDU 2,Z,command,sim/FMS2/key_Z,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.040,2.069
-247,4263,Pedestal,MCDU 2,OVERFLY,command,sim/FMS2/key_overfly,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.040,2.069
-248,4265,Pedestal,MCDU 2,CLR,command,sim/FMS2/key_clear,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.040,2.069
-249,4267,Pedestal,MCDU 2,V,command,sim/FMS2/key_V,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.041,2.056
-250,4269,Pedestal,MCDU 2,W,command,sim/FMS2/key_W,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.041,2.056
-251,4271,Pedestal,MCDU 2,U,command,sim/FMS2/key_U,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.041,2.056
-252,4273,Pedestal,MCDU 2,X,command,sim/FMS2/key_X,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.041,2.056
-253,4275,Pedestal,MCDU 2,Y,command,sim/FMS2/key_Y,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.041,2.056
-254,4277,Pedestal,MCDU 2,Q,command,sim/FMS2/key_Q,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.044,2.043
-255,4279,Pedestal,MCDU 2,R,command,sim/FMS2/key_R,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.044,2.043
-256,4281,Pedestal,MCDU 2,P,command,sim/FMS2/key_P,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.044,2.043
-257,4283,Pedestal,MCDU 2,S,command,sim/FMS2/key_S,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.044,2.043
-258,4285,Pedestal,MCDU 2,T,command,sim/FMS2/key_T,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.044,2.043
-259,4287,Pedestal,MCDU 2,L,command,sim/FMS2/key_L,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.046,2.029
-260,4289,Pedestal,MCDU 2,M,command,sim/FMS2/key_M,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.046,2.029
-261,4291,Pedestal,MCDU 2,K,command,sim/FMS2/key_K,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.046,2.029
-262,4293,Pedestal,MCDU 2,N,command,sim/FMS2/key_N,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.046,2.029
-263,4295,Pedestal,MCDU 2,O,command,sim/FMS2/key_O,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.046,2.029
-264,4297,Pedestal,MCDU 2,G,command,sim/FMS2/key_G,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.048,2.016
-265,4299,Pedestal,MCDU 2,H,command,sim/FMS2/key_H,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.048,2.016
-266,4301,Pedestal,MCDU 2,F,command,sim/FMS2/key_F,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.048,2.016
-267,4303,Pedestal,MCDU 2,I,command,sim/FMS2/key_I,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.048,2.016
-268,4305,Pedestal,MCDU 2,J,command,sim/FMS2/key_J,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.048,2.016
-269,4307,Pedestal,MCDU 2,B,command,sim/FMS2/key_B,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.050,2.003
-270,4309,Pedestal,MCDU 2,C,command,sim/FMS2/key_C,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.050,2.003
-271,4311,Pedestal,MCDU 2,A,command,sim/FMS2/key_A,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.050,2.003
-272,4313,Pedestal,MCDU 2,D,command,sim/FMS2/key_D,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.050,2.003
-273,4315,Pedestal,MCDU 2,E,command,sim/FMS2/key_E,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.050,2.003
-274,4317,Pedestal,MCDU 2,Popup MCDU CoPilot,command,sim/FMS2/CDU_popup,X-Plane: nem ellenőrzött,X-Plane,,,,0.184,0.061,1.918
-275,4320,Glareshield (FCU/EFIS),LIGHTS / SIGNS,,command,sim/annunciator/clear_master_caution,X-Plane + Lua: kiegészíti (A333.ecam_fws),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.001,0.581,1.970
-276,4322,Glareshield (FCU/EFIS),LIGHTS / SIGNS,,command,sim/annunciator/clear_master_warning,X-Plane + Lua: kiegészíti (A333.ecam_fws),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,0.606,1.964
-277,4324,Main panel,GEAR / BRAKES,Nosewheel Steering On/Off,switch_ud,sim/flight_controls/nwheel_steer_on | sim/flight_controls/nwheel_steer_off,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,0.225,0.385,1.763
-278,4326,Overhead,LIGHTS / SIGNS,Nav and Logo Light Switch,command,laminar/A333/toggle_switch/nav_light_pos_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.043,1.030,2.199
-279,4328,Overhead,LIGHTS / SIGNS,NoSmoke Switch Down,command,laminar/A333/switches/smoking_signs_dn,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.062,1.005,2.141
-280,4330,Overhead,LIGHTS / SIGNS,NoSmoke Switch Up,command,laminar/A333/switches/smoking_signs_up,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.062,1.014,2.159
-281,4357,Main panel,LIGHTS / SIGNS,PFD Brightness Down,command,sim/instruments/instrument_bright_down[1],X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.760,0.389,1.763
-282,4359,Main panel,LIGHTS / SIGNS,PFD Brightness Up,command,sim/instruments/instrument_bright_up[1],X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.732,0.389,1.763
-283,4361,Overhead,AIR COND / BLEED,Pack 2 On/Off,command,sim/bleed_air/pack_right_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.137,1.072,2.305
-284,4363,Overhead,AIR COND / BLEED,Pack 1 On/Off,command,sim/bleed_air/pack_left_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,-0.136,1.071,2.304
-285,4365,Main panel,LIVERY,Previous Livery,command,sim/operation/prev_livery,X-Plane: nem ellenőrzött,X-Plane,,,,-0.002,0.421,2.383
-286,4367,Main panel,LIVERY,Next Livery,command,sim/operation/next_livery,X-Plane: nem ellenőrzött,X-Plane,,,,-0.003,0.403,2.375
-287,4369,Main panel,AVITAB,Turn Tablet On / Off,toggle,avitab/panel_powered,AviTab plugin,,,,,-0.024,0.496,2.373
-288,4371,Overhead,ANTI ICE,Probe and Window Heat,command,laminar/A333/buttons/probe_window_heat_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,1.044,2.237
-289,4373,Overhead,ANTI ICE,Wing Heat,command,sim/ice/wing_tai_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.130,1.044,2.237
-290,4375,Overhead,ANTI ICE,Engine 1 Heat,command,sim/ice/inlet_eai0_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.072,1.044,2.237
-291,4377,Overhead,ANTI ICE,Engine 1 Heat,command,sim/ice/inlet_eai1_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.040,1.044,2.237
-292,4379,Overhead,AIR COND / BLEED,Ram Air,command,laminar/A333/switches/ram_air_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.048,1.060,2.278
-293,4389,Pedestal,TRIM,Rudder Trim,knob,sim/flight_controls/rudder_trim_right | sim/flight_controls/rudder_trim_left,X-Plane + Lua: kiegészíti (A333.switches),? (handler nem állít ismert datarefet),,,,0.016,0.009,2.459
-294,4391,Overhead,LIGHTS / SIGNS,Seatbelt Switch Down,command,laminar/A333/switches/seatbelt_signs_dn,Lua: A333.switches,igen (objects/FDButtons.obj),,,,0.038,1.006,2.141
-295,4393,Overhead,LIGHTS / SIGNS,Seatbelt Switch Up,command,laminar/A333/switches/seatbelt_signs_up,Lua: A333.switches,igen (objects/FDButtons.obj),,,,0.038,1.014,2.159
-296,4395,Pedestal,GEAR / BRAKES,Speedbrake,knob,sim/flight_controls/speed_brakes_up_one | sim/flight_controls/speed_brakes_down_one,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.081,0.029,2.373
-297,4397,Glareshield (FCU/EFIS),FCU / EFIS,Select Speed,switch_lr,sim/autopilot/airspeed_up | sim/autopilot/airspeed_down,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.090,0.602,1.987
-298,4399,Overhead,LIGHTS / SIGNS,Strobe Light Switch,command,laminar/A333/toggle_switch/strobe_pos_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.131,1.023,2.183
-299,4401,Overhead,LIGHTS / SIGNS,Strobe Light Switch Up,command,laminar/A333/toggle_switch/strobe_pos_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.131,1.031,2.203
-300,4403,Overhead,GPWS,GPWS Sys,command,laminar/A333/buttons/gpws/sys_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.264,1.075,2.351
-301,4405,Overhead,LIGHTS / SIGNS,Taxi Light Switch,command,sim/lights/taxi_lights_toggle,X-Plane: nem ellenőrzött,X-Plane,,,,-0.044,1.010,2.149
-302,4407,Overhead,LIGHTS / SIGNS,Landing Light R,command,sim/lights/landing_03_light_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.076,1.010,2.149
-303,4409,Overhead,LIGHTS / SIGNS,Landing Light L,command,sim/lights/landing_01_light_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.100,1.010,2.149
-304,4411,Overhead,FCU / EFIS,GPWS Terrain,command,laminar/A333/buttons/gpws/terr_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.288,1.071,2.353
-305,4432,Pedestal,ATC / XPDR,0,command,sim/transponder/transponder_digit_0,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.164,-0.013,2.341
-306,4434,Pedestal,ATC / XPDR,1,command,sim/transponder/transponder_digit_1,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.008,2.311
-307,4436,Pedestal,ATC / XPDR,2,command,sim/transponder/transponder_digit_2,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.165,-0.008,2.311
-308,4438,Pedestal,ATC / XPDR,3,command,sim/transponder/transponder_digit_3,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.179,-0.008,2.311
-309,4440,Pedestal,ATC / XPDR,4,command,sim/transponder/transponder_digit_4,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.010,2.327
-310,4442,Pedestal,ATC / XPDR,5,command,sim/transponder/transponder_digit_5,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.164,-0.010,2.327
-311,4444,Pedestal,ATC / XPDR,6,command,sim/transponder/transponder_digit_6,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.180,-0.010,2.327
-312,4446,Pedestal,ATC / XPDR,7,command,sim/transponder/transponder_digit_7,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.013,2.341
-313,4448,Pedestal,ATC / XPDR,CLR,command,sim/transponder/transponder_digit_CLR,X-Plane: nem ellenőrzött,X-Plane,,,,0.180,-0.013,2.341
-314,4450,Pedestal,ATC / XPDR,Transponder Mode Up/Down,knob,sim/transponder/transponder_up | sim/transponder/transponder_dn,X-Plane: nem ellenőrzött,X-Plane,,,,0.214,0.003,2.343
-315,4452,Pedestal,ATC / XPDR,IDENT,command,sim/transponder/transponder_ident,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.241,-0.010,2.324
-316,4454,Overhead,LIGHTS / SIGNS,Strobe Light Switch,knob,sim/systems/wipers_up | sim/systems/wipers_dn,X-Plane + Lua: felülírja (A333.switches),igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,-0.214,1.016,2.184
-317,4472,Overhead,LIGHTS / SIGNS,Strobe Light Switch,knob,sim/systems/wipers2_up | sim/systems/wipers2_dn,X-Plane + Lua: felülírja (A333.switches),igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,0.216,1.016,2.183
-318,4474,Overhead,FLT CTL,Yaw Damper On/Off,command,sim/systems/yaw_damper_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,-0.256,1.129,2.488
+1,3803,Overhead,ELEC,Ac Ess Feed Alternate,command,laminar/A333/buttons/ACESSFeed_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.069,1.123,2.436
+2,3805,Glareshield (FCU/EFIS),FCU / EFIS,AP1 Switch,command,sim/autopilot/servos_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.012,0.592,1.966
+3,3807,Glareshield (FCU/EFIS),FCU / EFIS,AP2 Switch,command,sim/autopilot/servos2_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.011,0.592,1.966
+4,3809,Glareshield (FCU/EFIS),FCU / EFIS,Vertical Speed Hold,command,sim/autopilot/alt_vs,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,0.094,0.600,1.990
+5,3811,Glareshield (FCU/EFIS),FCU / EFIS,Exped,command,sim/autopilot/altitude_hold,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.046,0.572,1.972
+6,3813,Glareshield (FCU/EFIS),FCU / EFIS,Select Alt,switch_lr,sim/autopilot/altitude_up | sim/autopilot/altitude_down,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.045,0.602,1.987
+7,3815,Glareshield (FCU/EFIS),FCU / EFIS,FMS Mode,command,sim/autopilot/FMS,X-Plane: nem ellenőrzött,X-Plane,,,,0.044,0.607,1.989
+8,3817,Glareshield (FCU/EFIS),FCU / EFIS,Level Change,command,sim/autopilot/level_change,X-Plane: nem ellenőrzött,X-Plane,,,,0.044,0.599,1.992
+9,3819,Glareshield (FCU/EFIS),FCU / EFIS,AT Speed Mode,command,sim/autopilot/autothrottle_on,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.090,0.600,1.990
+10,3821,Glareshield (FCU/EFIS),FCU / EFIS,Glidescope Mode Toggle,command,laminar/A333/buttons/capt_ils_bars_push,Lua: A333.switches,igen (A320.acf),,,,-0.242,0.567,1.973
+11,3823,Glareshield (FCU/EFIS),FCU / EFIS,Glidescope Mode Toggle,command,laminar/A333/buttons/fo_ils_bars_push,Lua: A333.switches,igen (A320.acf),,,,0.241,0.567,1.973
+12,3825,Glareshield (FCU/EFIS),FCU / EFIS,Localizer,command,sim/autopilot/NAV,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.048,0.572,1.972
+13,3827,Glareshield (FCU/EFIS),FCU / EFIS,Heading Mode,command,sim/autopilot/heading,X-Plane: nem ellenőrzött,X-Plane,,,,-0.048,0.599,1.990
+14,3829,Glareshield (FCU/EFIS),FCU / EFIS,Select Heading,switch_lr,sim/autopilot/heading_up | sim/autopilot/heading_down,X-Plane + Lua: kiegészíti (A333.autopilot),igen (A320.acf),,,,-0.048,0.601,1.981
+15,3831,Glareshield (FCU/EFIS),FCU / EFIS,Heading Mode,command,sim/autopilot/gpss,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.048,0.608,1.990
+16,3833,Glareshield (FCU/EFIS),FCU / EFIS,VS / FPA Mode,command,sim/autopilot/alt_vs,X-Plane: nem ellenőrzött,X-Plane,,,,0.096,0.605,1.983
+17,3835,Glareshield (FCU/EFIS),FCU / EFIS,Knots / Mach mode,command,sim/autopilot/knots_mach_toggle,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.116,0.606,1.961
+18,3837,Glareshield (FCU/EFIS),FCU / EFIS,AT Vnav Mode,command,sim/autopilot/spd_intv,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.090,0.606,1.988
+19,3839,Glareshield (FCU/EFIS),FCU / EFIS,Approach Mode,command,sim/autopilot/approach,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.098,0.572,1.972
+20,3841,Glareshield (FCU/EFIS),FCU / EFIS,Select Vertical Speed,switch_lr,sim/autopilot/vertical_speed_up | sim/autopilot/vertical_speed_down,X-Plane + Lua: kiegészíti (A333.autopilot),igen (A320.acf),,,,0.096,0.601,1.980
+21,3843,Overhead,ADIRS,Adir 1 Toggle,command,laminar/A333/buttons/adirs/adr1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.281,1.160,2.575
+22,3845,Overhead,ADIRS,Ir 1 Toggle,command,laminar/A333/buttons/adirs/ir1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.281,1.187,2.644
+23,3847,Overhead,ADIRS,Adir 1 Knob,knob,laminar/A333/knobs/adirs/ir1_knob_right | laminar/A333/knobs/adirs/ir1_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.281,1.158,2.615
+24,3849,Overhead,ADIRS,Adir 2 Toggle,command,laminar/A333/buttons/adirs/adr2_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.191,1.171,2.571
+25,3851,Overhead,ADIRS,Ir 2 Toggle,command,laminar/A333/buttons/adirs/ir2_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.191,1.198,2.641
+26,3853,Overhead,ADIRS,Adir 2 Knob,knob,laminar/A333/knobs/adirs/ir2_knob_right | laminar/A333/knobs/adirs/ir2_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.188,1.170,2.612
+27,3855,Overhead,ADIRS,Adir 3 Toggle,command,laminar/A333/buttons/adirs/adr3_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.236,1.166,2.574
+28,3857,Overhead,ADIRS,Ir 3 Toggle,command,laminar/A333/buttons/adirs/ir3_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.236,1.193,2.644
+29,3859,Overhead,ADIRS,Adir 3 Knob,knob,laminar/A333/knobs/adirs/ir3_knob_right | laminar/A333/knobs/adirs/ir3_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.236,1.164,2.615
+30,3861,Overhead,APU,APU Bleed,command,sim/bleed_air/apu_toggle,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.000,1.060,2.278
+31,3863,Overhead,APU,Apu Generator On/Off,command,laminar/A333/buttons/APU_gen_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.042,1.103,2.386
+32,3865,Overhead,APU,APU Master,switch_ud,sim/electrical/APU_on | sim/electrical/APU_off,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.000,1.027,2.192
+33,3867,Overhead,APU,APU Starter,command,sim/electrical/APU_start,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.000,1.009,2.146
+34,3869,Main panel,GEAR / BRAKES,AutoBrake Max,command,sim/flight_controls/brakes_rto_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.197,0.385,1.763
+35,3871,Main panel,GEAR / BRAKES,AutoBrake Med,command,sim/flight_controls/brakes_2_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.170,0.385,1.763
+36,3873,Main panel,GEAR / BRAKES,AutoBrake Lo,command,sim/flight_controls/brakes_1_auto,X-Plane + Lua: felülírja (A333.switches),igen (A320.acf),,,,0.149,0.385,1.763
+37,3875,Glareshield (FCU/EFIS),FCU / EFIS,Auto Throttle Switch,command,laminar/A333/autopilot/a_thr_toggle,Lua: A333.autopilot,igen (A320.acf),,,,-0.000,0.572,1.972
+38,3877,Glareshield (FCU/EFIS),FCU / EFIS,Baro InHg / Hpa,knob,laminar/A333/knob/baro/capt_inHg | laminar/A333/knob/baro/capt_hPa,Lua: A333.switches,igen (A320.acf),,,,-0.252,0.601,1.966
+39,3879,Glareshield (FCU/EFIS),FCU / EFIS,Baro InHg / Hpa,knob,laminar/A333/knob/baro/capt_hPa | laminar/A333/knob/baro/capt_inHg,Lua: A333.switches,igen (A320.acf),,,,0.251,0.601,1.966
+40,3881,Glareshield (FCU/EFIS),FCU / EFIS,Baro STD,command,sim/instruments/barometer_std,X-Plane: nem ellenőrzött,X-Plane,,,,-0.252,0.597,1.992
+41,3883,Glareshield (FCU/EFIS),FCU / EFIS,Baro STD,command,sim/instruments/barometer_copilot_std,X-Plane: nem ellenőrzött,X-Plane,,,,0.251,0.597,1.992
+42,3885,Glareshield (FCU/EFIS),FCU / EFIS,Baro Up/Down,knob,sim/instruments/barometer_up | sim/instruments/barometer_down,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.252,0.596,1.990
+43,3887,Glareshield (FCU/EFIS),FCU / EFIS,Baro Up/Down,knob,sim/instruments/barometer_copilot_up | sim/instruments/barometer_copilot_down,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.251,0.596,1.990
+44,3889,Overhead,ELEC,Battery 1 Switch,command,sim/electrical/battery_1_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,-0.021,1.126,2.444
+45,3891,Overhead,ELEC,Battery 2 Switch,command,sim/electrical/battery_2_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.002,1.126,2.444
+46,3893,Overhead,LIGHTS / SIGNS,Beacon Light Switch,command,sim/lights/beacon_lights_toggle,X-Plane: nem ellenőrzött,X-Plane,,,,-0.102,1.026,2.194
+47,3895,Overhead,LIGHTS / SIGNS,Nav and Logo Light Switch,command,laminar/A333/toggle_switch/nav_light_pos_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.043,1.024,2.186
+48,3897,Main panel,GEAR / BRAKES,Brake Cooling Fan,command,laminar/A333/buttons/gear/brake_fan_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.225,0.423,1.752
+49,3899,Overhead,AIR COND / BLEED,Cabine Fans On/Off,command,laminar/A333/buttons/cabin_fan_tog,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf)",,,,0.288,1.045,2.284
+50,3901,Glareshield (FCU/EFIS),CLOCK,Chrono Cycle,command,sim/instruments/chrono2_cycle,X-Plane: nem ellenőrzött,X-Plane,,,,0.086,0.606,1.964
+51,3903,Glareshield (FCU/EFIS),CLOCK,Chrono Cycle,command,sim/instruments/chrono3_cycle,X-Plane: nem ellenőrzött,X-Plane,,,,0.710,0.606,1.962
+52,3905,Main panel,CLOCK,Chrono Date Show,command,sim/instruments/timer_show_date,X-Plane: nem ellenőrzött,X-Plane,,,,0.129,0.325,1.790
+53,3907,Main panel,CLOCK,Chrono Start/Stop,command,laminar/A333/clock/ET_run_stop_reset_up,Lua: A333.chronos,igen (A320.acf),,,,0.197,0.301,1.792
+54,3909,Main panel,CLOCK,Chrono Start/Stop,command,laminar/A333/clock/ET_run_stop_reset_dn,Lua: A333.chronos,igen (A320.acf),,,,0.187,0.301,1.792
+55,3911,Main panel,CLOCK,Chrono Reset,command,sim/instruments/chrono1_reset,X-Plane: nem ellenőrzött,X-Plane,,,,0.129,0.344,1.783
+56,3913,Main panel,CLOCK,Chrono Start/Stop,command,sim/instruments/chrono1_start_stop,X-Plane: nem ellenőrzött,X-Plane,,,,0.191,0.344,1.783
+57,3915,Pedestal,DOOR,Cockpit Door,switch_ud,laminar/A333/switches/cockpit_door_lock_up | laminar/A333/switches/cockpit_door_lock_dn,Lua: A333.switches,igen (objects/FDButtons.obj),,,,-0.141,0.008,2.500
+58,3917,Pedestal,RMP / RADIO,Standby Flip,command,sim/radios/com1_standy_flip,X-Plane: nem ellenőrzött,X-Plane,,,,-0.183,0.033,2.101
+59,3919,Pedestal,RMP / RADIO,Stby Comm Inner Change,knob,sim/radios/stby_com1_fine_down_833 | sim/radios/stby_com1_fine_up_833,X-Plane: nem ellenőrzött,X-Plane,,,,-0.155,0.046,2.134
+60,3921,Pedestal,RMP / RADIO,Stby Comm Outer change,knob,sim/radios/stby_com1_coarse_down | sim/radios/stby_com1_coarse_up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.154,0.037,2.134
+61,3923,Pedestal,RMP / RADIO,Stadby Flip,command,sim/radios/com2_standy_flip,X-Plane: nem ellenőrzött,X-Plane,,,,0.182,0.033,2.101
+62,3925,Pedestal,RMP / RADIO,Stby Comm Inner Change,knob,sim/radios/stby_com2_fine_down_833 | sim/radios/stby_com2_fine_up_833,X-Plane: nem ellenőrzött,X-Plane,,,,0.209,0.046,2.134
+63,3927,Pedestal,RMP / RADIO,Stby Comm Outer Change,knob,sim/radios/stby_com2_coarse_down | sim/radios/stby_com2_coarse_up,X-Plane: nem ellenőrzött,X-Plane,,,,0.211,0.037,2.134
+64,3929,Overhead,ELEC,Commercial Elec,command,laminar/A333/buttons/commercial_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.135,1.128,2.449
+65,3931,Overhead,OXY,Crew Oxygen On/Off,command,sim/oxy/crew_valve_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.191,1.054,2.276
+66,3933,Overhead,ELEC,Cross Tie electrical busses,command,sim/electrical/cross_tie_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,1.109,2.401
+67,3941,Other,GEAR / BRAKES,Parking Brake On/Off,switch_lr2,sim/flight_controls/brakes_toggle_max,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,sim/cockpit2/controls/parking_brake_ratio,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.000,0.033,0.007
+68,3953,Pedestal,ECAM CP,All,command,laminar/A333/button/ecam/all_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.056,1.967
+69,3955,Pedestal,ECAM CP,APU,command,laminar/A333/button/ecam/apu_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.052,0.056,1.967
+70,3957,Pedestal,ECAM CP,Bleed,command,laminar/A333/button/ecam/bleed_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.059,1.952
+71,3959,Pedestal,ECAM CP,Clr Capt,command,laminar/A333/button/ecam/clr_capt,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.051,0.053,1.985
+72,3961,Pedestal,ECAM CP,Clr FO,command,laminar/A333/button/ecam/clr_fo,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.053,1.985
+73,3963,Pedestal,ECAM CP,Cond,command,laminar/A333/button/ecam/cond_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.056,1.967
+74,3965,Pedestal,ECAM CP,Door,command,laminar/A333/button/ecam/door_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.056,1.967
+75,3967,Pedestal,ECAM CP,Elec,command,laminar/A333/button/ecam/elec_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.013,0.059,1.952
+76,3969,Pedestal,ECAM CP,Emer Cancel,command,laminar/A333/button/ecam/emer_cancel,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.064,1.936
+77,3971,Pedestal,ECAM CP,Eng,command,laminar/A333/button/ecam/eng_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.052,0.059,1.952
+78,3973,Pedestal,ECAM CP,F/Ctl,command,laminar/A333/button/ecam/f_ctl_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.056,1.967
+79,3975,Pedestal,ECAM CP,Fuel,command,laminar/A333/button/ecam/fuel_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.056,0.059,1.952
+80,3977,Pedestal,ECAM CP,Hyd,command,laminar/A333/button/ecam/hyd_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.035,0.059,1.952
+81,3979,Pedestal,ECAM CP,Press,command,laminar/A333/button/ecam/press_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.059,1.952
+82,3981,Pedestal,ECAM CP,RCL,command,laminar/A333/button/ecam/rcl_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.014,0.053,1.985
+83,3983,Pedestal,ECAM CP,STS,command,laminar/A333/button/ecam/sts_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.008,0.053,1.985
+84,3985,Pedestal,ECAM CP,TO Config,command,laminar/A333/button/ecam/to_config_test,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.030,0.061,1.936
+85,3987,Pedestal,ECAM CP,Wheel,command,laminar/A333/button/ecam/wheel_mode,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.013,0.056,1.967
+86,3989,Main panel,FCU / EFIS,Terrain MFD On/Off,command,sim/instruments/EFIS_terr,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.222,0.288,1.793
+87,3991,Main panel,FCU / EFIS,Stby Baro Change,knob,sim/instruments/barometer_stby_up | sim/instruments/barometer_stby_down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.105,0.293,1.792
+88,3993,Glareshield (FCU/EFIS),FCU / EFIS,MFD Mode Up/Down,knob,laminar/A333/knobs/fo_EFIS_knob_right | laminar/A333/knobs/fo_EFIS_knob_left,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.205,0.599,1.978
+89,3995,Glareshield (FCU/EFIS),FCU / EFIS,MFD Zoom In/Out,knob,sim/instruments/map_copilot_zoom_out | sim/instruments/map_copilot_zoom_in,X-Plane: nem ellenőrzött,X-Plane,,,,0.156,0.599,1.978
+90,3997,Main panel,FCU / EFIS,Terrain MFD On/Off,command,sim/instruments/EFIS_copilot_terr,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.228,0.337,1.779
+91,3999,Glareshield (FCU/EFIS),FCU / EFIS,MFD Mode Up/Down,knob,laminar/A333/knobs/capt_EFIS_knob_right | laminar/A333/knobs/capt_EFIS_knob_left,Lua: A333.switches,igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,-0.200,0.599,1.978
+92,4001,Glareshield (FCU/EFIS),FCU / EFIS,MFD Zoom In/Out,knob,sim/instruments/map_zoom_out | sim/instruments/map_zoom_in,X-Plane: nem ellenőrzött,X-Plane,,,,-0.155,0.599,1.978
+93,4003,Overhead,CALLS / EVAC,Emergency Call On/Off,command,laminar/A333/buttons/call/emergency_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.190,1.040,2.240
+94,4005,Overhead,LIGHTS / SIGNS,Emer Exit Light Down,command,laminar/A333/toggle_switch/emer_exit_lt_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,0.131,1.006,2.138
+95,4007,Overhead,LIGHTS / SIGNS,Emer Exit Light Up,command,laminar/A333/toggle_switch/emer_exit_lt_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,0.131,1.014,2.158
+96,4009,Overhead,HYD,Green Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_green_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.051,1.174,2.565
+97,4011,Overhead,HYD,Yellow Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_yellow_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.136,1.169,2.553
+98,4013,Overhead,AIR COND / BLEED,Engine 1 Bleed Air,command,sim/bleed_air/engine_1_toggle,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.098,1.060,2.278
+99,4015,Overhead,HYD,Engine 1 Hydraulic Pump On/Off,command,sim/flight_controls/hydraulic_eng1A_tog,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.100,1.165,2.546
+100,4017,Pedestal,ENG,Engine 1 Start / Shutdown,knob,sim/starters/engage_starter_1 | sim/starters/shut_down_1,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDMain.obj),,,,-0.026,0.010,2.311
+101,4019,Overhead,AIR COND / BLEED,Engine 2 Bleed Air,command,sim/bleed_air/engine_2_toggle,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.100,1.060,2.278
+102,4021,Overhead,HYD,Engine 2 Hydraulic Pump On/Off,command,sim/flight_controls/hydraulic_eng2B_tog,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.102,1.165,2.546
+103,4023,Pedestal,ENG,Engine 2 Start / Shutdown,knob,sim/starters/engage_starter_2 | sim/starters/shut_down_2,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDMain.obj),,,,0.025,0.010,2.311
+104,4025,Overhead,HYD,Blue Electric Hydraulic Pump On/Off,command,laminar/A330/buttons/hyd/elec_blue_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (A320.acf, objects/FDButtons.obj)",,,,0.000,1.165,2.546
+105,4027,Pedestal,ENG,Engine Mode,knob,laminar/A333/switch/eng_mode_right | laminar/A333/switch/eng_mode_left,Lua: A333.switches,igen (objects/FDButtons.obj),,tooltip és parancs nem egyezik,Ellenőrizni,-0.001,-0.002,2.346
+106,4029,Overhead,CALLS / EVAC,Captain Evac Command,command,laminar/A333/buttons/evac_command_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.255,1.111,2.446
+107,4031,Overhead,ELEC,External GPU Power,command,laminar/A333/buttons/external_powerA_toggle,Lua: A333.switches,igen (A320.acf),,,,0.043,1.103,2.386
+108,4033,Glareshield (FCU/EFIS),FCU / EFIS,FD bars On/Off,command,sim/autopilot/fdir_command_bars_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,-0.263,0.567,1.973
+109,4035,Glareshield (FCU/EFIS),FCU / EFIS,FD 2 bars On/Off,command,sim/autopilot/fdir2_command_bars_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,0.263,0.567,1.973
+110,4037,Overhead,FLAPS / SPEEDBRAKE,GPWS Flap Mode,command,laminar/A333/buttons/gpws/flap_mode_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.213,1.081,2.349
+111,4054,Other,FLAPS / SPEEDBRAKE,Flaps Up/Down Notch,knob,sim/flight_controls/flaps_down | sim/flight_controls/flaps_up,X-Plane: nem ellenőrzött,X-Plane,sim/cockpit2/controls/flap_handle_request_ratio,,,-0.000,0.022,-0.014
+112,4057,Overhead,FLT CTL,Flight Computer Sec 1 On/Off,command,laminar/A333/buttons/fcc/sec1_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.227,1.132,2.486
+113,4059,Overhead,FLT CTL,Flight Computer Prim 1 On/Off,command,laminar/A333/buttons/fcc/prim1_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.197,1.135,2.485
+114,4061,Pedestal,LIGHTS / SIGNS,FloodLight Main Panel,drag_axis,sim/cockpit2/switches/panel_brightness_ratio[1],X-Plane dataref,X-Plane,,,,-0.223,0.009,2.276
+115,4063,Pedestal,LIGHTS / SIGNS,FloodLight Pedestal,drag_axis,sim/cockpit2/switches/panel_brightness_ratio[2],X-Plane dataref,X-Plane,,,,0.142,0.009,2.276
+116,4065,Overhead,FUEL,Center Left Fuel Pump On/Off,command,laminar/A333/switches/center_left_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.031,1.141,2.483
+117,4067,Overhead,FUEL,Center Right Fuel Pump On/Off,command,laminar/A333/switches/center_right_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.032,1.141,2.483
+118,4069,Overhead,FUEL,Right 1 Fuel Pump On/Off,command,laminar/A333/switches/right1_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.086,1.141,2.483
+119,4071,Overhead,FUEL,Left 1 Fuel Pump On/Off,command,laminar/A333/switches/left1_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.117,1.141,2.483
+120,4073,Overhead,FUEL,Right 2 Fuel Pump On/Off,command,laminar/A333/switches/right2_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.118,1.141,2.483
+121,4075,Overhead,FUEL,Left 2 Fuel Pump On/Off,command,laminar/A333/switches/left2_pump_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.086,1.141,2.483
+122,4077,Overhead,FUEL,Trim Fuel tank fwd xfer On/Off,command,laminar/A333/switches/trim_xfr_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.000,1.141,2.483
+123,4079,Overhead,FUEL,Wing XFeed On/Off,command,laminar/A333/switches/wing_x_feed_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.000,1.154,2.516
+124,4081,Overhead,GPWS,GPWS GS Mode,command,laminar/A333/buttons/gpws/gs_mode_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.236,1.077,2.351
+125,4083,Overhead,ELEC,Galley & Cabine Elec,command,laminar/A333/buttons/galley_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.135,1.117,2.421
+126,4092,Other,LIGHTS / SIGNS,Gear Up/Down,switch_ud2,sim/flight_controls/landing_gear_toggle,X-Plane + Lua: felülírja (A333.switches),nincs: a datarefjeit egy OBJ sem használja,sim/cockpit2/controls/gear_handle_animation,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.000,0.040,0.055
+127,4095,Overhead,ELEC,Engine 1 Generator On/Off,command,sim/electrical/generator_1_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.102,1.103,2.386
+128,4097,Overhead,ELEC,Engine 2 Generator On/Off,command,sim/electrical/generator_2_toggle,X-Plane + Lua: kiegészíti (A333.switches),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.103,1.103,2.386
+129,4099,Overhead,AIR COND / BLEED,Hot Air On/Off,command,laminar/A333/switches/hot_air1_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,0.126,1.086,2.341
+130,4101,Overhead,AIR COND / BLEED,Cargo Ventilation,command,laminar/A333/buttons/cargo_cond/fwd_isol_valve_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.248,1.094,2.395
+131,4103,Overhead,AIR COND / BLEED,Aft Iso Valve,command,laminar/A333/buttons/cargo_cond/bulk_isol_valve_tog,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.283,1.089,2.396
+132,4105,Overhead,FLT CTL,Fac 2,command,laminar/A333/buttons/fcc/prim3_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,tooltip és parancs nem egyezik,Ellenőrizni,0.283,1.107,2.442
+133,4107,Overhead,FLT CTL,Elac 2,command,laminar/A333/buttons/fcc/prim2_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,tooltip és parancs nem egyezik,Ellenőrizni,0.192,1.117,2.437
+134,4109,Overhead,FLT CTL,Sec 2,command,laminar/A333/buttons/fcc/sec2_toggle,Lua: A333.switches,"igen (A320.acf, objects/FDButtons.obj)",,,,0.221,1.113,2.438
+135,4111,Pedestal,MCDU 1,Popup MCDU,command,sim/FMS/CDU_popup,X-Plane: nem ellenőrzött,X-Plane,,,,-0.183,0.061,1.918
+136,4113,Pedestal,TRIM,Pitch Trim UP,command,sim/flight_controls/pitch_trim_up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.005,0.099,2.235
+137,4115,Pedestal,TRIM,Pitch Trim Down,command,sim/flight_controls/pitch_trim_down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.005,0.116,2.150
+138,4117,Pedestal,MCDU 1,L1,command,sim/FMS/ls_1l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.070,1.891
+139,4119,Pedestal,MCDU 1,L2,command,sim/FMS/ls_2l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.068,1.904
+140,4121,Pedestal,MCDU 1,L3,command,sim/FMS/ls_3l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.065,1.916
+141,4123,Pedestal,MCDU 1,L4,command,sim/FMS/ls_4l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.063,1.928
+142,4125,Pedestal,MCDU 1,L5,command,sim/FMS/ls_5l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.061,1.941
+143,4127,Pedestal,MCDU 1,L6,command,sim/FMS/ls_6l,X-Plane: nem ellenőrzött,X-Plane,,,,-0.247,0.059,1.953
+144,4129,Pedestal,MCDU 1,R1,command,sim/FMS/ls_1r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.070,1.891
+145,4131,Pedestal,MCDU 1,R2,command,sim/FMS/ls_2r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.068,1.904
+146,4133,Pedestal,MCDU 1,R3,command,sim/FMS/ls_3r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.065,1.916
+147,4135,Pedestal,MCDU 1,R4,command,sim/FMS/ls_4r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.063,1.928
+148,4137,Pedestal,MCDU 1,R5,command,sim/FMS/ls_5r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.061,1.941
+149,4139,Pedestal,MCDU 1,R6,command,sim/FMS/ls_6r,X-Plane: nem ellenőrzött,X-Plane,,,,-0.120,0.059,1.953
+150,4141,Pedestal,MCDU 2,L1,command,sim/FMS2/ls_1l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.070,1.891
+151,4143,Pedestal,MCDU 2,L2,command,sim/FMS2/ls_2l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.068,1.904
+152,4145,Pedestal,MCDU 2,L3,command,sim/FMS2/ls_3l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.065,1.916
+153,4147,Pedestal,MCDU 2,L4,command,sim/FMS2/ls_4l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.063,1.928
+154,4149,Pedestal,MCDU 2,L5,command,sim/FMS2/ls_5l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.061,1.941
+155,4151,Pedestal,MCDU 2,L6,command,sim/FMS2/ls_6l,X-Plane: nem ellenőrzött,X-Plane,,,,0.119,0.059,1.953
+156,4153,Pedestal,MCDU 2,R1,command,sim/FMS2/ls_1r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.070,1.891
+157,4155,Pedestal,MCDU 2,R2,command,sim/FMS2/ls_2r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.068,1.904
+158,4157,Pedestal,MCDU 2,R3,command,sim/FMS2/ls_3r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.065,1.916
+159,4159,Pedestal,MCDU 2,R4,command,sim/FMS2/ls_4r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.063,1.928
+160,4161,Pedestal,MCDU 2,R5,command,sim/FMS2/ls_5r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.061,1.941
+161,4163,Pedestal,MCDU 2,R6,command,sim/FMS2/ls_6r,X-Plane: nem ellenőrzött,X-Plane,,,,0.246,0.059,1.953
+162,4165,Pedestal,MCDU 1,DIR,command,sim/FMS/dir_intc,X-Plane: nem ellenőrzött,X-Plane,,,,-0.232,0.056,1.975
+163,4167,Pedestal,MCDU 1,PROG,command,sim/FMS/prog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.056,1.975
+164,4169,Pedestal,MCDU 1,PERF,command,sim/FMS/perf,X-Plane: nem ellenőrzött,X-Plane,,,,-0.196,0.056,1.975
+165,4171,Pedestal,MCDU 1,INIT,command,sim/FMS/index,X-Plane: nem ellenőrzött,X-Plane,,,,-0.178,0.056,1.975
+166,4173,Pedestal,MCDU 1,DATA,command,sim/FMS/data,X-Plane: nem ellenőrzött,X-Plane,,,,-0.160,0.056,1.975
+167,4175,Pedestal,MCDU 1,FPLN,command,sim/FMS/legs,X-Plane: nem ellenőrzött,X-Plane,,,,-0.232,0.054,1.987
+168,4177,Pedestal,MCDU 1,RAD NAV,command,sim/FMS/navrad,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.054,1.987
+169,4179,Pedestal,MCDU 1,FUEL PRED,command,sim/FMS/fuel_pred,X-Plane: nem ellenőrzött,X-Plane,,,,-0.196,0.054,1.987
+170,4181,Pedestal,MCDU 1,MCDU Menu,command,sim/FMS/menu,X-Plane: nem ellenőrzött,X-Plane,,,,-0.142,0.054,1.987
+171,4183,Pedestal,MCDU 1,UP,command,sim/FMS/up,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.050,2.011
+172,4185,Pedestal,MCDU 1,PREV,command,sim/FMS/prev,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.050,2.011
+173,4187,Pedestal,MCDU 1,DOWN,command,sim/FMS/down,X-Plane: nem ellenőrzött,X-Plane,,,,-0.214,0.048,2.022
+174,4189,Pedestal,MCDU 1,NEXT,command,sim/FMS/next,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.048,2.022
+175,4191,Pedestal,MCDU 1,AIRPORT,command,sim/FMS/airport,X-Plane: nem ellenőrzött,X-Plane,,,,-0.231,0.052,2.000
+176,4193,Pedestal,MCDU 2,DIR,command,sim/FMS2/dir_intc,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.056,1.975
+177,4195,Pedestal,MCDU 2,PROG,command,sim/FMS2/prog,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.056,1.975
+178,4197,Pedestal,MCDU 2,PERF,command,sim/FMS2/perf,X-Plane: nem ellenőrzött,X-Plane,,,,0.169,0.056,1.975
+179,4199,Pedestal,MCDU 2,INIT,command,sim/FMS2/index,X-Plane: nem ellenőrzött,X-Plane,,,,0.187,0.056,1.975
+180,4201,Pedestal,MCDU 2,DATA,command,sim/FMS2/data,X-Plane: nem ellenőrzött,X-Plane,,,,0.205,0.056,1.975
+181,4203,Pedestal,MCDU 2,FPLN,command,sim/FMS2/legs,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.054,1.987
+182,4205,Pedestal,MCDU 2,RAD NAV,command,sim/FMS2/navrad,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.054,1.987
+183,4207,Pedestal,MCDU 2,FUEL PRED,command,sim/FMS2/fuel_pred,X-Plane: nem ellenőrzött,X-Plane,,,,0.169,0.054,1.987
+184,4209,Pedestal,MCDU 2,MCDU Menu,command,sim/FMS2/menu,X-Plane: nem ellenőrzött,X-Plane,,,,0.223,0.054,1.987
+185,4211,Pedestal,MCDU 2,UP,command,sim/FMS2/up,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.050,2.011
+186,4213,Pedestal,MCDU 2,PREV,command,sim/FMS2/prev,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.050,2.011
+187,4215,Pedestal,MCDU 2,DOWN,command,sim/FMS2/down,X-Plane: nem ellenőrzött,X-Plane,,,,0.151,0.048,2.022
+188,4217,Pedestal,MCDU 2,NEXT,command,sim/FMS2/next,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.048,2.022
+189,4219,Pedestal,MCDU 2,AIRPORT,command,sim/FMS2/airport,X-Plane: nem ellenőrzött,X-Plane,,,,0.133,0.052,2.000
+190,4221,Pedestal,MCDU 1,4,command,sim/FMS/key_4,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.043,2.047
+191,4223,Pedestal,MCDU 1,7,command,sim/FMS/key_7,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.041,2.059
+192,4225,Pedestal,MCDU 1,1,command,sim/FMS/key_1,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.045,2.036
+193,4227,Pedestal,MCDU 1,5,command,sim/FMS/key_5,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.043,2.047
+194,4229,Pedestal,MCDU 1,8,command,sim/FMS/key_8,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.041,2.059
+195,4231,Pedestal,MCDU 1,2,command,sim/FMS/key_2,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.045,2.036
+196,4233,Pedestal,MCDU 1,6,command,sim/FMS/key_6,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.043,2.047
+197,4235,Pedestal,MCDU 1,9,command,sim/FMS/key_9,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.041,2.059
+198,4237,Pedestal,MCDU 1,3,command,sim/FMS/key_3,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.045,2.036
+199,4239,Pedestal,MCDU 1,0,command,sim/FMS/key_0,X-Plane: nem ellenőrzött,X-Plane,,,,-0.219,0.039,2.070
+200,4241,Pedestal,MCDU 1,Plus Minus,command,sim/FMS/key_minus,X-Plane: nem ellenőrzött,X-Plane,,,,-0.205,0.039,2.070
+201,4243,Pedestal,MCDU 1,Period,command,sim/FMS/key_period,X-Plane: nem ellenőrzött,X-Plane,,,,-0.234,0.039,2.070
+202,4245,Pedestal,MCDU 1,SLASH,command,sim/FMS/key_slash,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.040,2.069
+203,4247,Pedestal,MCDU 1,SPACE,command,sim/FMS/key_space,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.040,2.069
+204,4249,Pedestal,MCDU 1,Z,command,sim/FMS/key_Z,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.040,2.069
+205,4251,Pedestal,MCDU 1,OVERFLY,command,sim/FMS/key_overfly,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.040,2.069
+206,4253,Pedestal,MCDU 1,CLR,command,sim/FMS/key_clear,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.040,2.069
+207,4255,Pedestal,MCDU 1,V,command,sim/FMS/key_V,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.041,2.056
+208,4257,Pedestal,MCDU 1,W,command,sim/FMS/key_W,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.041,2.056
+209,4259,Pedestal,MCDU 1,U,command,sim/FMS/key_U,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.041,2.056
+210,4261,Pedestal,MCDU 1,X,command,sim/FMS/key_X,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.041,2.056
+211,4263,Pedestal,MCDU 1,Y,command,sim/FMS/key_Y,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.041,2.056
+212,4265,Pedestal,MCDU 1,Q,command,sim/FMS/key_Q,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.044,2.043
+213,4267,Pedestal,MCDU 1,R,command,sim/FMS/key_R,X-Plane: nem ellenőrzött,X-Plane,,,,-0.161,0.044,2.043
+214,4269,Pedestal,MCDU 1,P,command,sim/FMS/key_P,X-Plane: nem ellenőrzött,X-Plane,,,,-0.190,0.044,2.043
+215,4271,Pedestal,MCDU 1,S,command,sim/FMS/key_S,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.044,2.043
+216,4273,Pedestal,MCDU 1,T,command,sim/FMS/key_T,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.044,2.043
+217,4275,Pedestal,MCDU 1,L,command,sim/FMS/key_L,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.046,2.029
+218,4277,Pedestal,MCDU 1,M,command,sim/FMS/key_M,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.046,2.029
+219,4279,Pedestal,MCDU 1,K,command,sim/FMS/key_K,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.046,2.029
+220,4281,Pedestal,MCDU 1,N,command,sim/FMS/key_N,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.046,2.029
+221,4283,Pedestal,MCDU 1,O,command,sim/FMS/key_O,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.046,2.029
+222,4285,Pedestal,MCDU 1,G,command,sim/FMS/key_G,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.048,2.016
+223,4287,Pedestal,MCDU 1,H,command,sim/FMS/key_H,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.048,2.016
+224,4289,Pedestal,MCDU 1,F,command,sim/FMS/key_F,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.048,2.016
+225,4291,Pedestal,MCDU 1,I,command,sim/FMS/key_I,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.048,2.016
+226,4293,Pedestal,MCDU 1,J,command,sim/FMS/key_J,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.048,2.016
+227,4295,Pedestal,MCDU 1,B,command,sim/FMS/key_B,X-Plane: nem ellenőrzött,X-Plane,,,,-0.175,0.050,2.003
+228,4297,Pedestal,MCDU 1,C,command,sim/FMS/key_C,X-Plane: nem ellenőrzött,X-Plane,,,,-0.162,0.050,2.003
+229,4299,Pedestal,MCDU 1,A,command,sim/FMS/key_A,X-Plane: nem ellenőrzött,X-Plane,,,,-0.191,0.050,2.003
+230,4301,Pedestal,MCDU 1,D,command,sim/FMS/key_D,X-Plane: nem ellenőrzött,X-Plane,,,,-0.147,0.050,2.003
+231,4303,Pedestal,MCDU 1,E,command,sim/FMS/key_E,X-Plane: nem ellenőrzött,X-Plane,,,,-0.132,0.050,2.003
+232,4305,Pedestal,MCDU 2,4,command,sim/FMS2/key_4,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.043,2.047
+233,4307,Pedestal,MCDU 2,7,command,sim/FMS2/key_7,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.041,2.059
+234,4309,Pedestal,MCDU 2,1,command,sim/FMS2/key_1,X-Plane: nem ellenőrzött,X-Plane,,,,0.131,0.045,2.036
+235,4311,Pedestal,MCDU 2,5,command,sim/FMS2/key_5,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.043,2.047
+236,4313,Pedestal,MCDU 2,8,command,sim/FMS2/key_8,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.041,2.059
+237,4315,Pedestal,MCDU 2,2,command,sim/FMS2/key_2,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.045,2.036
+238,4317,Pedestal,MCDU 2,6,command,sim/FMS2/key_6,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.043,2.047
+239,4319,Pedestal,MCDU 2,9,command,sim/FMS2/key_9,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.041,2.059
+240,4321,Pedestal,MCDU 2,3,command,sim/FMS2/key_3,X-Plane: nem ellenőrzött,X-Plane,,,,0.160,0.045,2.036
+241,4323,Pedestal,MCDU 2,0,command,sim/FMS2/key_0,X-Plane: nem ellenőrzött,X-Plane,,,,0.145,0.039,2.070
+242,4325,Pedestal,MCDU 2,Plus Minus,command,sim/FMS2/key_minus,X-Plane: nem ellenőrzött,X-Plane,,,,0.159,0.039,2.070
+243,4327,Pedestal,MCDU 2,Period,command,sim/FMS2/key_period,X-Plane: nem ellenőrzött,X-Plane,,,,0.130,0.039,2.070
+244,4329,Pedestal,MCDU 2,SLASH,command,sim/FMS2/key_slash,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.040,2.069
+245,4331,Pedestal,MCDU 2,SPACE,command,sim/FMS2/key_space,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.040,2.069
+246,4333,Pedestal,MCDU 2,Z,command,sim/FMS2/key_Z,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.040,2.069
+247,4335,Pedestal,MCDU 2,OVERFLY,command,sim/FMS2/key_overfly,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.040,2.069
+248,4337,Pedestal,MCDU 2,CLR,command,sim/FMS2/key_clear,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.040,2.069
+249,4339,Pedestal,MCDU 2,V,command,sim/FMS2/key_V,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.041,2.056
+250,4341,Pedestal,MCDU 2,W,command,sim/FMS2/key_W,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.041,2.056
+251,4343,Pedestal,MCDU 2,U,command,sim/FMS2/key_U,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.041,2.056
+252,4345,Pedestal,MCDU 2,X,command,sim/FMS2/key_X,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.041,2.056
+253,4347,Pedestal,MCDU 2,Y,command,sim/FMS2/key_Y,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.041,2.056
+254,4349,Pedestal,MCDU 2,Q,command,sim/FMS2/key_Q,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.044,2.043
+255,4351,Pedestal,MCDU 2,R,command,sim/FMS2/key_R,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.044,2.043
+256,4353,Pedestal,MCDU 2,P,command,sim/FMS2/key_P,X-Plane: nem ellenőrzött,X-Plane,,,,0.175,0.044,2.043
+257,4355,Pedestal,MCDU 2,S,command,sim/FMS2/key_S,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.044,2.043
+258,4357,Pedestal,MCDU 2,T,command,sim/FMS2/key_T,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.044,2.043
+259,4359,Pedestal,MCDU 2,L,command,sim/FMS2/key_L,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.046,2.029
+260,4361,Pedestal,MCDU 2,M,command,sim/FMS2/key_M,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.046,2.029
+261,4363,Pedestal,MCDU 2,K,command,sim/FMS2/key_K,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.046,2.029
+262,4365,Pedestal,MCDU 2,N,command,sim/FMS2/key_N,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.046,2.029
+263,4367,Pedestal,MCDU 2,O,command,sim/FMS2/key_O,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.046,2.029
+264,4369,Pedestal,MCDU 2,G,command,sim/FMS2/key_G,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.048,2.016
+265,4371,Pedestal,MCDU 2,H,command,sim/FMS2/key_H,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.048,2.016
+266,4373,Pedestal,MCDU 2,F,command,sim/FMS2/key_F,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.048,2.016
+267,4375,Pedestal,MCDU 2,I,command,sim/FMS2/key_I,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.048,2.016
+268,4377,Pedestal,MCDU 2,J,command,sim/FMS2/key_J,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.048,2.016
+269,4379,Pedestal,MCDU 2,B,command,sim/FMS2/key_B,X-Plane: nem ellenőrzött,X-Plane,,,,0.190,0.050,2.003
+270,4381,Pedestal,MCDU 2,C,command,sim/FMS2/key_C,X-Plane: nem ellenőrzött,X-Plane,,,,0.204,0.050,2.003
+271,4383,Pedestal,MCDU 2,A,command,sim/FMS2/key_A,X-Plane: nem ellenőrzött,X-Plane,,,,0.174,0.050,2.003
+272,4385,Pedestal,MCDU 2,D,command,sim/FMS2/key_D,X-Plane: nem ellenőrzött,X-Plane,,,,0.218,0.050,2.003
+273,4387,Pedestal,MCDU 2,E,command,sim/FMS2/key_E,X-Plane: nem ellenőrzött,X-Plane,,,,0.233,0.050,2.003
+274,4389,Pedestal,MCDU 2,Popup MCDU CoPilot,command,sim/FMS2/CDU_popup,X-Plane: nem ellenőrzött,X-Plane,,,,0.184,0.061,1.918
+275,4392,Glareshield (FCU/EFIS),LIGHTS / SIGNS,,command,sim/annunciator/clear_master_caution,X-Plane + Lua: kiegészíti (A333.ecam_fws),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.001,0.581,1.970
+276,4394,Glareshield (FCU/EFIS),LIGHTS / SIGNS,,command,sim/annunciator/clear_master_warning,X-Plane + Lua: kiegészíti (A333.ecam_fws),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,0.606,1.964
+277,4396,Main panel,GEAR / BRAKES,Nosewheel Steering On/Off,switch_ud,sim/flight_controls/nwheel_steer_on | sim/flight_controls/nwheel_steer_off,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,0.225,0.385,1.763
+278,4398,Overhead,LIGHTS / SIGNS,Nav and Logo Light Switch,command,laminar/A333/toggle_switch/nav_light_pos_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.043,1.030,2.199
+279,4400,Overhead,LIGHTS / SIGNS,NoSmoke Switch Down,command,laminar/A333/switches/smoking_signs_dn,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.062,1.008,2.144
+280,4402,Overhead,LIGHTS / SIGNS,NoSmoke Switch Up,command,laminar/A333/switches/smoking_signs_up,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,tooltip és parancs nem egyezik,Ellenőrizni; X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.062,1.012,2.154
+281,4429,Main panel,LIGHTS / SIGNS,PFD Brightness Down,command,laminar/A333/buttons/capt_pfd_brightness_dn,Lua: A333.lighting,"igen (objects/FDButtons.obj, objects/FDMain.obj)",,,,-0.760,0.389,1.763
+282,4431,Main panel,LIGHTS / SIGNS,PFD Brightness Up,command,laminar/A333/buttons/capt_pfd_brightness_up,Lua: A333.lighting,"igen (objects/FDButtons.obj, objects/FDMain.obj)",,,,-0.732,0.389,1.763
+283,4433,Overhead,AIR COND / BLEED,Pack 2 On/Off,command,sim/bleed_air/pack_right_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,0.137,1.072,2.305
+284,4435,Overhead,AIR COND / BLEED,Pack 1 On/Off,command,sim/bleed_air/pack_left_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (A320.acf),,,,-0.136,1.071,2.304
+285,4437,Main panel,LIVERY,Previous Livery,command,sim/operation/prev_livery,X-Plane: nem ellenőrzött,X-Plane,,,,-0.002,0.421,2.383
+286,4439,Main panel,LIVERY,Next Livery,command,sim/operation/next_livery,X-Plane: nem ellenőrzött,X-Plane,,,,-0.003,0.403,2.375
+287,4441,Glareshield (FCU/EFIS),AVITAB,Turn Tablet On / Off,toggle,avitab/panel_powered,AviTab plugin,,,,,-0.002,0.506,2.379
+288,4443,Main panel,LIGHTS / SIGNS,Tablet BRT,command,laminar/A333/buttons/tablet_brightness_up,Lua: A333.lighting,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.002,0.478,2.373
+289,4445,Main panel,LIGHTS / SIGNS,Tablet DIM,command,laminar/A333/buttons/tablet_brightness_dn,Lua: A333.lighting,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.002,0.459,2.369
+290,4447,Overhead,ANTI ICE,Probe and Window Heat,command,laminar/A333/buttons/probe_window_heat_toggle,Lua: A333.switches,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.000,1.044,2.237
+291,4449,Overhead,ANTI ICE,Wing Heat,command,sim/ice/wing_tai_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.130,1.044,2.237
+292,4451,Overhead,ANTI ICE,Engine 1 Heat,command,sim/ice/inlet_eai0_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.072,1.044,2.237
+293,4453,Overhead,ANTI ICE,Engine 1 Heat,command,sim/ice/inlet_eai1_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.040,1.044,2.237
+294,4455,Overhead,AIR COND / BLEED,Ram Air,command,laminar/A333/switches/ram_air_toggle,Lua: A333.switches,igen (A320.acf),,,,-0.048,1.060,2.278
+295,4465,Pedestal,TRIM,Rudder Trim,knob,sim/flight_controls/rudder_trim_right | sim/flight_controls/rudder_trim_left,X-Plane + Lua: kiegészíti (A333.switches),? (handler nem állít ismert datarefet),,,,0.016,0.009,2.459
+296,4467,Overhead,LIGHTS / SIGNS,Seatbelt Switch Down,command,laminar/A333/switches/seatbelt_signs_dn,Lua: A333.switches,igen (objects/FDButtons.obj),,,,0.038,1.008,2.144
+297,4469,Overhead,LIGHTS / SIGNS,Seatbelt Switch Up,command,laminar/A333/switches/seatbelt_signs_up,Lua: A333.switches,igen (objects/FDButtons.obj),,,,0.038,1.012,2.154
+298,4471,Pedestal,GEAR / BRAKES,Speedbrake,knob,sim/flight_controls/speed_brakes_up_one | sim/flight_controls/speed_brakes_down_one,X-Plane: nem ellenőrzött,X-Plane,,tooltip és parancs nem egyezik,Ellenőrizni,-0.081,0.029,2.373
+299,4473,Glareshield (FCU/EFIS),FCU / EFIS,Select Speed,switch_lr,sim/autopilot/airspeed_up | sim/autopilot/airspeed_down,X-Plane + Lua: kiegészíti (A333.autopilot),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),-0.090,0.602,1.987
+300,4475,Overhead,LIGHTS / SIGNS,Strobe Light Switch,command,laminar/A333/toggle_switch/strobe_pos_dn,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.131,1.025,2.188
+301,4477,Overhead,LIGHTS / SIGNS,Strobe Light Switch Up,command,laminar/A333/toggle_switch/strobe_pos_up,Lua: A333.lighting,igen (objects/FDButtons.obj),,,,-0.131,1.029,2.198
+302,4479,Overhead,LIGHTS / SIGNS,Dome Light Switch Down,command,laminar/A333/toggle_switch/dome_bright_dn,Lua: A333.lighting,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.102,1.025,2.188
+303,4481,Overhead,LIGHTS / SIGNS,Dome Light Switch Up,command,laminar/A333/toggle_switch/dome_bright_up,Lua: A333.lighting,nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.102,1.029,2.198
+304,4483,Overhead,GPWS,GPWS Sys,command,laminar/A333/buttons/gpws/sys_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.264,1.075,2.351
+305,4485,Overhead,LIGHTS / SIGNS,Taxi Light Switch,command,sim/lights/taxi_lights_toggle,X-Plane: nem ellenőrzött,X-Plane,,,,-0.044,1.010,2.149
+306,4487,Overhead,LIGHTS / SIGNS,Landing Light R,command,sim/lights/landing_03_light_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.076,1.010,2.149
+307,4489,Overhead,LIGHTS / SIGNS,Landing Light L,command,sim/lights/landing_01_light_tog,X-Plane: nem ellenőrzött,X-Plane,,,,-0.100,1.010,2.149
+308,4491,Overhead,FCU / EFIS,GPWS Terrain,command,laminar/A333/buttons/gpws/terr_toggle,Lua: A333.switches,"valószínű, kapcsolódó dataref (objects/FDButtons.obj)",,,,-0.288,1.071,2.353
+309,4512,Pedestal,ATC / XPDR,0,command,sim/transponder/transponder_digit_0,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.164,-0.013,2.341
+310,4514,Pedestal,ATC / XPDR,1,command,sim/transponder/transponder_digit_1,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.008,2.311
+311,4516,Pedestal,ATC / XPDR,2,command,sim/transponder/transponder_digit_2,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.165,-0.008,2.311
+312,4518,Pedestal,ATC / XPDR,3,command,sim/transponder/transponder_digit_3,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.179,-0.008,2.311
+313,4520,Pedestal,ATC / XPDR,4,command,sim/transponder/transponder_digit_4,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.010,2.327
+314,4522,Pedestal,ATC / XPDR,5,command,sim/transponder/transponder_digit_5,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.164,-0.010,2.327
+315,4524,Pedestal,ATC / XPDR,6,command,sim/transponder/transponder_digit_6,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.180,-0.010,2.327
+316,4526,Pedestal,ATC / XPDR,7,command,sim/transponder/transponder_digit_7,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.149,-0.013,2.341
+317,4528,Pedestal,ATC / XPDR,CLR,command,sim/transponder/transponder_CLR,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.180,-0.013,2.341
+318,4530,Pedestal,ATC / XPDR,Transponder Mode Up/Down,knob,sim/transponder/transponder_up | sim/transponder/transponder_dn,X-Plane: nem ellenőrzött,X-Plane,,,,0.214,0.003,2.343
+319,4532,Pedestal,ATC / XPDR,IDENT,command,sim/transponder/transponder_ident,X-Plane + Lua: kiegészíti (A333.transponder),nincs: a datarefjeit egy OBJ sem használja,,,X-Plane-ben ellenőrizni (animáció/fény hiányozhat),0.241,-0.010,2.324
+320,4534,Overhead,WIPERS,Wiper Left,knob,sim/systems/wipers_up | sim/systems/wipers_dn,X-Plane + Lua: felülírja (A333.switches),igen (objects/FDButtons.obj),,,,-0.214,1.016,2.184
+321,4552,Overhead,WIPERS,Wiper Right,knob,sim/systems/wipers2_up | sim/systems/wipers2_dn,X-Plane + Lua: felülírja (A333.switches),igen (objects/FDButtons.obj),,,,0.216,1.016,2.183
+322,4554,Overhead,FLT CTL,Yaw Damper On/Off,command,sim/systems/yaw_damper_toggle,X-Plane + Lua: kiegészíti (A333.switches),igen (objects/FDButtons.obj),,,,-0.256,1.129,2.488

@@ -1,6 +1,6 @@
 # check for mandatory software
 # KB: beware that make (non-interactive shells) doesn't expand shell functions/aliases
-MANDATORY = pre-commit luacheck
+MANDATORY = pre-commit luacheck luajit
 $(foreach exec,$(MANDATORY),$(if $(shell which $(exec)),,$(error "No $(exec) in PATH, please install it")))
 
 .PHONY: pre_commit_install

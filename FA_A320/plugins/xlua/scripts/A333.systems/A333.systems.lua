@@ -324,6 +324,7 @@ simDR_engine1_starting = find_dataref("sim/flightmodel2/engines/starter_is_runni
 simDR_engine2_starting = find_dataref("sim/flightmodel2/engines/starter_is_running[1]")
 simDR_engine1_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]")
 simDR_engine2_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]")
+simDR_reverse_lockout = find_dataref("sim/cockpit2/engine/actuators/reverse_lockout")
 
 simDR_flap_deg = find_dataref("sim/flightmodel2/wing/flap1_deg[0]")
 simDR_slat_ratio = find_dataref("sim/flightmodel2/controls/slat2_deploy_ratio")
@@ -2431,7 +2432,7 @@ function A333_ECAM()
 
 	if simDR_green_hydraulic_pressure < 30 and simDR_yellow_hydraulic_pressure < 30 then
 		A333_ECAM_flap_status = 1
-	elseif simDR_green_hydraulic_pressure >= 30 or simDR_blue_hydraulic_pressure >= 30 then
+	elseif simDR_green_hydraulic_pressure >= 30 or simDR_yellow_hydraulic_pressure >= 30 then
 		if simDR_flap_act_failure ~= 6 and
 			simDR_flap1_L_failure ~= 6 and
 			simDR_flap1_R_failure ~= 6 and
@@ -2757,10 +2758,10 @@ function A333_ecam_page_HYD()
 		A333_ECAM_hyd_rat_status = 1
 	elseif simDR_rat_on == 1 then
 		if A333_ECAM_hyd_rat_rpm >= 3000 then
-			if simDR_green_fluid_ratio >= 0.05 then
+			if simDR_blue_fluid_ratio >= 0.05 then
 				A333_ECAM_hyd_rat_arrow_enum = 1
 				A333_ECAM_hyd_rat_status = 1
-			elseif simDR_green_fluid_ratio < 0.05 then
+			elseif simDR_blue_fluid_ratio < 0.05 then
 				A333_ECAM_hyd_rat_arrow_enum = 2
 				A333_ECAM_hyd_rat_status = 1
 			end
@@ -4902,6 +4903,22 @@ function A333_fuel_totalizer_reset()
 
 end
 
+---- THRUST REVERSER HYDRAULICS -----------------------------------------------------------
+
+-- X-Plane deploys the reversers even without hydraulic pressure. Lock reverse out
+-- while the reverser's system has no pressure (a deployed reverser then stays where
+-- it is). REV 1 is on the green system, REV 2 on the yellow one, as in the acf
+-- (_hyd_thrust_rev_L / _R).
+function A333_reverser_hydraulics()
+
+	-- not a file-level local: this module is at Lua's 200 local variable limit
+	local REVERSER_MIN_HYD_PSI = 1500
+
+	simDR_reverse_lockout[0] = ternary(simDR_green_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
+	simDR_reverse_lockout[1] = ternary(simDR_yellow_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
+
+end
+
 ---- ENGINE IDLE MODE ---------------------------------------------------------------------
 
 function A333_ground_timer()
@@ -6321,6 +6338,7 @@ function A333_ALL_systems()
 	A333_vspeeds()
 	A333_ground_timer()
 	A333_idle_mode_logic()
+	A333_reverser_hydraulics()
 	A333_sidestick_priority()
 
 end

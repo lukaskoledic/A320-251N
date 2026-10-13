@@ -92,6 +92,8 @@ simDR_battery1_on				= find_dataref("sim/cockpit2/electrical/battery_on[0])")
 simDR_battery2_on				= find_dataref("sim/cockpit2/electrical/battery_on[1])")
 simDR_external_pwr_on			= find_dataref("sim/cockpit2/annunciators/external_power_on")
 
+simDR_capt_PFD_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[0]")
+simDR_avitab_brightness			= find_dataref("avitab/brightness")	-- AviTab plugin, 0..1
 simDR_FMS1_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[6]")
 simDR_FMS2_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[7]")
 simDR_standby_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[9]")
@@ -319,6 +321,32 @@ function A333_fms1_brightness_up_CMDhandler(phase, duration)
 	end
 end
 
+function A333_capt_pfd_brightness_up_CMDhandler(phase, duration)
+	if phase == 0 then
+		simDR_capt_PFD_brightness = math.min(1, simDR_capt_PFD_brightness + 0.1)
+	end
+end
+
+function A333_capt_pfd_brightness_dn_CMDhandler(phase, duration)
+	if phase == 0 then
+		simDR_capt_PFD_brightness = math.max(0, simDR_capt_PFD_brightness - 0.1)
+	end
+end
+
+-- Tablet BRT / DIM buttons (AviTab has no brightness commands, only the dataref).
+-- Not below 0.1, so the screen never goes fully dark.
+function A333_tablet_brightness_up_CMDhandler(phase, duration)
+	if phase == 0 then
+		simDR_avitab_brightness = math.min(1, simDR_avitab_brightness + 0.1)
+	end
+end
+
+function A333_tablet_brightness_dn_CMDhandler(phase, duration)
+	if phase == 0 then
+		simDR_avitab_brightness = math.max(0.1, simDR_avitab_brightness - 0.1)
+	end
+end
+
 function A333_fms1_brightness_dn_CMDhandler(phase, duration)
 	if phase == 0 then
 		if simDR_FMS1_brightness > 0.1 then
@@ -397,6 +425,12 @@ A333CMD_ann_lt_switch_dn		= create_command("laminar/A333/toggle_switch/ann_lt_dn
 
 A333CMD_emer_exit_lt_switch_up	= create_command("laminar/A333/toggle_switch/emer_exit_lt_up", "Emergency Exit Light Switch Up", A333_emer_exit_lt_up_CMDhandler)
 A333CMD_emer_exit_lt_switch_dn	= create_command("laminar/A333/toggle_switch/emer_exit_lt_dn", "Emergency Exit Light Switch Down", A333_emer_exit_lt_dn_CMDhandler)
+
+A333CMD_capt_pfd_brightness_up	= create_command("laminar/A333/buttons/capt_pfd_brightness_up", "Captain PFD Brightness Increase", A333_capt_pfd_brightness_up_CMDhandler)
+A333CMD_capt_pfd_brightness_dn	= create_command("laminar/A333/buttons/capt_pfd_brightness_dn", "Captain PFD Brightness Decrease", A333_capt_pfd_brightness_dn_CMDhandler)
+
+A333CMD_tablet_brightness_up	= create_command("laminar/A333/buttons/tablet_brightness_up", "Tablet Brightness BRT", A333_tablet_brightness_up_CMDhandler)
+A333CMD_tablet_brightness_dn	= create_command("laminar/A333/buttons/tablet_brightness_dn", "Tablet Brightness DIM", A333_tablet_brightness_dn_CMDhandler)
 
 A333CMD_fms1_brightness_up		= create_command("laminar/A333/buttons/fms1_brightness_up", "FMS 1 Brightness Increase", A333_fms1_brightness_up_CMDhandler)
 A333CMD_fms1_brightness_dn		= create_command("laminar/A333/buttons/fms1_brightness_dn", "FMS 1 Brightness Derease", A333_fms1_brightness_dn_CMDhandler)

@@ -57,3 +57,9 @@ repos:
         # one invocation with every file, so each module is checked only once
         require_serial: true
         files: '^FA_A320/plugins/xlua/scripts/.*\.lua$'
+      - id: lua-compile-xlua
+        name: compile XLua scripts (LuaJIT)
+        description: Catch errors that make XLua skip a module at load time, e.g. more than 200 locals.
+        language: system
+        entry: tools/lua-compile-check.sh
+        files: '^FA_A320/plugins/xlua/.*\.lua$'

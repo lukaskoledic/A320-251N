@@ -3,6 +3,7 @@
 #
 #   - Python 3.13 (winget) and pre-commit (pip --user)
 #   - luacheck: the standalone luacheck.exe from the GitHub release
+#   - LuaJIT (winget) for tools/lua-compile-check.sh
 #   - Git's bin directory on PATH, so tools/luacheck-xlua.sh finds bash
 #
 # Usage, from the repository root:
@@ -45,6 +46,14 @@ if (-not (Test-Path $luacheck)) {
     Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $luacheck
 }
 Add-UserPath $luacheckDir
+
+# LuaJIT (installs into %LOCALAPPDATA%\Programs\LuaJIT\bin)
+$luajitDir = Join-Path $env:LOCALAPPDATA 'Programs\LuaJIT\bin'
+if (-not (Test-Path (Join-Path $luajitDir 'luajit.exe'))) {
+    winget install --id DEVCOM.LuaJIT --silent --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE -ne 0) { throw 'LuaJIT install failed' }
+}
+Add-UserPath $luajitDir
 
 # bash for the shell script hooks
 $git = (Get-Command git -ErrorAction Stop).Source

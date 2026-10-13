@@ -38,7 +38,7 @@ pre-commit:
     - >-
       apt-get install -y -qq --no-install-recommends
       git ca-certificates curl unzip gcc libc6-dev make
-      lua5.1 liblua5.1-0-dev luarocks
+      lua5.1 liblua5.1-0-dev luarocks luajit
     - luarocks install luacheck
     - pip install -q pre-commit
   script:
