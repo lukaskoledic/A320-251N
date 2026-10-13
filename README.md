@@ -70,6 +70,8 @@ Found by `luacheck` and by reviewing the scripts:
   - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
   - F/O baro STD, transponder CLR;
   - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
+- **ECAM ELEC key** called a command that did not exist. The A320 has one ELEC key for the A330's EL/AC and EL/DC pages: it now shows the AC page, then the DC page, then returns to automatic (`laminar/A333/button/ecam/elec_mode`).
+- Tooltips: the ECAM APU key was labelled "Eng", the two wiper knobs "Strobe Light Switch".
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
 - **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
 - **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.
@@ -105,9 +107,8 @@ The hydraulic pump button and aileron changes (2.3), and the ground power, landi
 
 See `docs/cockpit-inventory.md`.
 
-- The ECAM ELEC key calls a command that does not exist.
-- The ECAM key labelled "Eng" opens the APU page.
-- Some FCU and wiper buttons are wired to commands that do not match their labels.
+- Some FCU buttons use X-Plane autopilot commands that only approximate the Airbus function (e.g. EXPED calls altitude hold, the HDG knob calls GPSS).
+- The fire handles and agent pushbuttons have Lua commands but no clickable area.
 - About 60 Lua functions have a model part but no clickable area. Adding clickable areas needs the Blender source, which is not in this repository.
 
 ## 3.5 APU

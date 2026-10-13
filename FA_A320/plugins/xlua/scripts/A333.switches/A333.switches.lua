@@ -705,6 +705,7 @@ A333_ecam_button_rcl_pos			= create_dataref("laminar/A333/buttons/ecam/rcl_pos",
 A333_ecam_button_emer_cancel_pos	= create_dataref("laminar/A333/buttons/ecam/emer_cancel_pos", "number")
 
 A333DR_ecp_pushbutton_process_step = create_dataref("laminar/A333/ecp/pb_process_step", "array[21]")
+A333DR_ecp_sys_page_pushbutton_annun = find_dataref("laminar/A333/ecp/annun/sys_page_pushbutton")
 
 A333_switches_park_brake_pos		= create_dataref("laminar/A333/switches/park_brake_pos", "number")
 A333_switches_park_brake_lift		= create_dataref("laminar/A333/switches/park_brake_lift", "number")
@@ -3614,6 +3615,23 @@ function A333_ecam_button_el_dc_CMDhandler(phase, duration)
 	end
 end
 
+-- The A320 has one ELEC key for the A330's EL/AC and EL/DC pages:
+-- first press AC page, second press DC page, third press back to automatic.
+function A333_ecam_button_elec_CMDhandler(phase, duration)
+	if phase == 0 then
+		A333_ecam_button_el_ac_pos = 1
+		local systemPage = 4
+		if A333DR_ecp_sys_page_pushbutton_annun[3] == 1 or A333DR_ecp_sys_page_pushbutton_annun[4] == 1 then
+			systemPage = 5
+		end
+		if A333DR_ecp_pushbutton_process_step[systemPage] == 0 then
+			A333DR_ecp_pushbutton_process_step[systemPage] = 1
+		end
+	elseif phase == 2 then
+		A333_ecam_button_el_ac_pos = 0
+	end
+end
+
 function A333_ecam_button_hyd_CMDhandler(phase, duration)
 	if phase == 0 then
 		A333_ecam_button_hyd_pos = 1
@@ -4318,6 +4336,7 @@ A333CMD_ecam_button_bleed				= create_command("laminar/A333/button/ecam/bleed_mo
 A333CMD_ecam_button_press				= create_command("laminar/A333/button/ecam/press_mode", "ECAM Pressurization Screen", A333_ecam_button_press_CMDhandler)
 A333CMD_ecam_button_el_ac				= create_command("laminar/A333/button/ecam/el_ac_mode", "ECAM Electrical AC Screen", A333_ecam_button_el_ac_CMDhandler)
 A333CMD_ecam_button_el_dc				= create_command("laminar/A333/button/ecam/el_dc_mode", "ECAM Electrical DC Screen", A333_ecam_button_el_dc_CMDhandler)
+A333CMD_ecam_button_elec				= create_command("laminar/A333/button/ecam/elec_mode", "ECAM Electrical Screen (AC, DC, auto)", A333_ecam_button_elec_CMDhandler)
 A333CMD_ecam_button_hyd					= create_command("laminar/A333/button/ecam/hyd_mode", "ECAM Hydraulics Screen", A333_ecam_button_hyd_CMDhandler)
 A333CMD_ecam_button_cbs					= create_command("laminar/A333/button/ecam/cbs_mode", "ECAM Circuit Breakers Screen", A333_ecam_button_cbs_CMDhandler)
 A333CMD_ecam_button_apu					= create_command("laminar/A333/button/ecam/apu_mode", "ECAM APU Screen", A333_ecam_button_apu_CMDhandler)

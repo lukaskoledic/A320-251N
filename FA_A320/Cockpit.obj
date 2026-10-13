@@ -3880,7 +3880,7 @@ IDX	3371
 	ATTR_no_cockpit
 	ATTR_manip_command	hand	laminar/A333/button/ecam/all_mode	All
 	TRIS	666 6
-	ATTR_manip_command	hand	laminar/A333/button/ecam/apu_mode	Eng
+	ATTR_manip_command	hand	laminar/A333/button/ecam/apu_mode	APU
 	TRIS	672 6
 	ATTR_manip_command	hand	laminar/A333/button/ecam/bleed_mode	Bleed
 	TRIS	678 6
@@ -4451,7 +4451,7 @@ IDX	3371
 	TRIS	2502 6
 	ATTR_manip_command	hand	sim/transponder/transponder_ident	IDENT
 	TRIS	2508 6
-	ATTR_manip_command_knob	hand	sim/systems/wipers_up	sim/systems/wipers_dn	Strobe Light Switch
+	ATTR_manip_command_knob	hand	sim/systems/wipers_up	sim/systems/wipers_dn	Wiper Left
 	TRIS	2514 6
 	ANIM_begin
 	ANIM_trans	0.1244	0.50836003	1.37344	0.1244	0.50836003	1.37344
@@ -4469,7 +4469,7 @@ IDX	3371
 	ANIM_rotate_end
 	ATTR_manip_none
 	ANIM_end
-	ATTR_manip_command_knob	hand	sim/systems/wipers2_up	sim/systems/wipers2_dn	Strobe Light Switch
+	ATTR_manip_command_knob	hand	sim/systems/wipers2_up	sim/systems/wipers2_dn	Wiper Right
 	TRIS	2520 6
 	ATTR_manip_command	hand	sim/systems/yaw_damper_toggle	Yaw Damper On/Off
 	TRIS	2526 6
