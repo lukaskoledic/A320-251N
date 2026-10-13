@@ -61,6 +61,9 @@ simDR_annun_brightness2			= find_dataref("sim/cockpit2/electrical/instrument_bri
 simDR_bus1_volts				= find_dataref("sim/cockpit2/electrical/bus_volts[0]")
 simDR_bus2_volts				= find_dataref("sim/cockpit2/electrical/bus_volts[1]")
 
+simDR_gear_deploy				= find_dataref("sim/flightmodel2/gear/deploy_ratio")	-- 0 = nose, 1 = left, 2 = right
+simDR_gear_handle_down			= find_dataref("sim/cockpit2/controls/gear_handle_down")
+
 simDR_master_caution_anunn		= find_dataref("sim/cockpit2/annunciators/master_caution")
 simDR_master_warning_anunn		= find_dataref("sim/cockpit2/annunciators/master_warning")
 
@@ -272,6 +275,14 @@ A333_buttons_bus_tie_pos			= find_dataref("laminar/A333/buttons/bus_tie_pos")
 
 A333_annun_master_caution				= create_dataref("laminar/A333/annun/master_caution","number")
 A333_annun_master_warning				= create_dataref("laminar/A333/annun/master_warning","number")
+
+-- LDG GEAR indicator: green triangle (down and locked) and red UNLK per gear
+A333_annun_gear_down_L					= create_dataref("laminar/A333/annun/gear/down_L","number")
+A333_annun_gear_down_N					= create_dataref("laminar/A333/annun/gear/down_N","number")
+A333_annun_gear_down_R					= create_dataref("laminar/A333/annun/gear/down_R","number")
+A333_annun_gear_unlk_L					= create_dataref("laminar/A333/annun/gear/unlk_L","number")
+A333_annun_gear_unlk_N					= create_dataref("laminar/A333/annun/gear/unlk_N","number")
+A333_annun_gear_unlk_R					= create_dataref("laminar/A333/annun/gear/unlk_R","number")
 
 A333_annun_oxygen_crew_supply_off		= create_dataref("laminar/A333/annun/oxygen/crew_supply_off","number")
 A333_annun_oxygen_pax_sys_on			= create_dataref("laminar/A333/annun/oxygen/pax_sys_on","number")
@@ -1798,6 +1809,41 @@ end
 
 
 
+-- LDG GEAR indicator: dark without electrical power, all lit in ANN LT TEST
+function A333_annunciators_GEAR()
+
+	local powered = simDR_bus1_volts > 20 or simDR_bus2_volts > 20
+	local test = A333_ann_light_switch_pos == 2
+
+	local function down(gear)
+		if test then return 1 end
+		return ternary(powered and simDR_gear_deploy[gear] > 0.99, 1, 0)
+	end
+
+	-- not locked in the position the gear lever selects
+	local function unlk(gear)
+		if test then return 1 end
+		local locked
+		if simDR_gear_handle_down == 1 then
+			locked = simDR_gear_deploy[gear] > 0.99
+		else
+			locked = simDR_gear_deploy[gear] < 0.01
+		end
+		return ternary(powered and not locked, 1, 0)
+	end
+
+	A333_annun_gear_down_N = down(0)
+	A333_annun_gear_down_L = down(1)
+	A333_annun_gear_down_R = down(2)
+	A333_annun_gear_unlk_N = unlk(0)
+	A333_annun_gear_unlk_L = unlk(1)
+	A333_annun_gear_unlk_R = unlk(2)
+
+end
+
+
+
+
 -----| UTIL: TERNARY CONDITIONAL
 function ternary(condition, ifTrue, ifFalse)
 	if condition then return ifTrue else return ifFalse end
@@ -1818,6 +1864,7 @@ function A333_ALL_annunciators_2()
 	A333_annunciators_AP()
 	A333_annunciators_AIR()
 	A333_annunciators_TOILET()
+	A333_annunciators_GEAR()
 
 end
 

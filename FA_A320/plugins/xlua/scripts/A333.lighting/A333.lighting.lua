@@ -75,8 +75,6 @@ simDR_gear_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 simDR_flap_deploy_ratio			= find_dataref("sim/cockpit2/controls/flap_system_deploy_ratio")
 
 
-simDR_landing_light1			= find_dataref("sim/cockpit2/switches/landing_lights_switch[0]")
-simDR_landing_light3			= find_dataref("sim/cockpit2/switches/landing_lights_switch[2]")
 
 simDR_dome_left					= find_dataref("sim/cockpit2/switches/generic_lights_switch[4]")
 simDR_dome_right				= find_dataref("sim/cockpit2/switches/generic_lights_switch[5]")
@@ -654,7 +652,6 @@ function A333_beacons_strobes()
 
 	A333_wing_strobe_brightness = simDR_strobe1 + simDR_strobe2
 
-	simDR_landing_light3 = simDR_landing_light1
 
 
 

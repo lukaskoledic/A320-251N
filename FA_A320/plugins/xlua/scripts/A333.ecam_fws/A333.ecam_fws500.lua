@@ -313,12 +313,12 @@ function A333_ewd_msg.ENG_1_FIRE.Action()
 	local a = {E1 = bNOT(ZGND), E2 = UE1FBLP}
 	a.S = bAND(a.E1, a.E2)
 
-	eng1FireActVL02:update(a.s)
+	eng1FireActVL02:update(a.S)
 
 	local b = {E1 = EBA1PBON, E2 = EBA2PBON}
 	b.S = bOR(b.E1, b.E2)
 
-	local c = {E1 = bNOT(JR2TLAI), E1 = bNOT(JR1TLAI)}
+	local c = {E1 = bNOT(JR1TLAI), E2 = bNOT(JR2TLAI)}
 	c.S = bOR(c.E1, c.E2)
 
 	local d = {E1 = JML1ON_INV, E2 = JML1ON}
@@ -396,17 +396,17 @@ end
 
 function A333_ewd_msg.ENG_2_FIRE.Action()
 
-	eng2FireActVL01:update(UE1FPBOUT)
+	eng2FireActVL01:update(UE2FPBOUT)
 
 	local a = {E1 = bNOT(ZGND), E2 = UE2FBLP}
 	a.S = bAND(a.E1, a.E2)
 
-	eng2FireActVL02:update(a.s)
+	eng2FireActVL02:update(a.S)
 
 	local b = {E1 = EBA1PBON, E2 = EBA2PBON}
 	b.S = bOR(b.E1, b.E2)
 
-	local c = {E1 = bNOT(JR1TLAI), E1 = bNOT(JR2TLAI)}
+	local c = {E1 = bNOT(JR1TLAI), E2 = bNOT(JR2TLAI)}
 	c.S = bOR(c.E1, c.E2)
 
 	local d = {E1 = JML2ON_INV, E2 = JML2ON}
