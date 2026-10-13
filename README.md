@@ -86,6 +86,7 @@ Found by `luacheck` and by reviewing the scripts:
   - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
 - **ECAM ELEC key** called a command that did not exist. The A320 has one ELEC key for the A330's EL/AC and EL/DC pages: it now shows the AC page, then the DC page, then returns to automatic (`laminar/A333/button/ecam/elec_mode`).
 - Tooltips: the ECAM APU key was labelled "Eng", the two wiper knobs "Strobe Light Switch".
+- **SEAT BELTS / NO SMOKING switches:** the up/down clickable areas sat on the ON/OFF labels around the lever, so the lever itself could not be clicked. They now cover the lever like the LAND switches (upper half up, lower half down).
 - **DOME light switch** had no clickable area. It now has up/down areas like the STROBE switch (`laminar/A333/toggle_switch/dome_bright_up` / `_dn`, OFF / DIM / BRT).
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
 - **Gear lever** is locked down while an extended main gear is on the ground (weight on wheels), as on the real aircraft. A gear-up landing does not move it. Before, gear up on the ground moved the lever and lit the red UNLK lights. `sim/flight_controls/landing_gear_up` / `_toggle` are replaced, and a lever moved up by anything else (hardware lever, plugins) is put back down.
