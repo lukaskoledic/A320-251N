@@ -77,6 +77,7 @@ Found by `luacheck` and by reviewing the scripts:
   - X-Plane *Flight → Ground services* ground power request (`sim/ground_ops/toggle_gpu_request`), or
   - the `laminar/A333/ground/GPU_connect_toggle` command (bindable to a key).
   - It can only be connected while parked and disconnects when the aircraft moves. The autostart "autoboard" sequence connects it.
+- **Airbus aural alerts** (CRC, single chime, cavalry charge, C-chord, TCAS, MINIMUMS, ...) from the Laminar A330 bank, see 3.6.
 - **MASTER WARN / MASTER CAUT pushbuttons** click when pressed.
 - **Misspelled X-Plane commands:** 27 clickable areas called commands that do not exist, so they did nothing:
   - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
@@ -132,7 +133,10 @@ The cockpit uses the X-Plane APU commands, which the Lua scripts wrap. Do not sw
 
 ## 3.6 Sounds
 
-The FMOD sound bank has no Airbus aural alerts: no continuous repetitive chime (master warning), single chime (master caution), cavalry charge, C-chord, cricket or triple click. The Lua scripts already compute them (`laminar/A333/sound/*` datarefs), but adding them needs new events in the bank, and the FMOD Studio project is not in this repository.
+- The aircraft's own FMOD bank has no Airbus aural alerts. They come from the **Laminar A330 bank that ships with X-Plane 12** (`REQUIRES_BANK ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank` in `A320.snd`, event GUIDs in `GUIDs.txt`). Nothing of the A330 is copied into this repository.
+  - Needs the default A330 at `Aircraft/Laminar Research/Airbus A330-300` and this aircraft directly in `Aircraft/`.
+  - Covered: CRC and single chime, cavalry charge, C-chord, triple click, engine fire, cabin dong, CPDLC, HUNDRED ABOVE, MINIMUMS, WINDSHEAR, BANK ANGLE, PRIORITY LEFT/RIGHT, DUAL INPUT, all TCAS callouts.
+- Not wired, because the datarefs that drive them do not exist in this aircraft: cabin call ding-dong, cockpit door buzzer, ELT tone.
 
 # 4. Development
 
