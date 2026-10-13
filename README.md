@@ -60,6 +60,7 @@ Found by `luacheck` and by reviewing the scripts:
 - The ENG 1 and ENG 2 hydraulic pump pushbuttons toggled a single generic X-Plane command. Each button now toggles its own pump: ENG 1 the green pump, ENG 2 the yellow pump.
 - The aileron animation follows the hydraulically powered ailerons (acf wings 4/5) instead of an inner wing section without ailerons. Without hydraulic pressure the ailerons should no longer move.
 - The spoiler animation follows the actual surface deflection instead of the speedbrake handle: inner panels the acf wing 0/1 speedbrakes, outer panels the wing 2/3 spoilers. Without hydraulic pressure they stay down, and the outer panels also move as roll spoilers. The left inner panel no longer stops at about 40° (a keyframe typo).
+- Thrust reversers: X-Plane deployed them without hydraulic pressure. Reverse is now locked out (`reverse_lockout`) while the reverser's hydraulic system is below 1500 psi.
 - The ailerons no longer deflect up with the speedbrake on the ground (acf `_ailn1_sbrk` / `_ailn2_sbrk` -35° → 0, an A330 setting). X-Plane applied that deflection even without hydraulic pressure.
 
 ## 2.4 Ground power, landing lights and cockpit sounds
@@ -104,7 +105,7 @@ The hydraulic pump button and aileron changes (2.3), and the ground power, landi
 ## 3.3 Spoilers and thrust reversers
 
 - **Spoilers:** the model has two animated groups per wing (an inner panel and the outer panels on one hinge), while the flight model has five spoilers per wing.
-- **Thrust reversers** deploy without hydraulic pressure.
+- **Thrust reversers** use the A330 hydraulic assignment from the acf: REV 1 blue, REV 2 yellow (A320: green and yellow).
 
 ## 3.4 Cockpit buttons
 
