@@ -91,6 +91,7 @@ logic.APoffUnvPulse06 = newLeadingEdgePulse('APoffUnvPulse06')
 logic.APoffUnvMtrig03 = newLeadingEdgeTrigger('APoffUnvMtrig03', 1.5)
 logic.APoffUnvSRr01 = newSRlatchResetPriority('APoffUnvSRr01')
 logic.APoffUnvSRr02 = newSRlatchResetPriority('APoffUnvSRr02')
+logic.APoffUnvCancelPending = false	-- MASTER WARN / instinctive P/B pushed during the 1.5 s minimum
 
 logic.APoffMWpulse01 = newLeadingEdgePulse('APoffMWpulse01')
 logic.APoffMWpulse02 = newLeadingEdgePulse('APoffMWpulse02')
@@ -1256,7 +1257,14 @@ function A333_ewd_msg.AP_OFF_UNVOLUNTARY.WarningMonitor()
 	logic.APoffUnvPulse06:update(logic.APoffUnvSRr01.Q)
 	logic.APoffUnvMtrig03:update(logic.APoffUnvPulse06.OUT)
 
-	local m = {E1 = bNOT(logic.APoffUnvMtrig03.OUT), E2 = l.S}
+	-- The cavalry charge sounds for at least 1.5 s (Mtrig03). A cancel pushed during
+	-- that time was a one-frame pulse and got lost: X-Plane put the MASTER WARN light
+	-- out but the aural kept going until a second push. Keep it and apply it after.
+	if l.S and logic.APoffUnvMtrig03.OUT then
+		logic.APoffUnvCancelPending = true
+	end
+
+	local m = {E1 = bNOT(logic.APoffUnvMtrig03.OUT), E2 = bOR(l.S, logic.APoffUnvCancelPending)}
 	m.S = bAND(m.E1, m.E2)
 
 	local n = {E1 = i.S, E2 = m.S}
@@ -1266,6 +1274,9 @@ function A333_ewd_msg.AP_OFF_UNVOLUNTARY.WarningMonitor()
 	o.S = bOR(o.E1, o.E2)
 
 	logic.APoffUnvSRr02:update(logic.APoffUnvPulse06.OUT, n.S)
+	if m.S or not logic.APoffUnvSRr02.Q then
+		logic.APoffUnvCancelPending = false
+	end
 
 	WWAPOFW = o.S
 	KAPUNVOFF = logic.APoffUnvSRr01.Q
@@ -1283,6 +1294,7 @@ end
 function A333_ewd_msg.AP_OFF_UNVOLUNTARY.Reset()
 	logic.APoffUnvSRr01:reset()
 	logic.APoffUnvSRr02:reset()
+	logic.APoffUnvCancelPending = false
 end
 
 
