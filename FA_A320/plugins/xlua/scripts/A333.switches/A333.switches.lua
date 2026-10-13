@@ -185,6 +185,9 @@ simDR_startup_running               = find_dataref("sim/operation/prefs/startup_
 
 simDR_gear_on_ground				= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspeed")
+simDR_main_gear_L_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
+simDR_main_gear_R_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[2]")
+simDR_gear_handle_down				= find_dataref("sim/cockpit2/controls/gear_handle_down")
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
 simDR_EFIS_map_HSI_mode				= find_dataref("sim/cockpit2/EFIS/map_mode_is_HSI")
@@ -1633,6 +1636,27 @@ function sim_gpu_request_afterCMDhandler(phase, duration)
 	end
 end
 
+-- LANDING GEAR LEVER: locked down while a main gear is on the ground
+function A333_gear_lever_locked_down()
+	return simDR_main_gear_L_on_ground == 1 or simDR_main_gear_R_on_ground == 1
+end
+
+function sim_landing_gear_up_CMDhandler(phase, duration)
+	if phase == 0 and not A333_gear_lever_locked_down() then
+		simDR_gear_handle_down = 0
+	end
+end
+
+function sim_landing_gear_toggle_CMDhandler(phase, duration)
+	if phase == 0 then
+		if simDR_gear_handle_down == 0 then
+			simDR_gear_handle_down = 1
+		elseif not A333_gear_lever_locked_down() then
+			simDR_gear_handle_down = 0
+		end
+	end
+end
+
 --*************************************************************************************--
 --** 				               FIND X-PLANE COMMANDS                   	         **--
 --*************************************************************************************--
@@ -1701,6 +1725,9 @@ simCMD_fo_wiper_dn			= replace_command("sim/systems/wipers2_dn", simCMD_fo_wiper
 simCMD_apu_bleed_toggle		= replace_command("sim/bleed_air/apu_toggle", sim_apu_bleed_toggle_CMDhandler)
 simCMD_eng1_bleed_toggle	= replace_command("sim/bleed_air/engine_1_toggle", sim_eng1_bleed_toggle_CMDhandler)
 simCMD_eng2_bleed_toggle	= replace_command("sim/bleed_air/engine_2_toggle", sim_eng2_bleed_toggle_CMDhandler)
+
+simCMD_landing_gear_up		= replace_command("sim/flight_controls/landing_gear_up", sim_landing_gear_up_CMDhandler)
+simCMD_landing_gear_toggle	= replace_command("sim/flight_controls/landing_gear_toggle", sim_landing_gear_toggle_CMDhandler)
 
 --*************************************************************************************--
 --** 				               WRAP X-PLANE COMMANDS                   	     	 **--
@@ -5131,6 +5158,14 @@ function A333_flight_recorders()
 
 end
 
+-- Catches a gear lever moved up on the ground by anything other than the
+-- replaced commands (hardware lever, other plugins).
+function A333_gear_lever_lock()
+	if simDR_gear_handle_down == 0 and A333_gear_lever_locked_down() then
+		simDR_gear_handle_down = 1
+	end
+end
+
 function A333_aircraft_is_parked()
 	return simDR_gear_on_ground == 1 and simDR_aircraft_groundspeed < 0.05
 end
@@ -5815,6 +5850,7 @@ function A333_ALL_switches()
 	A333_EFIS_wxr_radar()
 	A333_flight_recorders()
 	A333_GPU_avail()
+	A333_gear_lever_lock()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()
 	A333_bleed_switching_mgmt()
