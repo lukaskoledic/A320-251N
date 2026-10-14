@@ -30,6 +30,9 @@ cockpit_shades = create_dataref("laminar/A333/sound/cockpit_shades", "array[2]")
 bus_volts_1 = find_dataref("sim/cockpit2/electrical/bus_volts[0]")
 bus_volts_2 = find_dataref("sim/cockpit2/electrical/bus_volts[1]")
 is_energized = create_dataref("laminar/a333/sound/is_energized", "number")
+-- The aircraft's FMOD bank (made for another A320) gates /Warning/Retrd on this
+-- dataref of its original plugin; without it X-Plane reports a sound bank issue.
+dc_some_on = create_dataref("sim/custom/xap/elec/dc_some_on", "number")
 
 vol_pilot_0 = find_dataref("sim/cockpit2/radios/actuators/audio_volume_nav1")
 vol_pilot_1 = find_dataref("sim/cockpit2/radios/actuators/audio_volume_nav2")
@@ -118,6 +121,7 @@ function A333_set_energized_status()
 	else
 		is_energized = 0
 	end
+	dc_some_on = is_energized
 end
 
 -- *******************************************************************

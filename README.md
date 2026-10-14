@@ -52,6 +52,10 @@ Found by `luacheck` and by reviewing the scripts:
   - the ENG 2 FIRE "AGENT 1 AFT 10S" countdown started on the ENG 1 FIRE pushbutton.
   - The on-ground ENG 1 FIRE checklist asking for ENG MASTER 2 OFF is intended: on-ground engine fire leads to evacuation with all engines shut down.
 - Duplicated table keys (`{E1 = …, E1 = …}`) left one input of a condition empty, so it was always false: pitch trim ECAM logic (`ecam_fws210`, 3×) and the ENG 1/2 SHUT DOWN crossfeed valve lines (4×).
+- Lighting: the battery state was read from `battery_on[0])` / `battery_on[1])` (stray parenthesis), which do not exist, so the DOME light logic never saw a battery on.
+- Switches: the auto brake off command was looked up as `simCMD_auto_brakes_off` instead of `sim/flight_controls/brakes_off_auto` (unused so far).
+- Sound: the aircraft's FMOD bank gates the RETARD callout on `sim/custom/xap/elec/dc_some_on`, a dataref of the plugin it was made for. X-Plane reported a sound bank issue (worded as a licence problem) on every load. `A333.sound` now creates it, 1 while the aircraft is electrically powered.
+- ELEC EMER CONFIG (red, MASTER WARN + CRC) came up about 15 s after every engine shutdown on the ground with the generators off: its "engines out" inhibit only applies in flight. It is now inhibited on the ground, where the FWCs and ECAM would be unpowered on the real aircraft.
 - AP OFF cavalry charge: MASTER WARN (or the instinctive disconnect P/B) pushed during the first 1.5 s put the light out but the aural kept going until a second push. The push is now kept and silences the aural once the 1.5 s minimum is over.
 - SPEED BRK memo: the flight phase inhibit was never stored, so the memo also showed on the ground (phases 1, 8, 9, 10).
 - A pre-commit/CI hook compiles every XLua script with LuaJIT (`tools/lua-compile-check.sh`). It catches errors `luacheck` misses that make XLua skip a whole module at load time, such as more than 200 file-level locals.
@@ -86,13 +90,16 @@ Found by `luacheck` and by reviewing the scripts:
   - captain PFD brightness up/down, now `laminar/A333/buttons/capt_pfd_brightness_up` / `_dn` (display rheostat 0).
 - **ECAM ELEC key** called a command that did not exist. The A320 has one ELEC key for the A330's EL/AC and EL/DC pages: it now shows the AC page, then the DC page, then returns to automatic (`laminar/A333/button/ecam/elec_mode`).
 - Tooltips: the ECAM APU key was labelled "Eng", the two wiper knobs "Strobe Light Switch".
-- **SEAT BELTS / NO SMOKING / STROBE / DOME switches:** the up/down clickable areas sat on the labels around the lever, so the lever itself could not be clicked. They now cover the lever like the LAND switches (upper half up, lower half down).
+- **SEAT BELTS / NO SMOKING / STROBE / DOME / NAV & LOGO / EMER EXIT LT switches:** the up/down clickable areas sat on the labels around the lever, so the lever itself could not be clicked. They now cover the lever like the LAND switches (upper half up, lower half down).
 - **DOME light switch** had no clickable area. It now has up/down areas like the STROBE switch (`laminar/A333/toggle_switch/dome_bright_up` / `_dn`, OFF / DIM / BRT).
 - **Roll trim removed**, as the A320 has none (fly-by-wire). X-Plane's roll trim commands do nothing and the roll trim is held at zero. With roll trim the ailerons hardly moved: the fly-by-wire holds the bank, so the trim shifted the bank instead of deflecting the ailerons.
 - **Tablet power button:** the on/off clickable area sat on the USB port below the button, so only the USB port switched the tablet. It now covers only the power button above it. The F/O tablet area was 4.5 cm inside the tablet body; it is now the mirror image of the captain one.
 - **Tablet BRT / DIM buttons** (below the power and USB buttons, both tablets) step the AviTab brightness by 0.1, down to 0.1 (`laminar/A333/buttons/tablet_brightness_up` / `_dn`, writing `avitab/brightness`).
 - Removed the red "Max. UP TRIM LIMITATION: 2.5°" placard on the pedestal in front of the thrust levers: its area of `fd_other.png` (used only by that placard) is painted the pedestal grey, RGB 70/81/90. Hiding the placard instead left a black spot, as the pedestal under it is unpainted.
+- **VR:** new `A320_vrconfig.txt` (X-Plane logged it as missing): pilot and copilot seat teleport hotspots at the acf eye point, and VR knob/switch settings for 12 controls taken from the Laminar A330 where the command is the same.
+- **Overhead FIRE panel** got clickable areas, placed on the model surface: ENG 1 / APU / ENG 2 FIRE P/B, the three TEST buttons and the five AGENT buttons. The FIRE P/B guards are not animated in the model, so one click opens the guard and pushes the button (`laminar/A333/fire/switches/engine1_fire_pb`, `engine2_fire_pb`, `apu_fire_pb`). Both ENG TEST buttons run the A330's common engine fire test.
 - **Rudder trim knob:** its clickable area called the ENG MODE selector commands (CRANK / NORM / IGN START). It now calls `sim/flight_controls/rudder_trim_right` / `_left`. The knob itself has no animation or trim display in the model.
+- **Parking brake** is released only with its handle. Holding X-Plane's regular brakes (`brakes_regular`) released it while the handle stayed at ON, and the A330 logic released it on `brakes_toggle_regular`. `brakes_toggle_max` is X-Plane's parking brake toggle and still switches it. The acf had "toe brakes release the parking brake" set (`_hyd_park_brake_toe`), so full pedals released it and the handle jumped and clicked; it is now off.
 - **Gear lever** is locked down while an extended main gear is on the ground (weight on wheels), as on the real aircraft. A gear-up landing does not move it. Before, gear up on the ground moved the lever and lit the red UNLK lights. `sim/flight_controls/landing_gear_up` / `_toggle` are replaced, and a lever moved up by anything else (hardware lever, plugins) is put back down.
 - **LDG GEAR indicator:** the green triangles followed the gear lever and the red UNLK the generic gear-unsafe annunciator, also without electrical power. Each gear now has its own lights (`laminar/A333/annun/gear/*`): green when that gear is down and locked, red UNLK when it is not locked in the position the lever selects. They are dark without electrical power and all lit in ANN LT TEST.
 - **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.
@@ -133,7 +140,6 @@ The acf and pump logic follow the A320 (2.3), but parts of the A330 logic remain
 See `docs/cockpit-inventory.md`.
 
 - Some FCU buttons use X-Plane autopilot commands that only approximate the Airbus function (e.g. EXPED calls altitude hold, the HDG knob calls GPSS).
-- The fire handles and agent pushbuttons have Lua commands but no clickable area.
 - The cockpit inventory lists about 60 Lua commands as having a model part but no clickable area. That match is by name only: checked by geometry, the DOME switch was the only animated 3D control without one (fixed). The rest are X-Plane commands used instead (e.g. APU, 3.5), panel graphics, or parts missing from the model. New 3D parts need the Blender source, which is not in this repository.
 
 ## 3.5 APU
