@@ -107,6 +107,8 @@ A333_ECAM_fuel_center_xfer_any		= find_dataref("laminar/A333/ecam/fuel/status_ce
 
 A333_apu_fire_test					= find_dataref("laminar/A333/fire/apu_test_on")
 A333_engine_fire_test				= find_dataref("laminar/A333/fire/engine_test_on")
+A333_engine1_fire_test				= find_dataref("laminar/A333/fire/engine1_test_on")
+A333_engine2_fire_test				= find_dataref("laminar/A333/fire/engine2_test_on")
 A333_cargo_fire_test				= find_dataref("laminar/A333/fire/cargo_test_on")
 
 A333_eng1_fire_handle_pos			= find_dataref("laminar/A333/fire/switches/eng1_handle")
@@ -805,7 +807,7 @@ function A333_annunciators_FIRE()
 			end
 		end
 
-		if A333_engine_fire_test == 1 then
+		if A333_engine1_fire_test == 1 then
 			annun_fire_eng1_agent1_disch_target = 1
 			annun_fire_eng1_agent2_disch_target = 1
 			if A333_eng1_agent1_psi > 0 then
@@ -818,7 +820,7 @@ function A333_annunciators_FIRE()
 			elseif A333_eng1_agent2_psi == 0 then
 				annun_fire_eng1_agent2_squib_target = 0
 			end
-		elseif A333_engine_fire_test == 0 then
+		elseif A333_engine1_fire_test == 0 then
 			if A333_eng1_fire_handle_pos == 1 then
 				if A333_eng1_agent1_psi > 0 then
 					annun_fire_eng1_agent1_squib_target = 1
@@ -856,7 +858,7 @@ function A333_annunciators_FIRE()
 			end
 		end
 
-		if A333_engine_fire_test == 1 then
+		if A333_engine2_fire_test == 1 then
 			annun_fire_eng2_agent1_disch_target = 1
 			annun_fire_eng2_agent2_disch_target = 1
 			if A333_eng2_agent1_psi > 0 then
@@ -869,7 +871,7 @@ function A333_annunciators_FIRE()
 			elseif A333_eng2_agent2_psi == 0 then
 				annun_fire_eng2_agent2_squib_target = 0
 			end
-		elseif A333_engine_fire_test == 0 then
+		elseif A333_engine2_fire_test == 0 then
 			if A333_eng2_fire_handle_pos == 1 then
 				if A333_eng2_agent1_psi > 0 then
 					annun_fire_eng2_agent1_squib_target = 1

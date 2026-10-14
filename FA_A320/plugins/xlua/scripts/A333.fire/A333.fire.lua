@@ -119,7 +119,9 @@ A333_IDG2_status					= find_dataref("laminar/A333/status/elec/IDG2") -- 0 if OFF
 A333DR_init_fire_CD           		= create_dataref("laminar/A333/init_CD/fire", "number")
 
 A333_apu_fire_test					= create_dataref("laminar/A333/fire/apu_test_on", "number")
-A333_engine_fire_test				= create_dataref("laminar/A333/fire/engine_test_on", "number")
+A333_engine_fire_test				= create_dataref("laminar/A333/fire/engine_test_on", "number")	-- any engine
+A333_engine1_fire_test				= create_dataref("laminar/A333/fire/engine1_test_on", "number")
+A333_engine2_fire_test				= create_dataref("laminar/A333/fire/engine2_test_on", "number")
 A333_cargo_fire_test				= create_dataref("laminar/A333/fire/cargo_test_on", "number")
 
 A333_apu_fire_test_pos				= create_dataref("laminar/A333/fire/buttons/apu_test_pos", "number")
@@ -211,12 +213,41 @@ function A333_eng_fire_test_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_engine_fire_test_pos = 1
 		A333_engine_fire_test = 1
+		A333_engine1_fire_test = 1
+		A333_engine2_fire_test = 1
 		simCMD_fire_test_eng1:start()
 		simCMD_fire_test_eng2:start()
 	elseif phase == 2 then
 		A333_engine_fire_test_pos = 0
 		A333_engine_fire_test = 0
+		A333_engine1_fire_test = 0
+		A333_engine2_fire_test = 0
 		simCMD_fire_test_eng1:stop()
+		simCMD_fire_test_eng2:stop()
+	end
+end
+
+-- A320: each ENG FIRE panel has its own TEST P/B, which tests only that engine
+function A333_eng1_fire_test_pushCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_engine_fire_test = 1
+		A333_engine1_fire_test = 1
+		simCMD_fire_test_eng1:start()
+	elseif phase == 2 then
+		A333_engine_fire_test = 0
+		A333_engine1_fire_test = 0
+		simCMD_fire_test_eng1:stop()
+	end
+end
+
+function A333_eng2_fire_test_pushCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_engine_fire_test = 1
+		A333_engine2_fire_test = 1
+		simCMD_fire_test_eng2:start()
+	elseif phase == 2 then
+		A333_engine_fire_test = 0
+		A333_engine2_fire_test = 0
 		simCMD_fire_test_eng2:stop()
 	end
 end
@@ -358,6 +389,8 @@ end
 
 A333CMD_apu_fire_test_push			= create_command("laminar/A333/fire/buttons/apu_fire_test_push", "APU Fire Test", A333_apu_fire_test_pushCMDhandler)
 A333CMD_eng_fire_test_push			= create_command("laminar/A333/fire/buttons/eng_fire_test_push", "ENGINES Fire Test", A333_eng_fire_test_pushCMDhandler)
+A333CMD_eng1_fire_test_push			= create_command("laminar/A333/fire/buttons/eng1_fire_test_push", "ENG 1 Fire Test", A333_eng1_fire_test_pushCMDhandler)
+A333CMD_eng2_fire_test_push			= create_command("laminar/A333/fire/buttons/eng2_fire_test_push", "ENG 2 Fire Test", A333_eng2_fire_test_pushCMDhandler)
 A333CMD_cargo_fire_test_push		= create_command("laminar/A333/fire/buttons/cargo_fire_test_push", "CARGO Fire Test", A333_cargo_fire_test_pushCMDhandler)
 
 A333CMD_engine1_fire_handle_push	= create_command("laminar/A333/fire/switches/engine1_fire_push", "ENGINE 1 FIRE Handle", A333_engine1_fire_handle_pushCMDhandler)

@@ -1,0 +1,82 @@
+A
+1100
+VRCONFIG
+
+REF_POINT_ACF
+
+# Generated for FA_A320. Coordinates: aircraft reference point = the cockpit OBJ
+# coordinates (all cockpit objects are attached without offset).
+
+################################
+# TELEPORT HOTSPOTS
+################################
+
+# Eye points from acf _pe_xyz (-1.64, 2.32, 8.65 ft); the copilot is mirrored.
+BEGIN_TELEPORT_HOTSPOT SITTING Pilot's Seat
+	AABB -0.95 -0.30 2.45 -0.10 0.90 3.20
+	PRESET_XYZ -0.500 0.707 2.637
+	PRESET_PSI 0.0
+	PRESET_THE 0.0
+	PRESET_PHI 0.0
+END_TELEPORT_HOTSPOT
+
+BEGIN_TELEPORT_HOTSPOT SITTING Copilot's Seat
+	AABB 0.10 -0.30 2.45 0.95 0.90 3.20
+	PRESET_XYZ 0.500 0.707 2.637
+	PRESET_PSI 0.0
+	PRESET_THE 0.0
+	PRESET_PHI 0.0
+END_TELEPORT_HOTSPOT
+
+################################
+# MANIPULATORS (VR settings taken from the Laminar A330 where the command matches)
+################################
+
+BEGIN_MANIP command_switch_left_right sim/autopilot/airspeed_up sim/autopilot/airspeed_down
+	HOLD_MANIP
+END_MANIP
+
+BEGIN_MANIP command_switch_left_right sim/autopilot/heading_up sim/autopilot/heading_down
+	HOLD_MANIP
+END_MANIP
+
+BEGIN_MANIP command_switch_left_right sim/autopilot/altitude_up sim/autopilot/altitude_down
+	HOLD_MANIP
+END_MANIP
+
+BEGIN_MANIP command_switch_left_right sim/autopilot/vertical_speed_up sim/autopilot/vertical_speed_down
+	HOLD_MANIP
+END_MANIP
+
+BEGIN_MANIP command_switch_up_down laminar/A333/switches/cockpit_door_lock_up laminar/A333/switches/cockpit_door_lock_dn
+	HOLD_MANIP
+END_MANIP
+
+BEGIN_MANIP command_knob sim/flight_controls/rudder_trim_right sim/flight_controls/rudder_trim_left
+	DEG_PER_ACTION 30
+END_MANIP
+
+BEGIN_MANIP command_knob laminar/A333/switch/eng_mode_right laminar/A333/switch/eng_mode_left
+	DEG_PER_ACTION 60
+END_MANIP
+
+BEGIN_MANIP command_knob sim/systems/wipers_up sim/systems/wipers_dn
+	DEG_PER_ACTION 30
+END_MANIP
+
+BEGIN_MANIP command_knob sim/systems/wipers2_up sim/systems/wipers2_dn
+	DEG_PER_ACTION 30
+END_MANIP
+
+BEGIN_MANIP command_knob laminar/A333/knobs/adirs/ir1_knob_right laminar/A333/knobs/adirs/ir1_knob_left
+	DEG_PER_ACTION 30
+END_MANIP
+
+BEGIN_MANIP command_knob laminar/A333/knobs/adirs/ir3_knob_right laminar/A333/knobs/adirs/ir3_knob_left
+	DEG_PER_ACTION 30
+END_MANIP
+
+BEGIN_MANIP command_knob laminar/A333/knobs/adirs/ir2_knob_right laminar/A333/knobs/adirs/ir2_knob_left
+	DEG_PER_ACTION 30
+END_MANIP
+

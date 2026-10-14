@@ -542,10 +542,10 @@ function A333_ewd_msg.ENG_1_FIRE.WarningMonitor()
 	local e = {E1 = bNOT(UE1FPBOUT), E2 = d.S}
 	e.S = bAND(e.E1, e.E2)
 
-	local f = {E1 = e.S, E2 = toboolean(A333_engine_fire_test)}
+	local f = {E1 = e.S, E2 = toboolean(A333_engine1_fire_test)}
 	f.S = bOR(f.E1, f.E2)
 
-	local g = {E1 = d.S, E2 = toboolean(A333_engine_fire_test)}
+	local g = {E1 = d.S, E2 = toboolean(A333_engine1_fire_test)}
 	g.S = bOR(g.E1, g.E2)
 
 	WWE1FI	= d.S
@@ -586,10 +586,10 @@ function A333_ewd_msg.ENG_2_FIRE.WarningMonitor()
 	local e = {E1 = bNOT(UE2FPBOUT), E2 = d.S}
 	e.S = bAND(e.E1, e.E2)
 
-	local f = {E1 = e.S, E2 = toboolean(A333_engine_fire_test)}
+	local f = {E1 = e.S, E2 = toboolean(A333_engine2_fire_test)}
 	f.S = bOR(f.E1, f.E2)
 
-	local g = {E1 = d.S, E2 = toboolean(A333_engine_fire_test)}
+	local g = {E1 = d.S, E2 = toboolean(A333_engine2_fire_test)}
 	g.S = bOR(g.E1, g.E2)
 
 	WWE2FI	= d.S
@@ -1467,8 +1467,11 @@ function A333_ewd_msg.ELEC_EMER_CONFIG.WarningMonitor()
 	local f = {E1 = e.S, E2 = d.S}
 	f.S = bOR(f.E1, f.E2)
 
-	local g = {E1 = bNOT(USKD), E2 = f.S, E3 = bNOT(JENGSOUT)}
-	g.S = bAND3(g.E1, g.E2, g.E3)
+	-- A320: on the ground with both AC buses lost the FWCs and ECAM are not powered,
+	-- so no warning; JENGSOUT only covers engines out in flight. Without this the
+	-- warning came up after every engine shutdown on the ground.
+	local g = {E1 = bNOT(USKD), E2 = f.S, E3 = bNOT(JENGSOUT), E4 = bNOT(ZGND)}
+	g.S = bAND4(g.E1, g.E2, g.E3, g.E4)
 
 	EEMER = f.S
 

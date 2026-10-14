@@ -487,6 +487,8 @@ A333_rat_button_pos						= find_dataref("laminar/A330/buttons/hyd/rat_deploy_pos
 
 A333_apu_fire_test						= find_dataref("laminar/A333/fire/apu_test_on")
 A333_engine_fire_test					= find_dataref("laminar/A333/fire/engine_test_on")
+A333_engine1_fire_test					= find_dataref("laminar/A333/fire/engine1_test_on")
+A333_engine2_fire_test					= find_dataref("laminar/A333/fire/engine2_test_on")
 A333_cargo_fire_test					= find_dataref("laminar/A333/fire/cargo_test_on")
 
 A333_ECAM_thrust_mode					= find_dataref("laminar/A333/ecam/thrust_mode")	-- 0 = climb, 1 = MCT, 2 = FLEX, 3 = TOGA

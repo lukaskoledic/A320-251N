@@ -1089,15 +1089,9 @@ function A333_parking_brake_afterCMDhandler(phase, duration)
 end
 
 function A333_brakes_beforeCMDhandler(phase, duration) end
-function A333_brakes_afterCMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_switches_park_brake_pos == 0 then
-		elseif A333_switches_park_brake_pos == 1 then
-			A333_switches_park_brake_pos_tar = 0
-			A333_switches_park_brake_pos = 0
-		end
-	end
-end
+-- A330 logic released the parking brake on the regular brakes toggle; the A320
+-- parking brake is released only with its handle.
+function A333_brakes_afterCMDhandler(phase, duration) end
 
 -- RUDDER TRIM
 
@@ -1879,6 +1873,30 @@ for i = 0, NUM_GUARD_COVERS-1 do
         end
     end
 
+end
+
+-- A320 FIRE P/B: the guard is not animated in the model, so one click opens the
+-- guard and pushes the button (the A333.fire handlers need the guard open).
+function A333_fire_pb_with_guard(cover, fire_push_cmd, phase)
+	if phase == 0 then
+		A333_guard_cover_pos_target[cover] = 1.0
+		A333_guard_cover_pos[cover] = 1.0
+		fire_push_cmd:start()
+	elseif phase == 2 then
+		fire_push_cmd:stop()
+	end
+end
+
+function A333_eng1_fire_pb_CMDhandler(phase, duration)
+	A333_fire_pb_with_guard(8, A333CMD_engine1_fire_push, phase)
+end
+
+function A333_eng2_fire_pb_CMDhandler(phase, duration)
+	A333_fire_pb_with_guard(9, A333CMD_engine2_fire_push, phase)
+end
+
+function A333_apu_fire_pb_CMDhandler(phase, duration)
+	A333_fire_pb_with_guard(3, A333CMD_apu_fire_push, phase)
 end
 
 function A333_capt_EFIS_knob_left_CMDhandler(phase, duration)
@@ -4169,6 +4187,13 @@ for i = 0, NUM_BTN_SW_COVERS-1 do
     A333CMD_button_switch_cover[i] = create_command("laminar/A333/button_switch_cover" .. string.format("%02d", i), "Button Switch Cover" .. string.format("%02d", i), A333_button_switch_cover_CMDhandler[i])
 end
 
+A333CMD_engine1_fire_push		= find_command("laminar/A333/fire/switches/engine1_fire_push")
+A333CMD_engine2_fire_push		= find_command("laminar/A333/fire/switches/engine2_fire_push")
+A333CMD_apu_fire_push			= find_command("laminar/A333/fire/switches/apu_fire_push")
+A333CMD_eng1_fire_pb			= create_command("laminar/A333/fire/switches/engine1_fire_pb", "ENG 1 FIRE P/B (opens the guard)", A333_eng1_fire_pb_CMDhandler)
+A333CMD_eng2_fire_pb			= create_command("laminar/A333/fire/switches/engine2_fire_pb", "ENG 2 FIRE P/B (opens the guard)", A333_eng2_fire_pb_CMDhandler)
+A333CMD_apu_fire_pb				= create_command("laminar/A333/fire/switches/apu_fire_pb", "APU FIRE P/B (opens the guard)", A333_apu_fire_pb_CMDhandler)
+
 A333CMD_guard_cover = {}
 for i = 0, NUM_GUARD_COVERS-1 do
 	A333CMD_guard_cover[i] = create_command("laminar/A333/guard_cover" .. string.format("%02d", i), "Guard Cover" .. string.format("%02d", i), A333_guard_cover_CMDhandler[i])
@@ -4542,6 +4567,13 @@ function A333_knobs_switches()
 			parking_brake_sentinel = 0
 		elseif A333_switches_park_brake_pos ~= 0 then
 		end
+	end
+
+	-- A320: only the handle releases the parking brake. X-Plane's "regular brakes"
+	-- hold command drives parking_brake_ratio and lets it fall to 0 on release,
+	-- which released the brake while the handle stayed at ON.
+	if parking_brake_sentinel == 1 and simDR_parking_brake < 1 then
+		simDR_parking_brake = 1
 	end
 
 	A333_switches_park_brake_pos = A333_set_animation_position(A333_switches_park_brake_pos, A333_switches_park_brake_pos_tar, 0, 1, 5)
