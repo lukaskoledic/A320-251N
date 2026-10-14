@@ -88,8 +88,8 @@ simDR_door_closed_spill			= find_dataref("sim/cockpit2/switches/generic_lights_s
 simDR_generator_amps1			= find_dataref("sim/cockpit2/electrical/generator_amps[0]")
 simDR_generator_amps2			= find_dataref("sim/cockpit2/electrical/generator_amps[1]")
 simDR_apu_gen_amps				= find_dataref("sim/cockpit2/electrical/APU_generator_amps")
-simDR_battery1_on				= find_dataref("sim/cockpit2/electrical/battery_on[0])")
-simDR_battery2_on				= find_dataref("sim/cockpit2/electrical/battery_on[1])")
+simDR_battery1_on				= find_dataref("sim/cockpit2/electrical/battery_on[0]")
+simDR_battery2_on				= find_dataref("sim/cockpit2/electrical/battery_on[1]")
 simDR_external_pwr_on			= find_dataref("sim/cockpit2/annunciators/external_power_on")
 
 simDR_capt_PFD_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[0]")

@@ -1693,7 +1693,7 @@ simCMD_elec_hyd_yellow_off	= find_command("sim/flight_controls/hydraulic_acmp3_o
 simCMD_ldg_gear_emer_on		= find_command("sim/flight_controls/landing_gear_emer_on")
 simCMD_ldg_gear_emer_off	= find_command("sim/flight_controls/landing_gear_emer_off")
 
-simCMD_auto_brake_off		= find_command("simCMD_auto_brakes_off")
+simCMD_auto_brake_off		= find_command("sim/flight_controls/brakes_off_auto")
 
 simCMD_gpu_on				= find_command("sim/electrical/GPU_on")
 
