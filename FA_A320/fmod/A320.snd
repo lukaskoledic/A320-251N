@@ -272,6 +272,279 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/buttons/oxy/crew_valve_pos > 1.1
 END_SOUND_ATTACHMENT
 
+# GPWS, EVAC COMMAND, SEC 1 / FAC 1 and ADIRS ADR / IR pushbuttons: one click per press (latching, 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/flap_toggle_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/glideslope_toggle_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/system_toggle_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/terrain_toggle_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/evac_command_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_sec1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_prim1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/adr1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/adr2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/adr3_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/ir1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/ir2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/adirs/ir3_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# CARGO VENT / AFT ISOL VALVE and ELAC 2 / SEC 2 / FAC 2 pushbuttons: one click per press (latching, 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/cargo_cond/fwd_isol_valve_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/cargo_cond/bulk_isol_valve_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_prim2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_sec2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_prim3_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# BUS TIE, EXT PWR, GALY & CAB, COMMERCIAL and AC ESS FEED pushbuttons: one click per press
+# (EXT PWR is 1 while held, the latching ones 1.2)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/bus_tie_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/ext_power_A_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/galley_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/commercial_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/AC_ESS_FEED_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# HOT AIR and fuel panel pushbuttons (pumps, X FEED, MODE SEL): one click per press (latching, 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/hot_air1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/left1_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/left2_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/center_left_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/center_right_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/right1_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/right2_pump_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/wing_x_feed_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fuel/buttons/trim_xfr_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# HYD panel pushbuttons (ENG 1 PUMP, BLUE ELEC PUMP, PTU = the green elec P/B, YELLOW ELEC PUMP, ENG 2 PUMP):
+# one click per press (latching, 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A330/buttons/hyd/eng1_pump_green_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A330/buttons/hyd/elec_blue_tog_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A330/buttons/hyd/elec_green_tog_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A330/buttons/hyd/elec_yellow_tog_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A330/buttons/hyd/eng2_pump_yellow_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# FIRE panel AGENT pushbuttons: one click per press (button position set by A333.fire, 1 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/eng1_agent1_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/eng1_agent2_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/apu_agent_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/eng2_agent1_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/eng2_agent2_pos == 1
+END_SOUND_ATTACHMENT
+
+# A/THR instinctive disconnect buttons on the thrust levers: one click per press (1 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/a_thr_thr1_discon_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/a_thr_thr2_discon_pos == 1
+END_SOUND_ATTACHMENT
+
 # Master warning / caution pushbuttons (button position set by A333.ecam_fws110)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA

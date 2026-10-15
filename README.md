@@ -88,6 +88,12 @@ Found by `luacheck` and by reviewing the scripts:
 - **WING / ENG 1 / ENG 2 anti-ice, APU MASTER SW, APU START, APU BLEED and APU GEN pushbuttons** click like the battery switches.
 - **TERR ON ND (both sides), BRAKE FAN and AUTO/BRK LO / MED / MAX pushbuttons** click like the battery switches, once per press.
 - **PROBE/WINDOW HEAT, CAB FANS, ENG 1 / ENG 2 BLEED, PACK 1 / PACK 2 and CREW SUPPLY pushbuttons** click like the battery switches, once per press.
+- **GPWS FLAP MODE / G/S MODE / SYS / TERR, EVAC COMMAND, SEC 1 / FAC 1 and ADIRS ADR 1-3 / IR 1-3 pushbuttons** click like the battery switches, once per press.
+- **CARGO VENT, AFT ISOL VALVE and ELAC 2 / SEC 2 / FAC 2 pushbuttons** click like the battery switches, once per press.
+- **BUS TIE, EXT PWR, GALY & CAB, COMMERCIAL and AC ESS FEED pushbuttons** click like the battery switches, once per press.
+- **HOT AIR and the fuel panel pushbuttons (L1 / L2 / CTR L / CTR R / R1 / R2 pumps, X FEED, MODE SEL)** click like the battery switches, once per press.
+- **HYD panel pushbuttons (ENG 1 / ENG 2 PUMP, BLUE / YELLOW ELEC PUMP, PTU)** click like the battery switches, once per press.
+- **FIRE panel AGENT pushbuttons (ENG 1 AGENT 1 / 2, APU AGENT, ENG 2 AGENT 1 / 2)** click like the battery switches, once per press.
 - **Misspelled X-Plane commands:** 27 clickable areas called commands that do not exist, so they did nothing:
   - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
   - F/O baro STD, transponder CLR;
@@ -109,6 +115,7 @@ Found by `luacheck` and by reviewing the scripts:
 - **LAND L / LAND R** switch separately. Before, one clickable area toggled all landing lights and both switches moved together.
   - LAND L drives X-Plane landing light 0 (left lights), LAND R landing light 2 (right lights). Landing light 1 stays the nose taxi/T.O. light of the A330 logic.
   - For key bindings use *Landing Light L (LAND L) toggle* / *Landing Light R (LAND R) toggle* (`laminar/A333/switch/lighting/landing_light_L_toggle` / `_R_toggle`). X-Plane's own "Landing light 02" command is the nose light, not LAND R; LAND R is "Landing light 03".
+- **Red button on each thrust lever** (A/THR instinctive disconnect) is clickable and clicks: it disconnects the autothrust (`laminar/A333/autopilot/a_thr_off_eng1` / `_eng2`, the A330's existing commands). The clickable area moves with the lever.
 
 - **RETARD callout:** `Master Bank.bank` already had a RETARD event (`/Warning/Retrd`), but `A320.snd` never played it. It now plays while the FWS script asks for it (`laminar/A333/fws/aco_retard`), i.e. on landing until the thrust levers are at idle.
 - **Overspeed aural alert:** the bank's `/Warning/OSpeed` event was unused too. It now plays with the OVER SPEED VMO/MMO warning (`laminar/A333/fws/overspeed`). The warning threshold was the A330's 330 kt with no Mach limit; it is now the A320's VMO 350 kt / MMO 0.82.
@@ -223,6 +230,8 @@ Before testing: Lua changes need *Plugins → XLua → Reload Scripts*, `.obj` /
   Expected: rudder trim changes; the ENG MODE selector is not affected. The knob itself does not move (no animation in the model).
 - [ ] **MASTER WARN / MASTER CAUT:** press them.
   Expected: they click.
+- [ ] **A/THR disconnect button on the thrust levers:** in flight with A/THR engaged, click the red button on either lever.
+  Expected: A/THR disconnects (FMA and the FCU A/THR light go off); the button clicks and can be clicked wherever the lever is.
 
 ## 5.3 Sounds (2.4)
 
