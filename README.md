@@ -235,5 +235,4 @@ Before testing: Lua changes need *Plugins → XLua → Reload Scripts*, `.obj` /
   Expected: the chrono starts in its cold & dark state.
 - [ ] **ENG FIRE checklists:** trigger an engine fire (X-Plane failures) in flight, and ENG 2 FIRE on the ground.
   Expected: the ".IF FIRE AFTER 30S" line appears after 30 s; THR LEVERS IDLE checks both levers; the ENG 2 FIRE "AGENT 1 AFT 10S" countdown starts with the ENG 2 FIRE pushbutton; ENG 2 FIRE on the ground asks for ENG MASTER 1 OFF.
-- [ ] **ECAM CLR / STS:** with several warnings, press CLR until the E/WD is empty.
-  Expected: the STATUS page comes up automatically when the last warning is cleared (unless STATUS only has cancelled cautions / maintenance items).
+- [ ] **ECAM CLR / STS:** with several warnings, press CLR until the E/WD is empty.  Expected: the STATUS page comes up automatically when the last warning is cleared (unless STATUS only has cancelled cautions / maintenance items).
