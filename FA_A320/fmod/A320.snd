@@ -149,6 +149,13 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit/electrical/battery_on
+	EVENT_START_COND DELTA=sim/cockpit2/electrical/battery_on[1]
+	EVENT_START_COND DELTA=sim/cockpit2/ice/ice_surface_hot_bleed_air_on
+	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[0]
+	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[1]
+	EVENT_START_COND DELTA=laminar/A333/buttons/APU_master
+	EVENT_START_COND DELTA=sim/cockpit2/bleedair/actuators/apu_bleed
+	EVENT_START_COND DELTA=sim/cockpit2/electrical/APU_generator_on
 	EVENT_START_COND DELTA=sim/cockpit/electrical/avionics_on
 	EVENT_START_COND DELTA=sim/cockpit2/autopilot/flight_director_mode
 	EVENT_START_COND DELTA=sim/cockpit/autopilot/altitude_mode
@@ -175,6 +182,94 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_1_selection_pilot
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_2_selection_pilot
+END_SOUND_ATTACHMENT
+
+# APU START pushbutton: one click per press (button position set by A333.switches)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/APU_start == 1
+END_SOUND_ATTACHMENT
+
+# TERR ON ND, BRAKE FAN and AUTO/BRK pushbuttons: one click per press (button position set by A333.switches;
+# the latching buttons sit at 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_terr_on_nd_capt > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_terr_on_nd_fo > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gear/brake_fans_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gear/auto_brake_low_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gear/auto_brake_med_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gear/auto_brake_max_pos == 1
+END_SOUND_ATTACHMENT
+
+# PROBE/WINDOW HEAT, CAB FANS, ENG BLEED, PACK and CREW SUPPLY pushbuttons: one click per press (latching, 1.2 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/window_probe_ice > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/cabin_fan_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng_bleed_1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/pack_1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng_bleed_2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/pack_2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/oxy/crew_valve_pos > 1.1
 END_SOUND_ATTACHMENT
 
 # Master warning / caution pushbuttons (button position set by A333.ecam_fws110)

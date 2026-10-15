@@ -84,6 +84,10 @@ Found by `luacheck` and by reviewing the scripts:
   - It can only be connected while parked and disconnects when the aircraft moves. The autostart "autoboard" sequence connects it.
 - **Airbus aural alerts** (CRC, single chime, cavalry charge, C-chord, TCAS, MINIMUMS, ...) from the Laminar A330 bank, see 3.6.
 - **MASTER WARN / MASTER CAUT pushbuttons** click when pressed.
+- **BAT 2 switch** clicks like BAT 1. The click was tied to `sim/cockpit/electrical/battery_on`, which follows only the first battery; `sim/cockpit2/electrical/battery_on[1]` is added.
+- **WING / ENG 1 / ENG 2 anti-ice, APU MASTER SW, APU START, APU BLEED and APU GEN pushbuttons** click like the battery switches.
+- **TERR ON ND (both sides), BRAKE FAN and AUTO/BRK LO / MED / MAX pushbuttons** click like the battery switches, once per press.
+- **PROBE/WINDOW HEAT, CAB FANS, ENG 1 / ENG 2 BLEED, PACK 1 / PACK 2 and CREW SUPPLY pushbuttons** click like the battery switches, once per press.
 - **Misspelled X-Plane commands:** 27 clickable areas called commands that do not exist, so they did nothing:
   - both MCDUs: line select keys L2–L6 and R1–R6 (e.g. `sim/FMS/ls_12` instead of `ls_2l`), MCDU 2 key 9;
   - F/O baro STD, transponder CLR;
