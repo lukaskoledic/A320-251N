@@ -3,7 +3,7 @@ I
 OBJ
 
 GLOBAL_cockpit_lit
-POINT_COUNTS	3812	0	0	3900
+POINT_COUNTS	3836	0	0	3972
 
 VT	0.077928722	1.1199774	2.427619	0	0.93487924	-0.35496587	1	1
 VT	0.077928722	1.1261252	2.4438107	0	0.93487924	-0.35496587	1	0
@@ -3817,6 +3817,30 @@ VT	0.029845708	0.10037228	0.050186634	1	0	-0	0.99713701	0.032116
 VT	0.029845708	0.096647289	0.052899838	1	0	-1.32e-06	0.993128	0.031143
 VT	0.029845708	0.10267227	0.057274818	1	0	-1e-08	0.99580002	0.034286
 VT	0.029845708	0.098297294	0.05124998	1	0	-1.32e-06	0.99664003	0.033307001
+VT	-1.086330	0.180480	2.052670	0	1	0	0	0
+VT	-0.979530	0.180480	2.052670	0	1	0	1	0
+VT	-0.979530	0.180480	2.166170	0	1	0	1	1
+VT	-1.086330	0.180480	2.166170	0	1	0	0	1
+VT	0.979430	0.180480	2.052670	0	1	0	0	0
+VT	1.086330	0.180480	2.052670	0	1	0	1	0
+VT	1.086330	0.180480	2.166170	0	1	0	1	1
+VT	0.979430	0.180480	2.166170	0	1	0	0	1
+VT	-1.035930	0.193480	2.109770	0	1	0	0	0
+VT	-1.005930	0.193480	2.109770	0	1	0	0	0
+VT	-1.005930	0.193480	2.139770	0	1	0	0	0
+VT	-1.035930	0.193480	2.139770	0	1	0	0	0
+VT	1.005830	0.193480	2.109770	0	1	0	0	0
+VT	1.035830	0.193480	2.109770	0	1	0	0	0
+VT	1.035830	0.193480	2.139770	0	1	0	0	0
+VT	1.005830	0.193480	2.139770	0	1	0	0	0
+VT	0.030320	0.162079	-0.030244	0.5080	0.6091	0.6091	0	0
+VT	0.044143	0.150549	-0.030244	0.5080	0.6091	0.6091	0	0
+VT	0.051165	0.158968	-0.044520	0.5080	0.6091	0.6091	0	0
+VT	0.037343	0.170498	-0.044520	0.5080	0.6091	0.6091	0	0
+VT	-0.044112	0.150695	-0.030193	-0.5080	0.6091	0.6091	0	0
+VT	-0.030290	0.162225	-0.030193	-0.5080	0.6091	0.6091	0	0
+VT	-0.037312	0.170643	-0.044469	-0.5080	0.6091	0.6091	0	0
+VT	-0.051134	0.159113	-0.044469	-0.5080	0.6091	0.6091	0	0
 
 IDX10	0	1	2	3	4	5	6	7	8	9
 IDX10	10	11	12	13	14	15	16	17	18	19
@@ -4694,6 +4718,78 @@ IDX	3808
 IDX	3809
 IDX	3810
 IDX	3811
+IDX	3812
+IDX	3814
+IDX	3813
+IDX	3812
+IDX	3815
+IDX	3814
+IDX	3812
+IDX	3813
+IDX	3814
+IDX	3812
+IDX	3814
+IDX	3815
+IDX	3816
+IDX	3818
+IDX	3817
+IDX	3816
+IDX	3819
+IDX	3818
+IDX	3816
+IDX	3817
+IDX	3818
+IDX	3816
+IDX	3818
+IDX	3819
+IDX	3820
+IDX	3822
+IDX	3821
+IDX	3820
+IDX	3823
+IDX	3822
+IDX	3820
+IDX	3821
+IDX	3822
+IDX	3820
+IDX	3822
+IDX	3823
+IDX	3824
+IDX	3826
+IDX	3825
+IDX	3824
+IDX	3827
+IDX	3826
+IDX	3824
+IDX	3825
+IDX	3826
+IDX	3824
+IDX	3826
+IDX	3827
+IDX	3828
+IDX	3829
+IDX	3830
+IDX	3828
+IDX	3830
+IDX	3831
+IDX	3828
+IDX	3830
+IDX	3829
+IDX	3828
+IDX	3831
+IDX	3830
+IDX	3832
+IDX	3833
+IDX	3834
+IDX	3832
+IDX	3834
+IDX	3835
+IDX	3832
+IDX	3834
+IDX	3833
+IDX	3832
+IDX	3835
+IDX	3834
 
 	ATTR_draw_disable
 	ATTR_manip_command	hand	laminar/A333/buttons/ACESSFeed_toggle	Ac Ess Feed Alternate
@@ -4702,15 +4798,15 @@ IDX	3811
 	TRIS	6 6
 	ATTR_manip_command	hand	sim/autopilot/servos2_toggle	AP2 Switch
 	TRIS	12 6
-	ATTR_manip_command	down	sim/autopilot/alt_vs	Vertical Speed Hold
+	ATTR_manip_command	hand	laminar/A333/autopilot/vertical_knob_pull	V/S: click to engage
 	TRIS	18 6
 	ATTR_manip_command	hand	sim/autopilot/altitude_hold	Exped
 	TRIS	24 6
-	ATTR_manip_command_switch_left_right	left_right	sim/autopilot/altitude_up	sim/autopilot/altitude_down	Select Alt
+	ATTR_manip_command_knob	rotate_medium	laminar/A333/autopilot/alt_knob_up	laminar/A333/autopilot/alt_knob_dn	ALT: wheel to set, click to pull (OPEN CLB/DES)
 	TRIS	30 6
-	ATTR_manip_command	hand	sim/autopilot/FMS	FMS Mode
+	ATTR_manip_command	hand	laminar/A333/autopilot/altitude_knob_push	ALT: push (managed CLB/DES)
 	TRIS	36 6
-	ATTR_manip_command	hand	sim/autopilot/level_change	Level Change
+	ATTR_manip_command	hand	laminar/A333/autopilot/altitude_knob_pull	ALT: click to pull (OPEN CLB/DES)
 	TRIS	42 6
 	ATTR_manip_command	down	sim/autopilot/autothrottle_on	AT Speed Mode
 	TRIS	48 6
@@ -4720,13 +4816,13 @@ IDX	3811
 	TRIS	60 6
 	ATTR_manip_command	hand	sim/autopilot/NAV	Localizer
 	TRIS	66 6
-	ATTR_manip_command	down	sim/autopilot/heading	Heading Mode
+	ATTR_manip_command	hand	laminar/A333/autopilot/heading_knob_pull	HDG: click to pull (selected HDG)
 	TRIS	72 6
-	ATTR_manip_command_switch_left_right	left_right	sim/autopilot/heading_up	sim/autopilot/heading_down	Select Heading
+	ATTR_manip_command_knob	rotate_medium	laminar/A333/autopilot/hdg_knob_up	laminar/A333/autopilot/hdg_knob_dn	HDG: wheel to set, click to pull (selected HDG)
 	TRIS	78 6
-	ATTR_manip_command	up	sim/autopilot/gpss	Heading Mode
+	ATTR_manip_command	hand	laminar/A333/autopilot/heading_knob_push	HDG: push (managed NAV)
 	TRIS	84 6
-	ATTR_manip_command	down	sim/autopilot/alt_vs	VS / FPA Mode
+	ATTR_manip_command	hand	laminar/A333/autopilot/vertical_knob_pull	V/S: click to engage
 	TRIS	90 6
 	ATTR_manip_command	hand	sim/autopilot/knots_mach_toggle	Knots / Mach mode
 	TRIS	96 6
@@ -4734,7 +4830,7 @@ IDX	3811
 	TRIS	102 6
 	ATTR_manip_command	hand	sim/autopilot/approach	Approach Mode
 	TRIS	108 6
-	ATTR_manip_command_switch_left_right	left_right	sim/autopilot/vertical_speed_up	sim/autopilot/vertical_speed_down	Select Vertical Speed
+	ATTR_manip_command_knob	rotate_medium	laminar/A333/autopilot/vs_knob_up	laminar/A333/autopilot/vs_knob_dn	V/S: wheel to set, click to engage
 	TRIS	114 6
 	ATTR_manip_command	hand	laminar/A333/buttons/adirs/adr1_toggle	Adir 1 Toggle
 	TRIS	120 6
@@ -5416,14 +5512,38 @@ IDX	3811
 	ANIM_rotate_end
 	ATTR_manip_none
 	ANIM_end
-	ATTR_manip_command_knob	rotate_medium	sim/flight_controls/rudder_trim_right	sim/flight_controls/rudder_trim_left	Rudder Trim
+	ATTR_manip_drag_axis	left_right	0.06	0	0	-1	1	laminar/A333/flt_ctrls/rudder_trim/knob_input	RUD TRIM: drag left / right or mouse wheel
+	ATTR_manip_wheel	0.25
 	TRIS	2334 30
 	ATTR_manip_command	down	laminar/A333/switches/seatbelt_signs_dn	Seatbelt Switch Down
 	TRIS	2364 6
 	ATTR_manip_command	up	laminar/A333/switches/seatbelt_signs_up	Seatbelt Switch Up
 	TRIS	2370 6
-	ATTR_manip_command_knob	hand	sim/flight_controls/speed_brakes_up_one	sim/flight_controls/speed_brakes_down_one	Speedbrake
-	TRIS	2376 30
+	ANIM_begin
+	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_trans_key	-0.5	0	0.008	0
+	ANIM_trans_key	0	0	0	0
+	ANIM_trans_key	1	0	0	0
+	ANIM_trans_end
+	ANIM_trans	-0.081	-0.0958	2.4205	-0.081	-0.0958	2.4205
+	ANIM_rotate_begin	1	0	0	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_rotate_key	-0.5	0
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	0.5	21
+	ANIM_rotate_key	1	37
+	ANIM_rotate_end
+	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_trans_key	-0.5	0	-0.00000	0.00000
+	ANIM_trans_key	0	0	-0.00000	0.00000
+	ANIM_trans_key	0.25	0	-0.00383	0.00147
+	ANIM_trans_key	0.5	0	-0.00503	0.00193
+	ANIM_trans_key	0.75	0	-0.00434	0.00167
+	ANIM_trans_key	1	0	-0.00218	0.00084
+	ANIM_trans_end
+	ANIM_trans	0.081	0.0958	-2.4205	0.081	0.0958	-2.4205
+		ATTR_manip_command_knob	hand	sim/flight_controls/speed_brakes_up_one	sim/flight_controls/speed_brakes_down_one	Speedbrake
+		TRIS	2376 30
+	ANIM_end
 	ATTR_manip_command_switch_left_right	left_right	sim/autopilot/airspeed_up	sim/autopilot/airspeed_down	Select Speed
 	TRIS	2406 6
 	ATTR_manip_command	down	laminar/A333/toggle_switch/strobe_pos_dn	Strobe Light Switch
@@ -5442,21 +5562,72 @@ IDX	3811
 	TRIS	2436 6
 	ATTR_manip_command	hand	sim/lights/landing_01_light_tog	Landing Light L
 	TRIS	3366 6
+	ANIM_begin
+	ANIM_trans	-0.87509	0.1274	2.13236	-0.87509	0.1274	2.13236
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/controls/yoke_roll_ratio
+	ANIM_rotate_key	-1	-4
+	ANIM_rotate_key	0	-0
+	ANIM_rotate_key	1	4
+	ANIM_rotate_end
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/controls/yoke_roll_ratio
+	ANIM_rotate_key	-1	-16
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	16
+	ANIM_rotate_end
+	ANIM_rotate_begin	1	0	-0	sim/cockpit2/controls/yoke_pitch_ratio
+	ANIM_rotate_key	1	15.000035
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	-1	-14.987429
+	ANIM_rotate_end
+		ATTR_manip_command	hand	laminar/A333/buttons/capt_sidestick_pb	Captain sidestick takeover pushbutton (AP disconnect, priority while held)
+		TRIS	3948 12
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.87510002	0.1274	2.13236	0.87510002	0.1274	2.13236
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/controls/yoke_roll_ratio
+	ANIM_rotate_key	-1	-6.9633378
+	ANIM_rotate_key	0	-2.9633378
+	ANIM_rotate_key	1	1.0366622
+	ANIM_rotate_end
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/controls/yoke_roll_ratio
+	ANIM_rotate_key	-1	-16
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	16
+	ANIM_rotate_end
+	ANIM_rotate	0	0	-1	2.9633377	2.9633377
+	ANIM_rotate_begin	1	0	-0	sim/cockpit2/controls/yoke_pitch_ratio
+	ANIM_rotate_key	-1	-14.987429
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	15.000035
+	ANIM_rotate_end
+		ATTR_manip_command	hand	laminar/A333/buttons/fo_sidestick_pb	F/O sidestick takeover pushbutton (AP disconnect, priority while held)
+		TRIS	3960 12
+	ANIM_end
 	ATTR_manip_command	hand	laminar/A333/buttons/gpws/terr_toggle	GPWS Terrain
 	TRIS	2442 6
+	ATTR_manip_command	hand	laminar/A333/buttons/pedals_disc_capt	Captain PEDALS DISC (hold): pedals do not steer the nose wheel
+	TRIS	3924 12
+	ATTR_manip_command	hand	laminar/A333/buttons/pedals_disc_fo	F/O PEDALS DISC (hold): pedals do not steer the nose wheel
+	TRIS	3936 12
+	ATTR_manip_drag_axis	left_right	0.15	0	0	-75	75	laminar/A333/controls/tiller_capt_deg	Captain tiller: drag left / right or mouse wheel
+	ATTR_manip_wheel	5
+	TRIS	3900 12
+	ATTR_manip_drag_axis	left_right	0.15	0	0	-75	75	laminar/A333/controls/tiller_fo_deg	F/O tiller: drag left / right or mouse wheel
+	ATTR_manip_wheel	5
+	TRIS	3912 12
 	ANIM_begin
 	ANIM_trans	-1.0209301	0.11048	2.1247699	-1.0209301	0.11048	2.1247699
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/tire_steer_command_deg[0]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/controls/tiller_capt_deg
 	ANIM_rotate_key	-75	81.707791
 	ANIM_rotate_key	0	1.6495455
 	ANIM_rotate_key	75	-76.202815
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/tire_steer_command_deg[0]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/controls/tiller_capt_deg
 	ANIM_rotate_key	-75	0.36210934
 	ANIM_rotate_key	0	2.5061174
 	ANIM_rotate_key	75	0.59816796
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/tire_steer_command_deg[0]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/controls/tiller_capt_deg
 	ANIM_rotate_key	-75	2.4809072
 	ANIM_rotate_key	0	0.072192685
 	ANIM_rotate_key	75	-2.4350707

@@ -405,6 +405,7 @@ simCMD_fms_mode						= find_command("sim/autopilot/FMS")
 simCMD_alt_intervention				= find_command("sim/autopilot/alt_intv")
 
 simCMD_alt_vs						= find_command("sim/autopilot/alt_vs")
+simCMD_ap_servos_off_any			= find_command("sim/autopilot/servos_off_any")
 simCMD_fpa							= find_command("sim/autopilot/fpa")
 
 simCMD_toga							= find_command("sim/autopilot/take_off_go_around")
@@ -698,6 +699,77 @@ function A333_ai_autopilot_quick_start_CMDhandler(phase, duration)
 	end
 end
 
+-- SIDESTICK TAKEOVER PUSHBUTTONS (red, on each stick): a press disconnects the autopilot
+-- (instinctive disconnect); while held, that stick has priority (X-Plane's priority_pb,
+-- whose wrap above sets the button position for the animation).
+function A333_capt_sidestick_pb_CMDhandler(phase, duration)
+	if phase == 0 then
+		simCMD_ap_servos_off_any:once()
+		simCMD_capt_priority_push:start()
+	elseif phase == 2 then
+		simCMD_capt_priority_push:stop()
+	end
+end
+
+function A333_fo_sidestick_pb_CMDhandler(phase, duration)
+	if phase == 0 then
+		simCMD_ap_servos_off_any:once()
+		simCMD_fo_priority_push:start()
+	elseif phase == 2 then
+		simCMD_fo_priority_push:stop()
+	end
+end
+
+-- FCU knobs for the mouse (HDG, ALT, V/S): a wheel step sets the value, a click pulls the
+-- knob. A wheel step is a press of about one frame; a mouse click is held longer. The
+-- command's duration at release tells them apart.
+A333_fcu_knob_click_sec = 0.08
+A333_fcu_knob_last_sec = create_dataref("laminar/A333/autopilot/knobs/fcu_knob_last_press_sec", "number")
+A333_fcu_knob_last_frames = create_dataref("laminar/A333/autopilot/knobs/fcu_knob_last_press_frames", "number")
+A333_fcu_knob_frames = 0
+
+function A333_fcu_knob_turn(phase, duration, simCMD_turn, pull_CMDhandler)
+	if phase == 0 then
+		A333_fcu_knob_frames = 0
+	elseif phase == 1 then
+		A333_fcu_knob_frames = A333_fcu_knob_frames + 1
+	elseif phase == 2 then
+		A333_fcu_knob_last_sec = duration
+		A333_fcu_knob_last_frames = A333_fcu_knob_frames
+		if duration < A333_fcu_knob_click_sec then
+			simCMD_turn:once()
+		else
+			pull_CMDhandler(0, 0)
+			pull_CMDhandler(2, 0)
+		end
+	end
+end
+
+function A333_vs_knob_up_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_vvi_up, A333_vertical_knob_pullCMDhandler)
+end
+
+function A333_vs_knob_dn_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_vvi_dn, A333_vertical_knob_pullCMDhandler)
+end
+
+function A333_alt_knob_up_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_altitude_up, A333_altitude_knob_pullCMDhandler)
+end
+
+function A333_alt_knob_dn_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_altitude_dn, A333_altitude_knob_pullCMDhandler)
+end
+
+function A333_hdg_knob_up_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_heading_up, A333_heading_knob_pullCMDhandler)
+end
+
+function A333_hdg_knob_dn_CMDhandler(phase, duration)
+	A333_fcu_knob_turn(phase, duration, simCMD_heading_dn, A333_heading_knob_pullCMDhandler)
+end
+
+
 --*************************************************************************************--
 --** 				                 CUSTOM COMMANDS                			     **--
 --*************************************************************************************--
@@ -722,6 +794,14 @@ A333CMD_altitude_knob_pull			= create_command("laminar/A333/autopilot/altitude_k
 
 A333CMD_vertical_knob_push			= create_command("laminar/A333/autopilot/vertical_knob_push", "Level Off PUSH", A333_vertical_knob_pushCMDhandler)
 A333CMD_vertical_knob_pull			= create_command("laminar/A333/autopilot/vertical_knob_pull", "Selected Vertical Profile PULL", A333_vertical_knob_pullCMDhandler)
+A333CMD_capt_sidestick_pb			= create_command("laminar/A333/buttons/capt_sidestick_pb", "Captain sidestick takeover pushbutton: AP disconnect, priority while held", A333_capt_sidestick_pb_CMDhandler)
+A333CMD_fo_sidestick_pb				= create_command("laminar/A333/buttons/fo_sidestick_pb", "F/O sidestick takeover pushbutton: AP disconnect, priority while held", A333_fo_sidestick_pb_CMDhandler)
+A333CMD_vs_knob_up					= create_command("laminar/A333/autopilot/vs_knob_up", "V/S Knob: wheel up = V/S increase, click = PULL", A333_vs_knob_up_CMDhandler)
+A333CMD_vs_knob_dn					= create_command("laminar/A333/autopilot/vs_knob_dn", "V/S Knob: wheel down = V/S decrease, click = PULL", A333_vs_knob_dn_CMDhandler)
+A333CMD_alt_knob_up					= create_command("laminar/A333/autopilot/alt_knob_up", "ALT Knob: wheel up = altitude increase, click = PULL", A333_alt_knob_up_CMDhandler)
+A333CMD_alt_knob_dn					= create_command("laminar/A333/autopilot/alt_knob_dn", "ALT Knob: wheel down = altitude decrease, click = PULL", A333_alt_knob_dn_CMDhandler)
+A333CMD_hdg_knob_up					= create_command("laminar/A333/autopilot/hdg_knob_up", "HDG Knob: wheel up = heading right, click = PULL", A333_hdg_knob_up_CMDhandler)
+A333CMD_hdg_knob_dn					= create_command("laminar/A333/autopilot/hdg_knob_dn", "HDG Knob: wheel down = heading left, click = PULL", A333_hdg_knob_dn_CMDhandler)
 
 A333CMD_fpa_increase				= create_command("laminar/A333/autopilot/fpa_increase", "FPA Increase", A333_fpa_increase_CMDhandler)
 A333CMD_fpa_decrease				= create_command("laminar/A333/autopilot/fpa_decrease", "FPA Decrease", A333_fpa_decrease_CMDhandler)

@@ -191,6 +191,18 @@ simDR_main_gear_L_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[1]
 simDR_main_gear_R_deploy			= find_dataref("sim/flightmodel2/gear/deploy_ratio[2]")
 simDR_gear_handle_down				= find_dataref("sim/cockpit2/controls/gear_handle_down")
 simDR_aileron_trim					= find_dataref("sim/cockpit2/controls/aileron_trim")
+simDR_EFIS_map_range_capt			= find_dataref("sim/cockpit2/EFIS/map_range")
+simDR_EFIS_map_range_fo				= find_dataref("sim/cockpit2/EFIS/map_range_copilot")
+simDR_nosewheel_steer_on			= find_dataref("sim/cockpit2/controls/nosewheel_steer_on")
+simDR_has_antiskid					= find_dataref("sim/aircraft/gear/acf_has_abs")
+simDR_yellow_hyd_press				= find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2")
+simDR_ap_servos_on					= find_dataref("sim/cockpit2/autopilot/servos_on")
+simDR_running_time					= find_dataref("sim/time/total_running_time_sec")
+simDR_rudder_trim_ratio				= find_dataref("sim/cockpit2/controls/rudder_trim")
+simDR_rudder_trim_time				= find_dataref("sim/aircraft/controls/acf_rudd_trim_time")
+simDR_override_wheel_steer			= find_dataref("sim/operation/override/override_wheel_steer")
+simDR_nose_tire_steer				= find_dataref("sim/flightmodel/parts/tire_steer_act[0]")
+simDR_rudder_pedals					= find_dataref("sim/cockpit2/controls/yoke_heading_ratio")
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
 simDR_EFIS_map_HSI_mode				= find_dataref("sim/cockpit2/EFIS/map_mode_is_HSI")
@@ -483,6 +495,9 @@ A333_window4_temp					= create_dataref("laminar/A333/anti_ice/window_temp4", "nu
 ---- RUDDER TRIM ------------------------------------------------------------------------
 
 A333DR_rudder_trim_sel_dial_pos		= create_dataref("laminar/A333/flt_ctrls/rudder_trim/sel_dial_pos", "number")
+-- RUD TRIM knob turned with the mouse (drag / wheel), -1 (left) .. 1 (right); the notifier makes it writable
+function A333_rudder_trim_knob_written() end
+A333DR_rudder_trim_knob_input		= create_dataref("laminar/A333/flt_ctrls/rudder_trim/knob_input", "number", A333_rudder_trim_knob_written)
 A333DR_rudder_trim_reset_pos		= create_dataref("laminar/A333/buttons/rudder_trim_reset", "number")
 
 ---- DOOR -------------------------------------------------------------------------------
@@ -512,6 +527,15 @@ A333_buttons_galley_pos				= create_dataref("laminar/A333/buttons/galley_pos", "
 A333_buttons_commercial_pos			= create_dataref("laminar/A333/buttons/commercial_pos", "number")
 A333_buttons_ACESS_FEED_pos			= create_dataref("laminar/A333/buttons/AC_ESS_FEED_pos", "number")
 A333_buttons_extA_pos				= create_dataref("laminar/A333/buttons/ext_power_A_pos", "number")
+A333_pedals_disc_capt_pos				= create_dataref("laminar/A333/buttons/pedals_disc_capt_pos", "number")	-- PEDALS DISC pushbuttons on the tillers, 1 while held
+A333_pedals_disc_fo_pos					= create_dataref("laminar/A333/buttons/pedals_disc_fo_pos", "number")
+-- Tillers (steering hand wheels), one per side, turned with the mouse. The notifiers only make
+-- the datarefs writable; A333_tiller_spring() sees a turn as a value it did not write itself.
+function A333_tiller_capt_written() end
+function A333_tiller_fo_written() end
+A333_tiller_capt_deg					= create_dataref("laminar/A333/controls/tiller_capt_deg", "number", A333_tiller_capt_written)	-- -75 (left) .. 75 (right)
+A333_tiller_fo_deg					= create_dataref("laminar/A333/controls/tiller_fo_deg", "number", A333_tiller_fo_written)
+A333_tiller_deg						= create_dataref("laminar/A333/controls/tiller_deg", "number")	-- sum of both tillers, -75 .. 75 (read only)
 A333_buttons_extB_pos				= create_dataref("laminar/A333/buttons/ext_power_B_pos", "number")
 
 A333_status_GPU_avail				= create_dataref("laminar/A333/status/GPU_avail", "number")
@@ -1415,6 +1439,10 @@ end
 
 function sim_auto_brake_low_CMDhandler(phase, duration)
 	if phase == 0 then
+		if simDR_nosewheel_steer_on == 0 then			-- A/SKID & N/W STRG off: no autobrake, the button only moves
+			A333_auto_brake_low_pos = 1
+			return
+		end
 		if simDR_auto_brake ~= 4 then						-- not the perfect choice, but the best choice - manual calls for 5.9ft/s2 - XP provides 6.75ft/s2
 			simDR_auto_brake = 4
 			A333_auto_brake_low_pos = 1
@@ -1429,6 +1457,10 @@ end
 
 function sim_auto_brake_med_CMDhandler(phase, duration)
 	if phase == 0 then
+		if simDR_nosewheel_steer_on == 0 then			-- A/SKID & N/W STRG off: no autobrake, the button only moves
+			A333_auto_brake_med_pos = 1
+			return
+		end
 		if simDR_auto_brake ~= 5 then						--  not the perfect choice, but the best choice - manual calls for 9.8ft/s2 - XP provides 12.48ft/s2
 			simDR_auto_brake = 5
 			A333_auto_brake_med_pos = 1
@@ -1443,6 +1475,10 @@ end
 
 function sim_auto_brake_max_CMDhandler(phase, duration)
 	if phase == 0 then
+		if simDR_nosewheel_steer_on == 0 then			-- A/SKID & N/W STRG off: no autobrake, the button only moves
+			A333_auto_brake_max_pos = 1
+			return
+		end
 		if simDR_auto_brake ~= 0 then
 			simDR_auto_brake = 0
 			A333_auto_brake_max_pos = 1
@@ -1586,6 +1622,13 @@ function simCMD_fo_flight_directorafterCMDhandler(phase, duration)
 	elseif phase == 2 then
 		A333_fo_flight_director_pos = 0
 	end
+end
+
+-- Range knobs stop at 320 NM in the same command callback, so the 640 NM step
+-- never reaches the knob animation or the click sound.
+function simCMD_map_zoom_out_beforeCMDhandler(phase, duration) end
+function simCMD_map_zoom_out_afterCMDhandler(phase, duration)
+	A333_map_range_limit()
 end
 
 function simCMD_capt_wiper_up_CMDhandler(phase, duration)
@@ -1818,6 +1861,11 @@ simCMD_yaw_damper_tog		= wrap_command("sim/systems/yaw_damper_toggle", simCMD_ya
 
 simCMD_capt_flight_director	= wrap_command("sim/autopilot/fdir_command_bars_toggle", simCMD_capt_flight_directorbeforeCMDhandler, simCMD_capt_flight_directorafterCMDhandler)
 simCMD_fo_flight_director	= wrap_command("sim/autopilot/fdir2_command_bars_toggle", simCMD_fo_flight_directorbeforeCMDhandler, simCMD_fo_flight_directorafterCMDhandler)
+
+-- EFIS RANGE
+
+simCMD_capt_map_zoom_out	= wrap_command("sim/instruments/map_zoom_out", simCMD_map_zoom_out_beforeCMDhandler, simCMD_map_zoom_out_afterCMDhandler)
+simCMD_fo_map_zoom_out		= wrap_command("sim/instruments/map_copilot_zoom_out", simCMD_map_zoom_out_beforeCMDhandler, simCMD_map_zoom_out_afterCMDhandler)
 
 --*************************************************************************************--
 --** 				               FIND CUSTOM COMMANDS              			     **--
@@ -4177,6 +4225,15 @@ function A333_ai_switches_quick_start_CMDhandler(phase, duration)
 	end
 end
 
+-- PEDALS DISC pushbutton handlers, one per tiller (see A333_nose_wheel_steering)
+function A333_pedals_disc_capt_CMDhandler(phase, duration)
+	if phase == 0 then A333_pedals_disc_capt_pos = 1 elseif phase == 2 then A333_pedals_disc_capt_pos = 0 end
+end
+
+function A333_pedals_disc_fo_CMDhandler(phase, duration)
+	if phase == 0 then A333_pedals_disc_fo_pos = 1 elseif phase == 2 then A333_pedals_disc_fo_pos = 0 end
+end
+
 --*************************************************************************************--
 --** 				                 CUSTOM COMMANDS                			     **--
 --*************************************************************************************--
@@ -4354,6 +4411,8 @@ A333CMD_cargo_cond_hot_air_pos			= create_command("laminar/A333/buttons/cargo_co
 A333CMD_cargo_cond_cooling_knob_left	= create_command("laminar/A333/buttons/cargo_cond/cooling_knob_left", "Cargo Air Con Cooling Knob Left", A333_cargo_cond_cooling_knob_leftCMDhandler)
 A333CMD_cargo_cond_cooling_knob_right	= create_command("laminar/A333/buttons/cargo_cond/cooling_knob_right", "Cargo Air Con Cooling Knob Right", A333_cargo_cond_cooling_knob_rightCMDhandler)
 
+A333CMD_pedals_disc_capt				= create_command("laminar/A333/buttons/pedals_disc_capt", "Captain PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_capt_CMDhandler)
+A333CMD_pedals_disc_fo					= create_command("laminar/A333/buttons/pedals_disc_fo", "F/O PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_fo_CMDhandler)
 A333CMD_cabin_fan_tog					= create_command("laminar/A333/buttons/cabin_fan_tog", "Cabin Fans ON/OFF", A333_cabin_fan_togCMDhandler)
 
 A333CMD_ditching_tog					= create_command("laminar/A333/buttons/ditching_tog", "DITCHING ON/OFF", A333_ditching_togCMDhandler)
@@ -4684,8 +4743,38 @@ function A333_knobs_switches()
 
 end
 
+-- RUD TRIM knob with the mouse: while it is turned (drag or wheel steps), rudder trim runs
+-- in that direction at a rate proportional to the turn (full turn = the acf trim speed,
+-- as the trim commands). It is spring-loaded: left alone for 0.3 s it returns to centre.
+A333_rudder_trim_knob = {last = 0, touched = 0, active = 0}
+
+function A333_rudder_trim_knob_input()
+	local k = A333_rudder_trim_knob
+	local input = A333DR_rudder_trim_knob_input
+	if input ~= k.last then
+		k.touched = simDR_running_time
+	end
+	if simDR_running_time - k.touched > 0.3 then
+		local step = 4 * SIM_PERIOD
+		if input > step then input = input - step elseif input < -step then input = input + step else input = 0 end
+	end
+	input = math.max(-1, math.min(1, input))
+	A333DR_rudder_trim_knob_input = input
+	k.last = input
+	if input ~= 0 then
+		local rate = 2 / math.max(1, simDR_rudder_trim_time)
+		simDR_rudder_trim_ratio = math.max(-1, math.min(1, simDR_rudder_trim_ratio + input * rate * SIM_PERIOD))
+		A333_rudder_trim_sel_dial_position_target = input
+		k.active = 1
+	elseif k.active == 1 then
+		A333_rudder_trim_sel_dial_position_target = 0
+		k.active = 0
+	end
+end
+
 function A333_rudder_trim_dial_animation()
 
+	A333_rudder_trim_knob_input()
     A333DR_rudder_trim_sel_dial_pos = A333_set_animation_position(A333DR_rudder_trim_sel_dial_pos, A333_rudder_trim_sel_dial_position_target, -1.0, 1.0, 10.0)
 
 end
@@ -5231,6 +5320,81 @@ end
 function A333_no_roll_trim()
 	if simDR_aileron_trim ~= 0 then
 		simDR_aileron_trim = 0
+	end
+end
+
+-- NOSE WHEEL STEERING, as on the A320. The nose wheel is steered here through
+-- override_wheel_steer when it is available: A/SKID & N/W STRG on, on the ground, yellow
+-- hydraulics and at least one engine running (the towing lever is not modelled):
+--   tillers: the two are not linked; their inputs add up, up to 75 deg up to 20 kt,
+--     fading out to 0 at 70 kt. Spring-loaded: a tiller left alone for 0.3 s returns to
+--     centre (so a turn needs a held drag or steady wheel steps, as on the real tiller)
+--   pedals: up to 6 deg up to 40 kt, fading out to 0 at 130 kt; disconnected while either
+--     PEDALS DISC pushbutton (one on each tiller) is held
+--   the nose wheel follows at up to 20 deg/s (hydraulic actuator)
+-- Otherwise X-Plane has the nose wheel (free castor with N/W STRG off; towing / pushback
+-- with the engines off; the autopilot during roll-out). The switch also switches the
+-- anti-skid (acf_has_abs); autobrake cannot be armed while it is off.
+A333_nws_overriding = 0
+A333_nws_angle = 0
+A333_nws_rate = 20		-- deg/s, hydraulic steering actuator
+
+-- tiller = {deg, last (value written here), touched (time of the last turn)}
+A333_tiller_capt = {last = 0, touched = 0}
+A333_tiller_fo = {last = 0, touched = 0}
+
+function A333_tiller_spring(deg, tiller)
+	if deg ~= tiller.last then
+		tiller.touched = simDR_running_time
+	end
+	if simDR_gear_on_ground == 0 or simDR_running_time - tiller.touched > 0.3 then
+		local step = 150 * SIM_PERIOD
+		if deg > step then deg = deg - step elseif deg < -step then deg = deg + step else deg = 0 end
+	end
+	deg = math.max(-75, math.min(75, deg))
+	tiller.last = deg
+	return deg
+end
+
+function A333_nose_wheel_steering()
+	if simDR_has_antiskid ~= simDR_nosewheel_steer_on then
+		simDR_has_antiskid = simDR_nosewheel_steer_on
+	end
+	A333_tiller_capt_deg = A333_tiller_spring(A333_tiller_capt_deg, A333_tiller_capt)
+	A333_tiller_fo_deg = A333_tiller_spring(A333_tiller_fo_deg, A333_tiller_fo)
+	A333_tiller_deg = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_fo_deg))
+
+	local engine_running = simDR_eng1_burning_fuel == 1 or simDR_eng2_burning_fuel == 1
+	local available = simDR_nosewheel_steer_on == 1 and simDR_gear_on_ground == 1
+		and simDR_yellow_hyd_press >= 1500 and engine_running and simDR_ap_servos_on == 0
+	if available then
+		local kts = simDR_aircraft_groundspeed * 1.94384
+		local tiller_authority = math.max(0, math.min(1, (70 - kts) / 50))
+		local pedals_disc = math.max(A333_pedals_disc_capt_pos, A333_pedals_disc_fo_pos)
+		local pedal_authority = math.max(0, math.min(1, (130 - kts) / 90)) * (1 - pedals_disc)
+		local target = math.max(-75, math.min(75, A333_tiller_deg * tiller_authority + simDR_rudder_pedals * 6 * pedal_authority))
+		if A333_nws_overriding == 0 then
+			A333_nws_angle = simDR_nose_tire_steer	-- take over from where X-Plane left the wheel
+		end
+		local step = A333_nws_rate * SIM_PERIOD
+		A333_nws_angle = A333_nws_angle + math.max(-step, math.min(step, target - A333_nws_angle))
+		simDR_override_wheel_steer = 1
+		A333_nws_overriding = 1
+		simDR_nose_tire_steer = A333_nws_angle
+	elseif A333_nws_overriding == 1 then
+		simDR_override_wheel_steer = 0
+		A333_nws_overriding = 0
+	end
+end
+
+-- A320 ND range is 10-320 NM: stops the range knobs at 320 (step 5). The A330's
+-- 640 NM step stays in map_range_steps, but the knob animation has no position for it.
+function A333_map_range_limit()
+	if simDR_EFIS_map_range_capt > 5 then
+		simDR_EFIS_map_range_capt = 5
+	end
+	if simDR_EFIS_map_range_fo > 5 then
+		simDR_EFIS_map_range_fo = 5
 	end
 end
 
@@ -5928,6 +6092,8 @@ function A333_ALL_switches()
 	A333_GPU_avail()
 	A333_gear_lever_lock()
 	A333_no_roll_trim()
+	A333_map_range_limit()
+	A333_nose_wheel_steering()
 	A333_hyd_elec_pumps()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()

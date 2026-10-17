@@ -149,6 +149,7 @@ simDR_airbus_speed_warn_thro_1 			= find_dataref('sim/flightmodel2/controls/airb
 simDR_battery_on						= find_dataref("sim/cockpit2/electrical/battery_on")
 
 simDR_park_brake		 				= find_dataref("sim/cockpit2/controls/parking_brake_ratio")
+simDR_nosewheel_steer_on				= find_dataref("sim/cockpit2/controls/nosewheel_steer_on")
 
 simDR_flap_handle_ratio					= find_dataref("sim/cockpit2/controls/flap_handle_deploy_ratio")
 

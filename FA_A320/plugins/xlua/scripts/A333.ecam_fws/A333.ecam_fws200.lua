@@ -290,6 +290,7 @@ function A333_fws_global_variable_assignment()
     GNLGNOLK        = ternary(simDR_gear_deploy_ratio[0] > 0.0 and simDR_gear_deploy_ratio[0] < 1.0, true, false)
     GNLLGCOMPR		= ternary(simDR_tire_deflection_mtr[1] > 0.15, true, false)
     GPBRKON         = ternary(simDR_park_brake >= 0.5, true, false)
+    GASKDOFF        = ternary(simDR_nosewheel_steer_on == 0, true, false)	-- A/SKID & N/W STRG switch off
     GRGDL_1			= ternary(simDR_gear_deploy_ratio[2] > 0.98, true, false)
     GRGDL_2			= ternary(simDR_gear_deploy_ratio[2] > 0.98, true, false)
     GRDNUPL_1       = ternary(simDR_gear_deploy_ratio[2] > 0.1 and simDR_gear_deploy_ratio[1] < 0.9, true, false)

@@ -905878,7 +905878,30 @@ IDX	823394
 	TRIS	19911 234
 	TRIS	20145 234
 	TRIS	20379 33
+	ANIM_begin
+	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_trans_key	-0.5	0	0.008	0
+	ANIM_trans_key	0	0	0	0
+	ANIM_trans_key	1	0	0	0
+	ANIM_trans_end
+	ANIM_trans	-0.081	-0.0958	2.4205	-0.081	-0.0958	2.4205
+	ANIM_rotate_begin	1	0	0	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_rotate_key	-0.5	0
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	0.5	21
+	ANIM_rotate_key	1	37
+	ANIM_rotate_end
+	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
+	ANIM_trans_key	-0.5	0	-0.00000	0.00000
+	ANIM_trans_key	0	0	-0.00000	0.00000
+	ANIM_trans_key	0.25	0	-0.00383	0.00147
+	ANIM_trans_key	0.5	0	-0.00503	0.00193
+	ANIM_trans_key	0.75	0	-0.00434	0.00167
+	ANIM_trans_key	1	0	-0.00218	0.00084
+	ANIM_trans_end
+	ANIM_trans	0.081	0.0958	-2.4205	0.081	0.0958	-2.4205
 		TRIS	21438 606
+	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel/engine/ENGN_thro[0]
 	ANIM_trans_key	1	-0.01829	0.062380001	2.2444401
@@ -905896,7 +905919,13 @@ IDX	823394
 	ANIM_rotate_end
 		TRIS	794703 7344
 			TRIS	789789 504
-			TRIS	802047 180
+			ANIM_begin
+			ANIM_trans_begin	laminar/A333/autopilot/a_thr_thr1_discon_pos
+			ANIM_trans_key	0	0	0	0
+			ANIM_trans_key	1	0.002	0	0
+			ANIM_trans_end
+				TRIS	802047 180
+			ANIM_end
 	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel/engine/ENGN_thro[1]
@@ -905915,7 +905944,13 @@ IDX	823394
 	ANIM_rotate_end
 		TRIS	802227 7344
 			TRIS	790293 504
-			TRIS	809571 180
+			ANIM_begin
+			ANIM_trans_begin	laminar/A333/autopilot/a_thr_thr2_discon_pos
+			ANIM_trans_key	0	0	0	0
+			ANIM_trans_key	1	-0.002	0	0
+			ANIM_trans_end
+				TRIS	809571 180
+			ANIM_end
 	ANIM_end
 	TRIS	22044 234
 	TRIS	22278 234

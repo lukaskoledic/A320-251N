@@ -726,6 +726,15 @@ A333_ewd_msg.BRAKES_HOT.MsgLine = {
 
 
 
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF = newEWDwarningMessage('BRAKES_ANTI_SKID_NWS_OFF', 'BRAKES$1', 'BRAKES', 'ANTI SKID/NWS OFF', 1, 0, 1, 0, 1, 2, 2, 11, 2, 6610)
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
+	{MsgColor = 4, MsgText = ' MAX BRK PR......1000 PSI', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+}
+
+
+
 A333_ewd_msg.L_R_WING_TK_LO_LVL = newEWDwarningMessage('L_R_WING_TK_LO_LVL', 'FUEL$1', 'FUEL', 'L+R WING TK LO LVL', 1, 0, 1, 0, 1, 2, 2, 13, 2, 6700)
 A333_ewd_msg.L_R_WING_TK_LO_LVL.Inhibit = {0,0,1,1,1,0,1,1,1,0}
 A333_ewd_msg.L_R_WING_TK_LO_LVL.CmdInputs = ':CLR:RCL:C:EC:'

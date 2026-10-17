@@ -1533,6 +1533,14 @@ end
 
 
 
+function A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Action()
+
+	A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine[1].MsgStatus = 1
+
+end
+
+
+
 function A333_ewd_msg.BRAKES_HOT.Action()
 
 	local a = {E1 = bNOT(GBFANCON_1_NCD), E2 = GBFANCON_1}

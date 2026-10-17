@@ -2305,6 +2305,16 @@ end
 
 
 
+-- A/SKID & N/W STRG switch off (GASKDOFF, A333.ecam_fws200)
+function A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.WarningMonitor()
+
+	A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Monitor.audio.IN = bool2logic(GASKDOFF)
+	A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Monitor.video.IN = bool2logic(GASKDOFF)
+
+end
+
+
+
 function A333_ewd_msg.BRAKES_HOT.WarningMonitor()
 
 	local a = {E1 = GBRK1OVHT, E2 = GBRK2OVHT, E3 = GBRK3OVHT, E4 = GBRK4OVHT}

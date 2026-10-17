@@ -133,6 +133,10 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/switches/strobe_lights_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/navigation_lights_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/beacon_on
+	EVENT_START_COND DELTA=laminar/A333/switches/fasten_seatbelts
+	EVENT_START_COND DELTA=laminar/A333/switches/no_smoking
+	EVENT_START_COND DELTA=laminar/a333/switches/emer_exit_lt_pos
+	EVENT_START_COND DELTA=laminar/a333/switches/dome_brightness
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -175,6 +179,14 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/radios/actuators/HSI_source_select_pilot
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/map_mode
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/map_range
+	EVENT_START_COND DELTA=laminar/A333/knobs/EFIS_mode_pos_fo
+	EVENT_START_COND DELTA=sim/cockpit2/EFIS/map_range_copilot
+	EVENT_START_COND DELTA=sim/cockpit2/engine/actuators/eng_mode_selector
+	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[0]
+	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[1]
+	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir1_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir2_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir3_knob_pos
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -543,6 +555,77 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/autopilot/a_thr_thr2_discon_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU AP 2 and A/THR pushbuttons: one click per press like AP 1 (button position set by A333.autopilot, 1 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/ap2_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/athrottle_pos == 1
+END_SOUND_ATTACHMENT
+
+# F/O FD, LS (both sides), LOC and APPR pushbuttons: one click per press (1 while held).
+# The captain FD already clicks through flight_director_mode in the McpBA list above.
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fo_fd_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_ls_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fo_ls_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/loc_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/appr_pos == 1
+END_SOUND_ATTACHMENT
+
+# PEDALS DISC pushbuttons on the tillers: one click per press (1 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/pedals_disc_capt_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/pedals_disc_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+# Sidestick takeover pushbuttons: one click per press (button position set by A333.autopilot, 1 while held)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_priority_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fo_priority_pos == 1
 END_SOUND_ATTACHMENT
 
 # Master warning / caution pushbuttons (button position set by A333.ecam_fws110)
