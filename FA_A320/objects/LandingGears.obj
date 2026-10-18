@@ -106163,20 +106163,17 @@ IDX	96377
 						TRIS	78804 312
 		ANIM_begin
 		ANIM_trans	0.00039	-1.38516	-0.2324	0.00039	-1.38516	-0.2324
-		ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/tire_steer_command_deg[0]
-		ANIM_rotate_key	0	0
+		ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/tire_steer_actual_deg[0]
 		ANIM_rotate_key	-75	74.855793
 		ANIM_rotate_key	0	-0
 		ANIM_rotate_key	75	-74.855793
 		ANIM_rotate_end
-		ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/tire_steer_command_deg[0]
-		ANIM_rotate_key	0	-0
+		ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/tire_steer_actual_deg[0]
 		ANIM_rotate_key	-75	-7.8151443
 		ANIM_rotate_key	0	-0
 		ANIM_rotate_key	75	7.8151443
 		ANIM_rotate_end
-		ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/tire_steer_command_deg[0]
-		ANIM_rotate_key	0	8.0924559
+		ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/tire_steer_actual_deg[0]
 		ANIM_rotate_key	-75	2.1079116
 		ANIM_rotate_key	0	8.0924559
 		ANIM_rotate_key	75	2.1079116

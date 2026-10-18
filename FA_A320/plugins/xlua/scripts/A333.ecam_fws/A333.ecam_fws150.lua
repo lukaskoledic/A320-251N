@@ -64,28 +64,28 @@ A333_ewd_msg.OVER_SPEED_VFE1 = newEWDwarningMessage('OVER_SPEED_VFE1', 'OVER SPE
 A333_ewd_msg.OVER_SPEED_VFE1.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VFE1.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VFE1.MsgLine = {
-	{MsgColor = 0, MsgText = " -VFE................180", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VFE................177", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VFE2 = newEWDwarningMessage('OVER_SPEED_VFE2', 'OVER SPEED$2', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1022)
 A333_ewd_msg.OVER_SPEED_VFE2.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VFE2.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VFE2.MsgLine = {
-	{MsgColor = 0, MsgText = " -VFE................186", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VFE................185", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VFE3 = newEWDwarningMessage('OVER_SPEED_VFE3', 'OVER SPEED$3', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1023)
 A333_ewd_msg.OVER_SPEED_VFE3.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VFE3.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VFE3.MsgLine = {
-	{MsgColor = 0, MsgText = " -VFE................196", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VFE................200", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VFE4 = newEWDwarningMessage('OVER_SPEED_VFE4', 'OVER SPEED$4', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1024)
 A333_ewd_msg.OVER_SPEED_VFE4.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VFE4.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VFE4.MsgLine = {
-	{MsgColor = 0, MsgText = " -VFE................205", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VFE................200", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VFE5 = newEWDwarningMessage('OVER_SPEED_VFE5', 'OVER SPEED$5', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1024)
@@ -99,21 +99,21 @@ A333_ewd_msg.OVER_SPEED_VFE6 = newEWDwarningMessage('OVER_SPEED_VFE6', 'OVER SPE
 A333_ewd_msg.OVER_SPEED_VFE6.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VFE6.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VFE6.MsgLine = {
-	{MsgColor = 0, MsgText = " -VFE................240", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VFE................230", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VLE = newEWDwarningMessage('OVER_SPEED_VLE', 'OVER SPEED$7', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1027)
 A333_ewd_msg.OVER_SPEED_VLE.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VLE.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VLE.MsgLine = {
-	{MsgColor = 0, MsgText = " -VLE...........250/0.55", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VLE...........280/0.67", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.OVER_SPEED_VMO_MMO = newEWDwarningMessage('OVER_SPEED_VMO_MMO', 'OVER SPEED$8', 'OVER SPEED', '', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1028)
 A333_ewd_msg.OVER_SPEED_VMO_MMO.Inhibit = {0,1,1,1,0,0,0,1,1,1}
 A333_ewd_msg.OVER_SPEED_VMO_MMO.CmdInputs = ':CLR:RCL:EC:'
 A333_ewd_msg.OVER_SPEED_VMO_MMO.MsgLine = {
-	{MsgColor = 0, MsgText = " -VMO/MMO.......330/0.86", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+	{MsgColor = 0, MsgText = " -VMO/MMO.......350/0.82", MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
 A333_ewd_msg.ENG_DUAL_FAULT = newEWDwarningMessage('ENG_DUAL_FAULT', 'ENG $1', 'ENG', 'DUAL FAILURE', 1, 0, 0, 0, 1, 3, 1, 0, 1, 1100)
@@ -723,6 +723,111 @@ A333_ewd_msg.BRAKES_HOT.MsgLine = {
 	{MsgColor = 4, MsgText = ' -DELAY T.O. FOR COOL   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
 	{MsgColor = 4, MsgText = ' MAX SPEED.......250/.60', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
 }
+
+
+
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF = newEWDwarningMessage('BRAKES_ANTI_SKID_NWS_OFF', 'BRAKES$1', 'BRAKES', 'ANTI SKID/NWS OFF', 1, 0, 1, 0, 1, 2, 2, 11, 2, 6610)
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
+	{MsgColor = 4, MsgText = ' MAX BRK PR......1000 PSI', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+}
+
+-- A320 flight control computers and control laws (inputs: A333.fctl, see A333.ecam_fws200)
+A333_ewd_msg.F_CTL_DIRECT_LAW = newEWDwarningMessage('F_CTL_DIRECT_LAW', 'F/CTL$1', 'F/CTL', 'DIRECT LAW', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5100)
+A333_ewd_msg.F_CTL_DIRECT_LAW.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.F_CTL_DIRECT_LAW.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine = {
+	{MsgColor = 3, MsgText = ' (PROT LOST)', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' MAX SPEED.......320/.77', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -MAN PITCH TRIM.....USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' MANEUVER WITH CARE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' USE SPD BRK WITH CARE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_ALTN_LAW = newEWDwarningMessage('F_CTL_ALTN_LAW', 'F/CTL$1', 'F/CTL', 'ALTN LAW', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5110)
+A333_ewd_msg.F_CTL_ALTN_LAW.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.F_CTL_ALTN_LAW.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_ALTN_LAW.MsgLine = {
+	{MsgColor = 3, MsgText = ' (PROT LOST)', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' MAX SPEED.......320/.77', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_FAC_1_2_FAULT = newEWDwarningMessage('F_CTL_FAC_1_2_FAULT', 'F/CTL$1', 'F/CTL', 'FAC 1+2 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5120)
+A333_ewd_msg.F_CTL_FAC_1_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_FAC_1_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_FAC_1_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -FAC 1+2....OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -FAC 1+2............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' RUD WITH CARE ABV 160KT', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_ELAC_1_FAULT = newEWDwarningMessage('F_CTL_ELAC_1_FAULT', 'F/CTL$1', 'F/CTL', 'ELAC 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5130)
+A333_ewd_msg.F_CTL_ELAC_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_ELAC_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_ELAC_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ELAC 1.....OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ELAC 1.............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_ELAC_2_FAULT = newEWDwarningMessage('F_CTL_ELAC_2_FAULT', 'F/CTL$1', 'F/CTL', 'ELAC 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5135)
+A333_ewd_msg.F_CTL_ELAC_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_ELAC_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_ELAC_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ELAC 2.....OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ELAC 2.............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_SEC_1_FAULT = newEWDwarningMessage('F_CTL_SEC_1_FAULT', 'F/CTL$1', 'F/CTL', 'SEC 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5140)
+A333_ewd_msg.F_CTL_SEC_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_SEC_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_SEC_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -SEC 1......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -SEC 1..............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' SPD BRK......DO NOT USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_SEC_2_FAULT = newEWDwarningMessage('F_CTL_SEC_2_FAULT', 'F/CTL$1', 'F/CTL', 'SEC 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5145)
+A333_ewd_msg.F_CTL_SEC_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_SEC_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_SEC_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -SEC 2......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -SEC 2..............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_SEC_3_FAULT = newEWDwarningMessage('F_CTL_SEC_3_FAULT', 'F/CTL$1', 'F/CTL', 'SEC 3 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5150)
+A333_ewd_msg.F_CTL_SEC_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_SEC_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_SEC_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -SEC 3......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -SEC 3..............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' SPD BRK......DO NOT USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_FAC_1_FAULT = newEWDwarningMessage('F_CTL_FAC_1_FAULT', 'F/CTL$1', 'F/CTL', 'FAC 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5160)
+A333_ewd_msg.F_CTL_FAC_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_FAC_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_FAC_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -FAC 1......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -FAC 1..............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.F_CTL_FAC_2_FAULT = newEWDwarningMessage('F_CTL_FAC_2_FAULT', 'F/CTL$1', 'F/CTL', 'FAC 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5165)
+A333_ewd_msg.F_CTL_FAC_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.F_CTL_FAC_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.F_CTL_FAC_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -FAC 2......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = ' .IF UNSUCCESSFUL :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -FAC 2..............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
 
 
 

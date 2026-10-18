@@ -180,13 +180,13 @@ local inhibit = false
 
 local V = {
 	fe0 = 999.0,
-	fe1 = 240.0,
+	fe1 = 230.0,		-- A320 VFE (were the A330's)
 	fe1f = 215.0,
-	fe1s = 205.0,
-	fe2 = 196,
-	fe2s = 186,
-	fe3 = 186,
-	fefull = 180,
+	fe1s = 200.0,
+	fe2 = 200,
+	fe2s = 185,
+	fe3 = 185,
+	fefull = 177,
 	le = 250.0,
 	mo = 330.0
 }

@@ -36,24 +36,17 @@ BEGIN_MANIP command_switch_left_right sim/autopilot/airspeed_up sim/autopilot/ai
 	HOLD_MANIP
 END_MANIP
 
-BEGIN_MANIP command_switch_left_right sim/autopilot/heading_up sim/autopilot/heading_down
-	HOLD_MANIP
+BEGIN_MANIP command_knob laminar/A333/autopilot/hdg_knob_up laminar/A333/autopilot/hdg_knob_dn
 END_MANIP
 
-BEGIN_MANIP command_switch_left_right sim/autopilot/altitude_up sim/autopilot/altitude_down
-	HOLD_MANIP
+BEGIN_MANIP command_knob laminar/A333/autopilot/alt_knob_up laminar/A333/autopilot/alt_knob_dn
 END_MANIP
 
-BEGIN_MANIP command_switch_left_right sim/autopilot/vertical_speed_up sim/autopilot/vertical_speed_down
-	HOLD_MANIP
+BEGIN_MANIP command_knob laminar/A333/autopilot/vs_knob_up laminar/A333/autopilot/vs_knob_dn
 END_MANIP
 
 BEGIN_MANIP command_switch_up_down laminar/A333/switches/cockpit_door_lock_up laminar/A333/switches/cockpit_door_lock_dn
 	HOLD_MANIP
-END_MANIP
-
-BEGIN_MANIP command_knob sim/flight_controls/rudder_trim_right sim/flight_controls/rudder_trim_left
-	DEG_PER_ACTION 30
 END_MANIP
 
 BEGIN_MANIP command_knob laminar/A333/switch/eng_mode_right laminar/A333/switch/eng_mode_left
