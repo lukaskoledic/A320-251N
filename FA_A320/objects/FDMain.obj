@@ -905749,36 +905749,126 @@ IDX	823393
 IDX	823394
 
 	ATTR_shiny_rat	0.048
-	TRIS	0 354
-	TRIS	354 354
-	TRIS	708 354
-	TRIS	1062 354
-	TRIS	1416 234
-	TRIS	1650 234
-	TRIS	1884 354
-	TRIS	2238 354
-	TRIS	2592 354
-	TRIS	2946 354
-	TRIS	3300 354
-	TRIS	3654 354
-	TRIS	4008 354
-	TRIS	4362 354
-	TRIS	4716 354
-	TRIS	5070 354
-	TRIS	5424 354
-	TRIS	5778 354
-	TRIS	6132 354
-	TRIS	6486 354
-	TRIS	6840 354
-	TRIS	7194 354
-	TRIS	7548 354
-	TRIS	7902 354
-	TRIS	8256 354
-	TRIS	8610 354
-	TRIS	8964 156
-	TRIS	9120 156
-	TRIS	9276 156
-	TRIS	9432 156
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_minus
+		TRIS	0 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_minus
+		TRIS	354 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_period
+		TRIS	708 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_period
+		TRIS	1062 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_slash
+		TRIS	1416 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_slash
+		TRIS	1650 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_0
+		TRIS	1884 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_0
+		TRIS	2238 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_1
+		TRIS	2592 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_1
+		TRIS	2946 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_2
+		TRIS	3300 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_2
+		TRIS	3654 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_3
+		TRIS	4008 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_3
+		TRIS	4362 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_4
+		TRIS	4716 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_4
+		TRIS	5070 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_5
+		TRIS	5424 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_5
+		TRIS	5778 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_6
+		TRIS	6132 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_6
+		TRIS	6486 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_7
+		TRIS	6840 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_7
+		TRIS	7194 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_8
+		TRIS	7548 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_8
+		TRIS	7902 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_9
+		TRIS	8256 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_9
+		TRIS	8610 354
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/fms1_brt_pos
+		TRIS	8964 156
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/fms2_brt_pos
+		TRIS	9120 156
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/fms1_dim_pos
+		TRIS	9276 156
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/fms2_dim_pos
+		TRIS	9432 156
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.00036000001	-0.0054600001	2.1680901	0.00036000001	-0.0054600001	2.1680901
 	ANIM_rotate_begin	1	0	-0	sim/cockpit2/controls/elevator_trim
@@ -905826,18 +905916,54 @@ IDX	823394
 	ANIM_end
 	TRIS	10560 222
 	TRIS	10782 222
-	TRIS	11004 234
-	TRIS	11238 234
-	TRIS	11472 234
-	TRIS	11706 234
-	TRIS	11940 234
-	TRIS	12174 234
-	TRIS	12408 234
-	TRIS	12642 234
-	TRIS	12876 234
-	TRIS	13110 234
-	TRIS	13344 234
-	TRIS	13578 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_1l
+		TRIS	11004 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_1l
+		TRIS	11238 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_2l
+		TRIS	11472 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_2l
+		TRIS	11706 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_3l
+		TRIS	11940 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_3l
+		TRIS	12174 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_4l
+		TRIS	12408 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_4l
+		TRIS	12642 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_5l
+		TRIS	12876 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_5l
+		TRIS	13110 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_6l
+		TRIS	13344 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_6l
+		TRIS	13578 234
+	ANIM_end
 	TRIS	13812 33
 	ANIM_begin
 	ANIM_trans	0.01472	-0.027690001	2.5487599	0.01472	-0.027690001	2.5487599
@@ -905865,18 +905991,54 @@ IDX	823394
 	ATTR_shiny_rat	0
 	TRIS	17241 330
 	ATTR_shiny_rat	0.048
-	TRIS	17571 234
-	TRIS	17805 234
-	TRIS	18039 234
-	TRIS	18273 234
-	TRIS	18507 234
-	TRIS	18741 234
-	TRIS	18975 234
-	TRIS	19209 234
-	TRIS	19443 234
-	TRIS	19677 234
-	TRIS	19911 234
-	TRIS	20145 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_1r
+		TRIS	17571 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_1r
+		TRIS	17805 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_2r
+		TRIS	18039 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_2r
+		TRIS	18273 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_3r
+		TRIS	18507 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_3r
+		TRIS	18741 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_4r
+		TRIS	18975 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_4r
+		TRIS	19209 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_5r
+		TRIS	19443 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_5r
+		TRIS	19677 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/ls_6r
+		TRIS	19911 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/ls_6r
+		TRIS	20145 234
+	ANIM_end
 	TRIS	20379 33
 	ANIM_begin
 	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
@@ -905952,11 +906114,23 @@ IDX	823394
 				TRIS	809571 180
 			ANIM_end
 	ANIM_end
-	TRIS	22044 234
-	TRIS	22278 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_A
+		TRIS	22044 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_A
+		TRIS	22278 234
+	ANIM_end
 	TRIS	22512 13764
-	TRIS	36276 234
-	TRIS	36510 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/airport
+		TRIS	36276 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/airport
+		TRIS	36510 234
+	ANIM_end
 	TRIS	36744 138
 	TRIS	36882 138
 	TRIS	37020 138
@@ -905972,8 +906146,14 @@ IDX	823394
 	TRIS	38508 54
 	TRIS	38562 6
 	TRIS	38568 6
-	TRIS	38574 234
-	TRIS	38808 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_B
+		TRIS	38574 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_B
+		TRIS	38808 234
+	ANIM_end
 		ANIM_begin
 		ANIM_trans	0.21535	0.21967	1.8105299	0.21535	0.21967	1.8105299
 		ANIM_rotate_begin	0	0	-1	sim/cockpit2/hydraulics/indicators/brake_accumulator_pressure_ratio
@@ -906005,25 +906185,67 @@ IDX	823394
 	TRIS	40029 27
 	TRIS	40056 24
 	TRIS	40080 24
-	TRIS	40104 234
-	TRIS	40338 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_C
+		TRIS	40104 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_C
+		TRIS	40338 234
+	ANIM_end
 		TRIS	40572 6
-	TRIS	40578 234
-	TRIS	40812 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_clear
+		TRIS	40578 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_clear
+		TRIS	40812 234
+	ANIM_end
 	ATTR_shiny_rat	0.5
 	TRIS	41046 234
 	ATTR_shiny_rat	0.048
 	TRIS	41280 234
-	TRIS	41514 234
-	TRIS	41748 234
-	TRIS	41982 234
-	TRIS	42216 234
-	TRIS	42450 234
-	TRIS	42684 234
-	TRIS	42918 234
-	TRIS	43152 234
-	TRIS	43386 234
-	TRIS	43620 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_D
+		TRIS	41514 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_D
+		TRIS	41748 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/data
+		TRIS	41982 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/data
+		TRIS	42216 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/dir_intc
+		TRIS	42450 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/dir_intc
+		TRIS	42684 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/down
+		TRIS	42918 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/down
+		TRIS	43152 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_E
+		TRIS	43386 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_E
+		TRIS	43620 234
+	ANIM_end
 	TRIS	43854 24
 	TRIS	43878 24
 	TRIS	43902 33
@@ -906048,12 +906270,24 @@ IDX	823394
 	TRIS	44664 42
 	TRIS	44706 42
 	TRIS	44748 24
-	TRIS	44772 234
-	TRIS	45006 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/legs
+		TRIS	44772 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/legs
+		TRIS	45006 234
+	ANIM_end
 	TRIS	45240 234
 	TRIS	45474 234
-	TRIS	45708 234
-	TRIS	45942 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_F
+		TRIS	45708 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_F
+		TRIS	45942 234
+	ANIM_end
 	TRIS	46176 1032
 	TRIS	47208 2100
 	TRIS	49308 724920
@@ -906095,46 +906329,142 @@ IDX	823394
 	ANIM_rotate_end
 		TRIS	774261 33
 	ANIM_end
-	TRIS	774294 234
-	TRIS	774528 234
-	TRIS	774762 234
-	TRIS	774996 234
-	TRIS	775230 234
-	TRIS	775464 234
-	TRIS	775698 234
-	TRIS	775932 234
-	TRIS	776166 234
-	TRIS	776400 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/fuel_pred
+		TRIS	774294 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/fuel_pred
+		TRIS	774528 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_G
+		TRIS	774762 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_G
+		TRIS	774996 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_H
+		TRIS	775230 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_H
+		TRIS	775464 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_I
+		TRIS	775698 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_I
+		TRIS	775932 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/index
+		TRIS	776166 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/index
+		TRIS	776400 234
+	ANIM_end
 	TRIS	776634 33
-	TRIS	776667 234
-	TRIS	776901 234
-	TRIS	777135 234
-	TRIS	777369 234
-	TRIS	777603 234
-	TRIS	777837 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_J
+		TRIS	776667 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_J
+		TRIS	776901 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_K
+		TRIS	777135 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_K
+		TRIS	777369 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_L
+		TRIS	777603 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_L
+		TRIS	777837 234
+	ANIM_end
 	TRIS	778071 12
-	TRIS	778083 234
-	TRIS	778317 234
-	TRIS	778551 234
-	TRIS	778785 234
-	TRIS	779019 234
-	TRIS	779253 234
-	TRIS	779487 234
-	TRIS	779721 234
-	TRIS	779955 234
-	TRIS	780189 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/prev
+		TRIS	778083 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/prev
+		TRIS	778317 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_M
+		TRIS	778551 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_M
+		TRIS	778785 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/menu
+		TRIS	779019 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/menu
+		TRIS	779253 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_N
+		TRIS	779487 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_N
+		TRIS	779721 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_O
+		TRIS	779955 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_O
+		TRIS	780189 234
+	ANIM_end
 	TRIS	780423 234
 	TRIS	780657 234
 	TRIS	780891 234
 	TRIS	781125 234
-	TRIS	781359 234
-	TRIS	781593 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_overfly
+		TRIS	781359 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_overfly
+		TRIS	781593 234
+	ANIM_end
 	TRIS	781827 3642
-	TRIS	785469 234
-	TRIS	785703 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_P
+		TRIS	785469 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_P
+		TRIS	785703 234
+	ANIM_end
 	TRIS	785937 30
-	TRIS	785967 234
-	TRIS	786201 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/perf
+		TRIS	785967 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/perf
+		TRIS	786201 234
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.74536997	0.38609999	1.76229	-0.74536997	0.38609999	1.76229
 	ANIM_rotate_begin	0	1	-0	sim/cockpit2/switches/instrument_brightness_ratio[0]
@@ -906155,12 +906485,30 @@ IDX	823394
 			TRIS	786435 33
 	ANIM_end
 	TRIS	786468 33
-	TRIS	786501 234
-	TRIS	786735 234
-	TRIS	786969 234
-	TRIS	787203 234
-	TRIS	787437 234
-	TRIS	787671 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/prog
+		TRIS	786501 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/prog
+		TRIS	786735 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_Q
+		TRIS	786969 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_Q
+		TRIS	787203 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_R
+		TRIS	787437 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_R
+		TRIS	787671 234
+	ANIM_end
 	TRIS	787905 54
 	TRIS	787959 54
 	TRIS	788013 54
@@ -906187,34 +906535,106 @@ IDX	823394
 	TRIS	789159 54
 	TRIS	789213 54
 	TRIS	789267 54
-	TRIS	789321 234
-	TRIS	789555 234
-	TRIS	790797 234
-	TRIS	791031 234
-	TRIS	791265 234
-	TRIS	791499 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/navrad
+		TRIS	789321 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/navrad
+		TRIS	789555 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/next
+		TRIS	790797 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/next
+		TRIS	791031 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_S
+		TRIS	791265 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_S
+		TRIS	791499 234
+	ANIM_end
 	TRIS	791733 1680
 	TRIS	793413 192
 	TRIS	793605 96
-	TRIS	793701 234
-	TRIS	793935 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_space
+		TRIS	793701 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_space
+		TRIS	793935 234
+	ANIM_end
 	TRIS	794169 33
 	TRIS	794202 33
-	TRIS	794235 234
-	TRIS	794469 234
-	TRIS	820119 234
-	TRIS	820353 234
-	TRIS	820587 234
-	TRIS	820821 234
-	TRIS	821055 234
-	TRIS	821289 234
-	TRIS	821523 234
-	TRIS	821757 234
-	TRIS	821991 234
-	TRIS	822225 234
-	TRIS	822459 234
-	TRIS	822693 234
-	TRIS	822927 234
-	TRIS	823161 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_T
+		TRIS	794235 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_T
+		TRIS	794469 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_U
+		TRIS	820119 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_U
+		TRIS	820353 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/up
+		TRIS	820587 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/up
+		TRIS	820821 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_V
+		TRIS	821055 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_V
+		TRIS	821289 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_W
+		TRIS	821523 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_W
+		TRIS	821757 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_X
+		TRIS	821991 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_X
+		TRIS	822225 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_Y
+		TRIS	822459 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_Y
+		TRIS	822693 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu1/key_Z
+		TRIS	822927 234
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00148	-0.00023	0	1	laminar/A333/buttons/mcdu2/key_Z
+		TRIS	823161 234
+	ANIM_end
 
 # Build with Blender 2.83.20 (build b'a56e2faeb7a9'). Exported with XPlane2Blender 4.2.0-rc.3+117.20230225221007

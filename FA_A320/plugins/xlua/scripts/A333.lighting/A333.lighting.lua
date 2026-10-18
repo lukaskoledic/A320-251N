@@ -94,6 +94,7 @@ simDR_external_pwr_on			= find_dataref("sim/cockpit2/annunciators/external_power
 
 simDR_capt_PFD_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[0]")
 simDR_avitab_brightness			= find_dataref("avitab/brightness")	-- AviTab plugin, 0..1
+simDR_avitab_powered			= find_dataref("avitab/panel_powered")
 simDR_FMS1_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[6]")
 simDR_FMS2_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[7]")
 simDR_standby_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[9]")
@@ -311,15 +312,6 @@ end
 
 --
 
-function A333_fms1_brightness_up_CMDhandler(phase, duration)
-	if phase == 0 then
-		if simDR_FMS1_brightness < 0.9 then
-			simDR_FMS1_brightness = simDR_FMS1_brightness + 0.1
-		elseif simDR_FMS1_brightness >= 0.9 then
-			simDR_FMS1_brightness = 1
-		end
-	end
-end
 
 function A333_capt_pfd_brightness_up_CMDhandler(phase, duration)
 	if phase == 0 then
@@ -347,39 +339,113 @@ function A333_tablet_brightness_dn_CMDhandler(phase, duration)
 	end
 end
 
-function A333_fms1_brightness_dn_CMDhandler(phase, duration)
-	if phase == 0 then
-		if simDR_FMS1_brightness > 0.1 then
-			simDR_FMS1_brightness = simDR_FMS1_brightness - 0.1
-		elseif simDR_FMS1_brightness <= 0.1 then
-			simDR_FMS1_brightness = 0
-		end
-	end
-end
 
 --
 
-function A333_fms2_brightness_up_CMDhandler(phase, duration)
+
+
+--
+
+-- MCDU BRT / DIM keys: one step per press, held down they keep going (A320); the key
+-- positions animate the keys (objects/FDMain.obj)
+A333DR_fms1_brt_pos = create_dataref("laminar/A333/buttons/fms1_brt_pos", "number")
+A333DR_fms1_dim_pos = create_dataref("laminar/A333/buttons/fms1_dim_pos", "number")
+A333DR_fms2_brt_pos = create_dataref("laminar/A333/buttons/fms2_brt_pos", "number")
+A333DR_fms2_dim_pos = create_dataref("laminar/A333/buttons/fms2_dim_pos", "number")
+
+local MCDU_BRT_MIN = 0.05
+
+function A333_mcdu_brightness_change(side, dir, phase, duration)
+	local amount = 0
 	if phase == 0 then
-		if simDR_FMS2_brightness < 0.9 then
-			simDR_FMS2_brightness = simDR_FMS2_brightness + 0.1
-		elseif simDR_FMS2_brightness >= 0.9 then
-			simDR_FMS2_brightness = 1
-		end
+		amount = 0.1
+	elseif phase == 1 and duration > 0.4 then
+		amount = 0.5 * SIM_PERIOD
 	end
+	if side == 1 then
+		simDR_FMS1_brightness = math.max(MCDU_BRT_MIN, math.min(1, simDR_FMS1_brightness + dir * amount))
+	else
+		simDR_FMS2_brightness = math.max(MCDU_BRT_MIN, math.min(1, simDR_FMS2_brightness + dir * amount))
+	end
+	return phase == 2 and 0 or 1
+end
+
+function A333_fms1_brightness_up_CMDhandler(phase, duration)
+	A333DR_fms1_brt_pos = A333_mcdu_brightness_change(1, 1, phase, duration)
+end
+
+function A333_fms1_brightness_dn_CMDhandler(phase, duration)
+	A333DR_fms1_dim_pos = A333_mcdu_brightness_change(1, -1, phase, duration)
+end
+
+function A333_fms2_brightness_up_CMDhandler(phase, duration)
+	A333DR_fms2_brt_pos = A333_mcdu_brightness_change(2, 1, phase, duration)
 end
 
 function A333_fms2_brightness_dn_CMDhandler(phase, duration)
-	if phase == 0 then
-		if simDR_FMS2_brightness > 0.1 then
-			simDR_FMS2_brightness = simDR_FMS2_brightness - 0.1
-		elseif simDR_FMS2_brightness <= 0.1 then
-			simDR_FMS2_brightness = 0
-		end
+	A333DR_fms2_dim_pos = A333_mcdu_brightness_change(2, -1, phase, duration)
+end
+
+-- MCDU keys: X-Plane's FMS commands are wrapped so that a press moves the key in
+-- (laminar/A333/buttons/mcdu1|2/<key>, objects/FDMain.obj); only keys with a function
+local MCDU_KEYS = {"airport", "data", "dir_intc", "down", "fuel_pred", "index", "key_0",
+	"key_1", "key_2", "key_3", "key_4", "key_5", "key_6", "key_7", "key_8", "key_9", "key_A",
+	"key_B", "key_C", "key_D", "key_E", "key_F", "key_G", "key_H", "key_I", "key_J", "key_K",
+	"key_L", "key_M", "key_N", "key_O", "key_P", "key_Q", "key_R", "key_S", "key_T", "key_U",
+	"key_V", "key_W", "key_X", "key_Y", "key_Z", "key_clear", "key_minus", "key_overfly",
+	"key_period", "key_slash", "key_space", "legs", "ls_1l", "ls_1r", "ls_2l", "ls_2r", "ls_3l",
+	"ls_3r", "ls_4l", "ls_4r", "ls_5l", "ls_5r", "ls_6l", "ls_6r", "menu", "navrad", "next",
+	"perf", "prev", "prog", "up"}
+A333_mcdu_key_pos = {}
+local mcdu_key_wraps = {}
+
+local function mcdu_key_noop() end
+
+for side = 1, 2 do
+	local prefix = side == 1 and "sim/FMS/" or "sim/FMS2/"
+	for _, key in ipairs(MCDU_KEYS) do
+		local id = side .. key
+		A333_mcdu_key_pos[id] = create_dataref("laminar/A333/buttons/mcdu" .. side .. "/" .. key, "number")
+		mcdu_key_wraps[#mcdu_key_wraps + 1] = wrap_command(prefix .. key, function(phase)
+			if phase == 0 then
+				A333_mcdu_key_pos[id] = 1
+			elseif phase == 2 then
+				A333_mcdu_key_pos[id] = 0
+			end
+		end, mcdu_key_noop)
 	end
 end
 
---
+-- Tablet buttons, one set per tablet so each one moves (objects/FDOther.obj). There is only
+-- one AviTab: power and brightness are shared by both tablets.
+A333_tablet_button_pos = {}
+for _, side in ipairs({"capt", "fo"}) do
+	for _, btn in ipairs({"power", "brt", "dim"}) do
+		A333_tablet_button_pos[side .. btn] = create_dataref("laminar/A333/buttons/tablet_" .. side .. "_" .. btn .. "_pos", "number")
+	end
+end
+
+local function tablet_button(side, btn, phase)
+	if phase == 0 then
+		A333_tablet_button_pos[side .. btn] = 1
+		if btn == "power" then
+			simDR_avitab_powered = 1 - simDR_avitab_powered
+		elseif btn == "brt" then
+			A333_tablet_brightness_up_CMDhandler(0, 0)
+		else
+			A333_tablet_brightness_dn_CMDhandler(0, 0)
+		end
+	elseif phase == 2 then
+		A333_tablet_button_pos[side .. btn] = 0
+	end
+end
+
+function A333_tablet_capt_power_CMDhandler(phase, duration) tablet_button("capt", "power", phase) end
+function A333_tablet_fo_power_CMDhandler(phase, duration) tablet_button("fo", "power", phase) end
+function A333_tablet_capt_brt_CMDhandler(phase, duration) tablet_button("capt", "brt", phase) end
+function A333_tablet_fo_brt_CMDhandler(phase, duration) tablet_button("fo", "brt", phase) end
+function A333_tablet_capt_dim_CMDhandler(phase, duration) tablet_button("capt", "dim", phase) end
+function A333_tablet_fo_dim_CMDhandler(phase, duration) tablet_button("fo", "dim", phase) end
 
 function A333_standby_brightness_up_CMDhandler(phase, duration)
 	if phase == 0 then
@@ -430,6 +496,12 @@ A333CMD_capt_pfd_brightness_up	= create_command("laminar/A333/buttons/capt_pfd_b
 A333CMD_capt_pfd_brightness_dn	= create_command("laminar/A333/buttons/capt_pfd_brightness_dn", "Captain PFD Brightness Decrease", A333_capt_pfd_brightness_dn_CMDhandler)
 
 A333CMD_tablet_brightness_up	= create_command("laminar/A333/buttons/tablet_brightness_up", "Tablet Brightness BRT", A333_tablet_brightness_up_CMDhandler)
+A333CMD_tablet_capt_power		= create_command("laminar/A333/buttons/tablet_capt_power", "Captain Tablet On/Off", A333_tablet_capt_power_CMDhandler)
+A333CMD_tablet_fo_power			= create_command("laminar/A333/buttons/tablet_fo_power", "F/O Tablet On/Off", A333_tablet_fo_power_CMDhandler)
+A333CMD_tablet_capt_brt			= create_command("laminar/A333/buttons/tablet_capt_brt", "Captain Tablet BRT", A333_tablet_capt_brt_CMDhandler)
+A333CMD_tablet_fo_brt			= create_command("laminar/A333/buttons/tablet_fo_brt", "F/O Tablet BRT", A333_tablet_fo_brt_CMDhandler)
+A333CMD_tablet_capt_dim			= create_command("laminar/A333/buttons/tablet_capt_dim", "Captain Tablet DIM", A333_tablet_capt_dim_CMDhandler)
+A333CMD_tablet_fo_dim			= create_command("laminar/A333/buttons/tablet_fo_dim", "F/O Tablet DIM", A333_tablet_fo_dim_CMDhandler)
 A333CMD_tablet_brightness_dn	= create_command("laminar/A333/buttons/tablet_brightness_dn", "Tablet Brightness DIM", A333_tablet_brightness_dn_CMDhandler)
 
 A333CMD_fms1_brightness_up		= create_command("laminar/A333/buttons/fms1_brightness_up", "FMS 1 Brightness Increase", A333_fms1_brightness_up_CMDhandler)
