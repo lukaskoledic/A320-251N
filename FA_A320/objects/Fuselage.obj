@@ -132078,6 +132078,21 @@ IDX	119588
 		TRIS	101571 1224
 		TRIS	102795 1224
 		TRIS	104019 1218
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_key	0	19.8003
+	ANIM_rotate_key	60	19.8003
+	ANIM_rotate_end
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_key	0	5.05521
+	ANIM_rotate_key	60	5.05521
+	ANIM_rotate_end
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_key	0	1.81685
+	ANIM_rotate_key	60	-58.1832
+	ANIM_rotate_end
 		TRIS	105237 1218
 	ANIM_end
 	ANIM_begin
@@ -132109,6 +132124,21 @@ IDX	119588
 		TRIS	107685 1224
 		TRIS	108909 1224
 		TRIS	110133 1218
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_key	0	-20.0415
+	ANIM_rotate_key	60	-20.0415
+	ANIM_rotate_end
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_key	0	-5.2122
+	ANIM_rotate_key	60	-5.2122
+	ANIM_rotate_end
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_key	0	1.89821
+	ANIM_rotate_key	60	-58.1018
+	ANIM_rotate_end
 		TRIS	111351 1218
 	ANIM_end
 	TRIS	112569 30

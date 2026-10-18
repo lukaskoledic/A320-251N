@@ -173,6 +173,8 @@ A333DR_prim2_pos						= find_dataref("laminar/A333/buttons/fcc_prim2_pos")
 A333DR_prim3_pos						= find_dataref("laminar/A333/buttons/fcc_prim3_pos")
 A333DR_sec1_pos							= find_dataref("laminar/A333/buttons/fcc_sec1_pos")
 A333DR_sec2_pos							= find_dataref("laminar/A333/buttons/fcc_sec2_pos")
+A333DR_sec3_pos							= find_dataref("laminar/A333/buttons/fcc_sec3_pos")
+A333DR_elac1_pos						= find_dataref("laminar/A333/buttons/fcc_elac1_pos")
 
 A333DR_main_panel_flood_rheo			= find_dataref("laminar/a333/rheostats/flood_brightness")
 A333DR_handles_flap_lift				= find_dataref("laminar/A333/controls/flap_lift_pos")
@@ -280,6 +282,8 @@ A333CMD_fcc_prim2_tog					= find_command("laminar/A333/buttons/fcc/prim2_toggle"
 A333CMD_fcc_prim3_tog					= find_command("laminar/A333/buttons/fcc/prim3_toggle")
 A333CMD_fcc_sec1_tog					= find_command("laminar/A333/buttons/fcc/sec1_toggle")
 A333CMD_fcc_sec2_tog					= find_command("laminar/A333/buttons/fcc/sec2_toggle")
+A333CMD_fcc_sec3_tog					= find_command("laminar/A333/buttons/fcc/sec3_toggle")
+A333CMD_fcc_elac1_tog					= find_command("laminar/A333/buttons/fcc/elac1_toggle")
 
 A333CMD_gpws_sys_toggle					= find_command("laminar/A333/buttons/gpws/sys_toggle")
 A333CMD_gpws_gs_toggle					= find_command("laminar/A333/buttons/gpws/gs_mode_toggle")
@@ -652,6 +656,12 @@ end
 	A333_sec2_toggle = function()
 		if A333DR_sec2_pos == 0 then
 			A333CMD_fcc_sec2_tog:start()
+		end
+		if A333DR_sec3_pos == 0 then					-- A320 SEC 3 and ELAC 1, switched on with SEC 2
+			A333CMD_fcc_sec3_tog:once()
+		end
+		if A333DR_elac1_pos == 0 then
+			A333CMD_fcc_elac1_tog:once()
 		end
 	end
 

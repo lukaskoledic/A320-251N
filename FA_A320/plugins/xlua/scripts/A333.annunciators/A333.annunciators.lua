@@ -148,6 +148,8 @@ A333_prim2_pos						= find_dataref("laminar/A333/buttons/fcc_prim2_pos")
 A333_prim3_pos						= find_dataref("laminar/A333/buttons/fcc_prim3_pos")
 A333_sec1_pos						= find_dataref("laminar/A333/buttons/fcc_sec1_pos")
 A333_sec2_pos						= find_dataref("laminar/A333/buttons/fcc_sec2_pos")
+A333_sec3_pos						= find_dataref("laminar/A333/buttons/fcc_sec3_pos")
+A333_elac1_pos						= find_dataref("laminar/A333/buttons/fcc_elac1_pos")
 
 A333_cargo_cond_fwd_isol_valve_pos	= find_dataref("laminar/A333/buttons/cargo_cond/fwd_isol_valve_pos")
 A333_cargo_cond_bulk_isol_valve_pos	= find_dataref("laminar/A333/buttons/cargo_cond/bulk_isol_valve_pos")
@@ -255,6 +257,26 @@ A333_annun_flt_ctl_prim2_off			= create_dataref("laminar/A333/annun/flt_ctl/prim
 A333_annun_flt_ctl_prim3_off			= create_dataref("laminar/A333/annun/flt_ctl/prim3_off","number")
 A333_annun_flt_ctl_sec1_off				= create_dataref("laminar/A333/annun/flt_ctl/sec1_off","number")
 A333_annun_flt_ctl_sec2_off				= create_dataref("laminar/A333/annun/flt_ctl/sec2_off","number")
+A333_annun_flt_ctl_sec3_off				= create_dataref("laminar/A333/annun/flt_ctl/sec3_off","number")
+A333_annun_flt_ctl_elac1_off			= create_dataref("laminar/A333/annun/flt_ctl/elac1_off","number")
+
+-- A320 flight control computer FAULT lights: the pushbutton is ON but the computer does not
+-- work (A333.fctl). The A330 names: PRIM 2 is ELAC 2, PRIM 1 / 3 are FAC 1 / 2.
+A333_annun_flt_ctl_fault = {}
+A333_fctl_fault_pos = {}
+A333_fctl_fault_working = {}
+A333_fctl_fault_lvl = {}
+A333_fctl_fault_target = {}
+local FCTL_FAULT_NAMES = {"elac1", "elac2", "sec1", "sec2", "sec3", "fac1", "fac2"}
+local fctl_fault_button = {elac1 = "fcc_elac1_pos", elac2 = "fcc_prim2_pos", sec1 = "fcc_sec1_pos", sec2 = "fcc_sec2_pos",
+	sec3 = "fcc_sec3_pos", fac1 = "fcc_prim1_pos", fac2 = "fcc_prim3_pos"}
+for _, n in ipairs(FCTL_FAULT_NAMES) do
+	A333_annun_flt_ctl_fault[n] = create_dataref("laminar/A333/annun/flt_ctl/" .. n .. "_fault", "number")
+	A333_fctl_fault_pos[n] = find_dataref("laminar/A333/buttons/" .. fctl_fault_button[n])
+	A333_fctl_fault_working[n] = find_dataref("laminar/A333/fctl/" .. n)
+	A333_fctl_fault_lvl[n] = 0
+	A333_fctl_fault_target[n] = 0
+end
 A333_annun_flt_ctl_turb_damp_off		= create_dataref("laminar/A333/annun/flt_ctl/turb_damp_off","number")
 
 A333_annun_cargo_bulk_hot_air			= create_dataref("laminar/A333/annun/cargo/bulk_hot_air","number")
@@ -497,6 +519,10 @@ local prim2_off_target = 0
 local prim3_off_target = 0
 local sec1_off_target = 0
 local sec2_off_target = 0
+A333_sec3_off = 0
+A333_sec3_off_target = 0
+A333_elac1_off = 0
+A333_elac1_off_target = 0
 
 local cargo_bulk_hot_air = 0
 local cargo_bulk_isol_valves_off = 0
@@ -965,6 +991,22 @@ function A333_annunciators2()
 			sec2_off_target = 0
 		end
 
+		if A333_sec3_pos == 0 then
+			A333_sec3_off_target = 1
+		elseif A333_sec3_pos >= 1 then
+			A333_sec3_off_target = 0
+		end
+
+		if A333_elac1_pos == 0 then
+			A333_elac1_off_target = 1
+		elseif A333_elac1_pos >= 1 then
+			A333_elac1_off_target = 0
+		end
+
+		for _, n in ipairs(FCTL_FAULT_NAMES) do
+			A333_fctl_fault_target[n] = (A333_fctl_fault_pos[n] >= 1 and A333_fctl_fault_working[n] == 0) and 1 or 0
+		end
+
 -- CARGO
 
 		if A333_cargo_cond_fwd_isol_valve_pos == 0 then
@@ -1024,6 +1066,9 @@ function A333_annunciators2()
 		prim3_off_target = 1
 		sec1_off_target = 1
 		sec2_off_target = 1
+		A333_sec3_off_target = 1
+		A333_elac1_off_target = 1
+		for _, n in ipairs(FCTL_FAULT_NAMES) do A333_fctl_fault_target[n] = 1 end
 
 		cargo_bulk_hot_air_target = 1
 		cargo_bulk_isol_valves_off_target = 1
@@ -1056,6 +1101,11 @@ function A333_annunciators2()
 	prim3_off = A333_set_animation_position(prim3_off, prim3_off_target, 0, 1, 13)
 	sec1_off = A333_set_animation_position(sec1_off, sec1_off_target, 0, 1, 13)
 	sec2_off = A333_set_animation_position(sec2_off, sec2_off_target, 0, 1, 13)
+	A333_sec3_off = A333_set_animation_position(A333_sec3_off, A333_sec3_off_target, 0, 1, 13)
+	A333_elac1_off = A333_set_animation_position(A333_elac1_off, A333_elac1_off_target, 0, 1, 13)
+	for _, n in ipairs(FCTL_FAULT_NAMES) do
+		A333_fctl_fault_lvl[n] = A333_set_animation_position(A333_fctl_fault_lvl[n], A333_fctl_fault_target[n], 0, 1, 13)
+	end
 
 	cargo_bulk_hot_air = A333_set_animation_position(cargo_bulk_hot_air, cargo_bulk_hot_air_target, 0, 1, 13)
 	cargo_bulk_isol_valves_off = A333_set_animation_position(cargo_bulk_isol_valves_off, cargo_bulk_isol_valves_off_target, 0, 1, 13)
@@ -1087,6 +1137,11 @@ function A333_annunciators2()
 	A333_annun_flt_ctl_prim3_off = prim3_off * simDR_annun_brightness
 	A333_annun_flt_ctl_sec1_off = sec1_off * simDR_annun_brightness
 	A333_annun_flt_ctl_sec2_off = sec2_off * simDR_annun_brightness
+	A333_annun_flt_ctl_sec3_off = A333_sec3_off * simDR_annun_brightness
+	A333_annun_flt_ctl_elac1_off = A333_elac1_off * simDR_annun_brightness
+	for _, n in ipairs(FCTL_FAULT_NAMES) do
+		A333_annun_flt_ctl_fault[n] = A333_fctl_fault_lvl[n] * simDR_annun_brightness
+	end
 
 	A333_annun_cargo_bulk_hot_air = cargo_bulk_hot_air * simDR_annun_brightness
 	A333_annun_cargo_bulk_isol_valves_off = cargo_bulk_isol_valves_off * simDR_annun_brightness

@@ -200,6 +200,13 @@ simDR_ap_servos_on					= find_dataref("sim/cockpit2/autopilot/servos_on")
 simDR_running_time					= find_dataref("sim/time/total_running_time_sec")
 simDR_rudder_trim_ratio				= find_dataref("sim/cockpit2/controls/rudder_trim")
 simDR_rudder_trim_time				= find_dataref("sim/aircraft/controls/acf_rudd_trim_time")
+simDR_sb_speedbrake_ratio			= find_dataref("sim/cockpit2/controls/speedbrake_ratio")
+simDR_sb_flap_handle				= find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
+simDR_sb_fadec_mode					= find_dataref("sim/flightmodel/engine/ENGN_fadec_pow_req")
+simDR_sb_alpha_warn_1				= find_dataref("sim/flightmodel2/controls/airbus_speed_warn_thro_0")
+simDR_sb_alpha_warn_2				= find_dataref("sim/flightmodel2/controls/airbus_speed_warn_thro_1")
+simDR_sb_elev_fail_up				= find_dataref("sim/operation/failures/rel_elv_U")
+simDR_sb_elev_fail_dn				= find_dataref("sim/operation/failures/rel_elv_D")
 simDR_override_wheel_steer			= find_dataref("sim/operation/override/override_wheel_steer")
 simDR_nose_tire_steer				= find_dataref("sim/flightmodel/parts/tire_steer_act[0]")
 simDR_rudder_pedals					= find_dataref("sim/cockpit2/controls/yoke_heading_ratio")
@@ -527,6 +534,11 @@ A333_buttons_galley_pos				= create_dataref("laminar/A333/buttons/galley_pos", "
 A333_buttons_commercial_pos			= create_dataref("laminar/A333/buttons/commercial_pos", "number")
 A333_buttons_ACESS_FEED_pos			= create_dataref("laminar/A333/buttons/AC_ESS_FEED_pos", "number")
 A333_buttons_extA_pos				= create_dataref("laminar/A333/buttons/ext_power_A_pos", "number")
+-- Seat armrests, 0 = down, 1 = folded up (animated towards the target set by the toggles)
+A333_armrest_capt_in_pos				= create_dataref("laminar/A333/seats/armrest_capt_in_pos", "number")
+A333_armrest_capt_out_pos				= create_dataref("laminar/A333/seats/armrest_capt_out_pos", "number")
+A333_armrest_fo_in_pos					= create_dataref("laminar/A333/seats/armrest_fo_in_pos", "number")
+A333_armrest_fo_out_pos					= create_dataref("laminar/A333/seats/armrest_fo_out_pos", "number")
 A333_pedals_disc_capt_pos				= create_dataref("laminar/A333/buttons/pedals_disc_capt_pos", "number")	-- PEDALS DISC pushbuttons on the tillers, 1 while held
 A333_pedals_disc_fo_pos					= create_dataref("laminar/A333/buttons/pedals_disc_fo_pos", "number")
 -- Tillers (steering hand wheels), one per side, turned with the mouse. The notifiers only make
@@ -712,6 +724,8 @@ A333_prim2_pos						= create_dataref("laminar/A333/buttons/fcc_prim2_pos", "numb
 A333_prim3_pos						= create_dataref("laminar/A333/buttons/fcc_prim3_pos", "number")
 A333_sec1_pos						= create_dataref("laminar/A333/buttons/fcc_sec1_pos", "number")
 A333_sec2_pos						= create_dataref("laminar/A333/buttons/fcc_sec2_pos", "number")
+A333_sec3_pos						= create_dataref("laminar/A333/buttons/fcc_sec3_pos", "number")	-- A320 SEC 3 (the A330 has two SECs)
+A333_elac1_pos						= create_dataref("laminar/A333/buttons/fcc_elac1_pos", "number")	-- A320 ELAC 1 (PRIM 2 is ELAC 2, PRIM 1/3 are FAC 1/2)
 
 ---- ECAM BUTTONS -----------------------------------------------------------------------
 
@@ -1138,9 +1152,14 @@ function sim_rudder_trim_right_afterCMDhandler(phase, duration)
 end
 
 function sim_rudder_trim_reset_beforeCMDhandler(phase, duration) end
+-- RUD TRIM RESET (and X-Plane's rudder trim center command): the trim runs back to zero at
+-- the normal trim rate, as on the aircraft, instead of jumping (A333_rudder_trim_knob_input)
+A333_rudder_trim_resetting = 0
+
 function sim_rudder_trim_reset_afterCMDhandler(phase, duration)
 	if phase == 0 then
 		A333DR_rudder_trim_reset_pos = 1
+		A333_rudder_trim_resetting = 1
 	elseif phase == 2 then
 		A333DR_rudder_trim_reset_pos = 0
 	end
@@ -1822,7 +1841,7 @@ simCMD_brakes				= wrap_command("sim/flight_controls/brakes_toggle_regular", A33
 
 simCMD_rudder_trim_left     = wrap_command("sim/flight_controls/rudder_trim_left", sim_rudder_trim_left_beforeCMDhandler, sim_rudder_trim_left_afterCMDhandler)
 simCMD_rudder_trim_right    = wrap_command("sim/flight_controls/rudder_trim_right", sim_rudder_trim_right_beforeCMDhandler, sim_rudder_trim_right_afterCMDhandler)
-simCMD_rudder_trim_reset	= wrap_command("sim/flight_controls/rudder_trim_center", sim_rudder_trim_reset_beforeCMDhandler, sim_rudder_trim_reset_afterCMDhandler)
+simCMD_rudder_trim_reset	= replace_command("sim/flight_controls/rudder_trim_center", sim_rudder_trim_reset_afterCMDhandler)
 
 -- ELECTRIAL / BATTERY / BUS
 
@@ -3669,6 +3688,45 @@ function A333_fcc_sec2_toggleCMDhandler(phase, duration)
 	end
 end
 
+A333_fcc_sec3_state = 0
+A333_fcc_elac1_state = 0
+
+function A333_fcc_elac1_toggleCMDhandler(phase, duration)
+	if phase == 0 then
+		if A333_elac1_pos == 0 then
+			A333_elac1_pos = 1.2
+			A333_fcc_elac1_state = 1
+		elseif A333_elac1_pos == 1 then
+			A333_elac1_pos = 1.2
+			A333_fcc_elac1_state = 0
+		end
+	elseif phase == 2 then
+		if A333_fcc_elac1_state == 1 then
+			A333_elac1_pos = 1
+		elseif A333_fcc_elac1_state == 0 then
+			A333_elac1_pos = 0
+		end
+	end
+end
+
+function A333_fcc_sec3_toggleCMDhandler(phase, duration)
+	if phase == 0 then
+		if A333_sec3_pos == 0 then
+			A333_sec3_pos = 1.2
+			A333_fcc_sec3_state = 1
+		elseif A333_sec3_pos == 1 then
+			A333_sec3_pos = 1.2
+			A333_fcc_sec3_state = 0
+		end
+	elseif phase == 2 then
+		if A333_fcc_sec3_state == 1 then
+			A333_sec3_pos = 1
+		elseif A333_fcc_sec3_state == 0 then
+			A333_sec3_pos = 0
+		end
+	end
+end
+
 
 
 -- ECAM CONTROL PANEL
@@ -4225,6 +4283,13 @@ function A333_ai_switches_quick_start_CMDhandler(phase, duration)
 	end
 end
 
+-- SEAT ARMRESTS: each click folds the armrest up or down (see A333_armrests)
+A333_armrest_target = {capt_in = 0, capt_out = 0, fo_in = 0, fo_out = 0}
+function A333_armrest_capt_in_toggle_CMDhandler(phase, duration) if phase == 0 then A333_armrest_target.capt_in = 1 - A333_armrest_target.capt_in end end
+function A333_armrest_capt_out_toggle_CMDhandler(phase, duration) if phase == 0 then A333_armrest_target.capt_out = 1 - A333_armrest_target.capt_out end end
+function A333_armrest_fo_in_toggle_CMDhandler(phase, duration) if phase == 0 then A333_armrest_target.fo_in = 1 - A333_armrest_target.fo_in end end
+function A333_armrest_fo_out_toggle_CMDhandler(phase, duration) if phase == 0 then A333_armrest_target.fo_out = 1 - A333_armrest_target.fo_out end end
+
 -- PEDALS DISC pushbutton handlers, one per tiller (see A333_nose_wheel_steering)
 function A333_pedals_disc_capt_CMDhandler(phase, duration)
 	if phase == 0 then A333_pedals_disc_capt_pos = 1 elseif phase == 2 then A333_pedals_disc_capt_pos = 0 end
@@ -4411,6 +4476,10 @@ A333CMD_cargo_cond_hot_air_pos			= create_command("laminar/A333/buttons/cargo_co
 A333CMD_cargo_cond_cooling_knob_left	= create_command("laminar/A333/buttons/cargo_cond/cooling_knob_left", "Cargo Air Con Cooling Knob Left", A333_cargo_cond_cooling_knob_leftCMDhandler)
 A333CMD_cargo_cond_cooling_knob_right	= create_command("laminar/A333/buttons/cargo_cond/cooling_knob_right", "Cargo Air Con Cooling Knob Right", A333_cargo_cond_cooling_knob_rightCMDhandler)
 
+A333CMD_armrest_capt_in_toggle			= create_command("laminar/A333/seats/armrest_capt_in_toggle", "Captain inboard armrest up/down", A333_armrest_capt_in_toggle_CMDhandler)
+A333CMD_armrest_capt_out_toggle			= create_command("laminar/A333/seats/armrest_capt_out_toggle", "Captain outboard armrest up/down", A333_armrest_capt_out_toggle_CMDhandler)
+A333CMD_armrest_fo_in_toggle			= create_command("laminar/A333/seats/armrest_fo_in_toggle", "F/O inboard armrest up/down", A333_armrest_fo_in_toggle_CMDhandler)
+A333CMD_armrest_fo_out_toggle			= create_command("laminar/A333/seats/armrest_fo_out_toggle", "F/O outboard armrest up/down", A333_armrest_fo_out_toggle_CMDhandler)
 A333CMD_pedals_disc_capt				= create_command("laminar/A333/buttons/pedals_disc_capt", "Captain PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_capt_CMDhandler)
 A333CMD_pedals_disc_fo					= create_command("laminar/A333/buttons/pedals_disc_fo", "F/O PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_fo_CMDhandler)
 A333CMD_cabin_fan_tog					= create_command("laminar/A333/buttons/cabin_fan_tog", "Cabin Fans ON/OFF", A333_cabin_fan_togCMDhandler)
@@ -4459,6 +4528,8 @@ A333CMD_fcc_prim2_tog					= create_command("laminar/A333/buttons/fcc/prim2_toggl
 A333CMD_fcc_prim3_tog					= create_command("laminar/A333/buttons/fcc/prim3_toggle", "Primary 3 ON/OFF", A333_fcc_prim3_toggleCMDhandler)
 A333CMD_fcc_sec1_tog					= create_command("laminar/A333/buttons/fcc/sec1_toggle", "Secondary 1 ON/OFF", A333_fcc_sec1_toggleCMDhandler)
 A333CMD_fcc_sec2_tog					= create_command("laminar/A333/buttons/fcc/sec2_toggle", "Secondary 2 ON/OFF", A333_fcc_sec2_toggleCMDhandler)
+A333CMD_fcc_sec3_tog					= create_command("laminar/A333/buttons/fcc/sec3_toggle", "Secondary 3 ON/OFF", A333_fcc_sec3_toggleCMDhandler)
+A333CMD_fcc_elac1_tog					= create_command("laminar/A333/buttons/fcc/elac1_toggle", "ELAC 1 ON/OFF", A333_fcc_elac1_toggleCMDhandler)
 
 -- ECAM MODE BUTTONS
 
@@ -4761,7 +4832,7 @@ function A333_rudder_trim_knob_input()
 	input = math.max(-1, math.min(1, input))
 	A333DR_rudder_trim_knob_input = input
 	k.last = input
-	if input ~= 0 then
+	if input ~= 0 and (A333_prim1_pos ~= 0 or A333_prim3_pos ~= 0) then		-- rudder trim needs a FAC (PRIM 1/3 = FAC 1/2)
 		local rate = 2 / math.max(1, simDR_rudder_trim_time)
 		simDR_rudder_trim_ratio = math.max(-1, math.min(1, simDR_rudder_trim_ratio + input * rate * SIM_PERIOD))
 		A333_rudder_trim_sel_dial_position_target = input
@@ -4769,6 +4840,18 @@ function A333_rudder_trim_knob_input()
 	elseif k.active == 1 then
 		A333_rudder_trim_sel_dial_position_target = 0
 		k.active = 0
+	end
+	-- RESET: back to zero at the trim rate; turning the knob or losing both FACs stops it
+	if input ~= 0 or (A333_prim1_pos == 0 and A333_prim3_pos == 0) then
+		A333_rudder_trim_resetting = 0
+	elseif A333_rudder_trim_resetting == 1 then
+		local step = 2 / math.max(1, simDR_rudder_trim_time) * SIM_PERIOD
+		if math.abs(simDR_rudder_trim_ratio) <= step then
+			simDR_rudder_trim_ratio = 0
+			A333_rudder_trim_resetting = 0
+		else
+			simDR_rudder_trim_ratio = simDR_rudder_trim_ratio - step * (simDR_rudder_trim_ratio > 0 and 1 or -1)
+		end
 	end
 end
 
@@ -5387,6 +5470,39 @@ function A333_nose_wheel_steering()
 	end
 end
 
+-- Seat armrests fold up / down at about one second end to end.
+function A333_armrests()
+	local step = SIM_PERIOD
+	local function move(pos, target)
+		if pos < target then return math.min(target, pos + step) elseif pos > target then return math.max(target, pos - step) end
+		return pos
+	end
+	A333_armrest_capt_in_pos = move(A333_armrest_capt_in_pos, A333_armrest_target.capt_in)
+	A333_armrest_capt_out_pos = move(A333_armrest_capt_out_pos, A333_armrest_target.capt_out)
+	A333_armrest_fo_in_pos = move(A333_armrest_fo_in_pos, A333_armrest_target.fo_in)
+	A333_armrest_fo_out_pos = move(A333_armrest_fo_out_pos, A333_armrest_target.fo_out)
+end
+
+-- SPEEDBRAKE INHIBITION, as on the A320: the speedbrakes retract and cannot be extended with
+-- flaps FULL, a thrust lever above MCT (FADEC in the TOGA range), alpha floor / alpha
+-- protection (X-Plane's Airbus low-speed condition), an elevator fault or SEC 1 and SEC 3 both
+-- off (SEC 1 + 3 fault). On the aircraft the lever stays out while the surfaces retract; in
+-- X-Plane lever and surfaces are one, so the lever goes back to RET. ARMED (-0.5, ground
+-- spoilers) is left alone. There is no speed limit on the A320 speedbrakes (up to VMO / MMO).
+A333_speedbrake_inhibited = 0
+
+function A333_speedbrake_inhibit()
+	local inhibit = simDR_sb_flap_handle > 0.99
+		or simDR_sb_fadec_mode[0] == 3 or simDR_sb_fadec_mode[1] == 3
+		or simDR_sb_alpha_warn_1 == 1 or simDR_sb_alpha_warn_2 == 1
+		or simDR_sb_elev_fail_up == 6 or simDR_sb_elev_fail_dn == 6
+		or (A333_sec1_pos == 0 and A333_sec3_pos == 0)
+	A333_speedbrake_inhibited = inhibit and 1 or 0
+	if inhibit and simDR_sb_speedbrake_ratio > 0 then
+		simDR_sb_speedbrake_ratio = 0
+	end
+end
+
 -- A320 ND range is 10-320 NM: stops the range knobs at 320 (step 5). The A330's
 -- 640 NM step stays in map_range_steps, but the knob animation has no position for it.
 function A333_map_range_limit()
@@ -5802,6 +5918,8 @@ function A333_set_switches_CD()
 	A333_prim3_pos = 0
 	A333_sec1_pos = 0
 	A333_sec2_pos = 0
+	A333_sec3_pos = 0
+	A333_elac1_pos = 0
 
 	simDR_instrument_brightness[13] = 0
 	simDR_instrument_brightness[14] = 0
@@ -5967,6 +6085,8 @@ function A333_set_switches_ER()
 	A333_prim3_pos = 1
 	A333_sec1_pos = 1
 	A333_sec2_pos = 1
+	A333_sec3_pos = 1
+	A333_elac1_pos = 1
 
 	simDR_instrument_brightness[13] = 0.008
 	simDR_instrument_brightness[14] = 0.008
@@ -6094,6 +6214,8 @@ function A333_ALL_switches()
 	A333_no_roll_trim()
 	A333_map_range_limit()
 	A333_nose_wheel_steering()
+	A333_speedbrake_inhibit()
+	A333_armrests()
 	A333_hyd_elec_pumps()
 	A333_cockpit_door_lock()
 	A333_audio_sel_volume()

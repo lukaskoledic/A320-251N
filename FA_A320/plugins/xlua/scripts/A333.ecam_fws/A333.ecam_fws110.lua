@@ -150,6 +150,14 @@ simDR_battery_on						= find_dataref("sim/cockpit2/electrical/battery_on")
 
 simDR_park_brake		 				= find_dataref("sim/cockpit2/controls/parking_brake_ratio")
 simDR_nosewheel_steer_on				= find_dataref("sim/cockpit2/controls/nosewheel_steer_on")
+A333DR_fws_fctl_elac1	= find_dataref("laminar/A333/fctl/elac1")
+A333DR_fws_fctl_elac2	= find_dataref("laminar/A333/fctl/elac2")
+A333DR_fws_fctl_sec1	= find_dataref("laminar/A333/fctl/sec1")
+A333DR_fws_fctl_sec2	= find_dataref("laminar/A333/fctl/sec2")
+A333DR_fws_fctl_sec3	= find_dataref("laminar/A333/fctl/sec3")
+A333DR_fws_fctl_fac1	= find_dataref("laminar/A333/fctl/fac1")
+A333DR_fws_fctl_fac2	= find_dataref("laminar/A333/fctl/fac2")
+simDR_fws_airbus_law					= find_dataref("sim/flightmodel2/controls/airbus_law")
 
 simDR_flap_handle_ratio					= find_dataref("sim/cockpit2/controls/flap_handle_deploy_ratio")
 

@@ -291,6 +291,16 @@ function A333_fws_global_variable_assignment()
     GNLLGCOMPR		= ternary(simDR_tire_deflection_mtr[1] > 0.15, true, false)
     GPBRKON         = ternary(simDR_park_brake >= 0.5, true, false)
     GASKDOFF        = ternary(simDR_nosewheel_steer_on == 0, true, false)	-- A/SKID & N/W STRG switch off
+    FCTLDLAW        = simDR_fws_airbus_law == 3									-- A320 F/CTL (A333.fctl)
+    FCTLALAW        = simDR_fws_airbus_law == 1 or simDR_fws_airbus_law == 2
+    FCTLFAC12       = A333DR_fws_fctl_fac1 == 0 and A333DR_fws_fctl_fac2 == 0
+    FCTLELAC1       = A333DR_fws_fctl_elac1 == 0
+    FCTLELAC2       = A333DR_fws_fctl_elac2 == 0
+    FCTLSEC1        = A333DR_fws_fctl_sec1 == 0
+    FCTLSEC2        = A333DR_fws_fctl_sec2 == 0
+    FCTLSEC3        = A333DR_fws_fctl_sec3 == 0
+    FCTLFAC1        = A333DR_fws_fctl_fac1 == 0 and not FCTLFAC12
+    FCTLFAC2        = A333DR_fws_fctl_fac2 == 0 and not FCTLFAC12
     GRGDL_1			= ternary(simDR_gear_deploy_ratio[2] > 0.98, true, false)
     GRGDL_2			= ternary(simDR_gear_deploy_ratio[2] > 0.98, true, false)
     GRDNUPL_1       = ternary(simDR_gear_deploy_ratio[2] > 0.1 and simDR_gear_deploy_ratio[1] < 0.9, true, false)
@@ -457,7 +467,7 @@ function A333_fws_global_variable_assignment()
     NCAS_3			= simDR_cas_kts_stby
     NCAS_3_INV		= false
     NCAS_3_NCD		= ternary(NCAS_3 > 1024.0, true, false)
-    NFPBLDG3        = ternary(simDR_flap_handle_ratio == 0.75 and A333_gpws_flap_status == 1, true, false)
+    NFPBLDG3        = ternary(math.abs(simDR_flap_handle_ratio - 0.75) < 0.01 and A333_gpws_flap_status == 1, true, false)	-- float ratio: no exact compare
     NGPWSFMOF       = ternary(A333_gpws_flap_tog_pos < 0.01, true, false)
     NGPWSM          = false -- TODO: a GPWS aural alert 1 thru 5 is playing
     NGSVA           = toboolean(simDR_gs_annun)

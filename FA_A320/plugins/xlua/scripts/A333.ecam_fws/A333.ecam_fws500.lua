@@ -1533,6 +1533,90 @@ end
 
 
 
+function A333_ewd_msg.F_CTL_DIRECT_LAW.Action()
+
+	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[3].MsgStatus = 1
+	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[4].MsgStatus = 1
+	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[5].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_ALTN_LAW.Action()
+
+	A333_ewd_msg.F_CTL_ALTN_LAW.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_ALTN_LAW.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_1_2_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.MsgLine[3].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.MsgLine[4].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_ELAC_1_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_ELAC_1_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_ELAC_1_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_ELAC_1_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_ELAC_2_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_ELAC_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_ELAC_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_ELAC_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_1_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.MsgLine[3].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.MsgLine[4].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_2_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_SEC_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_3_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.MsgLine[3].MsgStatus = 1
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.MsgLine[4].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_1_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_FAC_1_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_1_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_1_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_2_FAULT.Action()
+
+	A333_ewd_msg.F_CTL_FAC_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.F_CTL_FAC_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
 function A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.Action()
 
 	A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine[1].MsgStatus = 1

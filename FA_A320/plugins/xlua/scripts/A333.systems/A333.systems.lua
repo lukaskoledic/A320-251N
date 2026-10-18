@@ -111,16 +111,18 @@ local wheel_brake_8_random_min_fac = math.random(0, 10)
 local star_mode = 0
 local single_engine_status = 0
 
-local Vmo = 330
-local Mmo = 0.86
-local Vfe_1 = 240
+-- A320 limit speeds (were the A330's). The A320 has no 1* / 2* configurations; they get
+-- the next configuration's VFE.
+local Vmo = 350
+local Mmo = 0.82
+local Vfe_1 = 230
 local Vfe_1f = 215
-local Vfe_1_star = 205
-local Vfe_2 = 196
-local Vfe_2_star = 186
-local Vfe_3 = 186
-local Vfe_full = 180
-local Vle = 250
+local Vfe_1_star = 200
+local Vfe_2 = 200
+local Vfe_2_star = 185
+local Vfe_3 = 185
+local Vfe_full = 177
+local Vle = 280
 
 local off_ground_timer = 0
 local ground_timer = 0
@@ -390,6 +392,12 @@ simDR_spoiler2_R = find_dataref("sim/flightmodel2/wing/spoiler1_deg[3]")
 simDR_spoiler3_R = find_dataref("sim/flightmodel2/wing/spoiler2_deg[3]")
 simDR_spoiler4_5_R = find_dataref("sim/flightmodel2/wing/spoiler1_deg[5]")
 simDR_spoiler6_R = find_dataref("sim/flightmodel2/wing/spoiler2_deg[5]")
+A333DR_sys_fctl_elac1 = find_dataref("laminar/A333/fctl/elac1")
+A333DR_sys_fctl_elac2 = find_dataref("laminar/A333/fctl/elac2")
+A333DR_sys_fctl_sec1 = find_dataref("laminar/A333/fctl/sec1")
+A333DR_sys_fctl_sec2 = find_dataref("laminar/A333/fctl/sec2")
+A333DR_sys_fctl_sec3 = find_dataref("laminar/A333/fctl/sec3")
+A333DR_sys_fctl_mech_backup = find_dataref("laminar/A333/fctl/mech_backup")
 
 simDR_rudder_trim_ratio = find_dataref("sim/flightmodel2/controls/rudder_trim")
 
@@ -2400,15 +2408,18 @@ function A333_ECAM()
 		A333_ECAM_slat_display = 1
 	end
 
-	if simDR_flap_handle_request == 0 then
+	-- The handle ratio is a float (e.g. 0.2500001), so it is rounded to the nearest detent
+	-- (0, 0.25, 0.5, 0.75, 1) before the comparisons; exact matches only ever caught 0 and 1.
+	local flap_detent = math.floor(simDR_flap_handle_request * 4 + 0.5)
+	if flap_detent == 0 then
 		A333_ECAM_flap_lever_sel = 0
-	elseif simDR_flap_handle_request == 0.25 then
+	elseif flap_detent == 1 then
 		A333_ECAM_flap_lever_sel = simDR_flap_config
-	elseif simDR_flap_handle_request == 0.5 then
+	elseif flap_detent == 2 then
 		A333_ECAM_flap_lever_sel = 3
-	elseif simDR_flap_handle_request == 0.75 then
+	elseif flap_detent == 3 then
 		A333_ECAM_flap_lever_sel = 4
-	elseif simDR_flap_handle_request == 1 then
+	elseif flap_detent == 4 then
 		A333_ECAM_flap_lever_sel = 5
 	end
 
@@ -2975,6 +2986,39 @@ function A333_ecam_page_FCTL()
 		end
 	elseif simDR_yellow_hydraulic_pressure <= 100 then
 		A333_spoiler6_R_enum = 0
+	end
+
+	-- A320 F/CTL page (overrides the A330 logic above): five spoilers per wing, each needs its
+	-- hydraulic system and its SEC (spoilers 1+2 SEC 3, 3+4 SEC 1, 5 SEC 2; G Y B Y G); the
+	-- ailerons need an ELAC, the elevators an ELAC or SEC 1/2 (A333.fctl)
+	do
+		local G = simDR_green_hydraulic_pressure > 100
+		local B = simDR_blue_hydraulic_pressure > 100
+		local Y = simDR_yellow_hydraulic_pressure > 100
+		local sec1, sec2, sec3 = A333DR_sys_fctl_sec1 == 1, A333DR_sys_fctl_sec2 == 1, A333DR_sys_fctl_sec3 == 1
+		local function spl(ok, deg)
+			if not ok then return 0 elseif deg > 0.1 then return 2 else return 1 end
+		end
+		A333_spoiler1_L_enum = spl(G and sec3, simDR_spoiler1_L)
+		A333_spoiler2_L_enum = spl(Y and sec3, simDR_spoiler2_L)
+		A333_spoiler3_L_enum = spl(B and sec1, simDR_spoiler2_L)
+		A333_spoiler4_L_enum = spl(Y and sec1, simDR_spoiler4_5_L)
+		A333_spoiler5_L_enum = spl(G and sec2, simDR_spoiler6_L)
+		A333_spoiler1_R_enum = spl(G and sec3, simDR_spoiler1_R)
+		A333_spoiler2_R_enum = spl(Y and sec3, simDR_spoiler2_R)
+		A333_spoiler3_R_enum = spl(B and sec1, simDR_spoiler2_R)
+		A333_spoiler4_R_enum = spl(Y and sec1, simDR_spoiler4_5_R)
+		A333_spoiler5_R_enum = spl(G and sec2, simDR_spoiler6_R)
+		if A333DR_sys_fctl_elac1 == 0 and A333DR_sys_fctl_elac2 == 0 then
+			A333_outer_L_ail_amber_status = 0
+			A333_outer_R_ail_amber_status = 0
+			A333_inner_L_ail_amber_status = 0
+			A333_inner_R_ail_amber_status = 0
+		end
+		if A333DR_sys_fctl_mech_backup == 1 then
+			A333_L_elev_amber_status = 0
+			A333_R_elev_amber_status = 0
+		end
 	end
 
 	A333_rudder_trim_ind = simDR_rudder_trim_ratio * A333_rescale(150, 1, 350, 0.114213198, simDR_capt_airspeed)

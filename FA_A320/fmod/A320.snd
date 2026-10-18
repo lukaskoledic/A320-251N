@@ -130,8 +130,8 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[0]
 	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[2]
 	EVENT_START_COND DELTA=sim/cockpit2/switches/taxi_light_on
-	EVENT_START_COND DELTA=sim/cockpit2/switches/strobe_lights_on
-	EVENT_START_COND DELTA=sim/cockpit2/switches/navigation_lights_on
+	EVENT_START_COND DELTA=laminar/a333/switches/strobe_pos
+	EVENT_START_COND DELTA=laminar/a333/switches/nav_pos
 	EVENT_START_COND DELTA=sim/cockpit2/switches/beacon_on
 	EVENT_START_COND DELTA=laminar/A333/switches/fasten_seatbelts
 	EVENT_START_COND DELTA=laminar/A333/switches/no_smoking
@@ -162,8 +162,6 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/APU_generator_on
 	EVENT_START_COND DELTA=sim/cockpit/electrical/avionics_on
 	EVENT_START_COND DELTA=sim/cockpit2/autopilot/flight_director_mode
-	EVENT_START_COND DELTA=sim/cockpit/autopilot/altitude_mode
-	EVENT_START_COND DELTA=sim/cockpit/autopilot/airspeed_mode
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_ndb_on
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_vor_on
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_fix_on
@@ -386,6 +384,25 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/fcc_sec2_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_sec3_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/fcc_elac1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# RUD TRIM RESET pushbutton
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/rudder_trim_reset == 1
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -626,6 +643,57 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/fo_priority_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU SPD / HDG / ALT / V/S knobs: one click per push or pull (knob position set by A333.autopilot,
+# -1 pushed / 1 pulled while held). The autopilot mode datarefs are not used: they also change by
+# themselves, e.g. at lift-off.
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/speed_push_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/speed_push_pos == -1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/heading_push_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/heading_push_pos == -1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/altitude_push_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/altitude_push_pos == -1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/vertical_push_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/knobs/vertical_push_pos == -1
 END_SOUND_ATTACHMENT
 
 # Master warning / caution pushbuttons (button position set by A333.ecam_fws110)

@@ -2305,6 +2305,77 @@ end
 
 
 
+-- A320 flight control computers and control laws (A333.ecam_fws200)
+function A333_ewd_msg.F_CTL_DIRECT_LAW.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_DIRECT_LAW.Monitor.audio.IN = bool2logic(FCTLDLAW)
+	A333_ewd_msg.F_CTL_DIRECT_LAW.Monitor.video.IN = bool2logic(FCTLDLAW)
+
+end
+
+function A333_ewd_msg.F_CTL_ALTN_LAW.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_ALTN_LAW.Monitor.audio.IN = bool2logic(FCTLALAW)
+	A333_ewd_msg.F_CTL_ALTN_LAW.Monitor.video.IN = bool2logic(FCTLALAW)
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_1_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.Monitor.audio.IN = bool2logic(FCTLFAC12)
+	A333_ewd_msg.F_CTL_FAC_1_2_FAULT.Monitor.video.IN = bool2logic(FCTLFAC12)
+
+end
+
+function A333_ewd_msg.F_CTL_ELAC_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_ELAC_1_FAULT.Monitor.audio.IN = bool2logic(FCTLELAC1)
+	A333_ewd_msg.F_CTL_ELAC_1_FAULT.Monitor.video.IN = bool2logic(FCTLELAC1)
+
+end
+
+function A333_ewd_msg.F_CTL_ELAC_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_ELAC_2_FAULT.Monitor.audio.IN = bool2logic(FCTLELAC2)
+	A333_ewd_msg.F_CTL_ELAC_2_FAULT.Monitor.video.IN = bool2logic(FCTLELAC2)
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.Monitor.audio.IN = bool2logic(FCTLSEC1)
+	A333_ewd_msg.F_CTL_SEC_1_FAULT.Monitor.video.IN = bool2logic(FCTLSEC1)
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_SEC_2_FAULT.Monitor.audio.IN = bool2logic(FCTLSEC2)
+	A333_ewd_msg.F_CTL_SEC_2_FAULT.Monitor.video.IN = bool2logic(FCTLSEC2)
+
+end
+
+function A333_ewd_msg.F_CTL_SEC_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.Monitor.audio.IN = bool2logic(FCTLSEC3)
+	A333_ewd_msg.F_CTL_SEC_3_FAULT.Monitor.video.IN = bool2logic(FCTLSEC3)
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_FAC_1_FAULT.Monitor.audio.IN = bool2logic(FCTLFAC1)
+	A333_ewd_msg.F_CTL_FAC_1_FAULT.Monitor.video.IN = bool2logic(FCTLFAC1)
+
+end
+
+function A333_ewd_msg.F_CTL_FAC_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.F_CTL_FAC_2_FAULT.Monitor.audio.IN = bool2logic(FCTLFAC2)
+	A333_ewd_msg.F_CTL_FAC_2_FAULT.Monitor.video.IN = bool2logic(FCTLFAC2)
+
+end
+
 -- A/SKID & N/W STRG switch off (GASKDOFF, A333.ecam_fws200)
 function A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.WarningMonitor()
 
