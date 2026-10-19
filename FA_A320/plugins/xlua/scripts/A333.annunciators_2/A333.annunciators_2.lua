@@ -109,6 +109,19 @@ simDR_yellow_pressure			= find_dataref("sim/cockpit2/hydraulics/indicators/hydra
 
 simDR_engine1_running			= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[0]")
 simDR_engine2_running			= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
+-- A320 hydraulic FAULT lights: reservoirs (A333.systems) and the PTU
+A333_hyd_annun_src = {
+	g_lo_air = find_dataref("laminar/A333/ecam/hyd/green_rsvr_lo_air"),
+	b_lo_air = find_dataref("laminar/A333/ecam/hyd/blue_rsvr_lo_air"),
+	y_lo_air = find_dataref("laminar/A333/ecam/hyd/yellow_rsvr_lo_air"),
+	g_ovht = find_dataref("laminar/A333/ecam/hyd/green_rsvr_ovht"),
+	b_ovht = find_dataref("laminar/A333/ecam/hyd/blue_rsvr_ovht"),
+	y_ovht = find_dataref("laminar/A333/ecam/hyd/yellow_rsvr_ovht"),
+	g_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1"),
+	y_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2"),
+	b_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3"),
+	ptu_fail = find_dataref("sim/operation/failures/rel_hydptu"),
+}
 simDR_gear_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 
 -- ELEC
@@ -1139,6 +1152,31 @@ function A333_annunciators_HYD()
 		-- (they also feed the FWS through A333_fws_hyd_pump_fault).
 		annun_hyd_eng1_blue_fault_target = 0
 		annun_hyd_eng2_green_fault_target = 0
+
+		-- A320 FAULT lights: a pump's FAULT also comes on for its reservoir (low level, low air
+		-- pressure, overheat); with the pushbutton OFF only the overheat stays. The electric
+		-- pumps show low pressure while they run. The PTU pushbutton (the A330 green electric
+		-- pump lights) shows FAULT for a green or yellow reservoir fault or a PTU failure.
+		do
+			local s = A333_hyd_annun_src
+			local function rsvr(c)
+				return s[c .. "_lo_air"] == 1 or s[c .. "_ovht"] == 1 or s[c .. "_fluid"] < 0.2
+			end
+			local function light(on, fault, c)
+				if on then return (fault or rsvr(c)) and 1 or 0 end
+				return s[c .. "_ovht"] == 1 and 1 or 0
+			end
+			annun_hyd_eng1_green_fault_target = light(simDR_engine1_hyd_green >= 1, annun_hyd_eng1_green_fault_target == 1, "g")
+			annun_hyd_eng2_yellow_fault_target = light(simDR_engine2_hyd_yellow >= 1, annun_hyd_eng2_yellow_fault_target == 1, "y")
+			local blue_lo = simDR_elec_hydraulic_blue_on == 1 and simDR_blue_pressure < 1450
+			annun_hyd_elec_blue_fault_target = light(A333_elec_pump_blue_tog_pos >= 1, simDR_elec_hyd_blue_fault == 6 or blue_lo, "b")
+			local yellow_lo = simDR_elec_hydraulic_yellow_on == 1 and simDR_yellow_pressure < 1450
+			annun_hyd_elec_yellow_fault_target = light(A333_elec_pump_yellow_tog_pos >= 1, simDR_elec_hyd_yellow_fault == 6 or yellow_lo, "y")
+			annun_hyd_elec_green_fault_target = (s.ptu_fail == 6 or rsvr("g") or rsvr("y")) and 1 or 0
+			annun_hyd_elec_green_on_target = 0
+			-- the yellow pump pushbutton shows ON when selected ON
+			annun_hyd_elec_yellow_on_target = A333_elec_pump_yellow_tog_pos >= 1 and 1 or 0
+		end
 
 
 	elseif A333_ann_light_switch_pos == 2 then

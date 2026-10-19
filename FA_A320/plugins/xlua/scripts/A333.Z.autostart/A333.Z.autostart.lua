@@ -215,6 +215,7 @@ A333DR_generator2_pos					= find_dataref("laminar/A333/buttons/gen2_pos")
 
 A333DR_elec_green_hyd_pos				= find_dataref("laminar/A330/buttons/hyd/elec_green_tog_pos")
 A333DR_elec_blue_hyd_pos				= find_dataref("laminar/A330/buttons/hyd/elec_blue_tog_pos")
+A333DR_blue_pump_guard_pos				= find_dataref("laminar/A333/buttons/hyd/blue_pump_guard_pos")
 A333DR_elec_yellow_hyd_pos				= find_dataref("laminar/A330/buttons/hyd/elec_yellow_tog_pos")
 
 A333DR_eng1_hyd_green					= find_dataref("laminar/A330/buttons/hyd/eng1_pump_green_pos")
@@ -877,6 +878,7 @@ end
 
 	A333_elec_hyd_blue_on = function()
 		if A333DR_elec_blue_hyd_pos == 0 then
+			A333DR_blue_pump_guard_pos = 1				-- the pushbutton is guarded (the guard closes again by itself)
 			A333CMD_elec_hyd_blue_toggle:start()
 		end
 	end

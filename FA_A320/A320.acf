@@ -96311,7 +96311,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_LED RAT RPM
-      POS 2000.000000 578.500000
+      POS 1792.000000 578.500000
       IMAGE LED/airbus_display_LED_18_no_Lzero_green
       DATAREF laminar/A333/ecam/hyd/ram_air_turbine_RPM
       SHOW_GREATER 999.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -96329,7 +96329,7 @@ GROUP ECAM Secondary
       ROUNDING ROUND_ROUND
 
     gen_LED RAT RPM 100s
-      POS 2000.000000 578.500000
+      POS 1792.000000 578.500000
       IMAGE LED/airbus_display_LED_18_no_Lzero_green
       DATAREF laminar/A333/ecam/hyd/ram_air_turbine_RPM
       SHOW_LESS 999.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -96348,7 +96348,7 @@ GROUP ECAM Secondary
       ROUNDING ROUND_ROUND
 
     gen_rotary RAT status
-      POS 2000.000000 597.000000
+      POS 1792.000000 597.000000
       IMAGE ECAM SECONDARY/HYD/rat_status
       DATAREF laminar/A333/ecam/hyd/rat_status[0]
       LOCKED
@@ -96370,7 +96370,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary RAT RPM ind
-      POS 2000.000000 559.000000
+      POS 1792.000000 559.000000
       IMAGE ECAM SECONDARY/HYD/rat_rpm
       DATAREF [0]
       SHOW_GREATER 99.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -96393,7 +96393,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary RAT arrow
-      POS 1967.000000 598.000000
+      POS 1759.000000 598.000000
       IMAGE ECAM SECONDARY/HYD/rat_arrow_ind
       DATAREF laminar/A333/ecam/hyd/rat_arrow_enum[0]
       LOCKED
@@ -96416,7 +96416,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Engine num1
-      POS 1694.000000 515.000000
+      POS 1612.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_number1
       DATAREF sim/cockpit2/engine/indicators/N2_percent[0]
       LOCKED
@@ -96438,7 +96438,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Engine num2
-      POS 1902.000000 515.000000
+      POS 1880.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_number2
       DATAREF sim/cockpit2/engine/indicators/N2_percent[1]
       LOCKED
@@ -96485,7 +96485,7 @@ GROUP ECAM Secondary
     gen_rotary Eng pump Blue
       POS 1746.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_pump
-      DATAREF laminar/A333/ecam/hyd_blue_eng1_pump_pos[0]
+      DATAREF laminar/A333/ecam/hyd/blue_elec_pump_box[0]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -96528,35 +96528,12 @@ GROUP ECAM Secondary
       CLICK_DX 0
       CLICK_DY 0
 
-    gen_rotary Eng pump Green 2
-      POS 1954.000000 549.000000
-      IMAGE ECAM SECONDARY/HYD/engine_pump
-      DATAREF laminar/A333/ecam/hyd_green_eng2_pump_pos[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000
-      DIGITS 3
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
     GROUP HYD line segments
       LOCKED
       HIDE
       gen_rotary Green1 segment 1st
-        POS 1670.000000 462.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_green1_lower
+        POS 1642.000000 462.000000
+        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common3
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1[0]
         LOCKED
         HIDE
@@ -96604,29 +96581,6 @@ GROUP ECAM Secondary
         POS 1850.000000 462.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common3
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2[0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 0.050000 1.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Green2 segment 1st
-        POS 1932.000000 462.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_green2_lower
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -96715,29 +96669,6 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Green2 sement int
-        POS 1954.000000 518.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
-        DATAREF laminar/A333/ecam/hyd_green_eng2_fire_valve_pos[0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 0.000000 1.000000
-        KEY_FRAME 2.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
       gen_rotary Green1 segment int2
         POS 1642.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
@@ -96765,7 +96696,7 @@ GROUP ECAM Secondary
       gen_rotary Blue segment int2
         POS 1746.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
-        DATAREF laminar/A333/ecam/hyd_blue_eng1_pump_pos[0]
+        DATAREF laminar/A333/ecam/hyd/blue_elec_pump_box[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -96790,30 +96721,6 @@ GROUP ECAM Secondary
         POS 1850.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_yellow_eng2_pump_pos[0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 0.900000 1.000000 1.000000
-        KEY_FRAME 1.100000 1.000000 1.000000
-        KEY_FRAME 2.000000 0.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Green2 sement int2
-        POS 1954.000000 580.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
-        DATAREF laminar/A333/ecam/hyd_green_eng2_pump_pos[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -96900,50 +96807,6 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Green2 segment fin
-        POS 1932.000000 629.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_green2_upper
-        DATAREF laminar/A333/ecam/hyd/green2_line_fin_status[0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Green2 segment fin2
-        POS 1686.000000 650.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_green2_upper2
-        DATAREF laminar/A333/ecam/hyd/green2_line_fin_status[0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
     END_GROUP
     gen_rotary Fire valve eng1
       POS 1642.000000 486.000000
@@ -96970,7 +96833,7 @@ GROUP ECAM Secondary
 
     gen_rotary Fire valve eng1
       POS 1746.000000 486.000000
-      IMAGE ECAM SECONDARY/HYD/fire_valve
+      IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
       DATAREF laminar/A333/ecam/hyd_blue_eng1_fire_valve_pos[0]
       LOCKED
       HIDE
@@ -96978,9 +96841,9 @@ GROUP ECAM Secondary
       LIGHT_RHEOSTAT 3
       BUS_SRC 1
       KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000
-      DIGITS 3
+      KEY_FRAME 1.000000 0.000000 1.000000
+      KEY_FRAME 2.000000 1.000000
+      DIGITS 2
       ROTARY_TYPE NO_CLICK
       CLICK_RADIUS 10.000000
       CLICK_RADIUS_DY 0.000000
@@ -97014,53 +96877,8 @@ GROUP ECAM Secondary
       CLICK_DX 0
       CLICK_DY 0
 
-    gen_rotary Fire valve eng2
-      POS 1954.000000 486.000000
-      IMAGE ECAM SECONDARY/HYD/fire_valve
-      DATAREF laminar/A333/ecam/hyd_green_eng2_fire_valve_pos[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000
-      DIGITS 3
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Elec Green sts
-      POS 1592.000000 597.000000
-      IMAGE ECAM SECONDARY/HYD/elec_ind
-      DATAREF laminar/A333/ecam/hyd/elec_green_status[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 2
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
     gen_rotary Elec Blue sts
-      POS 1696.000000 597.000000
+      POS 1704.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/elec_ind
       DATAREF laminar/A333/ecam/hyd/elec_blue_status[0]
       LOCKED
@@ -97081,8 +96899,170 @@ GROUP ECAM Secondary
       CLICK_DX 0
       CLICK_DY 0
 
+    gen_rotary green rsvr lo_air
+      POS 1675.000000 415.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
+      DATAREF laminar/A333/ecam/hyd/green_rsvr_lo_air
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/green_rsvr_lo_air
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary green rsvr ovht
+      POS 1675.000000 448.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_ovht
+      DATAREF laminar/A333/ecam/hyd/green_rsvr_ovht
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/green_rsvr_ovht
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary blue rsvr lo_air
+      POS 1779.000000 415.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
+      DATAREF laminar/A333/ecam/hyd/blue_rsvr_lo_air
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/blue_rsvr_lo_air
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary blue rsvr ovht
+      POS 1779.000000 448.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_ovht
+      DATAREF laminar/A333/ecam/hyd/blue_rsvr_ovht
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/blue_rsvr_ovht
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary yellow rsvr lo_air
+      POS 1883.000000 415.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
+      DATAREF laminar/A333/ecam/hyd/yellow_rsvr_lo_air
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/yellow_rsvr_lo_air
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary yellow rsvr ovht
+      POS 1883.000000 448.000000
+      IMAGE ECAM SECONDARY/HYD/rsvr_ovht
+      DATAREF laminar/A333/ecam/hyd/yellow_rsvr_ovht
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/yellow_rsvr_ovht
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary PTU
+      POS 1746.000000 632.000000
+      IMAGE ECAM SECONDARY/HYD/ptu
+      DATAREF laminar/A333/ecam/hyd/ptu_enum
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000
+      DIGITS 4
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
     gen_rotary Elec Yellow sts
-      POS 1800.000000 597.000000
+      POS 1902.000000 597.000000
       IMAGE ECAM SECONDARY/HYD/elec_ind
       DATAREF laminar/A333/ecam/hyd/elec_yellow_status[0]
       LOCKED
@@ -97103,57 +97083,9 @@ GROUP ECAM Secondary
       CLICK_DX 0
       CLICK_DY 0
 
-    gen_rotary Elec Green arrow
-      POS 1629.000000 598.000000
-      IMAGE ECAM SECONDARY/HYD/hyd_arrow_ind
-      DATAREF laminar/A333/ecam/hyd/elec_green_arrow_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000 1.000000
-      KEY_FRAME 3.000000 3.000000
-      DIGITS 4
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Elec Blue arrow
-      POS 1733.000000 598.000000
-      IMAGE ECAM SECONDARY/HYD/hyd_arrow_ind
-      DATAREF laminar/A333/ecam/hyd/elec_blue_arrow_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000 1.000000
-      KEY_FRAME 3.000000 3.000000
-      DIGITS 4
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
     gen_rotary Elec Yellow arrow
-      POS 1837.000000 598.000000
-      IMAGE ECAM SECONDARY/HYD/hyd_arrow_ind
+      POS 1863.000000 598.000000
+      IMAGE ECAM SECONDARY/HYD/hyd_arrow_ind_r
       DATAREF laminar/A333/ecam/hyd/elec_yellow_arrow_enum[0]
       LOCKED
       HIDE
@@ -97223,28 +97155,6 @@ GROUP ECAM Secondary
       POS 1850.000000 698.000000
       IMAGE ECAM SECONDARY/HYD/yellow_status
       DATAREF laminar/A333/ecam/hyd_yellow_status
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 2
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Green Status eng2
-      POS 1955.000000 676.000000
-      IMAGE ECAM SECONDARY/HYD/green_eng2_status
-      DATAREF laminar/A333/ecam/hyd_green_status
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -122359,6 +122269,7 @@ GROUP PFD captain
   LOCKED
   HIDE
   GROUP Horizon ROLL
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_att_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE ROTATE
@@ -122985,6 +122896,7 @@ GROUP PFD captain
     CLICK_DY 0
 
   GROUP Horizon ROLL FPV
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/autopilot/trk_fpa
     LOCKED
     HIDE
@@ -123113,6 +123025,7 @@ GROUP PFD captain
     SHOW_GREATER 3.000000 laminar/A333/data/flight_phase
     HIDE
     GROUP FD LAT correction
+      SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
       SHOW_EQUAL 1.000000 laminar/A333/PFD/flight_director_vis_lat_status_capt
       LOCKED
       HIDE
@@ -123147,6 +123060,7 @@ GROUP PFD captain
 
     END_GROUP
     GROUP FD VRT correction
+      SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
       SHOW_EQUAL 1.000000 laminar/A333/PFD/flight_director_vis_vrt_status_capt
       LOCKED
       HIDE
@@ -123590,6 +123504,7 @@ GROUP PFD captain
     CLICK_DY 0
 
   GROUP HDG AP pointer ALL
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/capt_heading_mode
     LOCKED
     HIDE
@@ -123768,6 +123683,7 @@ GROUP PFD captain
     CLICK_DY 0
 
   GROUP ALT markings
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -123799,6 +123715,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Speed Tapes
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     gen_pointer Speed Tape
@@ -124003,6 +123920,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP ALT Tape Tick Marks
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     gen_pointer Alt Tape 1
@@ -124097,6 +124015,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP ALT Tape Numbers
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -124201,6 +124120,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Heading Tapes
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_att_ok
     LOCKED
     HIDE
     gen_pointer Heading Tape1
@@ -124237,6 +124157,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP VS needle
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/vertical_speed_amber_capt
     LOCKED
     HIDE
@@ -124288,6 +124209,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP VS needle amb
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/vertical_speed_amber_capt
     LOCKED
     HIDE
@@ -124339,6 +124261,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP VS digital
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_att_ok
     SHOW_GREATER 200.000000 sim/cockpit2/gauges/indicators/vvi_fpm_pilot
     LOCKED
     HIDE
@@ -124418,6 +124341,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP VS digital neg
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_att_ok
     SHOW_LESS -200.000000 sim/cockpit2/gauges/indicators/vvi_fpm_pilot
     LOCKED
     HIDE
@@ -124497,6 +124421,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP ALTAutopilot Cyan
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_LESS 0.000000 laminar/A333/PFD/ap_alt_ind_color
     SHOW_EQUAL 0.000000 laminar/A333/PFD/capt_autopilot_alt_display_mode
     LOCKED
@@ -124675,6 +124600,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP Speed Tape AP inds
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/capt_autopilot_speed_display_mode
     LOCKED
     HIDE
@@ -124724,6 +124650,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Managed des spd rng
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -124826,6 +124753,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Takeoff V speeds
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     HIDE
     GROUP Vr Translate
       SHOW_LESS 1.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
@@ -124917,6 +124845,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Cyan ASPD Target
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -124998,6 +124927,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Magenta ASPD Target
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -125079,6 +125009,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Magenta ALT INDs
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/ap_alt_ind_color
     HIDE
     gen_LED magenta autopilot a
@@ -125119,6 +125050,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Cyan ALT INDs
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/ap_alt_ind_color
     HIDE
     gen_LED cyan autopilot abov
@@ -125159,6 +125091,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP ALT markings_mda
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -125211,6 +125144,7 @@ GROUP PFD captain
     CLICK_DY 0
 
   GROUP ALT marking window
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -125242,6 +125176,7 @@ GROUP PFD captain
 
   END_GROUP
   GROUP Alt Readout Green
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/mda_alt_color_capt
     HIDE
     gen_rolling Altitude Rolling GR
@@ -125319,6 +125254,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP Alt Readout Amber
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_adr_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/mda_alt_color_capt
     HIDE
     gen_rolling Altitude Rolling AM
@@ -126003,6 +125939,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP TRACK MAG
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/EFIS/true_north
     LOCKED
     HIDE
@@ -126169,6 +126106,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP TRACK TRU
+    SHOW_GREATER 0.500000 laminar/A333/adirs/capt_att_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/EFIS/true_north
     LOCKED
     HIDE
@@ -126335,6 +126273,7 @@ GROUP PFD captain
     END_GROUP
   END_GROUP
   GROUP Heading
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_att_ok
     LOCKED
     HIDE
     gen_LED Heading Right
@@ -126530,6 +126469,7 @@ GROUP PFD captain
     CLICK_DY 0
 
   GROUP IAS Trend arrows
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/capt_adr_ok
     SHOW_GREATER 30.000000 sim/cockpit2/gauges/indicators/airspeed_kts_pilot
     LOCKED
     HIDE
@@ -126769,6 +126709,7 @@ GROUP PFD FO
   LOCKED
   HIDE
   GROUP Horizon ROLL 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_att_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE ROTATE
@@ -127395,6 +127336,7 @@ GROUP PFD FO
     CLICK_DY 0
 
   GROUP Horizon ROLL FPV 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/autopilot/trk_fpa
     LOCKED
     HIDE
@@ -127523,6 +127465,7 @@ GROUP PFD FO
     SHOW_GREATER 3.000000 laminar/A333/data/flight_phase
     HIDE
     GROUP FD LAT correction 2
+      SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
       SHOW_EQUAL 1.000000 laminar/A333/PFD/flight_director_vis_lat_status_fo
       LOCKED
       HIDE
@@ -127557,6 +127500,7 @@ GROUP PFD FO
 
     END_GROUP
     GROUP FD VRT correction 2
+      SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
       SHOW_EQUAL 1.000000 laminar/A333/PFD/flight_director_vis_vrt_status_fo
       LOCKED
       HIDE
@@ -128000,6 +127944,7 @@ GROUP PFD FO
     CLICK_DY 0
 
   GROUP HDG AP pointer ALL
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/fo_heading_mode
     LOCKED
     HIDE
@@ -128178,6 +128123,7 @@ GROUP PFD FO
     CLICK_DY 0
 
   GROUP ALT markings 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -128209,6 +128155,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Speed Tapes 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     gen_pointer Speed Tape 2
@@ -128413,6 +128360,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP ALT Tape Tick Marks
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     gen_pointer Alt Tape 1 2
@@ -128507,6 +128455,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP ALT Tape Numbers 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -128611,6 +128560,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Heading Tapes 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_att_ok
     LOCKED
     HIDE
     gen_pointer Heading Tape1 2
@@ -128647,6 +128597,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP VS needle 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/vertical_speed_amber_fo
     LOCKED
     HIDE
@@ -128698,6 +128649,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP VS needle amb 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/vertical_speed_amber_fo
     LOCKED
     HIDE
@@ -128749,6 +128701,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP VS digital 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_att_ok
     SHOW_GREATER 200.000000 sim/cockpit2/gauges/indicators/vvi_fpm_copilot
     LOCKED
     HIDE
@@ -128828,6 +128781,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP VS digital neg 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_att_ok
     SHOW_LESS -200.000000 sim/cockpit2/gauges/indicators/vvi_fpm_copilot
     LOCKED
     HIDE
@@ -128907,6 +128861,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP ALTAutopilot Cyan 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_LESS 0.000000 laminar/A333/PFD/ap_alt_ind_color
     SHOW_EQUAL 0.000000 laminar/A333/PFD/fo_autopilot_alt_display_mode
     LOCKED
@@ -129085,6 +129040,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP Speed Tape AP inds
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/fo_autopilot_speed_display_mode
     LOCKED
     HIDE
@@ -129134,6 +129090,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Managed des spd rng
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -129236,6 +129193,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Takeoff V speeds 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     HIDE
     GROUP Vr Translate 2
       SHOW_LESS 1.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
@@ -129327,6 +129285,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Cyan ASPD Target 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -129408,6 +129367,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Magenta ASPD Target
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/autopilot/vnav_speed_window_open
     LOCKED
     HIDE
@@ -129489,6 +129449,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Magenta ALT INDs 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/ap_alt_ind_color
     HIDE
     gen_LED magenta autopilot a
@@ -129529,6 +129490,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Cyan ALT INDs 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/ap_alt_ind_color
     HIDE
     gen_LED cyan autopilot abov
@@ -129569,6 +129531,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP ALT markings_mda 2
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -129621,6 +129584,7 @@ GROUP PFD FO
     CLICK_DY 0
 
   GROUP ALT marking window
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -129652,6 +129616,7 @@ GROUP PFD FO
 
   END_GROUP
   GROUP Alt Readout Green 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 0.000000 laminar/A333/PFD/mda_alt_color_fo
     HIDE
     gen_rolling Altitude Rolling GR
@@ -129729,6 +129694,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP Alt Readout Amber 2
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_adr_ok
     SHOW_EQUAL 1.000000 laminar/A333/PFD/mda_alt_color_fo
     HIDE
     gen_rolling Altitude Rolling AM
@@ -130413,6 +130379,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP TRACK MAG
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 0.000000 sim/cockpit2/EFIS/true_north_copilot
     LOCKED
     HIDE
@@ -130579,6 +130546,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP TRACK TRU
+    SHOW_GREATER 0.500000 laminar/A333/adirs/fo_att_ok
     SHOW_EQUAL 1.000000 sim/cockpit2/EFIS/true_north_copilot
     LOCKED
     HIDE
@@ -130745,6 +130713,7 @@ GROUP PFD FO
     END_GROUP
   END_GROUP
   GROUP Heading
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_att_ok
     LOCKED
     HIDE
     gen_LED Heading Right 2
@@ -130940,6 +130909,7 @@ GROUP PFD FO
     CLICK_DY 0
 
   GROUP IAS Trend arrows
+    SHOW_EQUAL 1.000000 laminar/A333/adirs/fo_adr_ok
     SHOW_GREATER 30.000000 sim/cockpit2/gauges/indicators/airspeed_kts_copilot
     LOCKED
     HIDE
@@ -131337,6 +131307,98 @@ GROUP FMAs Captain
       IMAGE PFD/FMA/multi/man_pitch_trim_only
       DATAREF 
       SHOW_EQUAL 1.000000 laminar/A333/PFD/FMAs/man_pitch_trim_only
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ATT FLAG
+      POS 225.000000 509.000000
+      IMAGE PFD/FMA/multi/att_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/capt_att_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary HDG FLAG
+      POS 225.000000 289.000000
+      IMAGE PFD/FMA/multi/hdg_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/capt_att_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary SPD FLAG
+      POS 38.000000 509.000000
+      IMAGE PFD/FMA/multi/spd_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/capt_adr_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ALT FLAG
+      POS 392.000000 509.000000
+      IMAGE PFD/FMA/multi/alt_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/capt_adr_ok
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -133665,6 +133727,98 @@ GROUP FMAs FO
       IMAGE PFD/FMA/multi/man_pitch_trim_only
       DATAREF 
       SHOW_EQUAL 1.000000 laminar/A333/PFD/FMAs/man_pitch_trim_only
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ATT FLAG
+      POS 225.000000 -3.000000
+      IMAGE PFD/FMA/multi/att_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/fo_att_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary HDG FLAG
+      POS 225.000000 -223.000000
+      IMAGE PFD/FMA/multi/hdg_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/fo_att_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary SPD FLAG
+      POS 38.000000 -3.000000
+      IMAGE PFD/FMA/multi/spd_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/fo_adr_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ALT FLAG
+      POS 392.000000 -3.000000
+      IMAGE PFD/FMA/multi/alt_flag
+      DATAREF 
+      SHOW_EQUAL 0.000000 laminar/A333/adirs/fo_adr_ok
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO

@@ -301,6 +301,33 @@ A333_annun_adirs_ir1_fault				= create_dataref("laminar/A333/annun/adirs/ir1_fau
 A333_annun_adirs_ir2_fault				= create_dataref("laminar/A333/annun/adirs/ir2_fault","number")
 
 A333_annun_adirs_on_bat					= create_dataref("laminar/A333/annun/adirs/on_bat","number")
+A333_annun_adirs_adr3_fault				= create_dataref("laminar/A333/annun/adirs/adr3_fault","number")
+A333_annun_adirs_ir3_fault				= create_dataref("laminar/A333/annun/adirs/ir3_fault","number")
+
+-- A320 ADIRS (A333.adirs): FAULT = ADIRU selected on but the output lost; ON BAT
+A333_adirs_src = {
+	adr1 = find_dataref("laminar/A333/adirs/adr1_fault"),
+	adr2 = find_dataref("laminar/A333/adirs/adr2_fault"),
+	adr3 = find_dataref("laminar/A333/adirs/adr3_fault"),
+	ir1 = find_dataref("laminar/A333/adirs/ir1_fault"),
+	ir2 = find_dataref("laminar/A333/adirs/ir2_fault"),
+	ir3 = find_dataref("laminar/A333/adirs/ir3_fault"),
+	on_bat = find_dataref("laminar/A333/adirs/on_bat"),
+}
+A333_adirs3_fault = {adr = 0, ir = 0, adr_target = 0, ir_target = 0}
+
+-- IR ALIGN lights: steady while aligning, flashing on an alignment fault (A333.adirs)
+A333_annun_adirs_ir_align = {
+	ir1 = create_dataref("laminar/A333/annun/adirs/ir1_align","number"),
+	ir2 = create_dataref("laminar/A333/annun/adirs/ir2_align","number"),
+	ir3 = create_dataref("laminar/A333/annun/adirs/ir3_align","number"),
+}
+A333_adirs_align_src = {
+	ir1 = find_dataref("laminar/A333/adirs/ir1_align_lt"),
+	ir2 = find_dataref("laminar/A333/adirs/ir2_align_lt"),
+	ir3 = find_dataref("laminar/A333/adirs/ir3_align_lt"),
+}
+A333_adirs_align_lvl = {ir1 = 0, ir2 = 0, ir3 = 0, ir1_t = 0, ir2_t = 0, ir3_t = 0, flash = 0}
 
 -- GEAR
 
@@ -1196,75 +1223,19 @@ function A333_annunciators_ADIRS()
 			adirs_ir3_off_annun_target = 0
 		end
 
-	-- ADR FAULTS --
+	-- FAULT and ON BAT (A333.adirs) --
 
-		if A333_adirs_adr1_mode == 1 then
-			if simDR_adc1_fail_state == 6 then
-				adirs_adr1_fault_target = 1
-			elseif simDR_adc1_fail_state <=5 then
-				adirs_adr1_fault_target = 0
-			end
-		elseif A333_adirs_adr1_mode == 0 then
-			adirs_adr1_fault_target = 0
-		end
-
-		if A333_adirs_adr2_mode == 1 then
-			if simDR_adc2_fail_state == 6 then
-				adirs_adr2_fault_target = 1
-			elseif simDR_adc2_fail_state <= 5 then
-				adirs_adr2_fault_target = 0
-			end
-		elseif A333_adirs_adr2_mode == 0 then
-			adirs_adr2_fault_target = 0
-		end
-
-	-- IR FAULTS --
-
-		if A333_adirs_ir1_mode == 1 then
-			if A333_ahars1_starting == 0 then
-				if simDR_ahars1_fail_state == 6 then
-					adirs_ir1_fault_target = 1
-				elseif simDR_ahars1_fail_state <= 5 then
-					adirs_ir1_fault_target = 0
-				end
-			elseif A333_ahars1_starting == 1 then
-				adirs_ir1_fault_target = 0
-			end
-		elseif A333_adirs_ir1_mode == 0 then
-			adirs_ir1_fault_target = 0
-		end
-
-		if A333_adirs_ir2_mode == 1 then
-			if A333_ahars2_starting == 0 then
-				if simDR_ahars2_fail_state == 6 then
-					adirs_ir2_fault_target = 1
-				elseif simDR_ahars2_fail_state <= 5 then
-					adirs_ir2_fault_target = 0
-				end
-			elseif A333_ahars2_starting == 1 then
-				adirs_ir2_fault_target = 0
-			end
-		elseif A333_adirs_ir2_mode == 0 then
-			adirs_ir2_fault_target = 0
-		end
-
-	-- ON BAT ANNUN --
-
-
-
-
-		if (A333_adirs_ir1_mode == 1 and A333DR_adirs_ir1_knob >= 1) or (A333_adirs_ir2_mode == 1 and A333DR_adirs_ir2_knob >= 1) or (A333_adirs_ir3_mode == 1 and A333DR_adirs_ir3_knob >= 1) then
-			if simDR_battery1 == 1 or simDR_battery2 == 1 then
-				if simDR_gen1_amps == 0 and simDR_gen2_amps == 0 and simDR_apu_gen_amps == 0 then
-					adirs_on_bat_annun_target = 1
-				elseif simDR_gen1_amps > 0 or simDR_gen2_amps > 0 or simDR_apu_gen_amps > 0 then
-					adirs_on_bat_annun_target = 0
-				end
-			elseif simDR_battery1 == 0 and simDR_battery2 == 0 then
-				adirs_on_bat_annun_target = 0
-			end
-		elseif (A333_adirs_ir1_mode == 0 or A333DR_adirs_ir1_knob == 0) and (A333_adirs_ir2_mode == 0 or A333DR_adirs_ir2_knob == 0) and (A333_adirs_ir3_mode == 0 or A333DR_adirs_ir3_knob == 0) then
-			adirs_on_bat_annun_target = 0
+		adirs_adr1_fault_target = A333_adirs_src.adr1
+		adirs_adr2_fault_target = A333_adirs_src.adr2
+		A333_adirs3_fault.adr_target = A333_adirs_src.adr3
+		adirs_ir1_fault_target = A333_adirs_src.ir1
+		adirs_ir2_fault_target = A333_adirs_src.ir2
+		A333_adirs3_fault.ir_target = A333_adirs_src.ir3
+		adirs_on_bat_annun_target = A333_adirs_src.on_bat
+		A333_adirs_align_lvl.flash = (A333_adirs_align_lvl.flash + SIM_PERIOD) % 1
+		for _, k in ipairs({"ir1", "ir2", "ir3"}) do
+			local lt = A333_adirs_align_src[k]
+			A333_adirs_align_lvl[k .. "_t"] = (lt == 1 or (lt == 2 and A333_adirs_align_lvl.flash < 0.5)) and 1 or 0
 		end
 
 	elseif A333_ann_light_switch_pos == 2 then
@@ -1280,6 +1251,9 @@ function A333_annunciators_ADIRS()
 		adirs_adr2_fault_target = 1
 		adirs_ir1_fault_target = 1
 		adirs_ir2_fault_target = 1
+		A333_adirs3_fault.adr_target = 1
+		A333_adirs3_fault.ir_target = 1
+		A333_adirs_align_lvl.ir1_t, A333_adirs_align_lvl.ir2_t, A333_adirs_align_lvl.ir3_t = 1, 1, 1
 
 		adirs_on_bat_annun_target = 1
 
@@ -1300,6 +1274,8 @@ function A333_annunciators_ADIRS()
 	adirs_ir1_fault = A333_set_animation_position(adirs_ir1_fault, adirs_ir1_fault_target, 0, 1, 13)
 	adirs_ir2_fault = A333_set_animation_position(adirs_ir2_fault, adirs_ir2_fault_target, 0, 1, 13)
 	adirs_on_bat_annun = A333_set_animation_position(adirs_on_bat_annun, adirs_on_bat_annun_target, 0, 1, 13)
+	A333_adirs3_fault.adr = A333_set_animation_position(A333_adirs3_fault.adr, A333_adirs3_fault.adr_target, 0, 1, 13)
+	A333_adirs3_fault.ir = A333_set_animation_position(A333_adirs3_fault.ir, A333_adirs3_fault.ir_target, 0, 1, 13)
 
 -- annunciator brightness --
 
@@ -1315,6 +1291,12 @@ function A333_annunciators_ADIRS()
 	A333_annun_adirs_ir1_fault = adirs_ir1_fault * simDR_annun_brightness
 	A333_annun_adirs_ir2_fault = adirs_ir2_fault * simDR_annun_brightness
 	A333_annun_adirs_on_bat = adirs_on_bat_annun * simDR_annun_brightness
+	A333_annun_adirs_adr3_fault = A333_adirs3_fault.adr * simDR_annun_brightness
+	A333_annun_adirs_ir3_fault = A333_adirs3_fault.ir * simDR_annun_brightness
+	for _, k in ipairs({"ir1", "ir2", "ir3"}) do
+		A333_adirs_align_lvl[k] = A333_set_animation_position(A333_adirs_align_lvl[k], A333_adirs_align_lvl[k .. "_t"], 0, 1, 13)
+		A333_annun_adirs_ir_align[k] = A333_adirs_align_lvl[k] * simDR_annun_brightness
+	end
 
 end
 

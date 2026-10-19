@@ -291,6 +291,40 @@ function A333_fws_global_variable_assignment()
     GNLLGCOMPR		= ternary(simDR_tire_deflection_mtr[1] > 0.15, true, false)
     GPBRKON         = ternary(simDR_park_brake >= 0.5, true, false)
     GASKDOFF        = ternary(simDR_nosewheel_steer_on == 0, true, false)	-- A/SKID & N/W STRG switch off
+    HYDGRSVRLOAIR = A333DR_fws_green_rsvr_lo_air == 1
+    HYDGRSVROVHT = A333DR_fws_green_rsvr_ovht == 1
+    HYDBRSVRLOAIR = A333DR_fws_blue_rsvr_lo_air == 1
+    HYDBRSVROVHT = A333DR_fws_blue_rsvr_ovht == 1
+    HYDYRSVRLOAIR = A333DR_fws_yellow_rsvr_lo_air == 1
+    HYDYRSVROVHT = A333DR_fws_yellow_rsvr_ovht == 1
+    -- A320 ADIRS (A333.adirs): the combined faults replace the single ones
+    local adr = {A333DR_fws_adirs_adr1 == 1, A333DR_fws_adirs_adr2 == 1, A333DR_fws_adirs_adr3 == 1}
+    local ir = {A333DR_fws_adirs_ir1 == 1, A333DR_fws_adirs_ir2 == 1, A333DR_fws_adirs_ir3 == 1}
+    NAVADR123       = adr[1] and adr[2] and adr[3]
+    NAVADR12        = adr[1] and adr[2] and not NAVADR123
+    NAVADR13        = adr[1] and adr[3] and not NAVADR123
+    NAVADR23        = adr[2] and adr[3] and not NAVADR123
+    local adr2x = NAVADR123 or NAVADR12 or NAVADR13 or NAVADR23
+    NAVADR1         = adr[1] and not adr2x
+    NAVADR2         = adr[2] and not adr2x
+    NAVADR3         = adr[3] and not adr2x
+    local ir3x = ir[1] and ir[2] and ir[3]
+    NAVIR12         = ir[1] and ir[2] and not ir3x
+    NAVIR13         = ir[1] and ir[3] and not ir3x
+    NAVIR23         = ir[2] and ir[3] and not ir3x
+    local ir2x = ir3x or NAVIR12 or NAVIR13 or NAVIR23
+    NAVIR1          = ir[1] and not ir2x
+    NAVIR2          = ir[2] and not ir2x
+    NAVIR3          = ir[3] and not ir2x
+    IRS_IN_ALIGN_GT7 = A333DR_fws_align_minutes > 7
+    IRS_IN_ALIGN_7 = A333DR_fws_align_minutes == 7
+    IRS_IN_ALIGN_6 = A333DR_fws_align_minutes == 6
+    IRS_IN_ALIGN_5 = A333DR_fws_align_minutes == 5
+    IRS_IN_ALIGN_4 = A333DR_fws_align_minutes == 4
+    IRS_IN_ALIGN_3 = A333DR_fws_align_minutes == 3
+    IRS_IN_ALIGN_2 = A333DR_fws_align_minutes == 2
+    IRS_IN_ALIGN_1 = A333DR_fws_align_minutes == 1
+    IRS_IN_ALIGN_0 = A333DR_fws_align_minutes == 0
     FCTLDLAW        = simDR_fws_airbus_law == 3									-- A320 F/CTL (A333.fctl)
     FCTLALAW        = simDR_fws_airbus_law == 1 or simDR_fws_airbus_law == 2
     FCTLFAC12       = A333DR_fws_fctl_fac1 == 0 and A333DR_fws_fctl_fac2 == 0

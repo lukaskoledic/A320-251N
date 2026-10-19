@@ -327,6 +327,8 @@ simDR_engine2_starting = find_dataref("sim/flightmodel2/engines/starter_is_runni
 simDR_engine1_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]")
 simDR_engine2_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]")
 simDR_reverse_lockout = find_dataref("sim/cockpit2/engine/actuators/reverse_lockout")
+simDR_rev_gear_on_ground = find_dataref("sim/flightmodel2/gear/on_ground")
+simDR_rev_radio_alt = find_dataref("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot")
 
 simDR_flap_deg = find_dataref("sim/flightmodel2/wing/flap1_deg[0]")
 simDR_slat_ratio = find_dataref("sim/flightmodel2/controls/slat2_deploy_ratio")
@@ -374,10 +376,10 @@ simDR_apu_running = find_dataref("sim/cockpit2/electrical/APU_running")
 
 -- FLIGHT CONTROLS
 
-simDR_outer_aileron_L = find_dataref("sim/flightmodel2/wing/aileron2_deg[6]")
+simDR_outer_aileron_L = find_dataref("sim/flightmodel2/wing/aileron1_deg[4]")	-- A320: one aileron per wing (the A330 outer one is on wings 6/7)
 simDR_inner_aileron_L = find_dataref("sim/flightmodel2/wing/aileron1_deg[4]")
 simDR_inner_aileron_R = find_dataref("sim/flightmodel2/wing/aileron1_deg[5]")
-simDR_outer_aileron_R = find_dataref("sim/flightmodel2/wing/aileron2_deg[7]")
+simDR_outer_aileron_R = find_dataref("sim/flightmodel2/wing/aileron1_deg[5]")
 simDR_elevator_L = find_dataref("sim/flightmodel2/wing/elevator1_deg[8]")
 simDR_elevator_R = find_dataref("sim/flightmodel2/wing/elevator1_deg[9]")
 
@@ -888,6 +890,27 @@ A333_ECAM_hyd_green2_line_fin = create_dataref("laminar/A333/ecam/hyd/green2_lin
 A333_ECAM_hyd_rat_arrow_enum = create_dataref("laminar/A333/ecam/hyd/rat_arrow_enum", "number")
 A333_ECAM_hyd_rat_rpm = create_dataref("laminar/A333/ecam/hyd/ram_air_turbine_RPM", "number")
 A333_ECAM_hyd_rat_status = create_dataref("laminar/A333/ecam/hyd/rat_status", "number")
+-- A320 HYD page: the blue electric pump box (0 off, 1 on, 2 LO) and the PTU
+-- (0 standby, 1 green to yellow, 2 yellow to green, 3 amber: no pressure on either side)
+A333_ECAM_hyd_blue_elec_box = create_dataref("laminar/A333/ecam/hyd/blue_elec_pump_box", "number")
+A333_ECAM_hyd_ptu_enum = create_dataref("laminar/A333/ecam/hyd/ptu_enum", "number")
+-- reservoirs: X-Plane models neither their air pressure nor their temperature.
+-- Air: HP bleed air (engine 1, or the cross bleed duct) keeps them pressurised; without it
+-- the pressure leaks away over about two hours (LO AIR PRESS). Temperature: a pump running
+-- with little fluid (a leak) overheats it (OVHT).
+A333_hyd_rsvr_dr = {
+	green_lo_air = create_dataref("laminar/A333/ecam/hyd/green_rsvr_lo_air", "number"),
+	blue_lo_air = create_dataref("laminar/A333/ecam/hyd/blue_rsvr_lo_air", "number"),
+	yellow_lo_air = create_dataref("laminar/A333/ecam/hyd/yellow_rsvr_lo_air", "number"),
+	green_ovht = create_dataref("laminar/A333/ecam/hyd/green_rsvr_ovht", "number"),
+	blue_ovht = create_dataref("laminar/A333/ecam/hyd/blue_rsvr_ovht", "number"),
+	yellow_ovht = create_dataref("laminar/A333/ecam/hyd/yellow_rsvr_ovht", "number"),
+	bleed_L = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_left"),
+	bleed_C = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_center"),
+	bleed_R = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_right"),
+	oat = find_dataref("sim/cockpit2/temperature/outside_air_temp_degc"),
+}
+A333_hyd_rsvr_state = {air = {1, 1, 1}, temp = {}}
 
 -- FUEL ECAM
 
@@ -2202,12 +2225,10 @@ function A333_ADIRS()
 
 
 	A333_IR1_initialize = function()
-		simDR_ahars1_fail_state = 0
 		A333_ahars1_starting = 0
 	end
 
 	A333_IR2_initialize = function()
-		simDR_ahars2_fail_state = 0
 		A333_ahars2_starting = 0
 	end
 
@@ -2240,11 +2261,9 @@ function A333_ADIRS()
 			A333_ahars1_starting = 1
 			run_after_time(A333_IR1_initialize, 60.0)
 		elseif IR1_mode <= 1 then
-			simDR_ahars1_fail_state = 6
 		end
 		A333DR_ir1_trigger = 0
 	elseif A333DR_ir1_trigger == 2 then
-		simDR_ahars1_fail_state = 6
 		if is_timer_scheduled(A333_IR1_initialize) then
 			stop_timer(A333_IR1_initialize)
 		end
@@ -2257,11 +2276,9 @@ function A333_ADIRS()
 			A333_ahars2_starting = 1
 			run_after_time(A333_IR2_initialize, 60.0)
 		elseif IR2_mode <= 1 then
-			simDR_ahars2_fail_state = 6
 		end
 		A333DR_ir2_trigger = 0
 	elseif A333DR_ir2_trigger == 2 then
-		simDR_ahars2_fail_state = 6
 		if is_timer_scheduled(A333_IR2_initialize) then
 			stop_timer(A333_IR2_initialize)
 		end
@@ -2822,6 +2839,68 @@ function A333_ecam_page_HYD()
 		end
 	end
 
+	-- A320 layout: blue has the electric pump (in the pump box) and the RAT, no engine pump
+	-- and no fire valve; green and yellow are linked by the PTU
+	do
+		local PRESS_OK = 1450
+		if simDR_blue_elec_pump_on == 1 then
+			A333_ECAM_hyd_blue_elec_box = simDR_blue_hydraulic_pressure > PRESS_OK and 1 or 2
+		else
+			A333_ECAM_hyd_blue_elec_box = 0
+		end
+		A333_ECAM_hyd_blue_eng1_fire_valve = simDR_blue_fluid_ratio >= 0.05 and 2 or 1
+		A333_ECAM_hyd_blue_line_fin = (A333_ECAM_hyd_blue_elec_box == 1 or A333_ECAM_hyd_rat_arrow_enum == 1) and 1 or 0
+		-- yellow electric pump not running: white when selected OFF (its normal state), amber
+		-- when selected ON
+		if simDR_yellow_elec_pump_on == 0 then
+			A333_ECAM_hyd_elec_yellow_arrow = A333_elec_pump_yellow_tog_pos >= 1 and 0 or 1
+		end
+
+		local green_ok = simDR_green_hydraulic_pressure >= PRESS_OK
+		local yellow_ok = simDR_yellow_hydraulic_pressure >= PRESS_OK
+		local green_src = A333_ECAM_hyd_green_eng1_pump == 1
+		local yellow_src = A333_ECAM_hyd_yellow_eng2_pump == 1 or (simDR_yellow_elec_pump_on == 1 and yellow_ok)
+		if not green_ok and not yellow_ok then
+			A333_ECAM_hyd_ptu_enum = 3
+		elseif green_src and not yellow_src and yellow_ok then
+			A333_ECAM_hyd_ptu_enum = 1
+		elseif yellow_src and not green_src and green_ok then
+			A333_ECAM_hyd_ptu_enum = 2
+		else
+			A333_ECAM_hyd_ptu_enum = 0
+		end
+	end
+
+	-- reservoir air pressure and temperature (green, blue, yellow)
+	do
+		local r = A333_hyd_rsvr_dr
+		local st = A333_hyd_rsvr_state
+		local supply = r.bleed_L > 0.1 or r.bleed_C > 0.1 or r.bleed_R > 0.1
+		local names = {"green", "blue", "yellow"}
+		local fluid = {simDR_green_fluid_ratio, simDR_blue_fluid_ratio, simDR_yellow_fluid_ratio}
+		local press = {simDR_green_hydraulic_pressure, simDR_blue_hydraulic_pressure, simDR_yellow_hydraulic_pressure}
+		local pumping = {
+			A333_ECAM_hyd_green_eng1_pump >= 1,
+			simDR_blue_elec_pump_on == 1 or A333_ECAM_hyd_rat_arrow_enum >= 1,
+			A333_ECAM_hyd_yellow_eng2_pump >= 1 or simDR_yellow_elec_pump_on == 1,
+		}
+		for n = 1, 3 do
+			if supply then
+				st.air[n] = math.min(1, st.air[n] + SIM_PERIOD / 20)
+			else
+				st.air[n] = math.max(0, st.air[n] - SIM_PERIOD / 7200)
+			end
+			local t = st.temp[n] or r.oat
+			local target = r.oat + (press[n] > 1450 and 25 or 0)
+			if pumping[n] and fluid[n] < 0.25 then target = 130 end
+			t = t + (target - t) * math.min(1, SIM_PERIOD / 120)
+			st.temp[n] = t
+			r[names[n] .. "_lo_air"] = st.air[n] < 0.3 and 1 or 0
+			local ovht = r[names[n] .. "_ovht"] == 1
+			r[names[n] .. "_ovht"] = (t >= 95 or (ovht and t >= 85)) and 1 or 0
+		end
+	end
+
 end
 
 ---- ECAM FLIGHT CONTROLS
@@ -3009,6 +3088,9 @@ function A333_ecam_page_FCTL()
 		A333_spoiler3_R_enum = spl(B and sec1, simDR_spoiler2_R)
 		A333_spoiler4_R_enum = spl(Y and sec1, simDR_spoiler4_5_R)
 		A333_spoiler5_R_enum = spl(G and sec2, simDR_spoiler6_R)
+		-- one aileron per wing, on the green and blue systems
+		A333_outer_L_ail_amber_status = A333_inner_L_ail_amber_status
+		A333_outer_R_ail_amber_status = A333_inner_R_ail_amber_status
 		if A333DR_sys_fctl_elac1 == 0 and A333DR_sys_fctl_elac2 == 0 then
 			A333_outer_L_ail_amber_status = 0
 			A333_outer_R_ail_amber_status = 0
@@ -4949,17 +5031,25 @@ end
 
 ---- THRUST REVERSER HYDRAULICS -----------------------------------------------------------
 
--- X-Plane deploys the reversers even without hydraulic pressure. Lock reverse out
--- while the reverser's system has no pressure (a deployed reverser then stays where
--- it is). REV 1 is on the green system, REV 2 on the yellow one, as in the acf
--- (_hyd_thrust_rev_L / _R).
+-- As on the A320, a reverser deploys only on the ground (a main gear compressed and the
+-- radio altimeter below 6 ft), with its engine running and pressure in its hydraulic
+-- system (REV 1 green, REV 2 yellow, as in the acf _hyd_thrust_rev_L / _R). Otherwise X-Plane
+-- locks reverse out: the lever in the reverse range gives idle and the reverser stays stowed.
+-- A reverser that is already out can always be stowed (there is no auto-stow), unless its
+-- hydraulic system has no pressure; then it stays where it is.
 function A333_reverser_hydraulics()
 
-	-- not a file-level local: this module is at Lua's 200 local variable limit
+	-- not file-level locals: this module is at Lua's 200 local variable limit
 	local REVERSER_MIN_HYD_PSI = 1500
+	local on_ground = (simDR_rev_gear_on_ground[1] == 1 or simDR_rev_gear_on_ground[2] == 1) and simDR_rev_radio_alt < 6
+	local hyd = {simDR_green_hydraulic_pressure >= REVERSER_MIN_HYD_PSI, simDR_yellow_hydraulic_pressure >= REVERSER_MIN_HYD_PSI}
+	local running = {simDR_eng1_N2 > 50, simDR_eng2_N2 > 50}
+	local deployed = {simDR_engine1_reverse > 0.01, simDR_engine2_reverse > 0.01}
 
-	simDR_reverse_lockout[0] = ternary(simDR_green_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
-	simDR_reverse_lockout[1] = ternary(simDR_yellow_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
+	for eng = 1, 2 do
+		local allowed = hyd[eng] and (deployed[eng] or (on_ground and running[eng]))
+		simDR_reverse_lockout[eng - 1] = allowed and 0 or 1
+	end
 
 end
 
@@ -6352,7 +6442,7 @@ function A333_ALL_systems()
 	A333_pack_flow()
 	A333_fuel_system()
 	A333_elt()
-	A333_ADIRS()
+	-- A333_ADIRS(): replaced by A333.adirs (A320 ADIRS)
 	A333_anti_skid_auto_off()
 	A333_control_surface_depress_droop()
 	A333_FADEC_limits_set()

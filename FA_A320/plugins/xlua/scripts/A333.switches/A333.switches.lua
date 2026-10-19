@@ -609,6 +609,21 @@ A333_elec_pump_blue_tog_pos			= create_dataref("laminar/A330/buttons/hyd/elec_bl
 A333_elec_pump_yellow_tog_pos		= create_dataref("laminar/A330/buttons/hyd/elec_yellow_tog_pos", "number")
 
 A333_ram_air_turbine_pos			= create_dataref("laminar/A330/buttons/hyd/rat_deploy_pos", "number")
+-- A320 RAT MAN ON: guarded pushbutton (guard 0 closed / 1 open, guard_pos animates it)
+A333DR_rat_guard					= create_dataref("laminar/A333/buttons/hyd/rat_guard", "number")
+A333DR_rat_guard_pos				= create_dataref("laminar/A333/buttons/hyd/rat_guard_pos", "number")
+A333DR_rat_man_pos					= create_dataref("laminar/A333/buttons/hyd/rat_man_pos", "number")
+-- BLUE ELEC PUMP guard (the pushbutton works with it open)
+A333DR_blue_pump_guard				= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard", "number")
+function A333_blue_pump_guard_pos_written() end		-- writable: the autostart opens the guard
+A333DR_blue_pump_guard_pos			= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard_pos", "number", A333_blue_pump_guard_pos_written)
+simDR_hyd_ias						= find_dataref("sim/flightmodel/position/indicated_airspeed")
+simDR_rat_switch					= find_dataref("sim/cockpit2/switches/ram_air_turbine_on")
+simDR_rat_fail_on					= find_dataref("sim/operation/failures/ram_air_turbine_on")
+-- the RAT deploys only when commanded here (RAT MAN ON, AC BUS 1+2 lost); X-Plane's own
+-- deployment on a hydraulic loss (e.g. the blue pump off on the ground) is undone
+A333_rat_commanded = false
+simDR_hyd_on_ground					= find_dataref("sim/flightmodel/failures/onground_any")
 
 ---- GPWS -------------------------------------------------------------------------------
 
@@ -2824,11 +2839,31 @@ end
 
 -- HYDRAULICS
 
+function A333_rat_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_rat_guard = 1 - A333DR_rat_guard end
+end
+
+function A333_blue_pump_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_blue_pump_guard = 1 - A333DR_blue_pump_guard end
+end
+
+-- RAT MAN ON: momentary, works with the guard open; the RAT stays out (stowed on the ground only)
+function A333_rat_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_rat_guard_pos > 0.8 then
+		A333DR_rat_man_pos = 1
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	elseif phase == 2 then
+		A333DR_rat_man_pos = 0
+	end
+end
+
 function A333_ram_air_turbine_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_ram_air_turbine_pos == 0 then
 			A333_ram_air_turbine_pos = 1.2
 			RAT_pos = 1
+			A333_rat_commanded = true
 			simDR_ram_air_turbine = 1
 		elseif A333_ram_air_turbine_pos == 1 then
 			A333_ram_air_turbine_pos = 1.2
@@ -2899,6 +2934,8 @@ function A333_green_elec_hyd_pump_togCMDhandler(phase, duration)
 end
 
 function A333_blue_elec_hyd_pump_togCMDhandler(phase, duration)
+	if phase == 0 then A333_blue_pump_press_ok = A333DR_blue_pump_guard_pos >= 0.8 end
+	if not A333_blue_pump_press_ok then return end							-- guarded: needs the guard open
 	if phase == 0 then
 		if A333_elec_pump_blue_tog_pos == 0 then
 			A333_elec_pump_blue_tog_pos = 1.2
@@ -3455,11 +3492,9 @@ function A333_adirs_adr1_toggleCMDhandler(phase, duration)
 		if A333_adirs_adr1_pos == 0 then
 			A333_adirs_adr1_pos = 1.2
 			A333_adirs_adr1_mode = 1
-			simDR_adc1_fail_state = 0
 		elseif A333_adirs_adr1_pos == 1 then
 			A333_adirs_adr1_pos = 1.2
 			A333_adirs_adr1_mode = 0
-			simDR_adc1_fail_state = 6
 		end
 	elseif phase == 2 then
 		if A333_adirs_adr1_mode == 1 then
@@ -3494,11 +3529,9 @@ function A333_adirs_adr2_toggleCMDhandler(phase, duration)
 		if A333_adirs_adr2_pos == 0 then
 			A333_adirs_adr2_pos = 1.2
 			A333_adirs_adr2_mode = 1
-			simDR_adc2_fail_state = 0
 		elseif A333_adirs_adr2_pos == 1 then
 			A333_adirs_adr2_pos = 1.2
 			A333_adirs_adr2_mode = 0
-			simDR_adc2_fail_state = 6
 		end
 	elseif phase == 2 then
 		if A333_adirs_adr2_mode == 1 then
@@ -4419,13 +4452,16 @@ A333CMD_trim_tank_feed_mode_dn			= create_command("laminar/A333/switches/trim_ta
 
 ----- HYDRAULICS -----
 
+A333CMD_blue_pump_guard_toggle			= create_command("laminar/A333/buttons/hyd/blue_pump_guard_toggle", "BLUE ELEC PUMP guard open/close", A333_blue_pump_guard_toggleCMDhandler)
+A333CMD_rat_guard_toggle				= create_command("laminar/A333/buttons/hyd/rat_guard_toggle", "RAT MAN ON guard open/close", A333_rat_guard_toggleCMDhandler)
+A333CMD_rat_man_on						= create_command("laminar/A333/buttons/hyd/rat_man_on", "RAT MAN ON (guard open)", A333_rat_man_onCMDhandler)
 A333CMD_ram_air_turbine_toggle			= create_command("laminar/A330/buttons/hyd/ram_air_turbine_deploy", "Ram Air Turbine Manual Deploy", A333_ram_air_turbine_toggleCMDhandler)
 
 A333CMD_elec_green_on					= create_command("laminar/A330/buttons/hyd/elec_green_on", "Green Electric Hydraulic Pump ON", A333_green_elec_hyd_pump_onCMDhandler)
 A333CMD_elec_blue_on					= create_command("laminar/A330/buttons/hyd/elec_blue_on", "Blue Electric Hydraulic Pump ON", A333_blue_elec_hyd_pump_onCMDhandler)
 A333CMD_elec_yellow_on					= create_command("laminar/A330/buttons/hyd/elec_yellow_on", "Yellow Electric Hydraulic Pump ON", A333_yellow_elec_hyd_pump_onCMDhandler)
 
-A333CMD_elec_green_off_tog				= create_command("laminar/A330/buttons/hyd/elec_green_toggle", "Green Electric Hydraulic Pump OFF/AUTO", A333_green_elec_hyd_pump_togCMDhandler)
+A333CMD_elec_green_off_tog				= create_command("laminar/A330/buttons/hyd/elec_green_toggle", "PTU AUTO/OFF (A320; the A330 green electric pump pushbutton)", A333_green_elec_hyd_pump_togCMDhandler)
 A333CMD_elec_blue_off_tog				= create_command("laminar/A330/buttons/hyd/elec_blue_toggle", "Blue Electric Hydraulic Pump OFF/AUTO", A333_blue_elec_hyd_pump_togCMDhandler)
 A333CMD_elec_yellow_off_tog				= create_command("laminar/A330/buttons/hyd/elec_yellow_toggle", "Yellow Electric Hydraulic Pump OFF/AUTO", A333_yellow_elec_hyd_pump_togCMDhandler)
 
@@ -5393,9 +5429,36 @@ function A333_hyd_elec_pumps()
 	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and engine_running, 1, 0)
 	simDR_elec_hyd_yellow = ternary(A333_elec_pump_yellow_tog_pos >= 1 and ac_power, 1, 0)
 
-	-- PTU P/B is not in the model: always AUTO (armed; X-Plane sets 2 while it runs)
-	if simDR_hyd_PTU == 0 then
-		simDR_hyd_PTU = 1
+	-- PTU P/B (the A330 green electric pump pushbutton): AUTO arms the PTU (X-Plane sets 2 while
+	-- it runs), OFF switches it off. As on the A320 it is inhibited during the first engine
+	-- start: on the ground with the parking brake set and one engine running.
+	local one_engine = (simDR_eng1_burning_fuel == 1) ~= (simDR_eng2_burning_fuel == 1)
+	local ptu_inhibit = simDR_hyd_on_ground == 1 and simDR_parking_brake > 0.5 and one_engine
+	if A333_elec_pump_green_tog_pos >= 1 and not ptu_inhibit then
+		if simDR_hyd_PTU == 0 then
+			simDR_hyd_PTU = 1
+		end
+	else
+		simDR_hyd_PTU = 0
+	end
+
+	-- RAT: the guard moves, and the RAT deploys by itself with AC BUS 1 and 2 lost in flight
+	-- above 100 kt
+	local g = A333DR_rat_guard_pos
+	local step = 4 * SIM_PERIOD
+	if A333DR_rat_guard > g then g = math.min(1, g + step) elseif A333DR_rat_guard < g then g = math.max(0, g - step) end
+	A333DR_rat_guard_pos = g
+	g = A333DR_blue_pump_guard_pos
+	if A333DR_blue_pump_guard > g then g = math.min(1, g + step) elseif A333DR_blue_pump_guard < g then g = math.max(0, g - step) end
+	A333DR_blue_pump_guard_pos = g
+	if simDR_hyd_on_ground == 0 and simDR_hyd_ias > 100 and simDR_bus1_volts < 20 and simDR_bus2_volts < 20 then
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	end
+	if not A333_rat_commanded and (simDR_ram_air_turbine == 1 or simDR_rat_switch == 1 or simDR_rat_fail_on == 1) then
+		simDR_ram_air_turbine = 0
+		simDR_rat_switch = 0
+		simDR_rat_fail_on = 0
 	end
 end
 
@@ -5888,16 +5951,12 @@ function A333_set_switches_CD()
 	A333_flight_recorder_mode_on = 0
 
 	A333_adirs_adr1_pos = 0
-	simDR_adc1_fail_state = 6
 	A333_adirs_adr3_pos = 0
 	A333_adirs_adr2_pos = 0
-	simDR_adc2_fail_state = 6
 
 	A333_adirs_ir1_pos = 0
-	simDR_ahars1_fail_state = 6
 	A333_adirs_ir3_pos = 0
 	A333_adirs_ir2_pos = 0
-	simDR_ahars2_fail_state = 6
 
 	A333_adirs_ir1_mode = 0
 	A333_adirs_adr1_mode = 0
@@ -6055,16 +6114,12 @@ function A333_set_switches_ER()
 	A333_flight_recorder_mode_on = 2
 
 	A333_adirs_adr1_pos = 1
-	simDR_adc1_fail_state = 0
 	A333_adirs_adr3_pos = 1
 	A333_adirs_adr2_pos = 1
-	simDR_adc2_fail_state = 0
 
 	A333_adirs_ir1_pos = 1
-	simDR_ahars1_fail_state = 0
 	A333_adirs_ir3_pos = 1
 	A333_adirs_ir2_pos = 1
-	simDR_ahars2_fail_state = 0
 
 	A333_adirs_ir1_mode = 1
 	A333_adirs_adr1_mode = 1
