@@ -39142,21 +39142,21 @@ IDX	20457
 	TRIS	1068 30
 	ATTR_manip_drag_axis	rotate_medium	0.100	0.000	0.000	0.000	1.000	sim/cockpit2/switches/panel_brightness_ratio[2]	FloodLight Pedestal
 	TRIS	1098 30
-	ATTR_manip_command	hand	laminar/A333/switches/center_left_pump_toggle	Center Left Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/center_left_pump_toggle	CTR TK L XFR
 	TRIS	1128 6
-	ATTR_manip_command	hand	laminar/A333/switches/center_right_pump_toggle	Center Right Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/center_right_pump_toggle	CTR TK R XFR
 	TRIS	1134 6
-	ATTR_manip_command	hand	laminar/A333/switches/right1_pump_toggle	Right 1 Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/left2_pump_toggle	L TK PUMP 2
 	TRIS	1140 6
-	ATTR_manip_command	hand	laminar/A333/switches/left1_pump_toggle	Left 1 Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/left1_pump_toggle	L TK PUMP 1
 	TRIS	1146 6
-	ATTR_manip_command	hand	laminar/A333/switches/right2_pump_toggle	Right 2 Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/right2_pump_toggle	R TK PUMP 2
 	TRIS	1152 6
-	ATTR_manip_command	hand	laminar/A333/switches/left2_pump_toggle	Left 2 Fuel Pump On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/right1_pump_toggle	R TK PUMP 1
 	TRIS	1158 6
-	ATTR_manip_command	hand	laminar/A333/switches/trim_xfr_toggle	Trim Fuel tank fwd xfer On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/trim_xfr_toggle	CTR TK MODE SEL AUTO / MAN
 	TRIS	1164 6
-	ATTR_manip_command	hand	laminar/A333/switches/wing_x_feed_toggle	Wing XFeed On/Off
+	ATTR_manip_command	hand	laminar/A333/switches/wing_x_feed_toggle	FUEL X FEED
 	TRIS	1170 6
 	ATTR_manip_command	hand	laminar/A333/buttons/gpws/gs_mode_toggle	GPWS GS Mode
 	TRIS	1176 6

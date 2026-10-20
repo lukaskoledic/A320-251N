@@ -271,6 +271,11 @@ simDR_fail_rel_ignitr0 					= find_dataref("sim/operation/failures/rel_ignitr0")
 simDR_fail_rel_ignitr1 					= find_dataref("sim/operation/failures/rel_ignitr1")
 
 simDR_tank_pump_psi						= find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi")
+-- A320neo wing pumps: 0 off, 1 on, 2 low pressure (A333.systems)
+A333DR_fws_fuel_L1						= find_dataref("laminar/A333/ecam/fuel/pump_L1_enum")
+A333DR_fws_fuel_L2						= find_dataref("laminar/A333/ecam/fuel/pump_L2_enum")
+A333DR_fws_fuel_R1						= find_dataref("laminar/A333/ecam/fuel/pump_R1_enum")
+A333DR_fws_fuel_R2						= find_dataref("laminar/A333/ecam/fuel/pump_R2_enum")
 simDR_fuel_tank_pump_on					= find_dataref("sim/cockpit2/fuel/fuel_tank_pump_on")
 
 simDR_engine1_anti_ice_fail				= find_dataref("sim/operation/failures/rel_ice_inlet_heat")

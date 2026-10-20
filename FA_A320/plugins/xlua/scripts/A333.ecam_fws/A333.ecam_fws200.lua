@@ -214,18 +214,18 @@ function A333_fws_global_variable_assignment()
 
     FCTP1COF        = ternary(A333_ECAM_fuel_center_xfer_any == 0, true, false)
     FCTP2COF        = ternary(A333_ECAM_fuel_center_xfer_any == 0, true, false)
-    FLTP1LP         = ternary(simDR_tank_pump_psi[0] < 0.0, true, false)
-    FLTP12F         = ternary(A333_left_pump1_pos == 1 and A333_left_pump1_pos == 1.0 and simDR_tank_pump_psi[0] < 1.0, true, false)
+    FLTP1LP         = A333DR_fws_fuel_L1 == 2					-- A320neo: wing pump low pressure (A333.systems)
+    FLTP12F         = A333DR_fws_fuel_L1 == 2 and A333DR_fws_fuel_L2 == 2
     FLTP1COF        = ternary(A333_left_pump1_pos == 0.0, true, false)
     FLTP2COF        = ternary(A333_left_pump2_pos == 0.0, true, false)
-    FLTP2LP         = ternary(simDR_tank_pump_psi[0] < 0.0, true, false)
-    FLWTLLA         = ternary(simDR_fuel_left_wing < 1100.0, true, false)
-    FLWTLLB         = ternary(simDR_fuel_left_wing < 1100.0, true, false)
+    FLTP2LP         = A333DR_fws_fuel_L2 == 2
+    FLWTLLA         = ternary(simDR_fuel_left_wing < 750.0, true, false)		-- A320: wing tank low level 750 kg
+    FLWTLLB         = ternary(simDR_fuel_left_wing < 750.0, true, false)
     FRTP1COF        = ternary(A333_right_pump1_pos == 0.0, true, false)
-    FRTP12F         = ternary(A333_right_pump1_pos == 1 and A333_right_pump2_pos == 1.0 and simDR_tank_pump_psi[1] < 1.0, true, false)
+    FRTP12F         = A333DR_fws_fuel_R1 == 2 and A333DR_fws_fuel_R2 == 2
     FRTP2COF        = ternary(A333_right_pump2_pos == 0.0, true, false)
-    FRWTLLA         = ternary(simDR_fuel_right_wing < 1100.0, true, false)
-    FRWTLLB         = ternary(simDR_fuel_right_wing < 1100.0, true, false)
+    FRWTLLA         = ternary(simDR_fuel_right_wing < 750.0, true, false)
+    FRWTLLB         = ternary(simDR_fuel_right_wing < 750.0, true, false)
     FXFVFC          = ternary(A333_fuel_crossfeed_valve_pos == 0.0, true, false)
     FXFVPBON	    = ternary(A333DR_fuel_wing_crossfeed_pos == 1.0, true, false)
 

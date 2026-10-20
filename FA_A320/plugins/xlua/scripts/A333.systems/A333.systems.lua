@@ -252,6 +252,10 @@ simDR_tank_pressure_center = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_
 simDR_tank_pressure_left_aux = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[3]")
 simDR_tank_pressure_right_aux = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[4]")
 simDR_tank_pressure_trim = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[5]")
+simDR_fuel320_m = find_dataref("sim/flightmodel/weight/m_fuel")
+A320DR_fuel_xfr_L_fault = create_dataref("laminar/A333/fuel/ctr_xfr_L_fault", "number")
+A320DR_fuel_xfr_R_fault = create_dataref("laminar/A333/fuel/ctr_xfr_R_fault", "number")
+A320DR_fuel_mode_sel_fault = create_dataref("laminar/A333/fuel/mode_sel_fault", "number")
 
 simDR_fuel_burned_eng1 = find_dataref("sim/cockpit2/fuel/fuel_totalizer_sum_engine_kg[0]")
 simDR_fuel_burned_eng2 = find_dataref("sim/cockpit2/fuel/fuel_totalizer_sum_engine_kg[1]")
@@ -1587,604 +1591,138 @@ local right_wing_tank_store = 0
 local center_left_transfer_enum = 0
 local center_right_transfer_enum = 0
 
+-- A320neo FUEL SYSTEM
+-- Tanks (acf): 0 left inner, 1 centre, 2 right inner, 3 left outer cell, 4 right outer cell.
+-- The engines feed from the inner cells through their two wing pumps (L TK / R TK PUMPS 1, 2)
+-- and the X FEED valve. The centre tank and the outer cells do not feed the engines: this
+-- script moves their fuel into the inner cells.
+--   Centre tank: the L / R XFR transfer valves (jet pumps driven by the wing pumps) move fuel
+--   into their wing tank. MODE SEL AUTO: only with the slats retracted, while the wing tank
+--   is underfull (from 250 kg below full until full). MODE SEL MAN: whenever XFR is on, until
+--   the wing tank is full.
+--   Outer cells: their transfer valves open when the inner cell gets down to 750 kg and stay
+--   open (they close when the outer cell is refuelled).
+-- FAULT lights: wing pump with no pressure (empty inner cell); XFR with more than 250 kg in
+-- the centre tank and less than 5000 kg in its wing tank; MODE SEL in AUTO with more than
+-- 250 kg in the centre tank and less than 5000 kg in a wing tank.
+A320_FUEL_INNER_MAX = 5436
+A320_FUEL_CTR_XFR_RATE = 60 / 60			-- kg/s per side
+A320_FUEL_OUTER_XFR_RATE = 100 / 60
+A320_fuel = {xfr = {false, false}, outer_open = {false, false}, outer_xfr = {false, false}}
+
 function A333_fuel_system()
 
-	if A333DR_left_pump1_pos >= 1 or A333DR_left_pump2_pos >= 1 or A333DR_left_standby_pump_pos >= 1 then
-		simDR_fuel_tank_left = 1
-	elseif A333DR_left_pump1_pos == 0 and A333DR_left_pump2_pos == 0 and A333DR_left_standby_pump_pos == 0 then
-		simDR_fuel_tank_left = 0
-	end
+	local dt = SIM_PERIOD
+	local m = simDR_fuel320_m
+	local st = A320_fuel
 
-	if A333DR_right_pump1_pos >= 1 or A333DR_right_pump2_pos >= 1 or A333DR_right_standby_pump_pos >= 1 then
-		simDR_fuel_tank_right = 1
-	elseif A333DR_right_pump1_pos == 0 and A333DR_right_pump2_pos == 0 and A333DR_right_standby_pump_pos == 0 then
-		simDR_fuel_tank_right = 0
-	end
+	-- wing pumps: each tank's own two pumps
+	local wing_pumps = {A333DR_left_pump1_pos >= 1 or A333DR_left_pump2_pos >= 1,
+		A333DR_right_pump1_pos >= 1 or A333DR_right_pump2_pos >= 1}
+	simDR_fuel_tank_left = wing_pumps[1] and 1 or 0
+	simDR_fuel_tank_right = wing_pumps[2] and 1 or 0
 
-	if A333DR_center_left_pump_pos >= 1 or A333DR_center_right_pump_pos >= 1 then
-		simDR_fuel_tank_center = 1
-		simDR_tank_pressure_center = 40
-	elseif A333DR_center_left_pump_pos == 0 and A333DR_center_right_pump_pos == 0 then
-		simDR_fuel_tank_center = 0
-		simDR_tank_pressure_center = 0
-	end
+	-- centre and outer tanks do not feed the engines directly (no X-Plane transfer pumps)
+	simDR_fuel_tank_center = 0
+	simDR_tank_pressure_center = 0
+	simDR_tank_pressure_left_aux = 0
+	simDR_tank_pressure_right_aux = 0
+	simDR_tank_pressure_trim = 0
+	simDR_fuel_transfer_left_aux = 0
+	simDR_fuel_transfer_right_aux = 0
+	simDR_fuel_transfer_to_mode = 0
+	simDR_fuel_transfer_from_mode = 0
+	simDR_xfer_pump_activation_level = 0
+	simDR_xfer_pump_deactivation_level = 0
 
 	if A333DR_fuel_wing_crossfeed_pos == 1 then
 		simDR_fuel_tank_sel_left = 4
 		simDR_fuel_tank_sel_right = 4
-	elseif A333DR_fuel_wing_crossfeed_pos == 0 then
+	else
 		simDR_fuel_tank_sel_left = 1
 		simDR_fuel_tank_sel_right = 3
 	end
 
-	if simDR_tank_pressure_center == 40 then
-		-- CENTER TANK OPERATING
-
-		if simDR_tank_level_center >= 75 then
-			-- CENTER TANK HAS FUEL - allow continuous transfer
-			tank_transfer_left = 1
-			tank_transfer_right = 1
-			simDR_xfer_pump_activation_level = 2000
-			simDR_xfer_pump_deactivation_level = 0
-			if A333DR_trim_tank_feed_mode_pos == -1 then
-				-- TRIM FEED MODE OPEN
-				simDR_tank_pressure_trim = 50 -- FORCES TRIM TANK TO EMPTY TO WING TANKS VIA PSI HEIRARCHY
-
-				if simDR_tank_level_trim < 5 then
-					simDR_xfer_pump_activation_level = 2000
-				elseif simDR_tank_level_trim >= 5 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			elseif A333DR_trim_tank_feed_mode_pos >= 0 then
-				-- NO CHANGE TO NORMAL IN ISOL / NORMAL AS NO FUEL IS MOVING FROM TRIM TANK
-				simDR_tank_pressure_trim = 37
-			end
-
-		elseif simDR_tank_level_center < 75 then
-			-- CENTER TANK APPROACHING EMPTY
-
-			if A333DR_trim_tank_feed_mode_pos == 0 then
-				-- TRIM TANK FEED AUTO (NORMAL MODE)
-
-				if simDR_tank_level_trim > 75 then
-					-- TRIM TANK HAS FUEL
-					simDR_tank_pressure_trim = 37
-					if simDR_tank_level_left < 4000 or simDR_tank_level_right < 4000 then
-						-- IF LEVEL IS UNDER 4000kg - allow transfer
-						tank_transfer_left = 2
-						tank_transfer_right = 2
-						simDR_xfer_pump_activation_level = 31812
-					elseif simDR_tank_level_left >= 4500 and simDR_tank_level_right >= 4500 then
-						-- IF LEVEL EXCEEDS 4500kg - pause transfer
-						tank_transfer_left = 0
-						tank_transfer_right = 0
-						simDR_xfer_pump_activation_level = 0
-					end
-				elseif simDR_tank_level_trim < 75 then
-					-- TRIM TANK IS EMPTY
-					simDR_tank_pressure_trim = 0 -- TURN OFF PRESSURE SO THAT REMOVED FROM HEIRARCHY
-
-					if simDR_tank_level_left < 3500 then
-						tank_transfer_left = 2
-					elseif simDR_tank_level_left >= 4000 then
-						tank_transfer_left = 0
-					end
-
-					if simDR_tank_level_right < 3500 then
-						tank_transfer_right = 2
-					elseif simDR_tank_level_right >= 4000 then
-						tank_transfer_right = 0
-					end
-
-					if tank_transfer_left == 2 or tank_transfer_right == 2 then
-						simDR_xfer_pump_activation_level = 32312
-					elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-						simDR_xfer_pump_activation_level = 0
-					end
-
-				end
-
-			elseif A333DR_trim_tank_feed_mode_pos == 1 then
-				-- TRIM TANK FEED ISOL
-
-				simDR_tank_pressure_trim = 0
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-
-			elseif A333DR_trim_tank_feed_mode_pos == -1 then
-				-- TRIM TANK FEED OPEN
-
-				simDR_tank_pressure_trim = 50
-				if simDR_tank_level_trim < 5 then
-
-					if simDR_tank_level_left < 3500 then
-						tank_transfer_left = 2
-					elseif simDR_tank_level_left >= 4000 then
-						tank_transfer_left = 0
-					end
-
-					if simDR_tank_level_right < 3500 then
-						tank_transfer_right = 2
-					elseif simDR_tank_level_right >= 4000 then
-						tank_transfer_right = 0
-					end
-
-					if tank_transfer_left == 2 or tank_transfer_right == 2 then
-						simDR_xfer_pump_activation_level = 32312
-					elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-						simDR_xfer_pump_activation_level = 0
-					end
-
-				elseif simDR_tank_level_trim >= 5 then
-					tank_transfer_left = 2
-					tank_transfer_right = 2
-				end
-			end
+	-- centre tank transfer
+	local man = A333DR_fuel_trim_xfr_pos >= 1					-- MODE SEL (the A330 trim transfer pushbutton)
+	local slats_in = simDR_flap_handle_request < 0.01
+	local xfr_pb = {A333DR_center_left_pump_pos >= 1, A333DR_center_right_pump_pos >= 1}
+	local wing_idx = {0, 2}
+	for s = 1, 2 do
+		local w = m[wing_idx[s]]
+		if w >= A320_FUEL_INNER_MAX - 1 then
+			st.xfr[s] = false
+		elseif w < A320_FUEL_INNER_MAX - 250 then
+			st.xfr[s] = true
 		end
-
-	elseif simDR_tank_pressure_center == 0 then
-		-- CENTER TANK TURNED OFF (WITH OR WITHOUT FUEL)
-
-		if A333DR_trim_tank_feed_mode_pos == 0 then
-			-- TRIM TANK FEED AUTO
-
-			if simDR_tank_level_trim > 75 then
-				-- TRIM TANK HAS FUEL
-				simDR_tank_pressure_trim = 37
-				if simDR_tank_level_left < 4000 or simDR_tank_level_right < 4000 then
-					tank_transfer_left = 2
-					tank_transfer_right = 2
-					simDR_xfer_pump_activation_level = 31812
-				elseif simDR_tank_level_left >= 4500 and simDR_tank_level_right >= 4500 then
-					tank_transfer_left = 0
-					tank_transfer_right = 0
-					simDR_xfer_pump_activation_level = 0
-				end
-			elseif simDR_tank_level_trim < 75 then
-				-- TRIM TANK APPROACHING EMPTY
-				simDR_tank_pressure_trim = 0 -- REMOVE TRIM TANK FROM HEIRARCHY
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			end
-
-		elseif A333DR_trim_tank_feed_mode_pos == 1 then
-			-- TRIM TANK FEED ISOL
-
-			simDR_tank_pressure_trim = 0 -- REMOVE TRIM TANK FROM HEIRARCHY
-
-			if simDR_tank_level_left < 3500 then
-				tank_transfer_left = 2
-			elseif simDR_tank_level_left >= 4000 then
-				tank_transfer_left = 0
-			end
-
-			if simDR_tank_level_right < 3500 then
-				tank_transfer_right = 2
-			elseif simDR_tank_level_right >= 4000 then
-				tank_transfer_right = 0
-			end
-
-			if tank_transfer_left == 2 or tank_transfer_right == 2 then
-				simDR_xfer_pump_activation_level = 32312
-			elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-				simDR_xfer_pump_activation_level = 0
-			end
-
-		elseif A333DR_trim_tank_feed_mode_pos == -1 then
-			-- TRIM TANK FEED OPEN
-
-			simDR_tank_pressure_trim = 50
-			if simDR_tank_level_trim < 5 then
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			elseif simDR_tank_level_trim >= 5 then
-				tank_transfer_left = 2
-				tank_transfer_right = 2
-			end
-
-		end
-
+		local wanted = man or (slats_in and st.xfr[s])
+		st[s] = xfr_pb[s] and wing_pumps[s] and wanted and m[1] > 0.5 and w < A320_FUEL_INNER_MAX - 1
 	end
-
-	if A333DR_fuel_center_xfr_pos == 0 then
-		-- OVERRIDE AUX TRANSFER
-
-		if A333DR_fuel_outer_tank_xfr_pos == 0 then
-			simDR_fuel_transfer_left_aux = tank_transfer_left
-			simDR_fuel_transfer_right_aux = tank_transfer_right
-			simDR_tank_pressure_left_aux = 33
-			simDR_tank_pressure_right_aux = 33
-		elseif A333DR_fuel_outer_tank_xfr_pos >= 1 then
-			if simDR_tank_level_aux_left >= 5 then
-				simDR_tank_pressure_left_aux = 50
-				simDR_fuel_transfer_left_aux = 2
-			elseif simDR_tank_level_aux_left < 5 then
-				simDR_fuel_transfer_left_aux = tank_transfer_left
-				simDR_tank_pressure_left_aux = 33
-			end
-			if simDR_tank_level_aux_right >= 5 then
-				simDR_tank_pressure_right_aux = 50
-				simDR_fuel_transfer_right_aux = 2
-			elseif simDR_tank_level_aux_right < 5 then
-				simDR_fuel_transfer_right_aux = tank_transfer_right
-				simDR_tank_pressure_right_aux = 33
-			end
-		end
-
-	elseif A333DR_fuel_center_xfr_pos >= 1 then
-
-		if A333DR_fuel_outer_tank_xfr_pos == 0 then
-
-			simDR_tank_pressure_left_aux = 33
-			simDR_tank_pressure_right_aux = 33
-
-			if simDR_tank_level_center >= 75 then
-				simDR_tank_pressure_center = 50
-				simDR_fuel_transfer_left_aux = 2
-				simDR_fuel_transfer_right_aux = 2
-			elseif simDR_tank_level_center < 75 then
-				simDR_tank_pressure_center = 0
-				simDR_fuel_transfer_left_aux = tank_transfer_left
-				simDR_fuel_transfer_right_aux = tank_transfer_right
-			end
-
-		elseif A333DR_fuel_outer_tank_xfr_pos >= 1 then
-
-			if simDR_tank_level_center >= 75 then
-				simDR_tank_pressure_center = 50
-				simDR_fuel_transfer_left_aux = 2
-				simDR_fuel_transfer_right_aux = 2
-				if simDR_tank_level_aux_left >= 5 then
-					simDR_tank_pressure_left_aux = 50
-				elseif simDR_tank_level_aux_left < 5 then
-					simDR_tank_pressure_left_aux = 33
-				end
-				if simDR_tank_level_aux_right >= 5 then
-					simDR_tank_pressure_right_aux = 50
-				elseif simDR_tank_level_aux_right < 5 then
-					simDR_tank_pressure_right_aux = 33
-				end
-			elseif simDR_tank_level_center < 75 then
-				simDR_tank_pressure_center = 0
-				if simDR_tank_level_aux_left >= 5 then
-					simDR_tank_pressure_left_aux = 50
-					simDR_fuel_transfer_left_aux = 2
-				elseif simDR_tank_level_aux_left < 5 then
-					simDR_fuel_transfer_left_aux = tank_transfer_left
-					simDR_tank_pressure_left_aux = 33
-				end
-				if simDR_tank_level_aux_right >= 5 then
-					simDR_tank_pressure_right_aux = 50
-					simDR_fuel_transfer_right_aux = 2
-				elseif simDR_tank_level_aux_right < 5 then
-					simDR_fuel_transfer_right_aux = tank_transfer_right
-					simDR_tank_pressure_right_aux = 33
-				end
-			end
-
-		end
-
-	end
-
-	if A333DR_fuel_trim_xfr_pos == 0 then
-		-- FWD FUEL TRANSFER
-		simDR_fuel_transfer_from_mode = 0
-	elseif A333DR_fuel_trim_xfr_pos >= 1 then
-		if A333DR_trim_tank_feed_mode_pos == -1 then
-			simDR_fuel_transfer_from_mode = 5
-		elseif A333DR_trim_tank_feed_mode_pos == 0 then
-			if simDR_tank_level_trim >= 75 then
-				simDR_fuel_transfer_from_mode = 5
-			elseif simDR_tank_level_trim < 75 then
-				simDR_fuel_transfer_from_mode = 0
-			end
-		elseif A333DR_trim_tank_feed_mode_pos == 1 then
-			simDR_fuel_transfer_from_mode = 0
+	local sides = (st[1] and 1 or 0) + (st[2] and 1 or 0)
+	for s = 1, 2 do
+		if st[s] then
+			local k = wing_idx[s]
+			local move = math.min(A320_FUEL_CTR_XFR_RATE * dt, m[1] / sides, A320_FUEL_INNER_MAX - m[k])
+			m[1] = m[1] - move
+			m[k] = m[k] + move
 		end
 	end
 
-
-	-- PUMP STATES
-
-	if A333_left_pump1_pos == 0 then
-		A333_ECAM_fuel_pump_L1_enum = 0
-	elseif A333_left_pump1_pos >= 1 then
-		if simDR_tank_level_left >= 150 then
-			A333_ECAM_fuel_pump_L1_enum = 1
-		elseif simDR_tank_level_left < 150 then
-			A333_ECAM_fuel_pump_L1_enum = 2
+	-- outer cells into the inner cells
+	local outer_idx = {3, 4}
+	for s = 1, 2 do
+		local o, k = outer_idx[s], wing_idx[s]
+		if m[o] > 600 then st.outer_open[s] = false end			-- refuelled
+		if m[k] < 750 then st.outer_open[s] = true end
+		st.outer_xfr[s] = st.outer_open[s] and m[o] > 0.5 and m[k] < A320_FUEL_INNER_MAX - 1
+		if st.outer_xfr[s] then
+			local move = math.min(A320_FUEL_OUTER_XFR_RATE * dt, m[o], A320_FUEL_INNER_MAX - m[k])
+			m[o] = m[o] - move
+			m[k] = m[k] + move
 		end
 	end
 
-	if A333_left_pump2_pos == 0 then
-		A333_ECAM_fuel_pump_L2_enum = 0
-	elseif A333_left_pump2_pos >= 1 then
-		if simDR_tank_level_left >= 140 then
-			A333_ECAM_fuel_pump_L2_enum = 1
-		elseif simDR_tank_level_left < 140 then
-			A333_ECAM_fuel_pump_L2_enum = 2
-		end
+	-- faults
+	local ctr = m[1]
+	A320DR_fuel_xfr_L_fault = (xfr_pb[1] and ctr > 250 and m[0] < 5000) and 1 or 0
+	A320DR_fuel_xfr_R_fault = (xfr_pb[2] and ctr > 250 and m[2] < 5000) and 1 or 0
+	A320DR_fuel_mode_sel_fault = (not man and ctr > 250 and (m[0] < 5000 or m[2] < 5000)) and 1 or 0
+
+	-- ECAM FUEL page: pumps 0 off, 1 on, 2 LO (empty inner cell)
+	local function pump(on, tank)
+		if not on then return 0 end
+		return m[tank] >= 30 and 1 or 2
 	end
+	A333_ECAM_fuel_pump_L1_enum = pump(A333_left_pump1_pos >= 1, 0)
+	A333_ECAM_fuel_pump_L2_enum = pump(A333_left_pump2_pos >= 1, 0)
+	A333_ECAM_fuel_pump_R1_enum = pump(A333_right_pump1_pos >= 1, 2)
+	A333_ECAM_fuel_pump_R2_enum = pump(A333_right_pump2_pos >= 1, 2)
+	A333_ECAM_fuel_pump_Lstby_enum = 0
+	A333_ECAM_fuel_pump_Rstby_enum = 0
+	A333_ECAM_fuel_left_pump_config = 0
+	A333_ECAM_fuel_right_pump_config = 0
+	A333_ECAM_fuel_trim_xfer_enum = 0
+	A333_ECAM_fuel_left_aux_xfer_enum = st.outer_xfr[1] and 1 or 0
+	A333_ECAM_fuel_right_aux_xfer_enum = st.outer_xfr[2] and 1 or 0
 
-	if A333_right_pump1_pos == 0 then
-		A333_ECAM_fuel_pump_R1_enum = 0
-	elseif A333_right_pump1_pos >= 1 then
-		if simDR_tank_level_right >= 150 then
-			A333_ECAM_fuel_pump_R1_enum = 1
-		elseif simDR_tank_level_right < 150 then
-			A333_ECAM_fuel_pump_R1_enum = 2
-		end
-	end
-
-	if A333_right_pump2_pos == 0 then
-		A333_ECAM_fuel_pump_R2_enum = 0
-	elseif A333_right_pump2_pos >= 1 then
-		if simDR_tank_level_right >= 140 then
-			A333_ECAM_fuel_pump_R2_enum = 1
-		elseif simDR_tank_level_right < 140 then
-			A333_ECAM_fuel_pump_R2_enum = 2
-		end
-	end
-
-	if A333_left_standby_pump_pos == 0 then
-		A333_ECAM_fuel_pump_Lstby_enum = 0
-	elseif A333_left_standby_pump_pos >= 1 then
-		if simDR_tank_level_left >= 125 then
-			if A333_ECAM_fuel_pump_L1_enum == 0 and A333_ECAM_fuel_pump_L2_enum == 0 then
-				A333_ECAM_fuel_pump_Lstby_enum = 1
-			elseif A333_ECAM_fuel_pump_L1_enum == 1 or A333_ECAM_fuel_pump_L2_enum == 1 then
-				A333_ECAM_fuel_pump_Lstby_enum = 0
-			elseif A333_ECAM_fuel_pump_L1_enum == 2 and A333_ECAM_fuel_pump_L2_enum == 2 then
-				A333_ECAM_fuel_pump_Lstby_enum = 1
-			end
-		elseif simDR_tank_level_left < 125 then
-			A333_ECAM_fuel_pump_Lstby_enum = 2
-		end
-	end
-
-	if A333_right_standby_pump_pos == 0 then
-		A333_ECAM_fuel_pump_Rstby_enum = 0
-	elseif A333_right_standby_pump_pos >= 1 then
-		if simDR_tank_level_right >= 125 then
-			if A333_ECAM_fuel_pump_R1_enum == 0 and A333_ECAM_fuel_pump_R2_enum == 0 then
-				A333_ECAM_fuel_pump_Rstby_enum = 1
-			elseif A333_ECAM_fuel_pump_R1_enum == 1 or A333_ECAM_fuel_pump_R2_enum == 1 then
-				A333_ECAM_fuel_pump_Rstby_enum = 0
-			elseif A333_ECAM_fuel_pump_R1_enum == 2 and A333_ECAM_fuel_pump_R2_enum == 2 then
-				A333_ECAM_fuel_pump_Rstby_enum = 1
-			end
-		elseif simDR_tank_level_right < 125 then
-			A333_ECAM_fuel_pump_Rstby_enum = 2
-		end
-	end
-
-	if A333_left_standby_pump_pos == 0 then
-		A333_ECAM_fuel_left_pump_config = 0
-	elseif A333_left_standby_pump_pos == 1 then
-		if A333_left_pump1_pos >= 1 or A333_left_pump2_pos >= 1 then
-			A333_ECAM_fuel_left_pump_config = 1
-		elseif A333_left_pump1_pos == 0 and A333_left_pump2_pos == 0 then
-			A333_ECAM_fuel_left_pump_config = 2
-		end
-	end
-
-	if A333_right_standby_pump_pos == 0 then
-		A333_ECAM_fuel_right_pump_config = 0
-	elseif A333_right_standby_pump_pos == 1 then
-		if A333_right_pump1_pos >= 1 or A333_right_pump2_pos >= 1 then
-			A333_ECAM_fuel_right_pump_config = 1
-		elseif A333_right_pump1_pos == 0 and A333_right_pump2_pos == 0 then
-			A333_ECAM_fuel_right_pump_config = 2
-		end
-	end
-
-	-- TRANSFER STATES
-
-	if simDR_tank_level_trim < trim_tank_level_store then
-		A333_ECAM_fuel_trim_xfer_enum = 1
-	elseif simDR_tank_level_trim == trim_tank_level_store then
-		A333_ECAM_fuel_trim_xfer_enum = 0
-	end
-
-	if simDR_tank_level_aux_left < left_aux_tank_level_store then
-		if A333_fuel_outer_tank_xfr_pos == 0 then
-			A333_ECAM_fuel_left_aux_xfer_enum = 1
-		elseif A333_fuel_outer_tank_xfr_pos >= 1 then
-			A333_ECAM_fuel_left_aux_xfer_enum = 2
-		end
-	elseif simDR_tank_level_aux_left == left_aux_tank_level_store then
-		A333_ECAM_fuel_left_aux_xfer_enum = 0
-	end
-
-	if simDR_tank_level_aux_right < right_aux_tank_level_store then
-		if A333_fuel_outer_tank_xfr_pos == 0 then
-			A333_ECAM_fuel_right_aux_xfer_enum = 1
-		elseif A333_fuel_outer_tank_xfr_pos >= 1 then
-			A333_ECAM_fuel_right_aux_xfer_enum = 2
-		end
-	elseif simDR_tank_level_aux_right == right_aux_tank_level_store then
-		A333_ECAM_fuel_right_aux_xfer_enum = 0
-	end
-
-	if A333_fuel_center_xfr_pos == 0 then
-
-		if simDR_tank_level_center < center_tank_level_store then
-			if simDR_tank_level_left > left_wing_tank_store then
-				center_left_transfer_enum = 1
-			elseif simDR_tank_level_left <= left_wing_tank_store then
-				center_left_transfer_enum = 0
-			end
-			if simDR_tank_level_right > right_wing_tank_store then
-				center_right_transfer_enum = 1
-			elseif simDR_tank_level_right <= right_wing_tank_store then
-				center_right_transfer_enum = 0
-			end
-		elseif simDR_tank_level_center == center_tank_level_store then
-			center_left_transfer_enum = 0
-			center_right_transfer_enum = 0
-		end
-
-	elseif A333_fuel_center_xfr_pos >= 1 then
-		if simDR_tank_level_center >= 75 then
-			center_left_transfer_enum = 1
-			center_right_transfer_enum = 1
-		elseif simDR_tank_level_center < 75 then
-			center_left_transfer_enum = 0
-			center_right_transfer_enum = 0
-		end
-	end
-
-	if center_left_transfer_enum == 1 or center_right_transfer_enum == 1 then
-		A333_ECAM_fuel_center_xfer_any = 1
-	elseif center_left_transfer_enum == 0 and center_right_transfer_enum == 0 then
-		A333_ECAM_fuel_center_xfer_any = 0
-	end
-
-	if center_left_transfer_enum == 0 then
-		A333_ECAM_fuel_ctr_L_xfer_enum = 0
-	elseif center_left_transfer_enum == 1 then
-		if A333_fuel_center_xfr_pos >= 1 then
-			A333_ECAM_fuel_ctr_L_xfer_enum = 2
-		elseif A333_fuel_center_xfr_pos == 0 then
-			A333_ECAM_fuel_ctr_L_xfer_enum = 1
-		end
-	end
-
-	if center_right_transfer_enum == 0 then
-		A333_ECAM_fuel_ctr_R_xfer_enum = 0
-	elseif center_right_transfer_enum == 1 then
-		if A333_fuel_center_xfr_pos >= 1 then
-			A333_ECAM_fuel_ctr_R_xfer_enum = 2
-		elseif A333_fuel_center_xfr_pos == 0 then
-			A333_ECAM_fuel_ctr_R_xfer_enum = 1
-		end
-	end
-
-	--
-
-	if A333_center_left_pump_pos == 0 then
-		A333_ECAM_fuel_pump_CL_enum = 0
-	elseif A333_center_left_pump_pos >= 1 then
-		if A333_ECAM_fuel_center_xfer_any == 1 then
-			if simDR_tank_level_center >= 250 then
-				A333_ECAM_fuel_pump_CL_enum = 1
-			elseif simDR_tank_level_center < 250 then
-				A333_ECAM_fuel_pump_CL_enum = 2
-			end
-		elseif A333_ECAM_fuel_center_xfer_any == 0 then
-			A333_ECAM_fuel_pump_CL_enum = 0
-		end
-	end
-
-	if A333_center_right_pump_pos == 0 then
-		A333_ECAM_fuel_pump_CR_enum = 0
-	elseif A333_center_right_pump_pos >= 1 then
-		if A333_ECAM_fuel_center_xfer_any == 1 then
-			if simDR_tank_level_center >= 250 then
-				A333_ECAM_fuel_pump_CR_enum = 1
-			elseif simDR_tank_level_center < 250 then
-				A333_ECAM_fuel_pump_CR_enum = 2
-			end
-		elseif A333_ECAM_fuel_center_xfer_any == 0 then
-			A333_ECAM_fuel_pump_CR_enum = 0
-		end
-	end
-
-	if A333_ECAM_fuel_center_xfer_any == 0 then
+	-- centre transfer valves: green when on, amber with FAULT, arrows while transferring
+	A333_ECAM_fuel_pump_CL_enum = xfr_pb[1] and (A320DR_fuel_xfr_L_fault == 1 and 2 or 1) or 0
+	A333_ECAM_fuel_pump_CR_enum = xfr_pb[2] and (A320DR_fuel_xfr_R_fault == 1 and 2 or 1) or 0
+	A333_ECAM_fuel_ctr_L_xfer_enum = st[1] and 1 or 0
+	A333_ECAM_fuel_ctr_R_xfer_enum = st[2] and 1 or 0
+	A333_ECAM_fuel_center_xfer_any = (st[1] or st[2]) and 1 or 0
+	if st[1] and st[2] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 3
+	elseif st[1] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 1
+	elseif st[2] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 5
+	else
 		A333_ECAM_fuel_ctr_line_xfer_enum = 0
-	elseif A333_ECAM_fuel_center_xfer_any == 1 then
-		if A333_fuel_center_xfr_pos == 0 then
-			if center_left_transfer_enum == 1 and center_right_transfer_enum == 0 then
-
-				if A333_center_right_pump_pos >= 1 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 2
-				elseif A333_center_right_pump_pos == 0 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 1
-				end
-
-			elseif center_left_transfer_enum == 1 and center_right_transfer_enum == 1 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 3
-
-			elseif center_left_transfer_enum == 0 and center_right_transfer_enum == 1 then
-
-				if A333_center_left_pump_pos >= 1 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 4
-				elseif A333_center_left_pump_pos == 0 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 5
-				end
-
-			end
-
-		elseif A333_fuel_center_xfr_pos == 1 then
-			if A333_center_left_pump_pos == 0 and A333_center_right_pump_pos == 0 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 0
-			elseif A333_center_left_pump_pos == 1 or A333_center_right_pump_pos == 1 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 3
-			end
-		end
 	end
-
-	trim_tank_level_store = simDR_tank_level_trim
-	center_tank_level_store = simDR_tank_level_center
-	left_aux_tank_level_store = simDR_tank_level_aux_left
-	right_aux_tank_level_store = simDR_tank_level_aux_right
-	left_wing_tank_store = simDR_tank_level_left
-	right_wing_tank_store = simDR_tank_level_right
-
 
 end
+
 
 -- ELT
 

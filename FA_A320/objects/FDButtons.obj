@@ -218116,14 +218116,14 @@ IDX	197351
 	ATTR_shiny_rat	0.2
 	TRIS	37905 36
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/fuel/R1_fault
-	ANIM_hide	0	0	laminar/A333/annun/fuel/R1_fault
+	ANIM_show	1	0	laminar/A333/annun/fuel/L2_fault
+	ANIM_hide	0	0	laminar/A333/annun/fuel/L2_fault
 	ATTR_shiny_rat	0.40000001
 	TRIS	37941 6
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/fuel/R1_off
-	ANIM_hide	0	0	laminar/A333/annun/fuel/R1_off
+	ANIM_show	1	0	laminar/A333/annun/fuel/L2_off
+	ANIM_hide	0	0	laminar/A333/annun/fuel/L2_off
 	TRIS	37947 6
 	ANIM_end
 	TRIS	37953 1374
@@ -218375,14 +218375,14 @@ IDX	197351
 	ATTR_shiny_rat	0.2
 	TRIS	54282 36
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/fuel/L2_fault
-	ANIM_hide	0	0	laminar/A333/annun/fuel/L2_fault
+	ANIM_show	1	0	laminar/A333/annun/fuel/R1_fault
+	ANIM_hide	0	0	laminar/A333/annun/fuel/R1_fault
 	ATTR_shiny_rat	0.40000001
 	TRIS	54318 6
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/fuel/L2_off
-	ANIM_hide	0	0	laminar/A333/annun/fuel/L2_off
+	ANIM_show	1	0	laminar/A333/annun/fuel/R1_off
+	ANIM_hide	0	0	laminar/A333/annun/fuel/R1_off
 	TRIS	54324 6
 	ANIM_end
 	ATTR_shiny_rat	0.2

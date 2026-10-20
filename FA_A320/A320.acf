@@ -36561,7 +36561,7 @@ P acf/_lock_with_elev_EQ 0
 P acf/_m_displaced 0.000000000
 P acf/_m_displaced_Y 0.000000000
 P acf/_m_empty 9.39E4
-P acf/_m_fuel_max_tot 2.72E4
+P acf/_m_fuel_max_tot 18730.0
 P acf/_m_fuel_xfer_start 61.200000763
 P acf/_m_fuel_xfer_stop 1.000000000
 P acf/_m_jett 0.000000000
@@ -37039,12 +37039,12 @@ P acf/_tail_with_coll 0.000000000
 P acf/_tailnum N235RS
 P acf/_tailrotor_EQ 0
 P acf/_takeoff_trim_11 -0.509999990
-P acf/_tank_name/0 Left Wing
-P acf/_tank_name/1 Center Tank
-P acf/_tank_name/2 Right Wing
-P acf/_tank_name/3 Left Wing Aux
-P acf/_tank_name/4 Right Wing Aux
-P acf/_tank_name/5 Trim Tank
+P acf/_tank_name/0 Left Inner
+P acf/_tank_name/1 Center
+P acf/_tank_name/2 Right Inner
+P acf/_tank_name/3 Left Outer Cell
+P acf/_tank_name/4 Right Outer Cell
+P acf/_tank_name/5 Trim (unused)
 P acf/_tank_name/6 Aft Cell 5-6-7-8
 P acf/_tank_name/7 Left Wing
 P acf/_tank_name/8 Right Wing
@@ -37069,12 +37069,12 @@ P acf/_tank_psi/6 0.000000000
 P acf/_tank_psi/7 0.000000000
 P acf/_tank_psi/8 0.000000000
 P acf/_tank_psi/count 9
-P acf/_tank_rat/0 0.301999986
-P acf/_tank_rat/1 0.298000008
-P acf/_tank_rat/2 0.301999986
-P acf/_tank_rat/3 0.026000001
-P acf/_tank_rat/4 0.026000001
-P acf/_tank_rat/5 0.046000000
+P acf/_tank_rat/0 0.290229578
+P acf/_tank_rat/1 0.345755473
+P acf/_tank_rat/2 0.290229578
+P acf/_tank_rat/3 0.036892686
+P acf/_tank_rat/4 0.036892686
+P acf/_tank_rat/5 0.000000000
 P acf/_tank_rat/6 0.000000000
 P acf/_tank_rat/7 0.000000000
 P acf/_tank_rat/8 0.000000000
@@ -101547,22 +101547,6 @@ GROUP ECAM Secondary
     GROUP Control Ind GREEN
       LOCKED
       HIDE
-      gen_pointer Outer L Aileron
-        POS 1599.000000 590.000000
-        IMAGE ECAM SECONDARY/FCTL/left_pointer_aileron
-        DATAREF laminar/A333/flight_controls/composite_outerL_ail[6]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/fctl_outer_ail_L_status
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME -25.000000 50.500000 1.000000
-        KEY_FRAME 25.000000 -48.500000
-        IS_DRAGGABLE 0
-        IS_VERTICAL 1
-        OFFSET 0.000000
-
       gen_pointer Inner L Aileron
         POS 1611.000000 590.000000
         IMAGE ECAM SECONDARY/FCTL/right_pointer_aileron
@@ -101584,22 +101568,6 @@ GROUP ECAM Secondary
         IMAGE ECAM SECONDARY/FCTL/left_pointer_aileron
         DATAREF laminar/A333/flight_controls/composite_innerR_ail[5]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/fctl_inner_ail_R_status
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME -25.000000 50.500000 1.000000
-        KEY_FRAME 25.000000 -48.500000
-        IS_DRAGGABLE 0
-        IS_VERTICAL 1
-        OFFSET 0.000000
-
-      gen_pointer Outer R Aileron
-        POS 1985.000000 590.000000
-        IMAGE ECAM SECONDARY/FCTL/right_pointer_aileron
-        DATAREF laminar/A333/flight_controls/composite_outerR_ail[7]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/fctl_outer_ail_R_status
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -101649,22 +101617,6 @@ GROUP ECAM Secondary
     GROUP Control Ind AMBER
       LOCKED
       HIDE
-      gen_pointer Outer L Aileron 2
-        POS 1599.000000 590.000000
-        IMAGE ECAM SECONDARY/FCTL/left_pointer_aileron_amber
-        DATAREF laminar/A333/flight_controls/composite_outerL_ail[6]
-        SHOW_EQUAL 0.000000 laminar/A333/ecam/fctl_outer_ail_L_status
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME -25.000000 50.500000 1.000000
-        KEY_FRAME 25.000000 -48.500000
-        IS_DRAGGABLE 0
-        IS_VERTICAL 1
-        OFFSET 0.000000
-
       gen_pointer Inner L Aileron 2
         POS 1611.000000 590.000000
         IMAGE ECAM SECONDARY/FCTL/right_pointer_aileron_amber
@@ -101686,22 +101638,6 @@ GROUP ECAM Secondary
         IMAGE ECAM SECONDARY/FCTL/left_pointer_aileron_amber
         DATAREF laminar/A333/flight_controls/composite_innerR_ail[5]
         SHOW_EQUAL 0.000000 laminar/A333/ecam/fctl_inner_ail_R_status
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME -25.000000 50.500000 1.000000
-        KEY_FRAME 25.000000 -48.500000
-        IS_DRAGGABLE 0
-        IS_VERTICAL 1
-        OFFSET 0.000000
-
-      gen_pointer Outer R Aileron 2
-        POS 1985.000000 590.000000
-        IMAGE ECAM SECONDARY/FCTL/right_pointer_aileron_amber
-        DATAREF laminar/A333/flight_controls/composite_outerR_ail[7]
-        SHOW_EQUAL 0.000000 laminar/A333/ecam/fctl_outer_ail_R_status
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102122,55 +102058,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_rotary Yellow HYD
-        POS 1561.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Yellow_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Yellow HYD
         POS 1807.000000 461.000000
-        IMAGE ECAM SECONDARY/FCTL/Yellow_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Yellow HYD
-        POS 1807.000000 740.000000
         IMAGE ECAM SECONDARY/FCTL/Yellow_status
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         LOCKED
@@ -102217,34 +102105,10 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Yellow HYD
-        POS 2009.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Yellow_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Yellow HYD
+      gen_rotary Blue HYD
         POS 1938.000000 427.000000
-        IMAGE ECAM SECONDARY/FCTL/Yellow_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
+        IMAGE ECAM SECONDARY/FCTL/Blue_status
+        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102265,34 +102129,10 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Green HYD
-        POS 1575.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Green_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Green HYD
+      gen_rotary Blue HYD
         POS 1635.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Green_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
+        IMAGE ECAM SECONDARY/FCTL/Blue_status
+        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102337,34 +102177,10 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Green HYD
+      gen_rotary Yellow HYD
         POS 1924.000000 427.000000
-        IMAGE ECAM SECONDARY/FCTL/Green_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Green HYD
-        POS 2023.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Green_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
+        IMAGE ECAM SECONDARY/FCTL/Yellow_status
+        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102433,30 +102249,6 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Green HYD
-        POS 1777.000000 740.000000
-        IMAGE ECAM SECONDARY/FCTL/Green_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
       gen_rotary Blue HYD
         POS 1646.000000 427.000000
         IMAGE ECAM SECONDARY/FCTL/Blue_status
@@ -102481,10 +102273,10 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Blue HYD
+      gen_rotary Green HYD
         POS 1851.000000 538.000000
-        IMAGE ECAM SECONDARY/FCTL/Blue_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
+        IMAGE ECAM SECONDARY/FCTL/Green_status
+        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102553,34 +102345,10 @@ GROUP ECAM Secondary
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary Blue HYD
-        POS 1792.000000 740.000000
-        IMAGE ECAM SECONDARY/FCTL/Blue_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 3
-        BUS_SRC 1
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1450.000000 0.000000 1.000000
-        KEY_FRAME 1451.000000 1.000000 1.000000
-        KEY_FRAME 3100.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary Blue HYD
+      gen_rotary Green HYD
         POS 1649.000000 557.000000
-        IMAGE ECAM SECONDARY/FCTL/Blue_status
-        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
+        IMAGE ECAM SECONDARY/FCTL/Green_status
+        DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -102681,29 +102449,6 @@ GROUP ECAM Secondary
           CLICK_DX 0
           CLICK_DY 0
 
-        gen_rotary L STBY Line
-          POS 1655.000000 624.000000
-          IMAGE ECAM SECONDARY/FUEL/LINEAR/Lengine_pump_stby_path
-          DATAREF laminar/A333/ecam/fuel/left_pump_config[0]
-          LOCKED
-          HIDE
-          LIGHT_MODE GLASS_AUTO
-          LIGHT_RHEOSTAT 3
-          BUS_SRC 1
-          KEY_FRAME 0.000000 -1.000000 1.000000
-          KEY_FRAME 1.000000 0.000000 1.000000
-          KEY_FRAME 2.000000 0.000000
-          DIGITS 1
-          ROTARY_TYPE NO_CLICK
-          CLICK_RADIUS 10.000000
-          CLICK_RADIUS_DY 0.000000
-          OFFSET 0.000000
-          STEP1 1.000000
-          STEP2 1.000000
-          CURSOR DEFAULT
-          CLICK_DX 0
-          CLICK_DY 0
-
       END_GROUP
       GROUP Eng2
         LOCKED
@@ -102765,29 +102510,6 @@ GROUP ECAM Secondary
           KEY_FRAME 0.000000 0.000000 1.000000
           KEY_FRAME 1.900000 0.000000 1.000000
           KEY_FRAME 2.000000 -1.000000
-          DIGITS 1
-          ROTARY_TYPE NO_CLICK
-          CLICK_RADIUS 10.000000
-          CLICK_RADIUS_DY 0.000000
-          OFFSET 0.000000
-          STEP1 1.000000
-          STEP2 1.000000
-          CURSOR DEFAULT
-          CLICK_DX 0
-          CLICK_DY 0
-
-        gen_rotary L STBY Line 2
-          POS 1929.000000 624.000000
-          IMAGE ECAM SECONDARY/FUEL/LINEAR/Rengine_pump_stby_path
-          DATAREF laminar/A333/ecam/fuel/right_pump_config[0]
-          LOCKED
-          HIDE
-          LIGHT_MODE GLASS_AUTO
-          LIGHT_RHEOSTAT 3
-          BUS_SRC 1
-          KEY_FRAME 0.000000 -1.000000 1.000000
-          KEY_FRAME 1.000000 0.000000 1.000000
-          KEY_FRAME 2.000000 0.000000
           DIGITS 1
           ROTARY_TYPE NO_CLICK
           CLICK_RADIUS 10.000000
@@ -102946,52 +102668,6 @@ GROUP ECAM Secondary
       POS 1712.000000 605.000000
       IMAGE ECAM SECONDARY/HYD/engine_pump
       DATAREF laminar/A333/ecam/fuel/pump_L2_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000
-      DIGITS 3
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Fuel Pump S L
-      POS 1633.000000 592.000000
-      IMAGE ECAM SECONDARY/FUEL/standby_fuel_pump
-      DATAREF laminar/A333/ecam/fuel/pump_Lstby_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000 1.000000
-      KEY_FRAME 2.000000 2.000000
-      DIGITS 3
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Fuel Pump S R
-      POS 1951.000000 592.000000
-      IMAGE ECAM SECONDARY/FUEL/standby_fuel_pump
-      DATAREF laminar/A333/ecam/fuel/pump_Rstby_enum[0]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -103520,50 +103196,6 @@ GROUP ECAM Secondary
       CLICK_DX 0
       CLICK_DY 0
 
-    gen_rotary Trim Tank L Xfer
-      POS 1675.000000 476.000000
-      IMAGE ECAM SECONDARY/FUEL/trim_tank_xfer_arrow
-      DATAREF laminar/A333/ecam/fuel/trim_xfer_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 -1.000000 1.000000
-      KEY_FRAME 1.000000 0.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary Trim Tank R Xfer
-      POS 1909.000000 476.000000
-      IMAGE ECAM SECONDARY/FUEL/trim_tank_xfer_arrow
-      DATAREF laminar/A333/ecam/fuel/trim_xfer_enum[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 -1.000000 1.000000
-      KEY_FRAME 1.000000 0.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
     gen_rotary AUX Tank L Xfer
       POS 1602.000000 536.000000
       IMAGE ECAM SECONDARY/FUEL/xfer_right_arrow
@@ -103667,29 +103299,6 @@ GROUP ECAM Secondary
       KEY_FRAME 0.010000 1.000000 1.000000
       KEY_FRAME 1.000000 2.000000
       DIGITS 3
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary ISOL Valve
-      POS 1792.000000 404.000000
-      IMAGE ECAM SECONDARY/FUEL/isol_valve
-      DATAREF laminar/A333/fuel/switches/trim_tank_feed_pos[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME -1.000000 0.000000 1.000000
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 2
       ROTARY_TYPE NO_CLICK
       CLICK_RADIUS 10.000000
       CLICK_RADIUS_DY 0.000000
@@ -104171,7 +103780,7 @@ GROUP ECAM Secondary
       POS 1675.000000 543.000000
       IMAGE ECAM/airbus_display_LED_20_green
       DATAREF sim/flightmodel/weight/m_fuel[0]
-      SHOW_GREATER 2700.000000 sim/flightmodel/weight/m_fuel[0]
+      SHOW_GREATER 750.000000 sim/flightmodel/weight/m_fuel[0]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -104189,7 +103798,7 @@ GROUP ECAM Secondary
       POS 1675.000000 543.000000
       IMAGE LED/airbus_display_LED_20_rnd_tens_amber
       DATAREF sim/flightmodel/weight/m_fuel[0]
-      SHOW_LESS 2700.000000 sim/flightmodel/weight/m_fuel[0]
+      SHOW_LESS 750.000000 sim/flightmodel/weight/m_fuel[0]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -104198,24 +103807,6 @@ GROUP ECAM Secondary
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 10000.000000 10000.000000
       DIGITS 5
-      DECIMALS 0
-      PERIOD_WIDTH 0
-      LED_ROWS 5
-      ROUNDING ROUND_ROUND
-
-    gen_LED Lft Wing Collecter
-      POS 1696.000000 574.500000
-      IMAGE LED/airbus_display_LED_18_rnd_tens_green
-      DATAREF sim/flightmodel/weight/m_fuel[0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1200.000000 1200.000000 1.000000
-      KEY_FRAME 10000.000000 1200.000000
-      DIGITS 4
       DECIMALS 0
       PERIOD_WIDTH 0
       LED_ROWS 5
@@ -104242,7 +103833,7 @@ GROUP ECAM Secondary
       POS 1909.000000 543.000000
       IMAGE ECAM/airbus_display_LED_20_green
       DATAREF sim/flightmodel/weight/m_fuel[2]
-      SHOW_GREATER 2700.000000 sim/flightmodel/weight/m_fuel[2]
+      SHOW_GREATER 750.000000 sim/flightmodel/weight/m_fuel[2]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -104260,7 +103851,7 @@ GROUP ECAM Secondary
       POS 1909.000000 543.000000
       IMAGE LED/airbus_display_LED_20_rnd_tens_amber
       DATAREF sim/flightmodel/weight/m_fuel[2]
-      SHOW_LESS 2700.000000 sim/flightmodel/weight/m_fuel[2]
+      SHOW_LESS 750.000000 sim/flightmodel/weight/m_fuel[2]
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -104269,24 +103860,6 @@ GROUP ECAM Secondary
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 10000.000000 10000.000000
       DIGITS 5
-      DECIMALS 0
-      PERIOD_WIDTH 0
-      LED_ROWS 5
-      ROUNDING ROUND_ROUND
-
-    gen_LED Rgt Wing Collecter
-      POS 1888.000000 574.500000
-      IMAGE LED/airbus_display_LED_18_rnd_tens_green
-      DATAREF sim/flightmodel/weight/m_fuel[2]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1200.000000 1200.000000 1.000000
-      KEY_FRAME 10000.000000 1200.000000
-      DIGITS 4
       DECIMALS 0
       PERIOD_WIDTH 0
       LED_ROWS 5
@@ -104321,23 +103894,6 @@ GROUP ECAM Secondary
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 4000.000000 4000.000000
       DIGITS 4
-      DECIMALS 0
-      PERIOD_WIDTH 0
-      LED_ROWS 6
-      ROUNDING ROUND_ROUND
-
-    gen_LED Trim Tank Fuel
-      POS 1792.000000 365.000000
-      IMAGE ECAM/airbus_display_LED_20_green
-      DATAREF sim/flightmodel/weight/m_fuel[5]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 3
-      BUS_SRC 1
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 10000.000000 10000.000000
-      DIGITS 5
       DECIMALS 0
       PERIOD_WIDTH 0
       LED_ROWS 6
