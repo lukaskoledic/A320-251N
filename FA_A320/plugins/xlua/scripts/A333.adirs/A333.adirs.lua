@@ -71,6 +71,10 @@ A333_adirs_in = {
 -- switching selectors: -1 CAPT 3, 0 NORM, 1 F/O 3
 A333DR_switching_att_hdg		= create_dataref("laminar/A333/switching/att_hdg", "number")
 A333DR_switching_air_data		= create_dataref("laminar/A333/switching/air_data", "number")
+-- EIS DMC (-1 CAPT 3, 0 NORM, 1 F/O 3; the DMCs do not fail here) and ECAM/ND XFR (-1 CAPT, 0 NORM, 1 F/O:
+-- the SD on that side's ND, Cockpit.obj)
+A333DR_switching_eis_dmc		= create_dataref("laminar/A333/switching/eis_dmc", "number")
+A333DR_switching_ecam_nd		= create_dataref("laminar/A333/switching/ecam_nd", "number")
 
 -- per ADIRU n: irN_ok / adrN_ok (1 = output valid), irN_aligning, irN_align_left (s),
 -- irN_fault / adrN_fault (FAULT light: the ADIRU is selected on but has no power),
@@ -116,6 +120,22 @@ function A333_air_data_right_CMDhandler(phase, duration)
 	if phase == 0 then A333DR_switching_air_data = step(A333DR_switching_air_data, 1) end
 end
 
+function A333_eis_dmc_left_CMDhandler(phase, duration)
+	if phase == 0 then A333DR_switching_eis_dmc = math.max(-1, A333DR_switching_eis_dmc - 1) end
+end
+function A333_eis_dmc_right_CMDhandler(phase, duration)
+	if phase == 0 then A333DR_switching_eis_dmc = math.min(1, A333DR_switching_eis_dmc + 1) end
+end
+function A333_ecam_nd_left_CMDhandler(phase, duration)
+	if phase == 0 then A333DR_switching_ecam_nd = math.max(-1, A333DR_switching_ecam_nd - 1) end
+end
+function A333_ecam_nd_right_CMDhandler(phase, duration)
+	if phase == 0 then A333DR_switching_ecam_nd = math.min(1, A333DR_switching_ecam_nd + 1) end
+end
+A333CMD_eis_dmc_left	= create_command("laminar/A333/knobs/switching/eis_dmc_left", "EIS DMC switching: towards CAPT 3", A333_eis_dmc_left_CMDhandler)
+A333CMD_eis_dmc_right	= create_command("laminar/A333/knobs/switching/eis_dmc_right", "EIS DMC switching: towards F/O 3", A333_eis_dmc_right_CMDhandler)
+A333CMD_ecam_nd_left	= create_command("laminar/A333/knobs/switching/ecam_nd_left", "ECAM/ND XFR: towards CAPT", A333_ecam_nd_left_CMDhandler)
+A333CMD_ecam_nd_right	= create_command("laminar/A333/knobs/switching/ecam_nd_right", "ECAM/ND XFR: towards F/O", A333_ecam_nd_right_CMDhandler)
 A333CMD_att_hdg_left	= create_command("laminar/A333/knobs/switching/att_hdg_left", "ATT HDG switching: towards CAPT 3", A333_att_hdg_left_CMDhandler)
 A333CMD_att_hdg_right	= create_command("laminar/A333/knobs/switching/att_hdg_right", "ATT HDG switching: towards F/O 3", A333_att_hdg_right_CMDhandler)
 A333CMD_air_data_left	= create_command("laminar/A333/knobs/switching/air_data_left", "AIR DATA switching: towards CAPT 3", A333_air_data_left_CMDhandler)

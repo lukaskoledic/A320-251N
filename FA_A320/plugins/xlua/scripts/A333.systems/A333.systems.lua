@@ -1705,9 +1705,10 @@ function A333_fuel_system()
 	A333_ECAM_fuel_left_aux_xfer_enum = st.outer_xfr[1] and 1 or 0
 	A333_ECAM_fuel_right_aux_xfer_enum = st.outer_xfr[2] and 1 or 0
 
-	-- centre transfer valves: green when on, amber with FAULT, arrows while transferring
-	A333_ECAM_fuel_pump_CL_enum = xfr_pb[1] and (A320DR_fuel_xfr_L_fault == 1 and 2 or 1) or 0
-	A333_ECAM_fuel_pump_CR_enum = xfr_pb[2] and (A320DR_fuel_xfr_R_fault == 1 and 2 or 1) or 0
+	-- centre transfer (jet pumps driven by the wing pumps): green when on, LO when that wing's
+	-- pumps are off (no motive flow), arrows while transferring
+	A333_ECAM_fuel_pump_CL_enum = xfr_pb[1] and (wing_pumps[1] and 1 or 2) or 0
+	A333_ECAM_fuel_pump_CR_enum = xfr_pb[2] and (wing_pumps[2] and 1 or 2) or 0
 	A333_ECAM_fuel_ctr_L_xfer_enum = st[1] and 1 or 0
 	A333_ECAM_fuel_ctr_R_xfer_enum = st[2] and 1 or 0
 	A333_ECAM_fuel_center_xfer_any = (st[1] or st[2]) and 1 or 0
@@ -2830,7 +2831,7 @@ function A333_ecam_page_APU()
 		idg1_temp_target = simDR_TAT + ( 0.05 * (simDR_EGT[0] - simDR_TAT))
 	elseif simDR_gen_on[0] == 1 then
 		if simDR_gen1_fail ~=6 then
-			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT) + (simDR_generator1_amps / 333) * 150)
+			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT) + (simDR_generator1_amps / 575) * 100)
 		elseif simDR_gen1_fail == 6 then
 			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT))
 		end
@@ -2841,7 +2842,7 @@ function A333_ecam_page_APU()
 		idg2_temp_target = simDR_TAT + ( 0.05 * (simDR_EGT[1] - simDR_TAT))
 	elseif simDR_gen_on[1] == 1 then
 		if simDR_gen2_fail ~=6 then
-			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT) + (simDR_generator2_amps / 333) * 150)
+			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT) + (simDR_generator2_amps / 575) * 100)
 		elseif simDR_gen2_fail == 6 then
 			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT))
 		end

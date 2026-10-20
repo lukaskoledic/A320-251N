@@ -185,6 +185,8 @@ function A333_system_display_mamanger()
 		end
 	end
 
+	if displayPage == 5 then displayPage = 4 end						-- A320: one ELEC page (AC and DC)
+
 	A333DR_ecam_sys_page = displayPage
 
 end

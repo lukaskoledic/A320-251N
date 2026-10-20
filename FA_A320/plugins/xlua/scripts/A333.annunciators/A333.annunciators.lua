@@ -1494,6 +1494,9 @@ end
 
 function A333_ecp_SetSystemPageAnnunciatorDatarefs()
 
+	-- A320: one ELEC page pushbutton, lit for the AC or the DC page
+	systemPagePushbuttonAnnunciatorTarget[4] = math.max(systemPagePushbuttonAnnunciatorTarget[4], systemPagePushbuttonAnnunciatorTarget[5])
+
 	A333_annun_ecam_mode_eng = A333_set_animation_position(A333_annun_ecam_mode_eng, systemPagePushbuttonAnnunciatorTarget[1], 0, 1, 18)
 	A333_annun_ecam_mode_bleed = A333_set_animation_position(A333_annun_ecam_mode_bleed, systemPagePushbuttonAnnunciatorTarget[2], 0, 1, 18)
 	A333_annun_ecam_mode_press = A333_set_animation_position(A333_annun_ecam_mode_press, systemPagePushbuttonAnnunciatorTarget[3], 0, 1, 18)

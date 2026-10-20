@@ -615,6 +615,24 @@ A333DR_rat_guard_pos				= create_dataref("laminar/A333/buttons/hyd/rat_guard_pos
 A333DR_rat_man_pos					= create_dataref("laminar/A333/buttons/hyd/rat_man_pos", "number")
 -- BLUE ELEC PUMP guard (the pushbutton works with it open)
 A333DR_blue_pump_guard				= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard", "number")
+-- IDG 1 / 2 guards (the disconnect pushbuttons work with them open)
+A333DR_idg1_guard					= create_dataref("laminar/A333/buttons/elec/idg1_guard", "number")
+A333DR_idg1_guard_pos				= create_dataref("laminar/A333/buttons/elec/idg1_guard_pos", "number")
+A333DR_idg2_guard					= create_dataref("laminar/A333/buttons/elec/idg2_guard", "number")
+A333DR_idg2_guard_pos				= create_dataref("laminar/A333/buttons/elec/idg2_guard_pos", "number")
+simDR_idg_N2						= find_dataref("sim/cockpit2/engine/indicators/N2_percent")
+-- EMER ELEC PWR panel: GEN 1 LINE (1 normal, 0 OFF), EMER GEN TEST and RAT & EMER GEN MAN ON (guarded)
+function A333_gen1_line_written() end		-- writable: ready-to-fly / cold and dark
+A333DR_gen1_line					= create_dataref("laminar/A333/buttons/elec/gen1_line", "number", A333_gen1_line_written)
+A333DR_gen1_line_pos				= create_dataref("laminar/A333/buttons/elec/gen1_line_pos", "number")
+A333DR_emer_gen_test_guard			= create_dataref("laminar/A333/buttons/elec/emer_gen_test_guard", "number")
+A333DR_emer_gen_test_guard_pos		= create_dataref("laminar/A333/buttons/elec/emer_gen_test_guard_pos", "number")
+A333DR_emer_gen_test_pos			= create_dataref("laminar/A333/buttons/elec/emer_gen_test_pos", "number")
+A333DR_emer_man_on_guard			= create_dataref("laminar/A333/buttons/elec/emer_man_on_guard", "number")
+A333DR_emer_man_on_guard_pos		= create_dataref("laminar/A333/buttons/elec/emer_man_on_guard_pos", "number")
+A333DR_emer_man_on_pos				= create_dataref("laminar/A333/buttons/elec/emer_man_on_pos", "number")
+A333_gen_pb_target = {true, true}
+A333_emer_test_paged = false
 function A333_blue_pump_guard_pos_written() end		-- writable: the autostart opens the guard
 A333DR_blue_pump_guard_pos			= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard_pos", "number", A333_blue_pump_guard_pos_written)
 simDR_hyd_ias						= find_dataref("sim/flightmodel/position/indicated_airspeed")
@@ -692,6 +710,11 @@ A333_keypad_number					= create_dataref("laminar/A333/status/cockpit_door_keypad
 A333_evac_command_pos				= create_dataref("laminar/A333/buttons/evac_command_pos", "number")
 A333_evac_horn_off_pos				= create_dataref("laminar/A333/buttons/evac_horn_off_pos", "number")
 A333_evac_capt_purs_pos				= create_dataref("laminar/A333/switches/evac_capt_purs_pos", "number")
+A333_evac_capt_purs_anim			= create_dataref("laminar/A333/switches/evac_capt_purs_anim", "number")
+-- COMMAND guard (the pushbutton works with it open)
+A333DR_evac_guard					= create_dataref("laminar/A333/buttons/evac_guard", "number")
+A333DR_evac_guard_pos				= create_dataref("laminar/A333/buttons/evac_guard_pos", "number")
+A333_evac_press_ok = false
 
 A333_evac_horn_on					= create_dataref("laminar/A333/sounds/evac_horn_on", "number")
 
@@ -1227,17 +1250,14 @@ function sim_generator1_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_buttons_gen1_pos == 0 then
 			A333_buttons_gen1_pos = 1.2
-			simDR_simDR_generator1 = 1
+			A333_gen_pb_target[1] = true
 		elseif A333_buttons_gen1_pos == 1 then
 			A333_buttons_gen1_pos = 1.2
-			simDR_simDR_generator1 = 0
+			A333_gen_pb_target[1] = false
 		end
+		simDR_generator1 = (A333_gen_pb_target[1] and A333DR_gen1_line == 1) and 1 or 0
 	elseif phase == 2 then
-		if simDR_simDR_generator1 == 1 then
-			A333_buttons_gen1_pos = 1
-		elseif simDR_simDR_generator1 == 0 then
-			A333_buttons_gen1_pos = 0
-		end
+		A333_buttons_gen1_pos = A333_gen_pb_target[1] and 1 or 0
 	end
 end
 
@@ -1246,17 +1266,14 @@ function sim_generator2_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_buttons_gen2_pos == 0 then
 			A333_buttons_gen2_pos = 1.2
-			simDR_simDR_generator2 = 1
+			A333_gen_pb_target[2] = true
 		elseif A333_buttons_gen2_pos == 1 then
 			A333_buttons_gen2_pos = 1.2
-			simDR_simDR_generator2 = 0
+			A333_gen_pb_target[2] = false
 		end
+		simDR_generator2 = A333_gen_pb_target[2] and 1 or 0
 	elseif phase == 2 then
-		if simDR_simDR_generator2 == 1 then
-			A333_buttons_gen2_pos = 1
-		elseif simDR_simDR_generator2 == 0 then
-			A333_buttons_gen2_pos = 0
-		end
+		A333_buttons_gen2_pos = A333_gen_pb_target[2] and 1 or 0
 	end
 end
 
@@ -2378,25 +2395,81 @@ end
 
 -- IDG DISCONNECT
 
-function A333_idg1_disconnect_CMDhandler(phase, duration)
+function A333_idg_disconnect(eng, phase)
+	local guard = eng == 1 and A333DR_idg1_guard_pos or A333DR_idg2_guard_pos
+	if phase == 0 then A333_idg_press_ok[eng] = guard >= 0.8 end
+	if not A333_idg_press_ok[eng] then return end							-- guarded
+	local pos = phase == 2 and 0 or 1
+	if eng == 1 then A333_buttons_idg1_discon_pos = pos else A333_buttons_idg2_discon_pos = pos end
+	if phase ~= 2 and simDR_idg_N2[eng - 1] > 14 then
+		if eng == 1 then
+			simDR_IDG1_disconnect = 6
+			A333_IDG1_status = 0
+		else
+			simDR_IDG2_disconnect = 6
+			A333_IDG2_status = 0
+		end
+	end
+end
+A333_idg_press_ok = {false, false}
+
+function A333_idg1_disconnect_CMDhandler(phase, duration) A333_idg_disconnect(1, phase) end
+
+-- GEN 1 LINE: OFF opens the generator 1 line contactor (AC 1 then comes through the bus tie);
+-- the generator keeps running
+function A333_gen1_line_toggleCMDhandler(phase, duration)
 	if phase == 0 then
-		A333_buttons_idg1_discon_pos = 1
-		simDR_IDG1_disconnect = 6
+		A333DR_gen1_line = 1 - A333DR_gen1_line
+		A333DR_gen1_line_pos = 1
+		if A333DR_gen1_line == 0 then
+			simDR_generator1 = 0
+		elseif A333_buttons_gen1_pos >= 0.5 then
+			simDR_generator1 = 1
+		end
 	elseif phase == 2 then
-		A333_buttons_idg1_discon_pos = 0
-		A333_IDG1_status = 0
+		A333DR_gen1_line_pos = 0
 	end
 end
 
-function A333_idg2_disconnect_CMDhandler(phase, duration)
+function A333_emer_gen_test_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_emer_gen_test_guard = 1 - A333DR_emer_gen_test_guard end
+end
+
+function A333_emer_man_on_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_emer_man_on_guard = 1 - A333DR_emer_man_on_guard end
+end
+
+-- EMER GEN TEST (guarded, held): A333.elec runs the test while it is pressed; the ELEC page
+-- comes up for the test
+function A333_emer_gen_testCMDhandler(phase, duration)
+	if phase == 0 then A333_emer_test_ok = A333DR_emer_gen_test_guard_pos >= 0.8 end
+	if not A333_emer_test_ok then return end
 	if phase == 0 then
-		A333_buttons_idg2_discon_pos = 1
-		simDR_IDG2_disconnect = 6
+		A333DR_emer_gen_test_pos = 1
+		A333_emer_test_paged = A333DR_ecp_sys_page_pushbutton_annun[3] ~= 1
+		if A333_emer_test_paged then A333_emer_page_pulse = 2 end
 	elseif phase == 2 then
-		A333_buttons_idg2_discon_pos = 0
-		A333_IDG2_status = 0
+		A333DR_emer_gen_test_pos = 0
+		if A333_emer_test_paged and A333DR_ecp_sys_page_pushbutton_annun[3] == 1 then
+			A333_emer_page_pulse = 2
+		end
+		A333_emer_test_paged = false
 	end
 end
+A333_emer_test_ok = false
+A333_emer_page_pulse = 0		-- presses the ECAM ELEC key over two frames (the ECAM wants the edge)
+
+-- RAT & EMER GEN MAN ON (guarded): deploys the RAT; it stays out (stowed on the ground only)
+function A333_emer_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_emer_man_on_guard_pos > 0.8 then
+		A333DR_emer_man_on_pos = 1
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	elseif phase == 2 then
+		A333DR_emer_man_on_pos = 0
+	end
+end
+function A333_idg2_disconnect_CMDhandler(phase, duration) A333_idg_disconnect(2, phase) end
 
 function A333_ext_powerA_toggle_CMDhandler(phase, duration)
 	if phase == 0 then
@@ -2845,6 +2918,14 @@ end
 
 function A333_blue_pump_guard_toggleCMDhandler(phase, duration)
 	if phase == 0 then A333DR_blue_pump_guard = 1 - A333DR_blue_pump_guard end
+end
+
+function A333_idg1_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_idg1_guard = 1 - A333DR_idg1_guard end
+end
+
+function A333_idg2_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_idg2_guard = 1 - A333DR_idg2_guard end
 end
 
 -- RAT MAN ON: momentary, works with the guard open; the RAT stays out (stowed on the ground only)
@@ -3819,15 +3900,12 @@ function A333_ecam_button_el_dc_CMDhandler(phase, duration)
 	end
 end
 
--- The A320 has one ELEC key for the A330's EL/AC and EL/DC pages:
--- first press AC page, second press DC page, third press back to automatic.
+-- The A320 has one ELEC key and one ELEC page (AC and DC together): it calls the page, a second
+-- press goes back to automatic.
 function A333_ecam_button_elec_CMDhandler(phase, duration)
 	if phase == 0 then
 		A333_ecam_button_el_ac_pos = 1
-		local systemPage = 4
-		if A333DR_ecp_sys_page_pushbutton_annun[3] == 1 or A333DR_ecp_sys_page_pushbutton_annun[4] == 1 then
-			systemPage = 5
-		end
+		local systemPage = A333DR_ecp_sys_page_pushbutton_annun[4] == 1 and 5 or 4
 		if A333DR_ecp_pushbutton_process_step[systemPage] == 0 then
 			A333DR_ecp_pushbutton_process_step[systemPage] = 1
 		end
@@ -4002,7 +4080,18 @@ end
 
 -- EVAC
 
+function A333_evac_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_evac_guard = 1 - A333DR_evac_guard end
+end
+
+function A333_evac_capt_purs_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333_evac_capt_purs_pos = 1 - A333_evac_capt_purs_pos end
+end
+
+-- EVAC COMMAND (guarded): ON sounds the horn and flashes EVAC; OFF stops both
 function A333_evac_command_togCMDhandler(phase, duration)
+	if phase == 0 then A333_evac_press_ok = A333DR_evac_guard_pos >= 0.8 end
+	if not A333_evac_press_ok then return end
 	if phase == 0 then
 		if A333_evac_command_pos == 0 then
 			A333_evac_command_pos = 1.2
@@ -4010,6 +4099,7 @@ function A333_evac_command_togCMDhandler(phase, duration)
 			evac_command_pos = 1
 		elseif A333_evac_command_pos == 1 then
 			A333_evac_command_pos = 1.2
+			A333_evac_horn_on = 0
 			evac_command_pos = 0
 		end
 	elseif phase == 2 then
@@ -4452,6 +4542,13 @@ A333CMD_trim_tank_feed_mode_dn			= create_command("laminar/A333/switches/trim_ta
 
 ----- HYDRAULICS -----
 
+A333CMD_gen1_line_toggle				= create_command("laminar/A333/buttons/elec/gen1_line_toggle", "GEN 1 LINE", A333_gen1_line_toggleCMDhandler)
+A333CMD_emer_gen_test_guard_toggle		= create_command("laminar/A333/buttons/elec/emer_gen_test_guard_toggle", "EMER GEN TEST guard open/close", A333_emer_gen_test_guard_toggleCMDhandler)
+A333CMD_emer_gen_test					= create_command("laminar/A333/buttons/elec/emer_gen_test", "EMER GEN TEST (guard open, hold)", A333_emer_gen_testCMDhandler)
+A333CMD_emer_man_on_guard_toggle		= create_command("laminar/A333/buttons/elec/emer_man_on_guard_toggle", "RAT & EMER GEN MAN ON guard open/close", A333_emer_man_on_guard_toggleCMDhandler)
+A333CMD_emer_man_on					= create_command("laminar/A333/buttons/elec/emer_man_on", "RAT & EMER GEN MAN ON (guard open)", A333_emer_man_onCMDhandler)
+A333CMD_idg1_guard_toggle				= create_command("laminar/A333/buttons/elec/idg1_guard_toggle", "IDG 1 guard open/close", A333_idg1_guard_toggleCMDhandler)
+A333CMD_idg2_guard_toggle				= create_command("laminar/A333/buttons/elec/idg2_guard_toggle", "IDG 2 guard open/close", A333_idg2_guard_toggleCMDhandler)
 A333CMD_blue_pump_guard_toggle			= create_command("laminar/A333/buttons/hyd/blue_pump_guard_toggle", "BLUE ELEC PUMP guard open/close", A333_blue_pump_guard_toggleCMDhandler)
 A333CMD_rat_guard_toggle				= create_command("laminar/A333/buttons/hyd/rat_guard_toggle", "RAT MAN ON guard open/close", A333_rat_guard_toggleCMDhandler)
 A333CMD_rat_man_on						= create_command("laminar/A333/buttons/hyd/rat_man_on", "RAT MAN ON (guard open)", A333_rat_man_onCMDhandler)
@@ -4528,6 +4625,8 @@ A333CMD_cockpit_door_keypad				= create_command("laminar/A333/buttons/cockpit_do
 
 -- EVAC
 
+A333CMD_evac_guard_toggle				= create_command("laminar/A333/buttons/evac_guard_toggle", "EVAC COMMAND guard open/close", A333_evac_guard_toggleCMDhandler)
+A333CMD_evac_capt_purs_toggle			= create_command("laminar/A333/buttons/evac_capt_purs_toggle", "EVAC CAPT & PURS / CAPT", A333_evac_capt_purs_toggleCMDhandler)
 A333CMD_evac_command_tog				= create_command("laminar/A333/buttons/evac_command_tog", "EVACUATION COMMAND", A333_evac_command_togCMDhandler)
 A333CMD_evac_horn_off_push				= create_command("laminar/A333/buttons/evac_horn_off_push", "EVACUATION HORN OFF", A333_evac_horn_off_pushCMDhandler)
 A333CMD_evac_capt_purs_up				= create_command("laminar/A333/buttons/evac_capt_purs_up", "EVAC Captain & Purser Priority", A333_evac_capt_purs_upCMDhandler)
@@ -5451,6 +5550,30 @@ function A333_hyd_elec_pumps()
 	g = A333DR_blue_pump_guard_pos
 	if A333DR_blue_pump_guard > g then g = math.min(1, g + step) elseif A333DR_blue_pump_guard < g then g = math.max(0, g - step) end
 	A333DR_blue_pump_guard_pos = g
+	g = A333DR_idg1_guard_pos
+	if A333DR_idg1_guard > g then g = math.min(1, g + step) elseif A333DR_idg1_guard < g then g = math.max(0, g - step) end
+	A333DR_idg1_guard_pos = g
+	g = A333DR_idg2_guard_pos
+	if A333DR_idg2_guard > g then g = math.min(1, g + step) elseif A333DR_idg2_guard < g then g = math.max(0, g - step) end
+	A333DR_idg2_guard_pos = g
+	if A333_emer_page_pulse == 2 then
+		A333_ecam_button_elec_CMDhandler(0, 0)
+	elseif A333_emer_page_pulse == 1 then
+		A333_ecam_button_elec_CMDhandler(2, 0)
+	end
+	A333_emer_page_pulse = math.max(0, A333_emer_page_pulse - 1)
+	g = A333DR_evac_guard_pos
+	if A333DR_evac_guard > g then g = math.min(1, g + step) elseif A333DR_evac_guard < g then g = math.max(0, g - step) end
+	A333DR_evac_guard_pos = g
+	g = A333_evac_capt_purs_anim											-- the lever snaps over in 0.1 s
+	if A333_evac_capt_purs_pos > g then g = math.min(1, g + 10 * SIM_PERIOD) elseif A333_evac_capt_purs_pos < g then g = math.max(0, g - 10 * SIM_PERIOD) end
+	A333_evac_capt_purs_anim = g
+	g = A333DR_emer_gen_test_guard_pos
+	if A333DR_emer_gen_test_guard > g then g = math.min(1, g + step) elseif A333DR_emer_gen_test_guard < g then g = math.max(0, g - step) end
+	A333DR_emer_gen_test_guard_pos = g
+	g = A333DR_emer_man_on_guard_pos
+	if A333DR_emer_man_on_guard > g then g = math.min(1, g + step) elseif A333DR_emer_man_on_guard < g then g = math.max(0, g - step) end
+	A333DR_emer_man_on_guard_pos = g
 	if simDR_hyd_on_ground == 0 and simDR_hyd_ias > 100 and simDR_bus1_volts < 20 and simDR_bus2_volts < 20 then
 		A333_rat_commanded = true
 		simDR_ram_air_turbine = 1
@@ -5863,6 +5986,7 @@ function A333_set_switches_all_modes()
 
 	A333_IDG1_status = 1
 	A333_IDG2_status = 1
+	A333DR_gen1_line = 1
 
 	A333DR_audio_panel_capt_volume_0 = 0.5 + (0.25 * audio_panel_capt_volume_0_init)
 	A333DR_audio_panel_capt_volume_1 = 0.5 + (0.25 * audio_panel_capt_volume_1_init)

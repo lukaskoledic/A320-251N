@@ -1624,6 +1624,34 @@ function A333_ewd_msg.NAV_IR_2_3_FAULT.Action()
 
 end
 
+function A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Action()
+
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Action()
+
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_GEN_1_FAULT.Action()
+
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_GEN_2_FAULT.Action()
+
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
 function A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Action()
 
 	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.MsgLine[1].MsgStatus = 1

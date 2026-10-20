@@ -2305,6 +2305,35 @@ end
 
 
 
+-- A320 ELEC (A333.ecam_fws200)
+function A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Monitor.audio.IN = bool2logic(ELECIDG1OVHT)
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Monitor.video.IN = bool2logic(ELECIDG1OVHT)
+
+end
+
+function A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Monitor.audio.IN = bool2logic(ELECIDG2OVHT)
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Monitor.video.IN = bool2logic(ELECIDG2OVHT)
+
+end
+
+function A333_ewd_msg.ELEC_GEN_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_GEN_1_FAULT.Monitor.audio.IN = bool2logic(ELECGEN1FAULT)
+	A333_ewd_msg.ELEC_GEN_1_FAULT.Monitor.video.IN = bool2logic(ELECGEN1FAULT)
+
+end
+
+function A333_ewd_msg.ELEC_GEN_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_GEN_2_FAULT.Monitor.audio.IN = bool2logic(ELECGEN2FAULT)
+	A333_ewd_msg.ELEC_GEN_2_FAULT.Monitor.video.IN = bool2logic(ELECGEN2FAULT)
+
+end
+
 -- A320 hydraulic reservoirs (A333.ecam_fws200)
 function A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.WarningMonitor()
 
@@ -3857,6 +3886,12 @@ end
 
 
 
+
+function A333_ewd_msg.GALLEY_SHED.WarningMonitor()
+
+	A333_ewd_msg.GALLEY_SHED.Monitor.video.IN = bool2logic(ELECGALLEYSHED)
+
+end
 
 function A333_ewd_msg.RAM_AIR_ON.WarningMonitor()
 

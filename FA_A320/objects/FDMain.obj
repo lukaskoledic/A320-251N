@@ -906246,30 +906246,136 @@ IDX	823394
 	ANIM_trans	0	0	0	0	-0.00079	-0.000125	0	1	laminar/A333/buttons/mcdu2/key_E
 		TRIS	43620 234
 	ANIM_end
-	TRIS	43854 24
-	TRIS	43878 24
-	TRIS	43902 33
-	TRIS	43935 33
-	TRIS	43968 24
-	TRIS	43992 42
-	TRIS	44034 42
-	TRIS	44076 42
-	TRIS	44118 42
-	TRIS	44160 42
-	TRIS	44202 42
-	TRIS	44244 42
-	TRIS	44286 42
-	TRIS	44328 42
-	TRIS	44370 42
-	TRIS	44412 42
-	TRIS	44454 42
-	TRIS	44496 42
-	TRIS	44538 42
-	TRIS	44580 42
-	TRIS	44622 42
-	TRIS	44664 42
-	TRIS	44706 42
-	TRIS	44748 24
+	ANIM_begin
+	ANIM_trans	-0.02255	0.06695	1.89830	-0.02255	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/air_data
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	0.02255	-0.06695	-1.89830	0.02255	-0.06695	-1.89830
+		TRIS	43854 24
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.06755	0.06695	1.89830	-0.06755	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/att_hdg
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	0.06755	-0.06695	-1.89830	0.06755	-0.06695	-1.89830
+		TRIS	43878 24
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.08208	0.05304	1.98129	-0.08208	0.05304	1.98129
+	ANIM_rotate_begin	0.0019	0.9865	0.1638	laminar/A333/ecam/lower_display_knob
+	ANIM_rotate_key	0	150
+	ANIM_rotate_key	1	-150
+	ANIM_rotate_end
+	ANIM_trans	0.08208	-0.05304	-1.98129	0.08208	-0.05304	-1.98129
+		TRIS	43902 33
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.08195	0.05902	1.94688	-0.08195	0.05902	1.94688
+	ANIM_rotate_begin	0.0019	0.9865	0.1638	laminar/A333/ecam/upper_display_knob
+	ANIM_rotate_key	0	150
+	ANIM_rotate_key	1	-150
+	ANIM_rotate_end
+	ANIM_trans	0.08195	-0.05902	-1.94688	0.08195	-0.05902	-1.94688
+		TRIS	43935 33
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.02245	0.06695	1.89830	0.02245	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/eis_dmc
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	-0.02245	-0.06695	-1.89830	-0.02245	-0.06695	-1.89830
+		TRIS	43968 24
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/eng_pos
+		TRIS	43992 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/bleed_pos
+		TRIS	44034 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/press_pos
+		TRIS	44076 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/el_ac_pos
+		TRIS	44118 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/hyd_pos
+		TRIS	44160 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/fuel_pos
+		TRIS	44202 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/apu_pos
+		TRIS	44244 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/cond_pos
+		TRIS	44286 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/door_pos
+		TRIS	44328 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/wheel_pos
+		TRIS	44370 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/f_ctl_pos
+		TRIS	44412 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/all_pos
+		TRIS	44454 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/to_config_pos
+		TRIS	44496 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/emer_cancel_pos
+		TRIS	44538 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/clr_capt_pos
+		TRIS	44580 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/sts_pos
+		TRIS	44622 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/rcl_pos
+		TRIS	44664 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/clr_fo_pos
+		TRIS	44706 42
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.06745	0.06695	1.89830	0.06745	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/ecam_nd
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	-0.06745	-0.06695	-1.89830	-0.06745	-0.06695	-1.89830
+		TRIS	44748 24
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	0	-0.00079	-0.000125	0	1	laminar/A333/buttons/mcdu1/legs
 		TRIS	44772 234

@@ -292,6 +292,12 @@ function A333_fws_global_variable_assignment()
     GPBRKON         = ternary(simDR_park_brake >= 0.5, true, false)
     GASKDOFF        = ternary(simDR_nosewheel_steer_on == 0, true, false)	-- A/SKID & N/W STRG switch off
     HYDGRSVRLOAIR = A333DR_fws_green_rsvr_lo_air == 1
+    -- A320 ELEC (A333.elec)
+    ELECGEN1FAULT = A333DR_fws_gen1_fault == 1
+    ELECGEN2FAULT = A333DR_fws_gen2_fault == 1
+    ELECIDG1OVHT = A333DR_fws_idg1_ovht == 1
+    ELECIDG2OVHT = A333DR_fws_idg2_ovht == 1
+    ELECGALLEYSHED = A333DR_fws_galley_shed == 1
     HYDGRSVROVHT = A333DR_fws_green_rsvr_ovht == 1
     HYDBRSVRLOAIR = A333DR_fws_blue_rsvr_lo_air == 1
     HYDBRSVROVHT = A333DR_fws_blue_rsvr_ovht == 1

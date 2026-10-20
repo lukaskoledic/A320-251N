@@ -735,6 +735,39 @@ A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
 
 
 
+-- A320 ELEC (A333.elec, see A333.ecam_fws200)
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT = newEWDwarningMessage('ELEC_IDG_1_OIL_OVHT', 'ELEC$1', 'ELEC', 'IDG 1 OIL OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4250)
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -IDG 1..............DISC', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT = newEWDwarningMessage('ELEC_IDG_2_OIL_OVHT', 'ELEC$1', 'ELEC', 'IDG 2 OIL OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4255)
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -IDG 2..............DISC', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_GEN_1_FAULT = newEWDwarningMessage('ELEC_GEN_1_FAULT', 'ELEC$1', 'ELEC', 'GEN 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4260)
+A333_ewd_msg.ELEC_GEN_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_GEN_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GEN 1.......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = '   .IF UNSUCCESSFUL :   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -GEN 1...............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_GEN_2_FAULT = newEWDwarningMessage('ELEC_GEN_2_FAULT', 'ELEC$1', 'ELEC', 'GEN 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4265)
+A333_ewd_msg.ELEC_GEN_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_GEN_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GEN 2.......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = '   .IF UNSUCCESSFUL :   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -GEN 2...............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
 -- A320 hydraulic reservoirs (A333.systems, see A333.ecam_fws200)
 A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR = newEWDwarningMessage('HYD_G_RSVR_LO_AIR_PR', 'HYD$1', 'HYD', 'G RSVR LO AIR PR', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5300)
 A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Inhibit = {0,0,0,1,1,0,0,1,0,0}
@@ -1463,6 +1496,10 @@ A333_ewd_msg.AUTO_BRK_OFF.CmdInputs = ''
 A333_ewd_msg.CTR_TK_FEEDG = newEWDwarningMessage('CTR_TK_FEEDG', 'MEM1$19', 'CTR TK FEEDG', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9180)
 A333_ewd_msg.CTR_TK_FEEDG.Inhibit = {0,0,0,0,0,0,0,0,0,0}
 A333_ewd_msg.CTR_TK_FEEDG.CmdInputs = ''
+
+A333_ewd_msg.GALLEY_SHED = newEWDwarningMessage('GALLEY_SHED', 'MEM1$21', 'GALLEY SHED ', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9200)
+A333_ewd_msg.GALLEY_SHED.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.GALLEY_SHED.CmdInputs = ''
 
 A333_ewd_msg.FUEL_X_FEED = newEWDwarningMessage('FUEL_X_FEED', 'MEM1$20', 'FUEL X FEED ', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9190)
 A333_ewd_msg.FUEL_X_FEED.Inhibit = {0,0,0,0,0,0,0,0,0,0}

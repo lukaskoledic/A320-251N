@@ -282,6 +282,19 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/buttons/oxy/crew_valve_pos > 1.1
 END_SOUND_ATTACHMENT
 
+# EVAC HORN SHUT OFF and CAPT & PURS / CAPT
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/evac_horn_off_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switches/evac_capt_purs_pos
+END_SOUND_ATTACHMENT
+
 # GPWS, EVAC COMMAND, SEC 1 / FAC 1 and ADIRS ADR / IR pushbuttons: one click per press (latching, 1.2 while held)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
@@ -396,6 +409,19 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/fcc_elac1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# SWITCHING panel: EIS DMC and ECAM/ND XFR selectors
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/eis_dmc
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/ecam_nd
 END_SOUND_ATTACHMENT
 
 # SWITCHING panel: ATT HDG and AIR DATA selectors

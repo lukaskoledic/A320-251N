@@ -98,10 +98,44 @@ simDR_avitab_powered			= find_dataref("avitab/panel_powered")
 simDR_FMS1_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[6]")
 simDR_FMS2_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[7]")
 simDR_standby_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[9]")
+simDR_ewd_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[2]")	-- EWD pictures
+simDR_sd_brightness				= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[3]")	-- SD pictures
+simDR_capt_nd_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[1]")
+simDR_fo_nd_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[4]")
+A333DR_switching_ecam_nd_lt		= find_dataref("laminar/A333/switching/ecam_nd")
+-- ECAM display units: UPPER / LOWER DISPLAY knobs (0 OFF .. 1 BRT) and what the DUs show (Cockpit.obj covers
+-- a DU that is OFF and puts the EWD on the lower DU)
+function A320_ecam_knob_written() end		-- writable: the knobs' drag / wheel areas write them
+A320DR_ecam_upper_knob			= create_dataref("laminar/A333/ecam/upper_display_knob", "number", A320_ecam_knob_written)
+A320DR_ecam_lower_knob			= create_dataref("laminar/A333/ecam/lower_display_knob", "number", A320_ecam_knob_written)
+A320DR_ecam_upper_du_off		= create_dataref("laminar/A333/ecam/upper_du_off", "number")
+A320DR_ecam_lower_du_off		= create_dataref("laminar/A333/ecam/lower_du_off", "number")
+A320DR_ecam_ewd_on_lower		= create_dataref("laminar/A333/ecam/ewd_on_lower", "number")
+A320DR_ecam_upper_knob = 1
+A320DR_ecam_lower_knob = 1
 
 simDR_integ_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[13]")
 simDR_integ_glare_brightness	= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[14]")
 simDR_pedestal_flood			= find_dataref("sim/cockpit2/switches/generic_lights_switch[15]")
+
+
+-- ECAM control panel UPPER / LOWER DISPLAY knobs: OFF fully anticlockwise, 0.05 per wheel step / click
+function A333_ecam_upper_brt_upCMDhandler(phase, duration)
+	if phase == 0 then A320DR_ecam_upper_knob = math.min(1, A320DR_ecam_upper_knob + 0.05) end
+end
+function A333_ecam_upper_brt_dnCMDhandler(phase, duration)
+	if phase == 0 then A320DR_ecam_upper_knob = math.max(0, A320DR_ecam_upper_knob - 0.05) end
+end
+function A333_ecam_lower_brt_upCMDhandler(phase, duration)
+	if phase == 0 then A320DR_ecam_lower_knob = math.min(1, A320DR_ecam_lower_knob + 0.05) end
+end
+function A333_ecam_lower_brt_dnCMDhandler(phase, duration)
+	if phase == 0 then A320DR_ecam_lower_knob = math.max(0, A320DR_ecam_lower_knob - 0.05) end
+end
+A333CMD_ecam_upper_brt_up = create_command("laminar/A333/knobs/ecam_upper_brt_up", "ECAM UPPER DISPLAY brighter", A333_ecam_upper_brt_upCMDhandler)
+A333CMD_ecam_upper_brt_dn = create_command("laminar/A333/knobs/ecam_upper_brt_dn", "ECAM UPPER DISPLAY dimmer", A333_ecam_upper_brt_dnCMDhandler)
+A333CMD_ecam_lower_brt_up = create_command("laminar/A333/knobs/ecam_lower_brt_up", "ECAM LOWER DISPLAY brighter", A333_ecam_lower_brt_upCMDhandler)
+A333CMD_ecam_lower_brt_dn = create_command("laminar/A333/knobs/ecam_lower_brt_dn", "ECAM LOWER DISPLAY dimmer", A333_ecam_lower_brt_dnCMDhandler)
 
 --*************************************************************************************--
 --** 				              FIND CUSTOM DATAREFS             			    	 **--
@@ -788,9 +822,26 @@ end
 
 --function before_physics()
 
+-- The EWD has priority: with the upper DU OFF it goes to the lower DU (the SD is then only on an ND
+-- through ECAM/ND XFR). The SD on an ND takes that ND's brightness.
+function A320_ecam_display_units()
+	local up = A320DR_ecam_upper_knob
+	local lo = A320DR_ecam_lower_knob
+	local ewd_lower = up < 0.01 and lo >= 0.01
+	local sd_lower = up >= 0.01 and lo >= 0.01
+	local xfr = A333DR_switching_ecam_nd_lt
+	local nd = (xfr < -0.5 and simDR_capt_nd_brightness) or (xfr > 0.5 and simDR_fo_nd_brightness) or 0
+	simDR_ewd_brightness = ewd_lower and lo or up
+	simDR_sd_brightness = sd_lower and lo or nd
+	A320DR_ecam_upper_du_off = up < 0.01 and 1 or 0
+	A320DR_ecam_lower_du_off = lo < 0.01 and 1 or 0
+	A320DR_ecam_ewd_on_lower = ewd_lower and 1 or 0
+end
+
 function after_physics()
 
 	A333_ALL_lighting()
+	A320_ecam_display_units()
 
 end
 

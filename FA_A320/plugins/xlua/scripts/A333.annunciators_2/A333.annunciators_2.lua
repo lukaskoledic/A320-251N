@@ -143,6 +143,18 @@ simDR_bus_tie						= find_dataref("sim/cockpit2/electrical/cross_tie")
 simDR_ESS_bus_assign				= find_dataref("sim/aircraft/electrical/essential_ties")
 
 simDR_gen1_amps						= find_dataref("sim/cockpit2/electrical/generator_amps[0]")
+A333_elec_gen1_fault				= find_dataref("laminar/A333/elec/gen1_fault")
+A333_elec_gen2_fault				= find_dataref("laminar/A333/elec/gen2_fault")
+A333_elec_idg1_ovht					= find_dataref("laminar/A333/elec/idg1_ovht")
+A333_elec_galley_fault				= find_dataref("laminar/A333/elec/galley_fault")
+A333_elec_rat_emer_gen_fault		= find_dataref("laminar/A333/elec/rat_emer_gen_fault")
+A333_elec_gen1_line					= find_dataref("laminar/A333/buttons/elec/gen1_line")
+A333_elec_gen1_pb					= find_dataref("laminar/A333/buttons/gen1_pos")
+A333_elec_gen2_pb					= find_dataref("laminar/A333/buttons/gen2_pos")
+A333_annun_elec_galley_fault		= create_dataref("laminar/A333/annun/elec/galley_fault", "number")
+A333_annun_elec_gen1_line_off		= create_dataref("laminar/A333/annun/elec/gen1_line_off", "number")
+A333_annun_elec_rat_emer_gen_fault	= create_dataref("laminar/A333/annun/elec/rat_emer_gen_fault", "number")
+A333_elec_idg2_ovht					= find_dataref("laminar/A333/elec/idg2_ovht")
 simDR_gen2_amps						= find_dataref("sim/cockpit2/electrical/generator_amps[1]")
 simDR_apu_gen_amps					= find_dataref("sim/cockpit2/electrical/APU_generator_amps")
 simDR_apu_n1						= find_dataref("sim/cockpit2/electrical/APU_N1_percent")
@@ -1259,6 +1271,12 @@ end
 
 function A333_annunciators_ELEC()
 
+	-- GALY & CAB FAULT, GEN 1 LINE OFF, RAT & EMER GEN FAULT (A333.elec)
+	local test = A333_ann_light_switch_pos == 2
+	A333_annun_elec_galley_fault = (test and 1 or A333_elec_galley_fault) * simDR_annun_brightness
+	A333_annun_elec_gen1_line_off = (test and 1 or (A333_elec_gen1_line == 0 and 1 or 0)) * simDR_annun_brightness
+	A333_annun_elec_rat_emer_gen_fault = (test and 1 or A333_elec_rat_emer_gen_fault) * simDR_annun_brightness
+
 	if A333_ann_light_switch_pos <= 1 then
 
 		if simDR_battery1 == 0 then
@@ -1309,37 +1327,12 @@ function A333_annunciators_ELEC()
 			annun_elec_idg2_off_target = 0
 		end
 
-		if A333_IDG1_status == 1 then
-			if simDR_gen1_failure == 6 then
-				annun_elec_idg1_fault_target = 1
-			elseif simDR_gen1_failure ~= 6 then
-				annun_elec_idg1_fault_target = 0
-			end
-		elseif A333_IDG1_status == 0 then
-			annun_elec_idg1_fault_target = 0
-		end
+		annun_elec_idg1_fault_target = A333_elec_idg1_ovht			-- IDG oil overheat (A333.elec)
+		annun_elec_idg2_fault_target = A333_elec_idg2_ovht
 
-		if A333_IDG2_status == 1 then
-			if simDR_gen2_failure == 6 then
-				annun_elec_idg2_fault_target = 1
-			elseif simDR_gen2_failure ~= 6 then
-				annun_elec_idg2_fault_target = 0
-			end
-		elseif A333_IDG2_status == 0 then
-			annun_elec_idg2_fault_target = 0
-		end
+		annun_elec_gen1_off_reset_target = A333_elec_gen1_pb >= 0.5 and 0 or 1
 
-		if simDR_generator1 == 1 then
-			annun_elec_gen1_off_reset_target = 0
-		elseif simDR_generator1 == 0 then
-			annun_elec_gen1_off_reset_target = 1
-		end
-
-		if simDR_generator2 == 1 then
-			annun_elec_gen2_off_reset_target = 0
-		elseif simDR_generator2 == 0 then
-			annun_elec_gen2_off_reset_target = 1
-		end
+		annun_elec_gen2_off_reset_target = A333_elec_gen2_pb >= 0.5 and 0 or 1
 
 		if simDR_APU_generator == 1 then
 			annun_elec_apu_gen_off_reset_target = 0
@@ -1380,41 +1373,9 @@ function A333_annunciators_ELEC()
 			annun_elec_commercial_off_target = 0
 		end
 
-		if simDR_generator1 == 1 then
-			if simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6 then
-				annun_elec_gen1_fault_target = 1
-			elseif 	simDR_gen1_volt_lo ~= 6 and simDR_gen1_volt_hi ~= 6 then
-				if simDR_gen1_amps < 10 then
-					annun_elec_gen1_fault_target = 1
-				elseif simDR_gen1_amps >= 10 then
-					annun_elec_gen1_fault_target = 0
-				end
-			end
-		elseif simDR_generator1 == 0 then
-			if simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6 then
-				annun_elec_gen1_fault_target = 1
-			elseif simDR_gen1_volt_lo ~= 6 and simDR_gen1_volt_hi ~= 6 then
-				annun_elec_gen1_fault_target = 0
-			end
-		end
-
-		if simDR_generator2 == 1 then
-			if simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6 then
-				annun_elec_gen2_fault_target = 1
-			elseif 	simDR_gen2_volt_lo ~= 6 and simDR_gen2_volt_hi ~= 6 then
-				if simDR_gen2_amps < 10 then
-					annun_elec_gen2_fault_target = 1
-				elseif simDR_gen2_amps >= 10 then
-					annun_elec_gen2_fault_target = 0
-				end
-			end
-		elseif simDR_generator2 == 0 then
-			if simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6 then
-				annun_elec_gen2_fault_target = 1
-			elseif simDR_gen2_volt_lo ~= 6 and simDR_gen2_volt_hi ~= 6 then
-				annun_elec_gen2_fault_target = 0
-			end
-		end
+		-- GEN FAULT (A333.elec), or a voltage protection trip
+		annun_elec_gen1_fault_target = (A333_elec_gen1_fault == 1 or simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6) and 1 or 0
+		annun_elec_gen2_fault_target = (A333_elec_gen2_fault == 1 or simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6) and 1 or 0
 
 		if simDR_APU_generator == 0 then
 			annun_elec_apu_gen_fault_target = 0

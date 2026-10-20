@@ -4,7 +4,7 @@ OBJ
 
 GLOBAL_cockpit_lit
 TEXTURE	fd_buttons.png
-POINT_COUNTS	197352	0	0	197352
+POINT_COUNTS	197370	0	0	197370
 
 VT	0.059130553	1.1199515	2.426405	0	-0.93095732	0.36512798	0.000157	0.874892
 VT	0.059130553	1.1270814	2.4445839	0	-0.93095732	0.36512798	0.000157	0.81324703
@@ -197358,6 +197358,24 @@ VT	-0.22704948	1.1944613	2.6432152	0.12414519	-0.92380786	0.36217013	0.123002	0.
 VT	-0.22704948	1.1910114	2.6344147	0.12415716	-0.92381495	0.3621479	0.123002	0.87260902
 VT	-0.24516948	1.1889014	2.6352444	0.12415716	-0.92381495	0.3621479	0.062615	0.87260902
 VT	-0.22704948	1.1944613	2.6432152	0.12415716	-0.92381495	0.3621479	0.123002	0.90388399
+VT	-0.14420944	1.11747451	2.42052002	-0.00000000	-0.93097016	0.36509527	0.00017400	0.90434802
+VT	-0.14420945	1.12080979	2.42902107	-0.00000000	-0.93097016	0.36509527	0.00017400	0.93456298
+VT	-0.12593945	1.12080979	2.42902107	-0.00000000	-0.93097016	0.36509527	0.06063800	0.93456298
+VT	-0.12593944	1.11747451	2.42052002	-0.00000000	-0.93097016	0.36509527	0.06063800	0.90434802
+VT	-0.14420944	1.11747451	2.42052002	-0.00000000	-0.93097016	0.36509527	0.00017400	0.90434802
+VT	-0.12593945	1.12080979	2.42902107	-0.00000000	-0.93097016	0.36509527	0.06063800	0.93456298
+VT	-0.26562559	1.08869558	2.38688548	0.12396086	-0.92372012	0.36245669	0.00011500	0.87260902
+VT	-0.26562584	1.09203098	2.39538020	0.12396086	-0.92372012	0.36245669	0.00011500	0.90388399
+VT	-0.24750555	1.09413573	2.39454697	0.12396086	-0.92372012	0.36245669	0.06050200	0.90388399
+VT	-0.24750530	1.09080032	2.38605225	0.12396086	-0.92372012	0.36245669	0.06050200	0.87260902
+VT	-0.26562559	1.08869558	2.38688548	0.12396086	-0.92372012	0.36245669	0.00011500	0.87260902
+VT	-0.24750555	1.09413573	2.39454697	0.12396086	-0.92372012	0.36245669	0.06050200	0.90388399
+VT	-0.22659122	1.09680174	2.39418876	0.12440184	-0.92366104	0.36245615	0.06267400	0.90434802
+VT	-0.22659140	1.10013701	2.40268449	0.12440184	-0.92366104	0.36245615	0.06267400	0.93456298
+VT	-0.20847109	1.10225120	2.40185293	0.12440184	-0.92366104	0.36245615	0.12313800	0.93456298
+VT	-0.20847092	1.09891594	2.39335721	0.12440184	-0.92366104	0.36245615	0.12313800	0.90434802
+VT	-0.22659122	1.09680174	2.39418876	0.12440184	-0.92366104	0.36245615	0.06267400	0.90434802
+VT	-0.20847109	1.10225120	2.40185293	0.12440184	-0.92366104	0.36245615	0.12313800	0.93456298
 
 IDX10	0	1	2	3	4	5	6	7	8	9
 IDX10	10	11	12	13	14	15	16	17	18	19
@@ -217159,6 +217177,24 @@ IDX	197348
 IDX	197349
 IDX	197350
 IDX	197351
+IDX	197352
+IDX	197353
+IDX	197354
+IDX	197355
+IDX	197356
+IDX	197357
+IDX	197358
+IDX	197359
+IDX	197360
+IDX	197361
+IDX	197362
+IDX	197363
+IDX	197364
+IDX	197365
+IDX	197366
+IDX	197367
+IDX	197368
+IDX	197369
 
 	ATTR_shiny_rat	0.2
 	TRIS	0 36
@@ -217565,7 +217601,10 @@ IDX	197351
 	TRIS	16149 6
 	ANIM_end
 	TRIS	16155 534
-	TRIS	16689 234
+	ANIM_begin
+	ANIM_trans	0	0	0	-0.000186	0.001386	-0.000543	0	1	laminar/A333/buttons/elec/emer_man_on_pos
+		TRIS	16689 234
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	16923 36
 	ANIM_begin
@@ -217585,12 +217624,38 @@ IDX	197351
 	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	17919 36
+	ANIM_begin
+	ANIM_show	1	0	laminar/A333/annun/elec/rat_emer_gen_fault
+	ANIM_hide	0	0	laminar/A333/annun/elec/rat_emer_gen_fault
 	ATTR_shiny_rat	0.40000001
-	TRIS	17955 234
-	TRIS	18189 234
+		TRIS	197364 6
+	ANIM_end
+	ATTR_shiny_rat	0.2
+	ATTR_shiny_rat	0.40000001
+	ANIM_begin
+	ANIM_trans	0	0	0	-0.000186	0.001386	-0.000543	0	1	laminar/A333/buttons/elec/emer_gen_test_pos
+		TRIS	17955 234
+		TRIS	18189 234
+	ANIM_end
 	TRIS	18423 330
-	TRIS	18753 1146
-	TRIS	19899 1146
+	ANIM_begin
+	ANIM_trans	-0.28355	1.09563	2.41421	-0.28355	1.09563	2.41421
+	ANIM_rotate_begin	0.9922	0.1160	-0.0450	laminar/A333/buttons/elec/emer_gen_test_guard_pos
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-95
+	ANIM_rotate_end
+	ANIM_trans	0.28355	-1.09563	-2.41421	0.28355	-1.09563	-2.41421
+		TRIS	18753 1146
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.19351	1.10610	2.41010	-0.19351	1.10610	2.41010
+	ANIM_rotate_begin	0.9922	0.1160	-0.0450	laminar/A333/buttons/elec/emer_man_on_guard_pos
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-95
+	ANIM_rotate_end
+	ANIM_trans	0.19351	-1.10610	-2.41010	0.19351	-1.10610	-2.41010
+		TRIS	19899 1146
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.28123999	1.17623	2.6106	-0.28123999	1.17623	2.6106
 	ANIM_rotate_begin	0	1	-0	laminar/A333/buttons/adirs/ir1_knob_pos
@@ -217785,22 +217850,44 @@ IDX	197351
 	TRIS	26595 36
 	ATTR_shiny_rat	0.40000001
 	TRIS	26631 534
-	TRIS	27165 954
+	ANIM_begin
+	ANIM_trans	-0.19206	1.12713	2.43845	-0.19206	1.12713	2.43845
+	ANIM_rotate_begin	0.9923	0.1153	-0.0451	laminar/A333/switches/evac_capt_purs_anim
+	ANIM_rotate_key	0	-20
+	ANIM_rotate_key	1	20
+	ANIM_rotate_end
+	ANIM_trans	0.19206	-1.12713	-2.43845	0.19206	-1.12713	-2.43845
+		TRIS	27165 954
+	ANIM_end
 	ATTR_shiny_rat	0.2
-	TRIS	28119 36
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/evac/command_evac
-	ANIM_hide	0	0	laminar/A333/annun/evac/command_evac
-	ATTR_shiny_rat	0.40000001
-	TRIS	28155 6
+	ANIM_trans	0	0	0	-0.000186	0.001386	-0.000543	0	1	laminar/A333/buttons/evac_command_pos
+		TRIS	28119 36
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/evac/command_evac
+		ANIM_hide	0	0	laminar/A333/annun/evac/command_evac
+		ATTR_shiny_rat	0.40000001
+		TRIS	28155 6
+		ANIM_end
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/evac/command_on
+		ANIM_hide	0	0	laminar/A333/annun/evac/command_on
+		TRIS	28161 6
+		ANIM_end
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	laminar/A333/annun/evac/command_on
-	ANIM_hide	0	0	laminar/A333/annun/evac/command_on
-	TRIS	28161 6
+	ANIM_trans	-0.25606	1.11154	2.45954	-0.25606	1.11154	2.45954
+	ANIM_rotate_begin	0.9923	0.1153	-0.0451	laminar/A333/buttons/evac_guard_pos
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-95
+	ANIM_rotate_end
+	ANIM_trans	0.25606	-1.11154	-2.45954	0.25606	-1.11154	-2.45954
+		TRIS	28167 534
 	ANIM_end
-	TRIS	28167 534
-	TRIS	28701 234
+	ANIM_begin
+	ANIM_trans	0	0	0	-0.000186	0.001386	-0.000543	0	1	laminar/A333/buttons/evac_horn_off_pos
+		TRIS	28701 234
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	28935 36
 	ANIM_begin
@@ -217968,6 +218055,12 @@ IDX	197351
 	ATTR_shiny_rat	0.40000001
 	TRIS	32322 6
 	ANIM_end
+	ANIM_begin
+	ANIM_show	1	0	laminar/A333/annun/elec/galley_fault
+	ANIM_hide	0	0	laminar/A333/annun/elec/galley_fault
+	ATTR_shiny_rat	0.40000001
+		TRIS	197352 6
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	32328 36
 	ANIM_begin
@@ -217982,7 +218075,17 @@ IDX	197351
 	TRIS	32370 6
 	ANIM_end
 	ATTR_shiny_rat	0.2
-	TRIS	32376 36
+	ANIM_begin
+	ANIM_trans	0	0	0	-0.000186	0.001386	-0.000543	0	1	laminar/A333/buttons/elec/gen1_line_pos
+		TRIS	32376 36
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/elec/gen1_line_off
+		ANIM_hide	0	0	laminar/A333/annun/elec/gen1_line_off
+		ATTR_shiny_rat	0.40000001
+			TRIS	197358 6
+		ANIM_end
+		ATTR_shiny_rat	0.2
+	ANIM_end
 	TRIS	32412 36
 	ANIM_begin
 	ANIM_show	1	0	laminar/A333/annun/elec/gen2_fault
@@ -218025,7 +218128,15 @@ IDX	197351
 	ATTR_shiny_rat	0.40000001
 	TRIS	32820 6
 	ANIM_end
-	TRIS	32826 534
+	ANIM_begin
+	ANIM_trans	0.00000	1.10120	2.40047	0.00000	1.10120	2.40047
+	ANIM_rotate_begin	1	0	0	laminar/A333/buttons/elec/idg1_guard_pos
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-95
+	ANIM_rotate_end
+	ANIM_trans	-0.00000	-1.10120	-2.40047	-0.00000	-1.10120	-2.40047
+		TRIS	32826 534
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	33360 36
 	ANIM_begin
@@ -218034,7 +218145,15 @@ IDX	197351
 	ATTR_shiny_rat	0.40000001
 	TRIS	33396 6
 	ANIM_end
-	TRIS	33402 534
+	ANIM_begin
+	ANIM_trans	0.00000	1.10125	2.40056	0.00000	1.10125	2.40056
+	ANIM_rotate_begin	1	0	0	laminar/A333/buttons/elec/idg2_guard_pos
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-95
+	ANIM_rotate_end
+	ANIM_trans	-0.00000	-1.10125	-2.40056	-0.00000	-1.10125	-2.40056
+		TRIS	33402 534
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	33936 36
 	ANIM_begin
@@ -218437,38 +218556,148 @@ IDX	197351
 	TRIS	56364 6
 	ANIM_end
 	TRIS	56370 234
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/all_pos
 		TRIS	134091 444
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/apu_pos
 		TRIS	134535 444
-		TRIS	134979 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_apu
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_apu
+			TRIS	134979 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/bleed_pos
 		TRIS	136248 444
-		TRIS	136692 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_bleed
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_bleed
+			TRIS	136692 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/clr_capt_pos
 		TRIS	139482 444
-		TRIS	139926 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecp_clr
+		ANIM_hide	0	0	laminar/A333/annun/ecp_clr
+			TRIS	139926 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/clr_fo_pos
 		TRIS	139968 444
-		TRIS	140412 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecp_clr
+		ANIM_hide	0	0	laminar/A333/annun/ecp_clr
+			TRIS	140412 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/cond_pos
 		TRIS	140454 444
-		TRIS	140898 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_cond
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_cond
+			TRIS	140898 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/door_pos
 		TRIS	140940 444
-		TRIS	141384 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_door
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_door
+			TRIS	141384 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/el_ac_pos
 		TRIS	142653 444
-		TRIS	143097 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_el_ac
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_el_ac
+			TRIS	143097 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/emer_cancel_pos
 		TRIS	143139 444
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/eng_pos
 		TRIS	143583 444
-		TRIS	144027 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_eng
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_eng
+			TRIS	144027 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/f_ctl_pos
 		TRIS	144069 444
-		TRIS	144513 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_f_ctl
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_f_ctl
+			TRIS	144513 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/fuel_pos
 		TRIS	144555 444
-		TRIS	144999 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_fuel
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_fuel
+			TRIS	144999 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/hyd_pos
 		TRIS	145041 444
-		TRIS	145485 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_hyd
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_hyd
+			TRIS	145485 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/press_pos
 		TRIS	146754 444
-		TRIS	147198 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_press
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_press
+			TRIS	147198 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/rcl_pos
 		TRIS	147240 444
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/sts_pos
 		TRIS	147684 444
-		TRIS	148128 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecp_sts
+		ANIM_hide	0	0	laminar/A333/annun/ecp_sts
+			TRIS	148128 42
+		ANIM_end
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/to_config_pos
 		TRIS	148170 444
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/wheel_pos
 		TRIS	148614 444
-		TRIS	149058 42
+		ANIM_begin
+		ANIM_show	1	0	laminar/A333/annun/ecam_mode_wheel
+		ANIM_hide	0	0	laminar/A333/annun/ecam_mode_wheel
+			TRIS	149058 42
+		ANIM_end
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.0172	0	2.4569	0.0172	0	2.4569
 	ANIM_rotate_begin	0	1	0	laminar/A333/flt_ctrls/rudder_trim/sel_dial_pos
@@ -219005,10 +219234,44 @@ IDX	197351
 	ANIM_trans	0.06755	-0.06695	-1.89830	0.06755	-0.06695	-1.89830
 		TRIS	135021 1227
 	ANIM_end
-	TRIS	136734 1374
-	TRIS	138108 1374
-	TRIS	141426 1227
-	TRIS	145527 1227
+	ANIM_begin
+	ANIM_trans	-0.08208	0.05304	1.98129	-0.08208	0.05304	1.98129
+	ANIM_rotate_begin	0.0019	0.9865	0.1638	laminar/A333/ecam/lower_display_knob
+	ANIM_rotate_key	0	150
+	ANIM_rotate_key	1	-150
+	ANIM_rotate_end
+	ANIM_trans	0.08208	-0.05304	-1.98129	0.08208	-0.05304	-1.98129
+		TRIS	136734 1374
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.08195	0.05902	1.94688	-0.08195	0.05902	1.94688
+	ANIM_rotate_begin	0.0019	0.9865	0.1638	laminar/A333/ecam/upper_display_knob
+	ANIM_rotate_key	0	150
+	ANIM_rotate_key	1	-150
+	ANIM_rotate_end
+	ANIM_trans	0.08195	-0.05902	-1.94688	0.08195	-0.05902	-1.94688
+		TRIS	138108 1374
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.02245	0.06695	1.89830	0.02245	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/eis_dmc
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	-0.02245	-0.06695	-1.89830	-0.02245	-0.06695	-1.89830
+		TRIS	141426 1227
+	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.06745	0.06695	1.89830	0.06745	0.06695	1.89830
+	ANIM_rotate_begin	0.000	0.987	0.163	laminar/A333/switching/ecam_nd
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	-0.06745	-0.06695	-1.89830	-0.06745	-0.06695	-1.89830
+		TRIS	145527 1227
+	ANIM_end
 	TRIS	149100 30
 	TRIS	149130 30
 	ANIM_begin
