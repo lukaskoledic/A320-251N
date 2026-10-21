@@ -336,6 +336,9 @@ simDR_eng1_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_bu
 simDR_eng2_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
 simDR_crew_oxy						= find_dataref("sim/cockpit2/oxygen/actuators/o2_valve_on")
 simDR_pax_oxy_fail					= find_dataref("sim/operation/failures/rel_pass_o2_on")
+simDR_oxy_cabin_alt					= find_dataref("sim/cockpit2/pressurization/indicators/cabin_altitude_ft")
+A333DR_oxy_mask_guard				= create_dataref("laminar/A333/buttons/oxy/mask_guard", "number")
+A333DR_oxy_mask_guard_pos			= create_dataref("laminar/A333/buttons/oxy/mask_guard_pos", "number")
 
 simDR_ahars1_fail_state				= find_dataref("sim/operation/failures/rel_g_arthorz")
 simDR_ahars2_fail_state				= find_dataref("sim/operation/failures/rel_g_arthorz_2")
@@ -654,6 +657,8 @@ A333_gpws_terr_status				= create_dataref("laminar/A333/buttons/gpws/terrain_sta
 A333_gpws_sys_status				= create_dataref("laminar/A333/buttons/gpws/system_status", "number")
 A333_gpws_GS_status					= create_dataref("laminar/A333/buttons/gpws/glideslope_status", "number")
 A333_gpws_flap_status				= create_dataref("laminar/A333/buttons/gpws/flap_status", "number")
+A333_gpws_ldg3_tog_pos				= create_dataref("laminar/A333/buttons/gpws/ldg_flap3_pos", "number")
+A333_gpws_ldg3_status				= create_dataref("laminar/A333/buttons/gpws/ldg_flap3_status", "number")	-- 1 ON: CONF 3 is the landing configuration
 
 ---- CALL BUTTONS -----------------------------------------------------------------------
 
@@ -667,11 +672,20 @@ A333_call_mid_pos					= create_dataref("laminar/A333/buttons/call/mid_pos", "num
 A333_call_exit_pos					= create_dataref("laminar/A333/buttons/call/exit_pos", "number")
 A333_call_aft_pos					= create_dataref("laminar/A333/buttons/call/aft_pos", "number")
 A333_call_emergency_tog_pos			= create_dataref("laminar/A333/buttons/call/emergency_pos", "number")
+-- EMER CALL guard (the pushbutton works with it open)
+A333DR_call_emer_guard				= create_dataref("laminar/A333/buttons/call/emer_guard", "number")
+A333DR_call_emer_guard_pos			= create_dataref("laminar/A333/buttons/call/emer_guard_pos", "number")
+A333_call_emer_press_ok = false
 
 ---- MISC -------------------------------------------------------------------------------
 
 A333_rain_repellent_capt_pos		= create_dataref("laminar/A333/buttons/misc/rain_repellent_capt_pos", "number")
 A333_rain_repellent_fo_pos			= create_dataref("laminar/A333/buttons/misc/rain_repellent_fo_pos", "number")
+-- RAIN RPLNT: one push sprays repellent on that windshield, which then works for a while
+-- (X-Plane rain_repellent_switch); inhibited on the ground with the engines stopped
+simDR_rain_repellent				= find_dataref("sim/cockpit2/switches/rain_repellent_switch")
+A333_RAIN_RPLNT_TIME = 120
+A333_rain_rplnt_left = {0, 0}
 
 A333_foot_warmer_capt_pos			= create_dataref("laminar/A333/switches/misc/capt_foot_warmer_pos", "number")
 A333_foot_warmer_fo_pos				= create_dataref("laminar/A333/switches/misc/fo_foot_warmer_pos", "number")
@@ -684,6 +698,12 @@ A333_flight_recorder_ground_pos		= create_dataref("laminar/A333/buttons/rcdr/gro
 A333_flight_recorder_mode_on		= create_dataref("laminar/A333/buttons/rcdr/active_mode", "number") -- 0 - off, 1 - on, 2 - auto
 A333_cvr_erase_pos					= create_dataref("laminar/A333/buttons/cvr_erase_pos", "number")
 A333_cvr_test_pos					= create_dataref("laminar/A333/buttons/cvr_test_pos", "number")
+-- RCDR: recorders (CVR, DFDR) energized; CVR erased; CVR test tone (no tone in the sound banks)
+A333DR_rcdr_energized				= create_dataref("laminar/A333/rcdr/energized", "number")
+A333DR_rcdr_cvr_erased				= create_dataref("laminar/A333/rcdr/cvr_erased", "number")
+A333DR_rcdr_cvr_test_tone			= create_dataref("laminar/A333/rcdr/cvr_test_tone", "number")
+simDR_rcdr_bus_volts				= find_dataref("sim/cockpit2/electrical/bus_volts")
+A333_rcdr = {gnd_ctl = false, power_time = 0, shutdown_time = 1e9, erase_held = 0, test_held = false}
 
 A333_pax_sys_pos					= create_dataref("laminar/A333/buttons/pax_sys_pos", "number")
 A333_pax_satcom_pos					= create_dataref("laminar/A333/buttons/pax_satcom_pos", "number")
@@ -700,6 +720,8 @@ A333_ditching_pos					= create_dataref("laminar/A333/buttons/ditching_pos", "num
 A333_ditching_status				= create_dataref("laminar/A333/ditching_status", "number")
 A333_ventilation_extract_ovrd_pos	= create_dataref("laminar/A333/buttons/ventilation_extract_ovrd_pos", "number")
 A333_ventilation_extract_status		= create_dataref("laminar/A333/status/ventilation_extract", "number")
+-- BLOWER: like EXTRACT, 1 AUTO, 0 OVRD (OVRD light)
+A333_ventilation_blower_ovrd_pos	= create_dataref("laminar/A333/buttons/ventilation_blower_ovrd_pos", "number")
 
 A333_door_locked_status				= create_dataref("laminar/A333/status/cockpit_door_locked", "number")
 A333_manipulator_show_hide_sts		= create_dataref("laminar/A333/status/cockpit_door_manip_hide", "number")
@@ -3110,6 +3132,15 @@ function A333_gpws_GS_toggleCMDhandler(phase, duration)
 	end
 end
 
+function A333_gpws_ldg3_toggleCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_gpws_ldg3_status = 1 - A333_gpws_ldg3_status
+		A333_gpws_ldg3_tog_pos = 1.2
+	elseif phase == 2 then
+		A333_gpws_ldg3_tog_pos = A333_gpws_ldg3_status
+	end
+end
+
 function A333_gpws_flap_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_gpws_flap_tog_pos == 0 then
@@ -3200,7 +3231,14 @@ function A333_call_aft_pushCMDhandler(phase, duration)
 	end
 end
 
+function A333_call_emer_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_call_emer_guard = 1 - A333DR_call_emer_guard end
+end
+
+-- EMER CALL (guarded): ON flashes ON and CALL until pressed again
 function A333_call_emergency_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333_call_emer_press_ok = A333DR_call_emer_guard_pos >= 0.8 end
+	if not A333_call_emer_press_ok then return end
 	if phase == 0 then
 		if A333_call_emergency_tog_pos == 0 then
 			A333_call_emergency_tog_pos = 1.2
@@ -3220,9 +3258,16 @@ end
 
 -- MISC
 
+function A333_rain_rplnt_spray(side)
+	local engines = simDR_engine1_running == 1 or simDR_engine2_running == 1
+	if simDR_gear_on_ground == 1 and not engines then return end
+	A333_rain_rplnt_left[side] = A333_RAIN_RPLNT_TIME
+end
+
 function A333_rain_repellent_capt_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_rain_repellent_capt_pos = 1
+		A333_rain_rplnt_spray(1)
 	elseif phase == 2 then
 		A333_rain_repellent_capt_pos = 0
 	end
@@ -3231,8 +3276,16 @@ end
 function A333_rain_repellent_fo_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_rain_repellent_fo_pos = 1
+		A333_rain_rplnt_spray(2)
 	elseif phase == 2 then
 		A333_rain_repellent_fo_pos = 0
+	end
+end
+
+function A333_rain_rplnt()
+	for s = 1, 2 do
+		A333_rain_rplnt_left[s] = math.max(0, A333_rain_rplnt_left[s] - SIM_PERIOD)
+		simDR_rain_repellent[s - 1] = A333_rain_rplnt_left[s] > 0 and 1 or 0
 	end
 end
 
@@ -3265,6 +3318,20 @@ function A333_foot_warmer_fo_dnCMDhandler(phase, duration)
 		if A333_foot_warmer_fo_pos == 1 then
 			A333_foot_warmer_fo_pos = 0
 		end
+	end
+end
+
+function A333_oxy_mask_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_oxy_mask_guard = 1 - A333DR_oxy_mask_guard end
+end
+
+-- MASK MAN ON (guarded): drops the passenger masks
+function A333_oxy_mask_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_oxy_mask_guard_pos > 0.8 then
+		simCMD_pax_oxy_drop:once()
+		A333_pax_oxy_pos = 1
+	elseif phase == 2 then
+		A333_pax_oxy_pos = 0
 	end
 end
 
@@ -3438,29 +3505,39 @@ end
 
 -- CVR
 
+-- CVR ERASE: held for 2 s on the ground with the parking brake set erases the CVR
 function A333_rcdr_cvr_erase_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_cvr_erase_pos = 1
+	elseif phase == 1 then
+		if duration >= 2 and A333_rcdr_ground_test_ok() then A333DR_rcdr_cvr_erased = 1 end
 	elseif phase == 2 then
 		A333_cvr_erase_pos = 0
 	end
 end
 
+-- CVR TEST: held, on the ground with the parking brake set and the recorders energized: test tone
 function A333_rcdr_cvr_test_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_cvr_test_pos = 1
+		A333_rcdr.test_held = true
 	elseif phase == 2 then
 		A333_cvr_test_pos = 0
+		A333_rcdr.test_held = false
 	end
 end
 
+function A333_rcdr_ground_test_ok()
+	return simDR_gear_on_ground == 1 and simDR_parking_brake > 0.5 and A333DR_rcdr_energized == 1
+end
+
+-- GND CTL: alternate action. ON (light ON): the recorders are energized on the ground too
 function A333_rcdr_ground_control_pushCMDhandler(phase, duration)
 	if phase == 0 then
-		A333_flight_recorder_ground_pos = 1
-		A333_flight_recorder_mode_on = 1
-		flight_rcdr_mode_store = 1
+		A333_rcdr.gnd_ctl = not A333_rcdr.gnd_ctl
+		A333_flight_recorder_ground_pos = 1.2
 	elseif phase == 2 then
-		A333_flight_recorder_ground_pos = 0
+		A333_flight_recorder_ground_pos = A333_rcdr.gnd_ctl and 1 or 0
 	end
 end
 
@@ -4154,6 +4231,16 @@ function A333_ditching_togCMDhandler(phase, duration)
 	end
 end
 
+function A333_ventilation_blower_ovrd_togCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_vent_blower_auto = A333_ventilation_blower_ovrd_pos < 0.5
+		A333_ventilation_blower_ovrd_pos = 1.2
+	elseif phase == 2 then
+		A333_ventilation_blower_ovrd_pos = A333_vent_blower_auto and 1 or 0
+	end
+end
+A333_vent_blower_auto = true
+
 function A333_ventilation_extract_ovrd_togCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_ventilation_extract_ovrd_pos == 0 then
@@ -4567,6 +4654,7 @@ A333CMD_elec_yellow_off_tog				= create_command("laminar/A330/buttons/hyd/elec_y
 A333CMD_gpws_terr_tog					= create_command("laminar/A333/buttons/gpws/terr_toggle", "Terrain Awareness Display ON/OFF", A333_gpws_terr_toggleCMDhandler)
 A333CMD_gpws_system_tog					= create_command("laminar/A333/buttons/gpws/sys_toggle","GPWS System ON/OFF", A333_gpws_sys_toggleCMDhandler)
 A333CMD_gpws_GS_mode_tog				= create_command("laminar/A333/buttons/gpws/gs_mode_toggle", "GPWS Glide Slope Mode ON/OFF", A333_gpws_GS_toggleCMDhandler)
+A333CMD_gpws_ldg3_tog					= create_command("laminar/A333/buttons/gpws/ldg_flap3_toggle", "GPWS LDG FLAP 3 ON/OFF", A333_gpws_ldg3_toggleCMDhandler)
 A333CMD_gpws_flap_mode_tog				= create_command("laminar/A333/buttons/gpws/flap_mode_toggle", "GPWS Flap Mode ON/OFF", A333_gpws_flap_toggleCMDhandler)
 
 -- CALL BUTTONS
@@ -4580,12 +4668,13 @@ A333CMD_call_fwd						= create_command("laminar/A333/buttons/call/fwd_push", "FW
 A333CMD_call_mid						= create_command("laminar/A333/buttons/call/mid_push", "MID Station Call", A333_call_mid_pushCMDhandler)
 A333CMD_call_exit						= create_command("laminar/A333/buttons/call/exit_push", "Exit Station Call", A333_call_exit_pushCMDhandler)
 A333CMD_call_aft						= create_command("laminar/A333/buttons/call/aft_push", "AFT Station Call", A333_call_aft_pushCMDhandler)
+A333CMD_call_emer_guard_toggle			= create_command("laminar/A333/buttons/call/emer_guard_toggle", "CALLS EMER guard open/close", A333_call_emer_guard_toggleCMDhandler)
 A333CMD_call_emergency_tog				= create_command("laminar/A333/buttons/call/emergency_toggle", "Emergency Call", A333_call_emergency_toggleCMDhandler)
 
 -- MISC
 
-A333CMD_rain_repellent_capt				= create_command("laminar/A333/buttons/misc/rain_repellent_capt", "Captain Rain Repellent, DEACTIVATED", A333_rain_repellent_capt_pushCMDhandler)
-A333CMD_rain_repellent_fo				= create_command("laminar/A333/buttons/misc/rain_repellent_fo", "F/O Rain Repellent, DEACTIVATED", A333_rain_repellent_fo_pushCMDhandler)
+A333CMD_rain_repellent_capt				= create_command("laminar/A333/buttons/misc/rain_repellent_capt", "CAPT RAIN RPLNT", A333_rain_repellent_capt_pushCMDhandler)
+A333CMD_rain_repellent_fo				= create_command("laminar/A333/buttons/misc/rain_repellent_fo", "F/O RAIN RPLNT", A333_rain_repellent_fo_pushCMDhandler)
 
 A333CMD_foot_warmer_capt_up				= create_command("laminar/A333/switches/misc/capt_foot_warmer_up", "Captain Foot Warmer ON", A333_foot_warmer_capt_upCMDhandler)
 A333CMD_foot_warmer_capt_dn				= create_command("laminar/A333/switches/misc/capt_foot_warmer_dn", "Captain Foot Warmer OFF", A333_foot_warmer_capt_dnCMDhandler)
@@ -4597,6 +4686,8 @@ A333CMD_flight_recorder_push			= create_command("laminar/A333/buttons/rcdr/groun
 A333CMD_cvr_erase_push					= create_command("laminar/A333/buttons/rcdr/cvr_erase_push", "Cockpit Voice Recorder Erase", A333_rcdr_cvr_erase_pushCMDhandler)
 A333CMD_cvr_test_push					= create_command("laminar/A333/buttons/rcdr/cvr_test_push", "Cockpit Voice Recorder Test", A333_rcdr_cvr_test_pushCMDhandler)
 
+A333CMD_oxy_mask_guard_toggle			= create_command("laminar/A333/buttons/oxy/mask_guard_toggle", "OXYGEN MASK MAN ON guard open/close", A333_oxy_mask_guard_toggleCMDhandler)
+A333CMD_oxy_mask_man_on				= create_command("laminar/A333/buttons/oxy/mask_man_on", "OXYGEN MASK MAN ON (guard open)", A333_oxy_mask_man_onCMDhandler)
 A333CMD_oxy_reset_tog					= create_command("laminar/A333/buttons/oxygen/pax_reset_toggle", "Oxygen TMR Reset", A333_oxy_reset_togCMDhandler)
 
 A333CMD_pax_sys_tog						= create_command("laminar/A333/buttons/pax_sys_toggle", "Passenger Electrical System ON/OFF", A333_pax_sys_togCMDhandler)
@@ -4619,6 +4710,7 @@ A333CMD_cabin_fan_tog					= create_command("laminar/A333/buttons/cabin_fan_tog",
 
 A333CMD_ditching_tog					= create_command("laminar/A333/buttons/ditching_tog", "DITCHING ON/OFF", A333_ditching_togCMDhandler)
 
+A333CMD_ventilation_blower_ovrd_tog	= create_command("laminar/A333/buttons/ventilation_blower_ovrd_tog", "Ventilation Blower AUTO/OVRD", A333_ventilation_blower_ovrd_togCMDhandler)
 A333CMD_ventilation_extract_ovrd_tog	= create_command("laminar/A333/buttons/ventilation_extract_ovrd_tog", "Ventilation Extract AUTO/OVRD", A333_ventilation_extract_ovrd_togCMDhandler)
 
 A333CMD_cockpit_door_keypad				= create_command("laminar/A333/buttons/cockpit_door_keypad", "COCKPIT DOOR KEYPAD", A333_cockpit_door_keypadCMDhandler)
@@ -5492,28 +5584,30 @@ end
 
 -- FLIGHT RECORDERS GROUND ON
 
+-- A320: with GND CTL in AUTO the CVR and DFDR run in flight, with an engine running, for the first
+-- 5 minutes after the aircraft is powered and for 5 minutes after the last engine shutdown.
+-- active_mode: 1 GND CTL ON, 2 running in AUTO, 0 off.
+-- OXYGEN: MASK MAN ON in AUTO (guard closed) drops the passenger masks by itself above 14000 ft
+-- cabin altitude; PASSENGER SYS ON follows the passenger oxygen (sim/operation/failures/rel_pass_o2_on)
+function A333_pax_oxy_auto()
+	if simDR_oxy_cabin_alt > 14000 and simDR_pax_oxy_fail ~= 6 then
+		simCMD_pax_oxy_drop:once()
+	end
+end
+
 function A333_flight_recorders()
 
-	if simDR_gear_on_ground == 0 then
-		A333_flight_recorder_mode_on = 2
-	elseif simDR_gear_on_ground == 1 then
-		if simDR_engine1_running == 1 or simDR_engine2_running == 1 then
-			A333_flight_recorder_mode_on = 2
-		elseif simDR_engine1_running == 0 and simDR_engine2_running == 0 then
-			if flight_rcdr_mode_timer < 300 then
-				if flight_rcdr_mode_store == 0 then
-					A333_flight_recorder_mode_on = 0
-				elseif flight_rcdr_mode_store == 1 then
-					A333_flight_recorder_mode_on = 1
-					flight_rcdr_mode_timer = flight_rcdr_mode_timer + SIM_PERIOD
-				end
-			elseif flight_rcdr_mode_timer >= 300 then
-				A333_flight_recorder_mode_on = 0
-				flight_rcdr_mode_store = 0
-				flight_rcdr_mode_timer = 0
-			end
-		end
-	end
+	local r = A333_rcdr
+	local powered = simDR_rcdr_bus_volts[0] > 20 or simDR_rcdr_bus_volts[1] > 20 or simDR_rcdr_bus_volts[2] > 20 or simDR_rcdr_bus_volts[3] > 20
+	r.power_time = powered and r.power_time + SIM_PERIOD or 0
+	local engines = simDR_engine1_running == 1 or simDR_engine2_running == 1
+	r.shutdown_time = engines and 0 or r.shutdown_time + SIM_PERIOD
+	local auto = simDR_gear_on_ground == 0 or engines or r.power_time < 300 or r.shutdown_time < 300
+	local energized = powered and (r.gnd_ctl or auto)
+	A333DR_rcdr_energized = energized and 1 or 0
+	A333_flight_recorder_mode_on = r.gnd_ctl and 1 or ((powered and auto) and 2 or 0)
+	if simDR_gear_on_ground == 0 then A333DR_rcdr_cvr_erased = 0 end	-- recording again in flight
+	A333DR_rcdr_cvr_test_tone = (r.test_held and A333_rcdr_ground_test_ok()) and 1 or 0
 
 end
 
@@ -5562,6 +5656,12 @@ function A333_hyd_elec_pumps()
 		A333_ecam_button_elec_CMDhandler(2, 0)
 	end
 	A333_emer_page_pulse = math.max(0, A333_emer_page_pulse - 1)
+	g = A333DR_call_emer_guard_pos
+	if A333DR_call_emer_guard > g then g = math.min(1, g + step) elseif A333DR_call_emer_guard < g then g = math.max(0, g - step) end
+	A333DR_call_emer_guard_pos = g
+	g = A333DR_oxy_mask_guard_pos
+	if A333DR_oxy_mask_guard > g then g = math.min(1, g + step) elseif A333DR_oxy_mask_guard < g then g = math.max(0, g - step) end
+	A333DR_oxy_mask_guard_pos = g
 	g = A333DR_evac_guard_pos
 	if A333DR_evac_guard > g then g = math.min(1, g + step) elseif A333DR_evac_guard < g then g = math.max(0, g - step) end
 	A333DR_evac_guard_pos = g
@@ -5983,6 +6083,8 @@ function A333_set_switches_all_modes()
 
 	flight_rcdr_mode_store = 0
 	flight_rcdr_mode_timer = 0
+	A333_rcdr.gnd_ctl = false
+	A333_flight_recorder_ground_pos = 0
 
 	A333_IDG1_status = 1
 	A333_IDG2_status = 1
@@ -6170,6 +6272,8 @@ function A333_set_switches_CD()
 	simDR_cabin_fan_mode = 0
 	A333_ventilation_extract_ovrd_pos = 0
 	A333_ventilation_extract_status = 0
+	A333_ventilation_blower_ovrd_pos = 0
+	A333_vent_blower_auto = false
 
 	A333DR_emer_exit_lt_switch_pos = 0
 	A333DR_strobe_switch_pos = 0
@@ -6327,6 +6431,8 @@ function A333_set_switches_ER()
 	simDR_cabin_fan_mode = 2
 	A333_ventilation_extract_ovrd_pos = 1
 	A333_ventilation_extract_status = 1
+	A333_ventilation_blower_ovrd_pos = 1
+	A333_vent_blower_auto = true
 
 	A333DR_emer_exit_lt_switch_pos = 1
 	A333DR_strobe_switch_pos = 1
@@ -6388,6 +6494,8 @@ function A333_ALL_switches()
 	A333_terr_on_nd()
 	A333_EFIS_wxr_radar()
 	A333_flight_recorders()
+	A333_pax_oxy_auto()
+	A333_rain_rplnt()
 	A333_GPU_avail()
 	A333_gear_lever_lock()
 	A333_no_roll_trim()

@@ -1652,6 +1652,18 @@ function A333_ewd_msg.ELEC_GEN_2_FAULT.Action()
 
 end
 
+function A333_ewd_msg.NAV_GPWS_FAULT.Action()
+
+	A333_ewd_msg.NAV_GPWS_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Action()
+
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
 function A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Action()
 
 	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.MsgLine[1].MsgStatus = 1

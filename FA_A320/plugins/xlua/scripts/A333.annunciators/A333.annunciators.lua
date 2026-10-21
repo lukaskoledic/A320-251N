@@ -156,6 +156,12 @@ A333_cargo_cond_bulk_isol_valve_pos	= find_dataref("laminar/A333/buttons/cargo_c
 A333_cargo_cond_hot_air_pos			= find_dataref("laminar/A333/buttons/cargo_cond/hot_air_pos")
 
 A333_ventilation_extract_ovrd_pos	= find_dataref("laminar/A333/buttons/ventilation_extract_ovrd_pos")
+-- BLOWER OVRD (it had the EXTRACT light); BLOWER / EXTRACT FAULT with avionics smoke
+A333_ventilation_blower_ovrd_pos	= find_dataref("laminar/A333/buttons/ventilation_blower_ovrd_pos")
+simDR_vent_avionics_smoke			= find_dataref("sim/operation/failures/rel_smoke_cpit")
+A333_annun_ventilation_blower_ovrd	= create_dataref("laminar/A333/annun/ventilation/blower_ovrd","number")
+A333_annun_ventilation_blower_fault	= create_dataref("laminar/A333/annun/ventilation/blower_fault","number")
+A333_annun_ventilation_extract_fault	= create_dataref("laminar/A333/annun/ventilation/extract_fault","number")
 A333_cabin_fan_pos					= find_dataref("laminar/A333/buttons/cabin_fan_pos")
 
 A333_adirs_ir1_mode					= find_dataref("laminar/A333/adirs/ir1_status")
@@ -282,6 +288,15 @@ A333_annun_flt_ctl_turb_damp_off		= create_dataref("laminar/A333/annun/flt_ctl/t
 A333_annun_cargo_bulk_hot_air			= create_dataref("laminar/A333/annun/cargo/bulk_hot_air","number")
 A333_annun_cargo_bulk_isol_valves_off	= create_dataref("laminar/A333/annun/cargo/bulk_isol_valves_off","number")
 A333_annun_cargo_fwd_isol_valves_off	= create_dataref("laminar/A333/annun/cargo/fwd_isol_valves_off","number")
+-- CARGO VENT: the isolation valves follow the pushbuttons (AUTO open, OFF closed) and close with cargo smoke
+-- (the CARGO SMOKE test too); they take 3 s; FAULT: a valve not where it is commanded after 10 s
+A333_annun_cargo_fwd_isol_fault		= create_dataref("laminar/A333/annun/cargo/fwd_isol_fault","number")
+A333_annun_cargo_aft_isol_fault		= create_dataref("laminar/A333/annun/cargo/aft_isol_fault","number")
+A333DR_cargo_fwd_isol_valve			= create_dataref("laminar/A333/cargo/fwd_isol_valve", "number")
+A333DR_cargo_aft_isol_valve			= create_dataref("laminar/A333/cargo/aft_isol_valve", "number")
+A333DR_cargo_aft_extract_fan		= create_dataref("laminar/A333/cargo/aft_extract_fan", "number")
+A333DR_cargo_smoke_test				= find_dataref("laminar/A333/fire/cargo_test_on")
+A333_cargo_disagree = {0, 0}
 
 A333_annun_ventilation_cab_fans_off		= create_dataref("laminar/A333/annun/ventilation/cab_fans_off","number")
 A333_annun_ventilation_extract_ovrd		= create_dataref("laminar/A333/annun/ventilation/extract_ovrd","number")
@@ -1575,9 +1590,37 @@ end
 
 --function before_physics()
 
+
+function A333_ventilation_lights()
+	local test = A333_ann_light_switch_pos == 2
+	local smoke = simDR_vent_avionics_smoke == 6
+	A333_annun_ventilation_blower_ovrd = ((test or A333_ventilation_blower_ovrd_pos == 0) and 1 or 0) * simDR_annun_brightness
+	A333_annun_ventilation_blower_fault = ((test or smoke) and 1 or 0) * simDR_annun_brightness
+	A333_annun_ventilation_extract_fault = ((test or smoke) and 1 or 0) * simDR_annun_brightness
+end
+
+function A333_cargo_vent()
+	local smoke = A333DR_cargo_smoke_test == 1
+	local test = A333_ann_light_switch_pos == 2
+	local cmd = {A333_cargo_cond_fwd_isol_valve_pos >= 1 and not smoke, A333_cargo_cond_bulk_isol_valve_pos >= 1 and not smoke}
+	local pos = {A333DR_cargo_fwd_isol_valve, A333DR_cargo_aft_isol_valve}
+	for v = 1, 2 do
+		local target = cmd[v] and 1 or 0
+		pos[v] = target > pos[v] and math.min(1, pos[v] + SIM_PERIOD / 3) or math.max(0, pos[v] - SIM_PERIOD / 3)
+		A333_cargo_disagree[v] = math.abs(pos[v] - target) > 0.01 and A333_cargo_disagree[v] + SIM_PERIOD or 0
+	end
+	A333DR_cargo_fwd_isol_valve = pos[1]
+	A333DR_cargo_aft_isol_valve = pos[2]
+	A333DR_cargo_aft_extract_fan = pos[2] > 0.99 and 1 or 0
+	A333_annun_cargo_fwd_isol_fault = ((test or A333_cargo_disagree[1] > 10) and 1 or 0) * simDR_annun_brightness
+	A333_annun_cargo_aft_isol_fault = ((test or A333_cargo_disagree[2] > 10) and 1 or 0) * simDR_annun_brightness
+end
+
 function after_physics()
 
 	A333_ALL_annunciators()
+	A333_cargo_vent()
+	A333_ventilation_lights()
 	A333DR_fws_apu_avail = apu_avail_annun_target
 
 end

@@ -24,6 +24,20 @@ DR_throttle_lever_2 = find_dataref("sim/cockpit2/engine/actuators/throttle_ratio
 DR_running_time = find_dataref("sim/time/total_running_time_sec")
 DR_flap_CONF = find_dataref('sim/cockpit2/controls/flap_config')
 
+-- GPWS panel (overhead): SYS OFF inhibits modes 1 to 5, G/S MODE OFF mode 5, FLAP MODE OFF the mode 4
+-- flap alert, LDG FLAP 3 ON makes CONF 3 the landing configuration for it, TERR OFF the terrain
+-- functions (TAD / TCF, not modelled here). FAULT: SYS with the GPWS failed, TERR with the GPWS failed
+-- or no IR position in flight; not with the pushbutton OFF.
+DR_gpws_sys = find_dataref("laminar/A333/buttons/gpws/system_status")
+DR_gpws_terr = find_dataref("laminar/A333/buttons/gpws/terrain_status")
+DR_gpws_gs = find_dataref("laminar/A333/buttons/gpws/glideslope_status")
+DR_gpws_flap = find_dataref("laminar/A333/buttons/gpws/flap_status")
+DR_gpws_ldg3 = find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
+DR_gpws_failed = find_dataref("sim/cockpit/warnings/annunciators/GPWS")
+DR_gpws_ir_count = find_dataref("laminar/A333/adirs/ir_count")
+DR_gpws_sys_fault = create_dataref("laminar/A333/gpws/sys_fault", "number")
+DR_gpws_terr_fault = create_dataref("laminar/A333/gpws/terr_fault", "number")
+
 A333DR_fws_aco_5 = find_dataref("laminar/A333/fws/aco_5")
 A333DR_fws_aco_10 = find_dataref("laminar/A333/fws/aco_10")
 A333DR_fws_aco_20 = find_dataref("laminar/A333/fws/aco_20")
@@ -252,13 +266,24 @@ function play_message(id, val)
     end
 end
 
+function gpws_panel()
+    DR_gpws_sys_fault = (DR_gpws_sys == 1 and DR_gpws_failed == 1) and 1 or 0
+    DR_gpws_terr_fault = (DR_gpws_terr == 1 and (DR_gpws_failed == 1 or (DR_on_ground == 0 and DR_gpws_ir_count == 0))) and 1 or 0
+end
+
+local function basic_modes_on()
+    return DR_gpws_sys == 1 and DR_gpws_failed == 0
+end
+
 function mode_5_glideslope()
+    if not basic_modes_on() or DR_gpws_gs == 0 then return end
     if DR_gs_annun == 1 then
         play_message('glideslope', true)
     end
 end
 
 function mode_1_pull_up()
+    if not basic_modes_on() then return end
     if DR_pull_up_annun == 1 and DR_vario < 0 then
         play_message('pull_up', true)
     end
@@ -411,6 +436,7 @@ end
 
 -- TODO: Make it insist at 20% additional penetration and see if there's need to implement the second zone for pull_up
 function mode_1_sinkrate()
+    if not basic_modes_on() then return end
     local min_alt = 0.64473 * math.abs(DR_vario) - 644.73
     if DR_rad_alt < 2450 and DR_vario < 0 and DR_vario > -4800 and DR_rad_alt < min_alt then
         if not is_sinkrate_played then
@@ -426,6 +452,10 @@ function mode_1_sinkrate()
 end
 
 function mode_4_too_low()
+
+    if not basic_modes_on() then return end
+    -- landing configuration for the flap alert: FULL (CONF 3 with LDG FLAP 3 ON)
+    local flaps_not_landing = DR_flap_CONF < ((DR_gpws_ldg3 == 1) and 6 or 7)
 
 --    local flaps_not_in_landing_config = (A333DR_cs_CONF == '1' or A333DR_cs_CONF == '1+F' or A333DR_cs_CONF == '1s' or A333DR_cs_CONF == '2' or A333DR_cs_CONF == '2s')
 
@@ -468,10 +498,10 @@ function mode_4_too_low()
         end
 
         -- Mode 4b
-    elseif DR_gear_ratio == 1 and --[[DR_flap_ratio < 0.625--]] --[[flaps_not_in_landing_config--]] DR_flap_CONF <= 5 and DR_on_ground == 0 and DR_vario < -300 then
+    elseif DR_gear_ratio == 1 and flaps_not_landing and DR_on_ground == 0 and DR_vario < -300 then
 
 
-        if DR_airspeed < 150 and (DR_rad_alt < 245 and DR_rad_alt > 30) then
+        if DR_gpws_flap == 1 and DR_airspeed < 150 and (DR_rad_alt < 245 and DR_rad_alt > 30) then
             if not is_mode4b_2lowflaps_played then
                 play_message('too_low_flaps', true)
                 is_mode4b_2lowflaps_played = true
@@ -535,6 +565,7 @@ end
 -- *******************************************************************
 
 function update_datarefs()
+    gpws_panel()
     mode_1_pull_up()
     mode_1_sinkrate()
     mode_4_too_low()

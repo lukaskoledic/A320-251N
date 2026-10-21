@@ -2305,6 +2305,21 @@ end
 
 
 
+-- A320 GPWS panel (A333.ecam_fws200)
+function A333_ewd_msg.NAV_GPWS_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_GPWS_FAULT.Monitor.audio.IN = bool2logic(NAVGPWSFAULT)
+	A333_ewd_msg.NAV_GPWS_FAULT.Monitor.video.IN = bool2logic(NAVGPWSFAULT)
+
+end
+
+function A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Monitor.audio.IN = bool2logic(NAVGPWSTERRFAULT)
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Monitor.video.IN = bool2logic(NAVGPWSTERRFAULT)
+
+end
+
 -- A320 ELEC (A333.ecam_fws200)
 function A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.WarningMonitor()
 

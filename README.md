@@ -112,6 +112,47 @@ Found by `luacheck` and by reviewing the scripts:
     - EMER GEN TEST (guarded, held): with the blue hydraulics pressurised the emergency generator takes AC ESS and DC ESS (through the ESS TR), otherwise the static inverter; the ECAM ELEC page comes up for the test and goes back afterwards.
     - RAT & EMER GEN MAN ON (guarded): deploys the RAT, like RAT MAN ON. FAULT (red): the emergency generator not supplying with AC 1 and AC 2 lost, in flight.
   - ECAM cautions ELEC IDG 1 (2) OIL OVHT and ELEC GEN 1 (2) FAULT with their procedures. `A333.ecam_fws100` declared GEN 1 LINE CNTOR OFF twice and never GEN 2's.
+- **Overhead GPWS panel like the A320's** (`A333.gpws`, `A333.switches`, `A333.annunciators_2`, ECAM). The GPWS script did not look at the pushbuttons at all.
+  - SYS OFF inhibits the basic modes 1 to 5 (SINK RATE, PULL UP, TOO LOW GEAR / FLAPS / TERRAIN, GLIDESLOPE); the bank angle callout stays.
+  - G/S MODE OFF inhibits GLIDESLOPE; FLAP MODE OFF inhibits TOO LOW FLAPS (memo GPWS FLAP MODE OFF).
+  - LDG FLAP 3 had no clickable area and its ON legend was always lit. It now switches (`laminar/A333/buttons/gpws/ldg_flap3_toggle`, `ldg_flap3_status`), clicks, lights ON, makes CONF 3 the landing configuration for TOO LOW FLAPS and shows the GPWS FLAP 3 memo (it followed the A330 flap lever logic). Before, CONF 3 always counted as landing flaps; now it is FULL, CONF 3 only with LDG FLAP 3 ON.
+  - TERR OFF inhibits the terrain functions (TAD / TCF), which this GPWS does not have, so it only switches its lights.
+  - FAULT legends on TERR and SYS (new, from the GEN FAULT legend). SYS FAULT: X-Plane's GPWS failed annunciator; TERR FAULT: the same, or no IR position in flight. Not with the pushbutton OFF. ECAM cautions NAV GPWS FAULT (-GPWS SYS OFF) and NAV GPWS TERR DET FAULT (-GPWS TERR OFF).
+- **Overhead RCDR panel like the A320's** (`A333.switches`, `Cockpit.obj`, `A320.snd`). None of its pushbuttons had a clickable area; GND CTL could only be switched on, and its ON light was lit only with the engines shut down.
+  - GND CTL: alternate action, ON light while ON (`laminar/A333/buttons/rcdr/ground_control_push`). ON: the CVR and DFDR are energized on the ground too. AUTO: they run in flight, with an engine running, for the first 5 minutes after the aircraft is powered and for 5 minutes after the last engine shutdown (`laminar/A333/rcdr/energized`; `laminar/A333/buttons/rcdr/active_mode` 1 GND CTL ON, 2 running in AUTO, 0 off).
+  - CVR ERASE: held for 2 s on the ground with the parking brake set and the recorders energized erases the CVR (`laminar/A333/rcdr/cvr_erased`, until the next flight).
+  - CVR TEST: held under the same conditions, the test tone is on (`laminar/A333/rcdr/cvr_test_tone`). The sound banks have no 600 Hz test tone, so it is not heard.
+  - All three click. Not animated.
+- **Overhead ENG panel** (new `A333.engpanel`, `objects/FDButtons.obj`, `objects/FDMain.obj`, `Cockpit.obj`, `A320.snd`). MAN START 1 / 2 and N1 MODE 1 / 2 had no function, no clickable area and no lights.
+  - The N1 MODE pushbuttons had a hole in the panel where the MAN START ones have their raised bezel; the MAN START 1 bezel (68 triangles of the `FDMain.obj` panel mesh) is copied to both N1 MODE positions.
+  - All four are guarded: the guards (the IDG guard mesh) swing open on their aft hinge, no sound (`laminar/A333/buttons/eng/<name>_guard_toggle`, `<name>_guard_pos`); with the guard open the pushbutton goes in, clicks and switches ON / OFF with a white ON light (new legend; `laminar/A333/buttons/eng/<name>_toggle`, state `laminar/A333/eng/<name>`), names `man_start1`, `man_start2`, `n1_mode1`, `n1_mode2`.
+  - MAN START ON with ENG MODE IGN/START (or CRANK) and the ENG MASTER OFF: the start valve opens and the starter motors the engine dry, without fuel or ignition (`laminar/A333/eng/dry_motoring1` / `2`): that engine's firewall (LP) valve is held closed (`sim/cockpit2/fuel/firewall_closed_left` / `_right`) while X-Plane's starter runs. ENG MASTER ON opens the fuel and the start goes on. Verified live on engine 2: N2 rose from 12 % to 31 % with no fuel, then it lit up and ran at idle after ENG MASTER ON. The starter needs bleed air on that side (APU bleed or X BLEED open), as on the aircraft.
+  - N1 MODE ON (IAE): the engine is in N1 rated mode. The A/THR is not available while an engine is in N1 mode: it disconnects, and neither the A/THR pushbutton nor FLX / TOGA arms it (`A333.autopilot`; X-Plane's own TOGA engagement is undone before the flight model and the A/THR light follows N1 MODE), so its light no longer flashes on for a moment (verified live with the pushbutton and TOGA). The EWD keeps its EPR indications.
+- **Overhead VENTILATION panel** (`A333.switches`, `A333.annunciators`, `objects/FDButtons.obj`, `Cockpit.obj`, ECAM). Only CAB FANS had a clickable area.
+  - BLOWER had no function, and its OVRD light was driven by EXTRACT. It now has its own pushbutton (`laminar/A333/buttons/ventilation_blower_ovrd_tog`, `ventilation_blower_ovrd_pos`: 1 AUTO, 0 OVRD) and OVRD light.
+  - BLOWER and EXTRACT are clickable and click. EXTRACT already switched AUTO / OVRD, but the ECAM read it the wrong way round (OVRD with the pushbutton in AUTO).
+  - FAULT legends (new, from the GEN FAULT legend) on BLOWER and EXTRACT: lit with avionics smoke (X-Plane's cockpit / avionics smoke failure), as on the A320; ANN LT TEST lights them.
+  - CAB FANS was already working: OFF stops the cabin fans (X-Plane fan setting) and lights OFF.
+- **Overhead CARGO SMOKE panel** (`A333.fire`, `A333.annunciators_3`, `objects/FDButtons.obj`, `Cockpit.obj`, `A320.snd`). None of its pushbuttons had a clickable area.
+  - TEST goes in, clicks and runs the existing smoke detection test: held for 3 s it lights SMOKE and DISCH, brings up FWD / AFT CARGO SMOKE with MASTER WARN and closes the cargo isolation valves (see CARGO VENT).
+  - FWD / AFT DISCH are guarded: the red guards (the EMER ELEC PWR MAN ON guard mesh, mirrored on this side) swing open on their aft hinge, no sound (`laminar/A333/fire/buttons/cargo_fwd_guard_toggle`, `cargo_aft_guard_toggle`). With the guard open the pushbutton goes in, clicks and discharges the cargo bottle into that compartment (`laminar/A333/fire/buttons/cargo_fwd_disch`, `cargo_aft_disch`): its DISCH light comes on. The A320 has one bottle for both compartments, so the second DISCH does nothing (`laminar/A333/fire/status/cargo_bottle_full`). *Fix all systems* refills it.
+  - There is no cargo fire in the simulation; the SMOKE lights and warnings come only from the test.
+  - Both SMOKE / DISCH indicators were labelled FWD on the panel texture; the right one (the aft compartment) now reads AFT (`objects/fd_main.png` and `fd_main_LIT.png`, made from the panel's own letters).
+- **Overhead CARGO VENT panel** (`A333.annunciators`, `objects/FDButtons.obj`). The two pushbuttons (FWD and AFT ISOL VALVE; they drive the A330's cargo isolation valve datarefs) only switched their OFF lights.
+  - AUTO opens the cargo inlet / outlet isolation valves, OFF closes them (3 s travel; `laminar/A333/cargo/fwd_isol_valve`, `aft_isol_valve`). The aft extraction fan runs with the aft valves open (`laminar/A333/cargo/aft_extract_fan`).
+  - Cargo smoke closes the valves and stops the fan; there is no cargo fire in the simulation, so the CARGO SMOKE TEST does it, as on the aircraft.
+  - FAULT legends (new, from the GEN FAULT legend): a valve not where it is commanded after 10 s; lit in ANN LT TEST. The ECAM COND page is still the A330's (cargo temperature), without the A320's cargo valve symbols.
+- **Overhead WIPER panels** (`A333.switches`, `objects/FDButtons.obj`, `Cockpit.obj`, `A320.snd`).
+  - WIPER selectors (OFF / SLOW / FAST) were already working: they turn, run the wipers at X-Plane's 50 % / 100 % speed and park them when OFF.
+  - RAIN RPLNT had no clickable area and no function (the A330 base marked it deactivated). Both now go in while pressed and click (`laminar/A333/buttons/misc/rain_repellent_capt`, `_fo`). One push sprays repellent on that windshield, which then works for 2 minutes (X-Plane `rain_repellent_switch[0]` / `[1]`); inhibited on the ground with both engines stopped.
+- **Overhead CALLS panel** (`A333.switches`, `objects/FDButtons.obj`, `Cockpit.obj`, `A320.snd`). Only EMER had a clickable area.
+  - MECH, ALL, FWD, AFT are clickable, go in while pressed and click (`laminar/A333/buttons/call/mech_push`, `all_push`, `fwd_push`, `aft_push`; `..._pos`). On the aircraft MECH sounds the ground crew horn in the nose gear bay and ALL / FWD / AFT chime the cabin attendants; the cabin and the ground crew are not simulated and the sound banks have neither sound, so in the cockpit they only click, as in the real cockpit.
+  - EMER is guarded: the guard (the IDG guard mesh) swings open on its aft hinge, no sound (`laminar/A333/buttons/call/emer_guard_toggle`, `emer_guard_pos`), and the pushbutton works only with it open. It stays in while ON; ON and CALL flash until it is pressed again.
+- **Overhead OXYGEN panel like the A320's** (`A333.switches`, `Cockpit.obj`, `A320.snd`). It has MASK MAN ON (red guard), the PASSENGER SYS ON light and CREW SUPPLY.
+  - MASK MAN ON had no clickable area. Its red guard (the EMER ELEC PWR MAN ON guard mesh) now swings open on its aft hinge when clicked, no sound (`laminar/A333/buttons/oxy/mask_guard_toggle`, `mask_guard_pos`); with it open the pushbutton goes in, clicks and drops the passenger masks (`laminar/A333/buttons/oxy/mask_man_on`, `sim/oxy/passenger_o2_on`). PASSENGER SYS ON is a light, not a pushbutton.
+  - AUTO (guard closed): the masks drop by themselves above 14000 ft cabin altitude.
+  - PASSENGER SYS ON is lit while the passenger oxygen is on (X-Plane's `rel_pass_o2_on`; *Fix all systems* resets it, as TMR RESET on the maintenance panel would).
+  - CREW SUPPLY was already working: OFF closes the crew oxygen valve (`sim/oxy/crew_valve_toggle`) and lights OFF.
 - **Overhead EVAC panel like the A320's** (`A333.switches`, `objects/FDButtons.obj`, `Cockpit.obj`). Only COMMAND had a clickable area.
   - COMMAND is guarded: the guard (the IDG guard mesh) swings open on its aft hinge, no sound (`laminar/A333/buttons/evac_guard_toggle`, `evac_guard_pos`), and the pushbutton works only with it open. It stays in while ON. ON lights ON, flashes EVAC and turns the horn on (`laminar/A333/sounds/evac_horn_on`); OFF now also stops the horn.
   - HORN SHUT OFF goes in while pressed and silences the horn (`laminar/A333/buttons/evac_horn_off_push`).
@@ -366,6 +407,24 @@ Before testing: Lua changes need *Plugins → XLua → Reload Scripts*, `.obj` /
   Expected: the knobs and their white lines turn and click; with CAPT the captain ND shows the SD page, with F/O the F/O ND, with NORM both NDs are back.
 - [ ] **ECAM UPPER / LOWER DISPLAY knobs:** drag them left and right with the left mouse button held, and use the mouse wheel.
   Expected: the knob and its white line turn. Upper fully left: the upper DU goes dark and the EWD moves to the lower DU. Lower fully left: the lower DU goes dark; with ECAM/ND XFR on CAPT or F/O the SD is on that ND.
+- [ ] **GPWS panel:** press each pushbutton; on an approach with SYS, G/S MODE or FLAP MODE OFF, or LDG FLAP 3 ON in CONF 3.
+  Expected: OFF / ON lights follow the pushbuttons; the inhibited callouts are not heard; with LDG FLAP 3 ON there is no TOO LOW FLAPS in CONF 3 and the GPWS FLAP 3 memo is shown; ANN LT TEST lights the TERR / SYS FAULT legends.
+- [ ] **RCDR panel:** press GND CTL twice; hold CVR ERASE 2 s and CVR TEST with the parking brake set.
+  Expected: GND CTL toggles its ON light; the buttons click; `laminar/A333/rcdr/cvr_erased` becomes 1 after 2 s, `cvr_test_tone` is 1 while TEST is held.
+- [ ] **OXYGEN panel:** open the MASK MAN ON guard and press the pushbutton; climb with the cabin unpressurised.
+  Expected: the masks drop and PASSENGER SYS ON lights (also by itself above 14000 ft cabin altitude); *Fix all systems* resets it.
+- [ ] **ENG panel:** open each guard and press MAN START 1 / 2 and N1 MODE 1 / 2.
+  Expected: the guards swing open on their aft hinge; the buttons go in, click and light ON; nothing happens with the guard closed; the N1 MODE buttons sit in a bezel like MAN START.
+- [ ] **VENTILATION panel:** press BLOWER, EXTRACT and CAB FANS; set the cockpit smoke failure.
+  Expected: each OVRD / OFF light follows its own pushbutton; with smoke BLOWER and EXTRACT FAULT come on.
+- [ ] **CARGO SMOKE panel:** hold TEST 3 s; open the FWD DISCH guard and press DISCH; then the AFT one.
+  Expected: the test lights SMOKE / DISCH with the ECAM warnings; the guards swing open; FWD DISCH lights its DISCH light, AFT DISCH afterwards does nothing (one bottle); *Fix all systems* resets it.
+- [ ] **CARGO VENT panel:** switch both pushbuttons OFF and AUTO; run the CARGO SMOKE TEST.
+  Expected: OFF lights follow; `laminar/A333/cargo/*_isol_valve` close / open in 3 s; during the smoke test the valves close and the aft fan stops; ANN LT TEST lights both FAULT legends.
+- [ ] **WIPER panels:** in rain, push RAIN RPLNT on each side; turn the WIPER selectors.
+  Expected: the button goes in and clicks; the rain beads off that windshield for 2 minutes (not on the ground with the engines stopped); the wipers run SLOW / FAST and park at OFF.
+- [ ] **CALLS panel:** press MECH, ALL, FWD, AFT; open the EMER guard and press EMER twice.
+  Expected: the buttons go in and click; EMER does nothing with the guard closed, with it open ON and CALL flash until the second press.
 - [ ] **EVAC panel:** press COMMAND with the guard closed, then open the guard and press it; press HORN SHUT OFF; press COMMAND again; flip CAPT & PURS / CAPT.
   Expected: nothing with the guard closed; with it open COMMAND stays in, ON lit and EVAC flashing until pressed again. HORN SHUT OFF goes in while pressed. The guard swings open on its aft hinge; the lever flips forward and aft with its stem inside the bezel slot and clicks.
 

@@ -123,6 +123,8 @@ A333_apu_agent_psi					= find_dataref("laminar/A333/fire/status/apu_agent_psi")
 
 A333_cargo_fire_test_timer			= find_dataref("laminar/A333/fire/timer/cargo_test")
 A333_cargo_fire_test_pos			= find_dataref("laminar/A333/fire/buttons/cargo_test_pos")
+A333_cargo_fwd_disch_st			= find_dataref("laminar/A333/fire/status/cargo_fwd_disch")
+A333_cargo_aft_disch_st			= find_dataref("laminar/A333/fire/status/cargo_aft_disch")
 
 -- RADIOS
 
@@ -770,8 +772,9 @@ function A333_annunciators_FIRE()
 			annun_fire_apu_handle_target = 1
 		end
 
-		annun_cargo_disch_btl1_target = A333_cargo_fire_test_pos
-		annun_cargo_disch_btl2_target = A333_cargo_fire_test_pos
+		-- DISCH: the agent discharged into that compartment, or the TEST pushbutton (squib test)
+		annun_cargo_disch_btl1_target = math.max(A333_cargo_fire_test_pos, A333_cargo_fwd_disch_st)
+		annun_cargo_disch_btl2_target = math.max(A333_cargo_fire_test_pos, A333_cargo_aft_disch_st)
 
 		if A333_cargo_fire_test_timer == 0 then
 			annun_cargo_aft_agent_squib_target = 0

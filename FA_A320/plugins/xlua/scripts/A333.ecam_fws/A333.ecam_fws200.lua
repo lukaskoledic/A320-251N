@@ -298,6 +298,8 @@ function A333_fws_global_variable_assignment()
     ELECIDG1OVHT = A333DR_fws_idg1_ovht == 1
     ELECIDG2OVHT = A333DR_fws_idg2_ovht == 1
     ELECGALLEYSHED = A333DR_fws_galley_shed == 1
+    NAVGPWSFAULT = A333DR_fws_gpws_sys_fault == 1
+    NAVGPWSTERRFAULT = A333DR_fws_gpws_terr_fault == 1
     HYDGRSVROVHT = A333DR_fws_green_rsvr_ovht == 1
     HYDBRSVRLOAIR = A333DR_fws_blue_rsvr_lo_air == 1
     HYDBRSVROVHT = A333DR_fws_blue_rsvr_ovht == 1
@@ -507,7 +509,7 @@ function A333_fws_global_variable_assignment()
     NCAS_3			= simDR_cas_kts_stby
     NCAS_3_INV		= false
     NCAS_3_NCD		= ternary(NCAS_3 > 1024.0, true, false)
-    NFPBLDG3        = ternary(math.abs(simDR_flap_handle_ratio - 0.75) < 0.01 and A333_gpws_flap_status == 1, true, false)	-- float ratio: no exact compare
+    NFPBLDG3        = A333DR_fws_gpws_ldg3 == 1		-- A320: GPWS LDG FLAP 3 pushbutton ON
     NGPWSFMOF       = ternary(A333_gpws_flap_tog_pos < 0.01, true, false)
     NGPWSM          = false -- TODO: a GPWS aural alert 1 thru 5 is playing
     NGSVA           = toboolean(simDR_gs_annun)
@@ -602,7 +604,7 @@ function A333_fws_global_variable_assignment()
     UE2FIRE         = false
     UE2FPBOUT		= ternary(A333_eng2_fire_handle_pos > 0.99, true, false)
 
-    VAVEPBO         = ternary(A333_ventilation_extract_ovrd_pos >= 1.0, true, false)
+    VAVEPBO         = ternary(A333_ventilation_extract_ovrd_pos < 0.5, true, false)	-- OVRD (1 is AUTO)
 
     WALL_2			= ternary(A333_ecam_button_all_pos == 1, true, false)
     WAPU_2			= ternary(A333_ecam_button_apu_pos == 1, true, false)

@@ -176,6 +176,8 @@ simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspee
 -- AUTOPILOT
 
 simDR_autothrottle_on				= find_dataref("sim/cockpit2/autopilot/autothrottle_arm")
+A333_ann_n1_mode1					= find_dataref("laminar/A333/eng/n1_mode1")
+A333_ann_n1_mode2					= find_dataref("laminar/A333/eng/n1_mode2")
 simDR_autopilot1_on					= find_dataref("sim/cockpit2/autopilot/servos_on")
 simDR_autopilot2_on					= find_dataref("sim/cockpit2/autopilot/servos2_on")
 simDR_altitude_hold_status			= find_dataref("sim/cockpit2/autopilot/altitude_hold_status") -- 1 = armed, 2 = captured
@@ -234,8 +236,17 @@ A333_gpws_terr_status				= find_dataref("laminar/A333/buttons/gpws/terrain_statu
 A333_gpws_sys_status				= find_dataref("laminar/A333/buttons/gpws/system_status")
 A333_gpws_GS_status					= find_dataref("laminar/A333/buttons/gpws/glideslope_status")
 A333_gpws_flap_status				= find_dataref("laminar/A333/buttons/gpws/flap_status")
+A333_gpws_ldg3_status					= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
+A333_gpws_sys_fault					= find_dataref("laminar/A333/gpws/sys_fault")
+A333_gpws_terr_fault					= find_dataref("laminar/A333/gpws/terr_fault")
+A333_annun_gpws_ldg_flap3_on			= create_dataref("laminar/A333/annun/gpws/ldg_flap3_on", "number")
+A333_annun_gpws_terr_fault_lt			= create_dataref("laminar/A333/annun/gpws/terr_fault", "number")
+A333_annun_gpws_sys_fault_lt			= create_dataref("laminar/A333/annun/gpws/sys_fault", "number")
 
 A333_flight_recorder_mode_on		= find_dataref("laminar/A333/buttons/rcdr/active_mode")
+A333_cargo_bottle_full				= find_dataref("laminar/A333/fire/status/cargo_bottle_full")
+A333_cargo_fwd_disch_st				= find_dataref("laminar/A333/fire/status/cargo_fwd_disch")
+A333_cargo_aft_disch_st				= find_dataref("laminar/A333/fire/status/cargo_aft_disch")
 
 -- HYDRAULICS
 
@@ -455,6 +466,9 @@ function fix_all_systems_afterCMDhandler(phase, duration)
 		A333_eng2_agent1_psi = 300
 		A333_eng2_agent2_psi = 300
 		A333_apu_agent_psi = 300
+		A333_cargo_bottle_full = 1
+		A333_cargo_fwd_disch_st = 0
+		A333_cargo_aft_disch_st = 0
 
 		simDR_FADEC1_off = 1
 		simDR_FADEC2_off = 1
@@ -877,7 +891,7 @@ local sim_time_factor3 = math.fmod(simDR_flight_time, 0.50)
 			annun_gpws_terr_off_target = 0
 		end
 
-		if A333_flight_recorder_mode_on == 1 then
+		if A333_flight_recorder_mode_on == 1 then		-- GND CTL ON
 			annun_rcdr_gnd_ctl_on_target = 1
 		elseif A333_flight_recorder_mode_on ~= 1 then
 			annun_rcdr_gnd_ctl_on_target = 0
@@ -1276,6 +1290,10 @@ function A333_annunciators_ELEC()
 	A333_annun_elec_galley_fault = (test and 1 or A333_elec_galley_fault) * simDR_annun_brightness
 	A333_annun_elec_gen1_line_off = (test and 1 or (A333_elec_gen1_line == 0 and 1 or 0)) * simDR_annun_brightness
 	A333_annun_elec_rat_emer_gen_fault = (test and 1 or A333_elec_rat_emer_gen_fault) * simDR_annun_brightness
+	-- GPWS: LDG FLAP 3 ON, TERR / SYS FAULT (A333.gpws)
+	A333_annun_gpws_ldg_flap3_on = (test and 1 or A333_gpws_ldg3_status) * simDR_annun_brightness
+	A333_annun_gpws_terr_fault_lt = (test and 1 or A333_gpws_terr_fault) * simDR_annun_brightness
+	A333_annun_gpws_sys_fault_lt = (test and 1 or A333_gpws_sys_fault) * simDR_annun_brightness
 
 	if A333_ann_light_switch_pos <= 1 then
 
@@ -1514,7 +1532,8 @@ function A333_annunciators_AP()
 
 	if A333_ann_light_switch_pos <= 1 then
 
-		annun_autopilot_a_thr_mode_target = simDR_autothrottle_on
+		-- no A/THR with an engine in N1 mode (A333.engpanel disconnects it): no flash either
+		annun_autopilot_a_thr_mode_target = (A333_ann_n1_mode1 == 1 or A333_ann_n1_mode2 == 1) and 0 or simDR_autothrottle_on
 		annun_autopilot_ap1_mode_target = simDR_autopilot1_on
 		annun_autopilot_ap2_mode_target = simDR_autopilot2_on
 

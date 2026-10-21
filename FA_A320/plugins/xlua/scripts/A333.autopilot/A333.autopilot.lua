@@ -391,6 +391,9 @@ end
 --*************************************************************************************--
 
 simCMD_autothrottle_arm				= find_command("sim/autopilot/autothrottle_arm")
+-- ENG N1 MODE (A333.engpanel): no A/THR with an engine in N1 mode
+A333DR_ap_n1_mode1					= find_dataref("laminar/A333/eng/n1_mode1")
+A333DR_ap_n1_mode2					= find_dataref("laminar/A333/eng/n1_mode2")
 simCMD_autothrottle_hard_off		= find_command("sim/autopilot/autothrottle_hard_off")
 
 simCMD_selected_speed_on			= find_command("sim/autopilot/autothrottle_on")
@@ -478,8 +481,9 @@ end
 function A333_auto_throttle_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_athrottle_pos = 1
+		local n1_mode = A333DR_ap_n1_mode1 == 1 or A333DR_ap_n1_mode2 == 1
 		if simDR_autothrottle_mode < 0 then
-			simCMD_autothrottle_arm:once()
+			if not n1_mode then simCMD_autothrottle_arm:once() end
 		elseif simDR_autothrottle_mode >= 0 then
 			simCMD_autothrottle_hard_off:once()
 		end
@@ -929,7 +933,7 @@ function A333_autothrust()
 	if simDR_gear_on_ground == 1 then
 		if single_engine_status == 0 then
 			if simDR_fadec_mode_eng1 >= 2 and simDR_fadec_mode_eng2 >= 2 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end
@@ -938,13 +942,13 @@ function A333_autothrust()
 	elseif simDR_gear_on_ground == 0 then
 		if single_engine_status == 0 then
 			if simDR_fadec_mode_eng1 >= 2 and simDR_fadec_mode_eng2 >= 2 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end
 		elseif single_engine_status == 1 then
 			if simDR_fadec_mode_eng1 == 3 or simDR_fadec_mode_eng2 == 3 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end

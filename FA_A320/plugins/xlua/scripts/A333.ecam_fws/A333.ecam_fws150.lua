@@ -735,6 +735,21 @@ A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
 
 
 
+-- A320 GPWS panel (A333.gpws, see A333.ecam_fws200)
+A333_ewd_msg.NAV_GPWS_FAULT = newEWDwarningMessage('NAV_GPWS_FAULT', 'NAV$1', 'NAV', 'GPWS FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5270)
+A333_ewd_msg.NAV_GPWS_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_GPWS_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_GPWS_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GPWS SYS............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT = newEWDwarningMessage('NAV_GPWS_TERR_DET_FAULT', 'NAV$1', 'NAV', 'GPWS TERR DET FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5275)
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GPWS TERR...........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
 -- A320 ELEC (A333.elec, see A333.ecam_fws200)
 A333_ewd_msg.ELEC_IDG_1_OIL_OVHT = newEWDwarningMessage('ELEC_IDG_1_OIL_OVHT', 'ELEC$1', 'ELEC', 'IDG 1 OIL OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4250)
 A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
