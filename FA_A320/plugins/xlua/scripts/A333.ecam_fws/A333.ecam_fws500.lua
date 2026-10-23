@@ -1644,11 +1644,161 @@ function A333_ewd_msg.ELEC_GEN_1_FAULT.Action()
 
 end
 
+function A333_ewd_msg.ELEC_APU_GEN_FAULT.Action()
+
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
 function A333_ewd_msg.ELEC_GEN_2_FAULT.Action()
 
 	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[1].MsgStatus = 1
 	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[2].MsgStatus = 1
 	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+-- A320 ANTI ICE
+function A333_ewd_msg.AI_ENG1_VALVE_OPEN.Action()
+
+
+end
+
+function A333_ewd_msg.AI_ENG2_VALVE_OPEN.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_L_WING_LO_PR.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_R_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_R_WING_LO_PR.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_LR_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_LR_WING_LO_PR.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.AI_LR_WING_LO_PR.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_CAPT_PITOT.Action()
+
+	A333_ewd_msg.AI_CAPT_PITOT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_PITOT.Action()
+
+	A333_ewd_msg.AI_FO_PITOT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_PITOT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_L_STAT.Action()
+
+	A333_ewd_msg.AI_CAPT_L_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_CAPT_R_STAT.Action()
+
+	A333_ewd_msg.AI_CAPT_R_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_L_STAT.Action()
+
+	A333_ewd_msg.AI_FO_L_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_R_STAT.Action()
+
+	A333_ewd_msg.AI_FO_R_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_L_STAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_STBY_R_STAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_AOA.Action()
+
+	A333_ewd_msg.AI_CAPT_AOA.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_AOA.Action()
+
+	A333_ewd_msg.AI_FO_AOA.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_AOA.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_TAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_FO_TAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WINDSHIELD.Action()
+
+
+end
+
+function A333_ewd_msg.AI_R_WINDSHIELD.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WINDOW.Action()
+
+
+end
+
+function A333_ewd_msg.AI_R_WINDOW.Action()
+
+
+end
+
+-- A320 CABIN PRESS
+function A333_ewd_msg.CAB_PR_SYS_12_FAULT.Action()
+
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Action()
+
+	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.MsgLine[1].MsgStatus = 1
 
 end
 

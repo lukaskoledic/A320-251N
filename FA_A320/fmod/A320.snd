@@ -127,16 +127,22 @@ END_SOUND_ATTACHMENT
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/OvhSw
 	VEH_XYZ -0.04 1.6 -15.67
-	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[0]
-	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[2]
-	EVENT_START_COND DELTA=sim/cockpit2/switches/taxi_light_on
+	EVENT_START_COND DELTA=laminar/A333/switches/land_L_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/land_R_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/nose_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/wing_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/rwy_turnoff_pos
 	EVENT_START_COND DELTA=laminar/a333/switches/strobe_pos
 	EVENT_START_COND DELTA=laminar/a333/switches/nav_pos
 	EVENT_START_COND DELTA=sim/cockpit2/switches/beacon_on
 	EVENT_START_COND DELTA=laminar/A333/switches/fasten_seatbelts
 	EVENT_START_COND DELTA=laminar/A333/switches/no_smoking
 	EVENT_START_COND DELTA=laminar/a333/switches/emer_exit_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/ice_ind_compass
 	EVENT_START_COND DELTA=laminar/a333/switches/dome_brightness
+	EVENT_START_COND DELTA=laminar/a333/switches/ann_light_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/press/man_vs_pos
+	EVENT_START_COND DELTA=laminar/A333/buttons/door_video_off
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -154,9 +160,6 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit/electrical/battery_on
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/battery_on[1]
-	EVENT_START_COND DELTA=sim/cockpit2/ice/ice_surface_hot_bleed_air_on
-	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[0]
-	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[1]
 	EVENT_START_COND DELTA=laminar/A333/buttons/APU_master
 	EVENT_START_COND DELTA=sim/cockpit2/bleedair/actuators/apu_bleed
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/APU_generator_on
@@ -182,6 +185,8 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/engine/actuators/eng_mode_selector
 	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[0]
 	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[1]
+	EVENT_START_COND DELTA=laminar/A333/pressurization/knobs/pack_flow_pos
+	EVENT_START_COND DELTA=laminar/A333/pressurization/knobs/pack_isol_valve_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir1_knob_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir2_knob_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir3_knob_pos
@@ -239,12 +244,45 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/buttons/gear/auto_brake_max_pos == 1
 END_SOUND_ATTACHMENT
 
+# ANTI ICE WING / ENG 1 / ENG 2 pushbuttons: one click per press (the valves follow later)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/wing_anti_ice > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/engine_anti_ice1 > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/engine_anti_ice2 > 1.1
+END_SOUND_ATTACHMENT
+
 # PROBE/WINDOW HEAT, CAB FANS, ENG BLEED, PACK and CREW SUPPLY pushbuttons: one click per press (latching, 1.2 while held)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/window_probe_ice > 1.1
 END_SOUND_ATTACHMENT
+
+# CABIN PRESS MODE SEL and DITCHING pushbuttons
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/press/mode_sel_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/ditching_pos > 1.1
+END_SOUND_ATTACHMENT
+
 
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA

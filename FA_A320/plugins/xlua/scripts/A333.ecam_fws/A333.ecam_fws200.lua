@@ -295,11 +295,36 @@ function A333_fws_global_variable_assignment()
     -- A320 ELEC (A333.elec)
     ELECGEN1FAULT = A333DR_fws_gen1_fault == 1
     ELECGEN2FAULT = A333DR_fws_gen2_fault == 1
+    ELECAPUGENFAULT = A333DR_fws_apu_gen_fault == 1
     ELECIDG1OVHT = A333DR_fws_idg1_ovht == 1
     ELECIDG2OVHT = A333DR_fws_idg2_ovht == 1
     ELECGALLEYSHED = A333DR_fws_galley_shed == 1
     NAVGPWSFAULT = A333DR_fws_gpws_sys_fault == 1
     NAVGPWSTERRFAULT = A333DR_fws_gpws_terr_fault == 1
+    CABPRSYS12FAULT = A333DR_fws_cabprsys12fault == 1
+    CABPRLDGELEVFAULT = A333DR_fws_cabprldgelevfault == 1
+    AIFWS_eng1_vlv_clsd = A333DR_fws_ai_eng1_vlv_clsd == 1
+    AIFWS_eng2_vlv_clsd = A333DR_fws_ai_eng2_vlv_clsd == 1
+    AIFWS_eng1_vlv_open = A333DR_fws_ai_eng1_vlv_open == 1
+    AIFWS_eng2_vlv_open = A333DR_fws_ai_eng2_vlv_open == 1
+    AIFWS_wing_l_lo_pr = A333DR_fws_ai_wing_l_lo_pr == 1
+    AIFWS_wing_r_lo_pr = A333DR_fws_ai_wing_r_lo_pr == 1
+    AIFWS_wing_lr_lo_pr = A333DR_fws_ai_wing_lr_lo_pr == 1
+    AIFWS_pitot_capt = A333DR_fws_ai_pitot_capt == 1
+    AIFWS_pitot_fo = A333DR_fws_ai_pitot_fo == 1
+    AIFWS_pitot_stby = A333DR_fws_ai_pitot_stby == 1
+    AIFWS_stat_capt = A333DR_fws_ai_stat_capt == 1
+    AIFWS_stat_fo = A333DR_fws_ai_stat_fo == 1
+    AIFWS_stat_stby = A333DR_fws_ai_stat_stby == 1
+    AIFWS_aoa_capt = A333DR_fws_ai_aoa_capt == 1
+    AIFWS_aoa_fo = A333DR_fws_ai_aoa_fo == 1
+    AIFWS_aoa_stby = A333DR_fws_ai_aoa_stby == 1
+    AIFWS_tat_capt = A333DR_fws_ai_tat_capt == 1
+    AIFWS_tat_fo = A333DR_fws_ai_tat_fo == 1
+    AIFWS_windshield_l = A333DR_fws_ai_windshield_l == 1
+    AIFWS_windshield_r = A333DR_fws_ai_windshield_r == 1
+    AIFWS_window_l = A333DR_fws_ai_window_l == 1
+    AIFWS_window_r = A333DR_fws_ai_window_r == 1
     HYDGRSVROVHT = A333DR_fws_green_rsvr_ovht == 1
     HYDBRSVRLOAIR = A333DR_fws_blue_rsvr_lo_air == 1
     HYDBRSVROVHT = A333DR_fws_blue_rsvr_ovht == 1
@@ -396,18 +421,19 @@ function A333_fws_global_variable_assignment()
     HYRQLO          = ternary(HYRQ < 5.0, true, false)
     HYSLP           = ternary(A333_ECAM_hyd_yellow_status < 1.0, true, false)
 
-    IE1AIPBON       = ternary(A333_engine_anti_ice1 == 1, true, false)
-    IE1AIVF         = ternary(simDR_engine1_anti_ice_fail == 6, true, false)
-    IE1ID           = ternary(simDR_engine1_heat > 0.0, true, false)
-    IE2AIPBON       = ternary(A333_engine_anti_ice2 == 1, true, false)
-    IE2AIVF         = ternary(simDR_engine2_anti_ice_fail == 6, true, false)
-    IE2ID           = ternary(simDR_engine1_heat > 0.0, true, false)
+    -- A320 (A333.antiice): VF = valve not open with the pushbutton ON and the engine running
+    IE1AIPBON       = A333DR_fws_ai_eng1_sel == 1
+    IE1AIVF         = AIFWS_eng1_vlv_clsd
+    IE1ID           = false			-- no ice detector
+    IE2AIPBON       = A333DR_fws_ai_eng2_sel == 1
+    IE2AIVF         = AIFWS_eng2_vlv_clsd
+    IE2ID           = false
     ILWAILP         = ternary(A333_precooler1_psi < 0.25, true, false)
     ILWAIVC         = ternary(A333_wing_heat_valve_pos_left < 0.01, true, false)
     IRWAILP         = ternary(A333_precooler2_psi < 0.25, true, false)
     IRWAIVC         = ternary(A333_wing_heat_valve_pos_right < 0.01, true, false)
     IWAION		    = ternary(simDR_wing_heat_left == 1 and simDR_wing_heat_right == 1, true, false)
-    IWAIPBON        = ternary(A333_wing_anti_ice == 1.0, true, false)
+    IWAIPBON        = A333DR_fws_ai_wing_sel == 1
 
     JML1OFF         = ternary(A333_switches_engine1_start_pos == 0.0 and A333_switches_engine1_start_lift == 0.0, true, false)
     JML1ON			= ternary(A333_switches_engine1_start_pos == 1.0 and A333_switches_engine1_start_lift == 0.0, true, false)

@@ -60,6 +60,14 @@ local wing_heat_valve_pos_right_target = 0
 
 simDR_annun_brightness			= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[15]")
 simDR_annun_brightness_switch	= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[15]")
+-- pushbutton legend glow (fd_buttons_LIT.png, ATTR_light_level in objects/FDButtons.obj): ANN LT BRT /
+-- TEST 100 %, DIM 35 %, nothing without DC power; legend_off keeps the rest of the object unlit
+A320_legend_brightness			= create_dataref("laminar/A333/annun/legend_brightness", "number")
+A320_legend_off					= create_dataref("laminar/A333/annun/legend_off", "number")
+A320DR_legend_dc1				= find_dataref("laminar/A333/ecam/elec320/dc1")
+A320DR_legend_dc2				= find_dataref("laminar/A333/ecam/elec320/dc2")
+A320DR_legend_dc_ess			= find_dataref("laminar/A333/ecam/elec320/dc_ess")
+A320DR_legend_dc_bat			= find_dataref("laminar/A333/ecam/elec320/dc_bat")
 simDR_annun_brightness2			= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[16]")
 simDR_annun_brightness2_switch	= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[16]")
 
@@ -198,6 +206,10 @@ A333DR_ecp_clr_pushbutton_annun			= find_dataref("laminar/A333/ecp/annun/clr_pus
 A333DR_ecp_sts_pushbutton_annun			= find_dataref("laminar/A333/ecp/annun/sts_pushbutton")
 
 A333DR_fws_apu_avail				= find_dataref("laminar/A333/fws_data/apu_avail")
+A333_ann_apu_master				= find_dataref("laminar/A333/buttons/APU_master")
+A333_ann_apu_fault					= find_dataref("laminar/A333/apu/fault")
+A333_ann_apu_start_on				= find_dataref("laminar/A333/apu/start_on")
+A333_ann_apu_avail					= find_dataref("laminar/A333/apu/avail")
 
 
 --*************************************************************************************--
@@ -236,6 +248,12 @@ A333_wing_anti_ice_fault_annun		= create_dataref("laminar/A333/annun/wing_anti_i
 
 A333_wing_heat_valve_pos_left		= create_dataref("laminar/A333/anti_ice/status/left_wing_valve_pos", "number")
 A333_wing_heat_valve_pos_right		= create_dataref("laminar/A333/anti_ice/status/right_wing_valve_pos", "number")
+A333_ann_ai_eng1_sel				= find_dataref("laminar/A333/anti_ice/eng1_sel")
+A333_ann_ai_eng2_sel				= find_dataref("laminar/A333/anti_ice/eng2_sel")
+A333_ann_ai_wing_sel				= find_dataref("laminar/A333/anti_ice/wing_sel")
+A333_ann_ai_eng1_fault				= find_dataref("laminar/A333/anti_ice/eng1_fault")
+A333_ann_ai_eng2_fault				= find_dataref("laminar/A333/anti_ice/eng2_fault")
+A333_ann_ai_wing_fault				= find_dataref("laminar/A333/anti_ice/wing_fault")
 
 A333_engine1_fire_annun				= create_dataref("laminar/A333/annun/engine1_fire", "number")
 A333_engine2_fire_annun				= create_dataref("laminar/A333/annun/engine2_fire", "number")
@@ -663,6 +681,9 @@ function A333_annunciators()
 	end
 
 	simDR_annun_brightness_switch = A333_set_animation_position(simDR_annun_brightness_switch, annun_brightness_switch_target, 0, 1, 13)
+	local legend_power = A320DR_legend_dc1 > 0.5 or A320DR_legend_dc2 > 0.5 or A320DR_legend_dc_ess > 0.5 or A320DR_legend_dc_bat > 0.5
+	A320_legend_brightness = legend_power and (A333_ann_light_switch_pos == 0 and 0.35 or 1) or 0
+	A320_legend_off = 0
 	simDR_annun_brightness2_switch = A333_set_animation_position(simDR_annun_brightness2_switch, annun_brightness_switch_target2, 0, 1, 13)
 
 -- annunciator conditions --
@@ -692,119 +713,23 @@ function A333_annunciators()
 		EFIS_terr_capt_annun_target = simDR_terr_on_nd_capt
 		EFIS_terr_fo_annun_target = simDR_terr_on_nd_fo
 
--- APU
+-- APU (A333.apu): MASTER SW ON = selection, FAULT = automatic shutdown; START ON during the
+-- start, AVAIL
 
-		if simDR_apu_fail == 6 then
-			apu_fault_annun_target = 1
-		elseif simDR_apu_fail < 6 then
-			apu_fault_annun_target = 0
-		end
+		apu_fault_annun_target = A333_ann_apu_fault
+		apu_master_on_annun_target = A333_ann_apu_master >= 0.5 and 1 or 0
+		apu_start_on_annun_target = A333_ann_apu_start_on
+		apu_avail_annun_target = A333_ann_apu_avail
 
-		if simDR_apu_mode >= 1 then
-			apu_master_on_annun_target = 1
-		elseif simDR_apu_mode < 1 then
-			apu_master_on_annun_target = 0
-		end
-
-		if simDR_apu_running == 0 then
-			apu_start_on_annun_target = 0
-			apu_avail_annun_target = 0
-		elseif simDR_apu_running == 1 then
-			if simDR_apu_N1 <= 95 then
-				apu_start_on_annun_target = 1
-				apu_avail_annun_target = 0
-			elseif simDR_apu_N1 > 95 then
-				apu_avail_annun_target = 1
-				apu_start_on_annun_target = 0
-			end
-		end
-
--- ANTI ICE
+-- ANTI ICE (A333.antiice): ON = pushbutton selection, FAULT = valve disagree / low pressure
 
 		window_probe_on_annun_target = A333_probe_window_heat_monitor
-
-		engine1_anti_ice_annun_target = simDR_engine1_heat
-		engine2_anti_ice_annun_target = simDR_engine2_heat
-
-		if simDR_wing_heat_left == 1 or simDR_wing_heat_right == 1 then
-			wing_anti_ice_annun_target = 1
-		elseif simDR_wing_heat_left == 0 and simDR_wing_heat_right == 0 then
-			wing_anti_ice_annun_target = 0
-		end
-
-		if simDR_engine1_heat == 0 then
-			engine1_heat_valve_pos_target = 0
-		elseif simDR_engine1_heat == 1 then
-			engine1_heat_valve_pos_target = 1
-		end
-
-		if simDR_engine2_heat == 0 then
-			engine2_heat_valve_pos_target = 0
-		elseif simDR_engine2_heat == 1 then
-			engine2_heat_valve_pos_target = 1
-		end
-
-		if simDR_wing_heat_left == 0 then
-			wing_heat_valve_pos_left_target = 0
-		elseif simDR_wing_heat_left == 1 then
-			wing_heat_valve_pos_left_target = 1
-		end
-
-		if simDR_wing_heat_right == 0 then
-			wing_heat_valve_pos_right_target = 0
-		elseif simDR_wing_heat_right == 1 then
-			wing_heat_valve_pos_right_target = 1
-		end
-
-		engine1_heat_valve_pos = A333_set_animation_position(engine1_heat_valve_pos, engine1_heat_valve_pos_target, 0, 1, 6)
-		engine2_heat_valve_pos = A333_set_animation_position(engine2_heat_valve_pos, engine2_heat_valve_pos_target, 0, 1, 6)
-
-		A333_wing_heat_valve_pos_left = A333_set_animation_position(A333_wing_heat_valve_pos_left, wing_heat_valve_pos_left_target, 0, 1, 4)
-		A333_wing_heat_valve_pos_right = A333_set_animation_position(A333_wing_heat_valve_pos_right, wing_heat_valve_pos_right_target, 0, 1, 4)
-
-	if simDR_engine1_anti_ice_fail ~= 6 then
-		if engine1_heat_valve_pos ~= 0 and engine1_heat_valve_pos ~= 1 then
-			engine1_anti_ice_fault_annun_target = 1
-		elseif engine1_heat_valve_pos == 1 or engine1_heat_valve_pos == 0 then
-			engine1_anti_ice_fault_annun_target = 0
-		end
-	elseif simDR_engine1_anti_ice_fail == 6 then
-		engine1_anti_ice_fault_annun_target = 1
-	end
-
-	if simDR_engine2_anti_ice_fail ~= 6 then
-		if engine2_heat_valve_pos ~= 0 and engine2_heat_valve_pos ~= 1 then
-			engine2_anti_ice_fault_annun_target = 1
-		elseif engine2_heat_valve_pos == 1 or engine2_heat_valve_pos == 0 then
-			engine2_anti_ice_fault_annun_target = 0
-		end
-	elseif simDR_engine2_anti_ice_fail == 6 then
-		engine2_anti_ice_fault_annun_target = 1
-	end
-
-	if A333_wing_heat_valve_pos_left ~= 0 and A333_wing_heat_valve_pos_left ~= 1 then
-		wing_anti_ice_fault_left_annun_target = 1
-	elseif A333_wing_heat_valve_pos_left == 1 or A333_wing_heat_valve_pos_left == 0 then
-		wing_anti_ice_fault_left_annun_target = 0
-	end
-
-	if A333_wing_heat_valve_pos_right ~= 0 and A333_wing_heat_valve_pos_right ~= 1 then
-		wing_anti_ice_fault_right_annun_target = 1
-	elseif A333_wing_heat_valve_pos_right == 1 or A333_wing_heat_valve_pos_right == 0 then
-		wing_anti_ice_fault_right_annun_target = 0
-	end
-
-	if simDR_wing_heat_fault_left ~= 6 and simDR_wing_heat_fault_right ~= 6 then
-
-		if wing_anti_ice_fault_left_annun_target == 0 and wing_anti_ice_fault_right_annun_target == 0 then
-			wing_anti_ice_fault_annun_target = 0
-		elseif wing_anti_ice_fault_left_annun_target == 1 or wing_anti_ice_fault_right_annun_target == 1 then
-			wing_anti_ice_fault_annun_target = 1
-		end
-
-	elseif simDR_wing_heat_fault_left == 6 or simDR_wing_heat_fault_right == 6 then
-		wing_anti_ice_fault_annun_target = 1
-	end
+		engine1_anti_ice_annun_target = A333_ann_ai_eng1_sel
+		engine2_anti_ice_annun_target = A333_ann_ai_eng2_sel
+		wing_anti_ice_annun_target = A333_ann_ai_wing_sel
+		engine1_anti_ice_fault_annun_target = A333_ann_ai_eng1_fault
+		engine2_anti_ice_fault_annun_target = A333_ann_ai_eng2_fault
+		wing_anti_ice_fault_annun_target = A333_ann_ai_wing_fault
 
 -- ANNUN TEST
 

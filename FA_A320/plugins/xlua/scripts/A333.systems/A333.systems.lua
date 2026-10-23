@@ -670,6 +670,7 @@ A333DR_epr_limit_ga = find_dataref("laminar/A333/engine/epr_limit_ga[2]")
 
 A333_cockpit_temp_knob_pos = find_dataref("laminar/A333/knob/cockpit_temp")
 A333_cabin_temp_knob_pos = find_dataref("laminar/A333/knob/cabin_temp")
+A333_aft_cabin_temp_knob_pos = find_dataref("laminar/A333/knob/aft_cabin_temp")
 A333_fwd_cargo_temp_knob_pos = find_dataref("laminar/A333/knob/fwd_cargo_temp")
 A333_bulk_cargo_temp_knob_pos = find_dataref("laminar/A333/knob/aft_cargo_temp")
 A333_cargo_cooling_mode_pos = find_dataref("laminar/A333/buttons/cargo_cond/cooling_knob_pos")
@@ -1083,6 +1084,10 @@ A333_hot_air_loop1_status = create_dataref("laminar/A333/ecam/COND/hot_air_loop1
 A333_hot_air_loop2_status = create_dataref("laminar/A333/ecam/COND/hot_air_loop2", "number")
 A333_hot_air_1_valve = create_dataref("laminar/A333/ecam/COND/hot_air_valve1", "number")
 A333_hot_air_2_valve = create_dataref("laminar/A333/ecam/COND/hot_air_valve2", "number")
+-- A320 HOT AIR FAULT: duct overheat (X-Plane's air conditioning failure), latched until HOT AIR OFF with
+-- the overheat gone
+A320_hot_air_fault = create_dataref("laminar/A333/cond/hot_air_fault", "number")
+simDR_cond_hvac_fail = find_dataref("sim/operation/failures/rel_HVAC")
 
 A333_bulk_heater_line = create_dataref("laminar/A333/ecam/COND/bulk_heat_syn", "number")
 A333_cold_air_line1 = create_dataref("laminar/A333/ecam/COND/cold_air_syn1", "number")
@@ -3290,6 +3295,13 @@ function A333_interior_temps()
 
 	local cockpit_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_cockpit_temp_knob_pos)
 	local cabin_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_cabin_temp_knob_pos)
+	-- A320: AFT CABIN has its own selector (MID between FWD and AFT). Without trim air (HOT AIR OFF or
+	-- FAULT) the packs deliver one temperature for all zones (the mean of the three selections)
+	local aft_cabin_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_aft_cabin_temp_knob_pos)
+	if A333_hot_air_1_valve == 0 then
+		local mean = (cockpit_temperature_setting + cabin_temperature_setting + aft_cabin_temperature_setting) / 3
+		cockpit_temperature_setting, cabin_temperature_setting, aft_cabin_temperature_setting = mean, mean, mean
+	end
 	local cargo_temperature_setting = A333_rescale(-1, 5, 1, 25, A333_fwd_cargo_temp_knob_pos)
 	local bulk_cargo_temperature_setting = A333_rescale(-1, 5, 1, 25, A333_bulk_cargo_temp_knob_pos)
 
@@ -3310,8 +3322,8 @@ function A333_interior_temps()
 
 	if A333_pack_flow1_ratio > 0.5 or A333_pack_flow2_ratio > 0.5 then
 		cabin_temperature_fwd_target = cabin_temperature_setting + cabin_fwd_random_fac2
-		cabin_temperature_mid_target = cabin_temperature_setting + cabin_mid_random_fac2
-		cabin_temperature_aft_target = cabin_temperature_setting + cabin_aft_random_fac2
+		cabin_temperature_mid_target = (cabin_temperature_setting + aft_cabin_temperature_setting) / 2 + cabin_mid_random_fac2
+		cabin_temperature_aft_target = aft_cabin_temperature_setting + cabin_aft_random_fac2
 	elseif A333_pack_flow1_ratio <= 0.5 and A333_pack_flow2_ratio <= 0.5 then
 		cabin_temperature_fwd_target = cabin_temperature_fwd_init
 		cabin_temperature_mid_target = cabin_temperature_mid_init
@@ -4027,19 +4039,8 @@ function A333_ecam_page_BLEED()
 		anti_ice_timer = 0
 	end
 
-	if simDR_wing_heat_fault_left == 6 then
-		A333_left_wing_ai_valve_ind = 0
-	elseif simDR_wing_heat_fault_left ~= 6 then
-		if simDR_left_duct_avail > 7 or simDR_left_duct_avail < 0.5 then
-			A333_left_wing_ai_valve_ind = 0
-		elseif simDR_left_duct_avail <= 7 and simDR_left_duct_avail >= 0.5 then
-			if anti_ice_timer >= 35 then
-				A333_left_wing_ai_valve_ind = 0
-			elseif anti_ice_timer < 35 then
-				A333_left_wing_ai_valve_ind = 1
-			end
-		end
-	end
+	-- A320: the wing valves are A333.antiice
+	A333_left_wing_ai_valve_ind = A333_wing_heat_valve_pos_left >= 1 and 1 or 0
 
 	if A333_wing_heat_valve_pos_left == 0 then
 		A333_left_wing_ai_status = -1
@@ -4053,19 +4054,7 @@ function A333_ecam_page_BLEED()
 		end
 	end
 
-	if simDR_wing_heat_fault_right == 6 then
-		A333_right_wing_ai_valve_ind = 0
-	elseif simDR_wing_heat_fault_right ~= 6 then
-		if simDR_right_duct_avail > 7 or simDR_right_duct_avail < 0.5 then
-			A333_right_wing_ai_valve_ind = 0
-		elseif simDR_right_duct_avail <= 7 and simDR_right_duct_avail >= 0.5 then
-			if anti_ice_timer >= 35 then
-				A333_right_wing_ai_valve_ind = 0
-			elseif anti_ice_timer < 35 then
-				A333_right_wing_ai_valve_ind = 1
-			end
-		end
-	end
+	A333_right_wing_ai_valve_ind = A333_wing_heat_valve_pos_right >= 1 and 1 or 0
 
 	if A333_wing_heat_valve_pos_right == 0 then
 		A333_right_wing_ai_status = -1
@@ -4181,25 +4170,17 @@ function A333_ecam_page_COND()
 		A333_bulk_heater_line = 0
 	end
 
-	if A333_switches_hot_air1_pos == 0 then
-		A333_hot_air_1_valve = 0
-	elseif A333_switches_hot_air1_pos >= 1 then
-		if simDR_bus1_power >= 10 then
-			A333_hot_air_1_valve = 1
-		elseif simDR_bus1_power < 10 then
-			A333_hot_air_1_valve = 0
-		end
+	-- A320: one HOT AIR pressure regulating valve feeds the trim air valves (both A330 loops follow it).
+	-- A duct overheat closes it and lights HOT AIR FAULT until the pushbutton is set OFF with the
+	-- overheat gone.
+	local duct_overheat = simDR_cond_hvac_fail == 6
+	if duct_overheat and A333_switches_hot_air1_pos >= 1 then
+		A320_hot_air_fault = 1
+	elseif A320_hot_air_fault == 1 and A333_switches_hot_air1_pos < 0.5 and not duct_overheat then
+		A320_hot_air_fault = 0
 	end
-
-	if A333_switches_hot_air2_pos == 0 then
-		A333_hot_air_2_valve = 0
-	elseif A333_switches_hot_air2_pos >= 1 then
-		if simDR_bus2_power >= 10 then
-			A333_hot_air_2_valve = 1
-		elseif simDR_bus2_power < 10 then
-			A333_hot_air_2_valve = 0
-		end
-	end
+	A333_hot_air_1_valve = (A333_switches_hot_air1_pos >= 1 and simDR_bus1_power >= 10 and A320_hot_air_fault == 0) and 1 or 0
+	A333_hot_air_2_valve = A333_hot_air_1_valve
 
 	if A333_hot_air_1_valve == 1 then
 		if simDR_left_duct_avail > 0.25 then

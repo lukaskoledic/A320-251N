@@ -214,6 +214,10 @@ A333DR_elec_gen2_volts	= find_dataref("laminar/A333/ecam/gen2_volts")
 A333DR_elec_gen2_hz		= find_dataref("laminar/A333/ecam/gen2_hz")
 A333DR_elec_apu_volts	= find_dataref("laminar/A333/ecam/apu_volts")
 A333DR_elec_apu_hz		= find_dataref("laminar/A333/ecam/apu_hz")
+A333DR_elec_apu_avail	= find_dataref("laminar/A333/apu/avail")
+A333DR_elec_apu_master	= find_dataref("laminar/A333/buttons/APU_master")
+A333DR_elec_apu_gen_sel	= find_dataref("laminar/A333/apu/gen_sel")
+A333DR_elec_apu_gen_fault = find_dataref("laminar/A333/apu/gen_fault")
 A333DR_elec_tr1_volts	= find_dataref("laminar/A333/ecam/elec/tr1_volts")
 A333DR_elec_tr2_volts	= find_dataref("laminar/A333/ecam/elec/tr2_volts")
 A333DR_elec_ess_tr_volts = find_dataref("laminar/A333/ecam/elec/ess_tr_volts")
@@ -393,16 +397,19 @@ function A320_elec_page()
 	E320_gen2_v_c = gen2 and colour(v_ok(E320_gen2_v)) or 0
 	E320_gen2_hz_c = gen2 and colour(hz_ok(E320_gen2_hz)) or 0
 
-	-- APU GEN: the box comes with the APU MASTER SW
-	if simDR_elec_apu_master < 1 then
+	-- APU GEN: the box comes with the APU MASTER SW; OFF with the pushbutton OFF, amber with the
+	-- protection tripped, values with APU AVAIL (load 0 while EXT PWR / engine generators supply)
+	local apu_avail = A333DR_elec_apu_avail == 1
+	if A333DR_elec_apu_master < 0.5 then
 		E320_apu_gen = 6
-	elseif simDR_elec_apu_gen_on ~= 1 then
+	elseif A333DR_elec_apu_gen_sel < 0.5 then
 		E320_apu_gen = 3
-	elseif simDR_elec_apu_fail == 6 then
+	elseif A333DR_elec_apu_gen_fault == 1 then
 		E320_apu_gen = 4
 	else
-		E320_apu_gen = apu and 1 or 5
+		E320_apu_gen = apu_avail and 1 or 5
 	end
+	apu = apu_avail
 	E320_apu_gen_load = simDR_elec_apu_amps / 333 * 100
 	E320_apu_gen_v = A333DR_elec_apu_volts
 	E320_apu_gen_hz = A333DR_elec_apu_hz

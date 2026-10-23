@@ -4,6 +4,7 @@ OBJ
 
 GLOBAL_cockpit_lit
 TEXTURE	fd_other.png
+TEXTURE_LIT	fd_other_LIT.png
 POINT_COUNTS	243458	0	0	249861
 
 VT	1.1675507	-0.059608281	2.815094	0.9008261	-0.16437578	-0.40186185	0.93791997	0.60182798
@@ -268453,6 +268454,7 @@ IDX10	27888	27889	27890	27891	27892	27893	27894	27895	27896	27903
 IDX10	27904	27905	27906	27907	27908	27957	27958	27959	27960	27961
 IDX	27962
 
+	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ATTR_shiny_rat	0.048
 	TRIS	0 22800
 	TRIS	22800 30
@@ -268698,8 +268700,29 @@ IDX	27962
 		TRIS	70968 675
 	TRIS	60939 10029
 		TRIS	71643 675
-	TRIS	72318 7452
+	ANIM_begin
+	ANIM_trans_begin	laminar/A333/misc/stby_compass_deploy
+	ANIM_trans_key	0	0	0	0
+	ANIM_trans_key	1	0	-0.050	-0.020
+	ANIM_trans_end
+	TRIS	72318 7347
+	ATTR_light_level	0	1	laminar/A333/lights/stby_compass_on
+	TRIS	79665 6
+	ATTR_light_level	0	1	laminar/A333/annun/legend_off
+	TRIS	79671 99
+	ANIM_begin
+	ANIM_trans	-0.00029	1.01170	2.06890	-0.00029	1.01170	2.06890
+	ANIM_rotate_begin	0	1	0	sim/cockpit2/gauges/indicators/compass_heading_deg_mag
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	360	360
+	ANIM_rotate_end
+	ANIM_trans	0.00029	-1.01170	-2.06890	0.00029	-1.01170	-2.06890
+	ATTR_light_level	0	1	laminar/A333/lights/stby_compass_on
 	TRIS	79770 432
+	ATTR_light_level	0	1	laminar/A333/annun/legend_off
+	ANIM_end
+	LIGHT_PARAM	airplane_generic_sp 0 1.012 2.125 1 0.9 0.7 23 0.12 0.7
+	ANIM_end
 	TRIS	80202 12
 	TRIS	80214 3210
 	TRIS	83424 414
@@ -268828,5 +268851,7 @@ IDX	27962
 	LIGHT_PARAM	airplane_panel_sp 0.17428181 0.5032596 1.7735885 1 0.66615134 0.26958328 1 1 0 -0.98899341 -0.14795977 0.88701084
 	LIGHT_PARAM	airplane_panel_sp 0.71323204 0.47830585 1.8232911 1 0.66615164 0.26958328 1 0.89999998 0 -0.91254789 -0.40896991 0.8660254
 	LIGHT_PARAM	airplane_panel_sp -0.0011217408 1.2545519 2.8261135 1 1 0.69999999 2 1 0.017958155 -0.96820265 -0.2495219 0.8660254
+	LIGHT_PARAM	airplane_panel_sp -0.45 1.15 2.55 1 0.95 0.85 3 1.2 0 -1 0 0.5
+	LIGHT_PARAM	airplane_panel_sp 0.45 1.15 2.55 1 0.95 0.85 3 1.2 0 -1 0 0.5
 
 # Build with Blender 2.83.20 (build b'a56e2faeb7a9'). Exported with XPlane2Blender 4.2.0-rc.3+117.20230225221007

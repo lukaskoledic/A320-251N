@@ -89241,8 +89241,2773 @@ END_GROUP
 GROUP ECAM Secondary
   LOCKED
   HIDE
-  GROUP ENGINE
+  GROUP ENG A320
     SHOW_EQUAL 1.000000 laminar/A333/enums/ecam/sys_page
+    HIDE
+    gen_rotary ENG320 eng_bg
+      POS 1792.000000 548.000000
+      IMAGE ECAM SECONDARY/ENG_A320/eng_bg
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 fused1 green 1
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 green 2
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 green 3
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 green 4
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 14.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 green 5
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 15.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 amber 1
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 amber 2
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 amber 3
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 amber 4
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 24.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 amber 5
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 25.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 red 1
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 red 2
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 red 3
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 red 4
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 34.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused1 red 5
+      POS 1667.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[0]
+      SHOW_EQUAL 35.000000 laminar/A333/ecam/eng320/fused_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 fclog1
+      POS 1667.000000 728.000000
+      IMAGE ECAM SECONDARY/ENG_A320/fclog1
+      DATAREF laminar/A333/ecam/eng320/fclog[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 qt_arc1
+      POS 1667.000000 628.000000
+      IMAGE ECAM SECONDARY/ENG_A320/qt_arc1
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/valid[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle ENG320 qt_needle1
+      POS 1667.000000 628.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/oil_qt_n[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 18.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED ENG320 oil_qt1 green 1
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 green 2
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 green 3
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 amber 1
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 amber 2
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 amber 3
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 red 1
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 red 2
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt1 red 3
+      POS 1667.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[0]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_qt_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 psi_arc1
+      POS 1667.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/psi_arc1
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/valid[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle ENG320 psi_needle1
+      POS 1667.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/oil_psi_n[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 100.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle ENG320 psi_needle1_red
+      POS 1667.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 3.000000 laminar/A333/ecam/eng320/oil_psi_n[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 100.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED ENG320 oil_psi1 green 1
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 green 2
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 green 3
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 amber 1
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 amber 2
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 amber 3
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 red 1
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 red 2
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi1 red 3
+      POS 1667.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[0]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 oclog1
+      POS 1667.000000 518.000000
+      IMAGE ECAM SECONDARY/ENG_A320/oclog1
+      DATAREF laminar/A333/ecam/eng320/oclog[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 oil_t1 green 1
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 green 2
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 green 3
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 amber 1
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 amber 2
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 amber 3
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 red 1
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 red 2
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t1 red 3
+      POS 1667.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[0]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_t_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 green 1
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 green 2
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 amber 1
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 amber 2
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 red 1
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_1 red 2
+      POS 1667.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n1[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/vib_n1_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 green 1
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 green 2
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 amber 1
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 amber 2
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 red 1
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_1 red 2
+      POS 1667.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n2[0]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/vib_n2_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 xx_fu1
+      POS 1667.000000 748.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_fu1
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_qt1
+      POS 1667.000000 640.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_qt1
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_psi1
+      POS 1667.000000 548.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_psi1
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_t1
+      POS 1667.000000 490.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_t1
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_v11
+      POS 1667.000000 462.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_v11
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_v21
+      POS 1667.000000 438.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_v21
+      DATAREF laminar/A333/ecam/eng320/xx[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 fused2 green 1
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 green 2
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 green 3
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 green 4
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 14.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 green 5
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 15.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 amber 1
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 amber 2
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 amber 3
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 amber 4
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 24.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 amber 5
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 25.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 red 1
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 red 2
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 red 3
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 red 4
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 34.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 fused2 red 5
+      POS 1917.000000 748.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/fused[1]
+      SHOW_EQUAL 35.000000 laminar/A333/ecam/eng320/fused_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 5
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 fclog2
+      POS 1917.000000 728.000000
+      IMAGE ECAM SECONDARY/ENG_A320/fclog2
+      DATAREF laminar/A333/ecam/eng320/fclog[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 qt_arc2
+      POS 1917.000000 628.000000
+      IMAGE ECAM SECONDARY/ENG_A320/qt_arc2
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/valid[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle ENG320 qt_needle2
+      POS 1917.000000 628.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/oil_qt_n[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 18.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED ENG320 oil_qt2 green 1
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 green 2
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 green 3
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 amber 1
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 amber 2
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 amber 3
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 red 1
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 red 2
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_qt2 red 3
+      POS 1917.000000 640.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/oil_qt[1]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_qt_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 psi_arc2
+      POS 1917.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/psi_arc2
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/valid[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle ENG320 psi_needle2
+      POS 1917.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/oil_psi_n[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 100.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle ENG320 psi_needle2_red
+      POS 1917.000000 536.000000
+      IMAGE ECAM SECONDARY/ENG_A320/needle_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 3.000000 laminar/A333/ecam/eng320/oil_psi_n[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 100.000000 180.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED ENG320 oil_psi2 green 1
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 green 2
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 green 3
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 amber 1
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 amber 2
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 amber 3
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 red 1
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 red 2
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_psi2 red 3
+      POS 1917.000000 548.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_psi[1]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 oclog2
+      POS 1917.000000 518.000000
+      IMAGE ECAM SECONDARY/ENG_A320/oclog2
+      DATAREF laminar/A333/ecam/eng320/oclog[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 oil_t2 green 1
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 green 2
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 green 3
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 amber 1
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 amber 2
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 amber 3
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 red 1
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 red 2
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 oil_t2 red 3
+      POS 1917.000000 490.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/eng320/oil_t[1]
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/eng320/oil_t_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 green 1
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 green 2
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 amber 1
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 amber 2
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 red 1
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n1_2 red 2
+      POS 1917.000000 462.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n1[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/vib_n1_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 green 1
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 green 2
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_green
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 amber 1
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 amber 2
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_amber
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 red 1
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 vib_n2_2 red 2
+      POS 1917.000000 438.000000
+      IMAGE LED/airbus_display_LED_20_16dec_red
+      DATAREF laminar/A333/ecam/eng320/vib_n2[1]
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/eng320/vib_n2_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 1
+      PERIOD_WIDTH 8
+      LED_ROWS 4
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 xx_fu2
+      POS 1917.000000 748.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_fu2
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_qt2
+      POS 1917.000000 640.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_qt2
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_psi2
+      POS 1917.000000 548.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_psi2
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_t2
+      POS 1917.000000 490.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_t2
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_v12
+      POS 1917.000000 462.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_v12
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 xx_v22
+      POS 1917.000000 438.000000
+      IMAGE ECAM SECONDARY/ENG_A320/xx_v22
+      DATAREF laminar/A333/ecam/eng320/xx[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 ign_bg
+      POS 1792.000000 376.000000
+      IMAGE ECAM SECONDARY/ENG_A320/ign_bg
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/eng320/start_show
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 ign1
+      POS 1667.000000 406.000000
+      IMAGE ECAM SECONDARY/ENG_A320/ign1
+      DATAREF laminar/A333/ecam/eng320/ign[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000
+      DIGITS 4
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 sv1
+      POS 1667.000000 376.000000
+      IMAGE ECAM SECONDARY/ENG_A320/sv1
+      DATAREF laminar/A333/ecam/eng320/sv[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000
+      DIGITS 3
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 bleed1 green 1
+      POS 1667.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/bleed[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/bleed_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed1 green 2
+      POS 1667.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/bleed[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/bleed_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed1 amber 1
+      POS 1667.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/bleed[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/bleed_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed1 amber 2
+      POS 1667.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/bleed[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/bleed_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary ENG320 ign2
+      POS 1917.000000 406.000000
+      IMAGE ECAM SECONDARY/ENG_A320/ign2
+      DATAREF laminar/A333/ecam/eng320/ign[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000
+      DIGITS 4
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary ENG320 sv2
+      POS 1917.000000 376.000000
+      IMAGE ECAM SECONDARY/ENG_A320/sv2
+      DATAREF laminar/A333/ecam/eng320/sv[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000
+      DIGITS 3
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED ENG320 bleed2 green 1
+      POS 1917.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/bleed[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/eng320/bleed_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed2 green 2
+      POS 1917.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/eng320/bleed[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/eng320/bleed_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed2 amber 1
+      POS 1917.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/bleed[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/eng320/bleed_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED ENG320 bleed2 amber 2
+      POS 1917.000000 342.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/eng320/bleed[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/eng320/bleed_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+  END_GROUP
+  GROUP ENGINE
+    SHOW_EQUAL 99.000000 laminar/A333/enums/ecam/sys_page
     LOCKED
     HIDE
     GROUP Data
@@ -90835,8 +93600,1409 @@ GROUP ECAM Secondary
 
     END_GROUP
   END_GROUP
-  GROUP BLEED
+  GROUP BLEED A320
     SHOW_EQUAL 2.000000 laminar/A333/enums/ecam/sys_page
+    HIDE
+    gen_rotary BLEED320 lines
+      POS 1792.000000 553.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/lines
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 bg
+      POS 1792.000000 529.000000
+      IMAGE ECAM SECONDARY/BLEED/bleed_bg
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 title
+      POS 1581.000000 748.000000
+      IMAGE ECAM SECONDARY/BLEED/BLEED_label
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 user
+      POS 1792.000000 729.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/user
+      DATAREF laminar/A333/ecam/bleed320/user
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 ram
+      POS 1792.000000 692.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/ram
+      DATAREF laminar/A333/ecam/bleed320/ram
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000
+      DIGITS 5
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED BLEED320 out1 green 1
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out1 green 2
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out1 green 3
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out1 amber 1
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out1 amber 2
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out1 amber 3
+      POS 1653.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/pack_out_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_needle BLEED320 ch1
+      POS 1653.000000 644.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_temp_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_ch[0]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/bleed320/pack_ch_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -60.000000 1.000000
+      KEY_FRAME 0.500000 0.000000 1.000000
+      KEY_FRAME 1.000000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle BLEED320 ch1_a
+      POS 1653.000000 644.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_temp_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_ch[0]
+      SHOW_EQUAL 2.000000 laminar/A333/ecam/bleed320/pack_ch_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -60.000000 1.000000
+      KEY_FRAME 0.500000 0.000000 1.000000
+      KEY_FRAME 1.000000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED BLEED320 comp1 green 1
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp1 green 2
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp1 green 3
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp1 amber 1
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp1 amber 2
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp1 amber 3
+      POS 1653.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/pack_comp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary BLEED320 pack_v1
+      POS 1653.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/vvalve
+      DATAREF laminar/A333/ecam/bleed320/pack_v[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle BLEED320 flow1
+      POS 1653.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_flow_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_flow[0]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/bleed320/pack_flow_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.800000 -60.000000 1.000000
+      KEY_FRAME 1.000000 0.000000 1.000000
+      KEY_FRAME 1.250000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle BLEED320 flow1_a
+      POS 1653.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_flow_needle_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_flow[0]
+      SHOW_EQUAL 2.000000 laminar/A333/ecam/bleed320/pack_flow_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.800000 -60.000000 1.000000
+      KEY_FRAME 1.000000 0.000000 1.000000
+      KEY_FRAME 1.250000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED BLEED320 psi1 green 1
+      POS 1653.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/psi[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi1 green 2
+      POS 1653.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/psi[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi1 amber 1
+      POS 1653.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/psi[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi1 amber 2
+      POS 1653.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/psi[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/psi_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 green 1
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 green 2
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 green 3
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 amber 1
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 amber 2
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp1 amber 3
+      POS 1653.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[0]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/temp_c[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary BLEED320 bleed_v1
+      POS 1653.000000 412.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/vvalve
+      DATAREF laminar/A333/ecam/bleed320/bleed_v[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 hp_v1
+      POS 1693.000000 375.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/hvalve
+      DATAREF laminar/A333/ecam/bleed320/hp_v[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 eng1
+      POS 1603.000000 416.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/eng1
+      DATAREF laminar/A333/ecam/bleed320/eng[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 ai_lbl1
+      POS 1586.000000 560.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/ai_lbl1
+      DATAREF laminar/A333/ecam/bleed320/ai_lbl[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 ai_arr1
+      POS 1615.000000 534.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/ai_arr1
+      DATAREF laminar/A333/ecam/bleed320/ai_arr[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000
+      DIGITS 3
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED BLEED320 out2 green 1
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out2 green 2
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out2 green 3
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out2 amber 1
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out2 amber 2
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 out2 amber 3
+      POS 1931.000000 689.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_out[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/pack_out_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_needle BLEED320 ch2
+      POS 1931.000000 644.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_temp_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_ch[1]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/bleed320/pack_ch_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -60.000000 1.000000
+      KEY_FRAME 0.500000 0.000000 1.000000
+      KEY_FRAME 1.000000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle BLEED320 ch2_a
+      POS 1931.000000 644.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_temp_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_ch[1]
+      SHOW_EQUAL 2.000000 laminar/A333/ecam/bleed320/pack_ch_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -60.000000 1.000000
+      KEY_FRAME 0.500000 0.000000 1.000000
+      KEY_FRAME 1.000000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED BLEED320 comp2 green 1
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp2 green 2
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp2 green 3
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp2 amber 1
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp2 amber 2
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 comp2 amber 3
+      POS 1931.000000 631.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_comp[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/pack_comp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary BLEED320 pack_v2
+      POS 1931.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/vvalve
+      DATAREF laminar/A333/ecam/bleed320/pack_v[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle BLEED320 flow2
+      POS 1931.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_flow_needle
+      DATAREF laminar/A333/ecam/bleed320/pack_flow[1]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/bleed320/pack_flow_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.800000 -60.000000 1.000000
+      KEY_FRAME 1.000000 0.000000 1.000000
+      KEY_FRAME 1.250000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle BLEED320 flow2_a
+      POS 1931.000000 586.000000
+      IMAGE ECAM SECONDARY/BLEED/synoptic lines/pack_flow_needle_amber
+      DATAREF laminar/A333/ecam/bleed320/pack_flow[1]
+      SHOW_EQUAL 2.000000 laminar/A333/ecam/bleed320/pack_flow_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.800000 -60.000000 1.000000
+      KEY_FRAME 1.000000 0.000000 1.000000
+      KEY_FRAME 1.250000 60.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED BLEED320 psi2 green 1
+      POS 1931.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/psi[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi2 green 2
+      POS 1931.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/psi[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi2 amber 1
+      POS 1931.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/psi[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 psi2 amber 2
+      POS 1931.000000 492.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/psi[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/psi_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 green 1
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 green 2
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 green 3
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 amber 1
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 amber 2
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED BLEED320 temp2 amber 3
+      POS 1931.000000 469.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/bleed320/temp[1]
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/bleed320/temp_c[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary BLEED320 bleed_v2
+      POS 1931.000000 412.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/vvalve
+      DATAREF laminar/A333/ecam/bleed320/bleed_v[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 hp_v2
+      POS 1891.000000 375.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/hvalve
+      DATAREF laminar/A333/ecam/bleed320/hp_v[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 eng2
+      POS 1984.000000 416.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/eng2
+      DATAREF laminar/A333/ecam/bleed320/eng[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 ai_lbl2
+      POS 1998.000000 560.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/ai_lbl2
+      DATAREF laminar/A333/ecam/bleed320/ai_lbl[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 ai_arr2
+      POS 1969.000000 534.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/ai_arr2
+      DATAREF laminar/A333/ecam/bleed320/ai_arr[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000
+      DIGITS 3
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 xbleed
+      POS 1840.000000 539.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/hvalve
+      DATAREF laminar/A333/ecam/bleed320/xbleed
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 apu
+      POS 1792.000000 487.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/apu
+      DATAREF laminar/A333/ecam/bleed320/apu
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary BLEED320 gnd
+      POS 1745.000000 519.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/gnd
+      DATAREF laminar/A333/ecam/bleed320/gnd
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+  END_GROUP
+  GROUP BLEED
+    SHOW_EQUAL 99.000000 laminar/A333/enums/ecam/sys_page
     HIDE
     gen_rotary BLEED label
       POS 1581.000000 748.000000
@@ -92849,7 +97015,7 @@ GROUP ECAM Secondary
     gen_LED landing elevation
       POS 1920.000000 742.000000
       IMAGE LED/airbus_display_LED_20_no_zeros_green
-      DATAREF sim/cockpit2/radios/indicators/landing_alt_pilot
+      DATAREF laminar/A333/press/ldg_elev_ft
       HIDE
       LIGHT_MODE GLASS_AUTO
       LIGHT_RHEOSTAT 3
@@ -98369,7 +102535,7 @@ GROUP ECAM Secondary
     LOCKED
     HIDE
     gen_rotary HYD Background
-      POS 1748.000000 555.000000
+      POS 1792.000000 555.000000
       IMAGE ECAM SECONDARY/HYD/background
       DATAREF 
       LOCKED
@@ -98391,7 +102557,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_LED RAT RPM
-      POS 1792.000000 578.500000
+      POS 1838.000000 578.500000
       IMAGE LED/airbus_display_LED_18_no_Lzero_green
       DATAREF laminar/A333/ecam/hyd/ram_air_turbine_RPM
       SHOW_GREATER 999.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -98409,7 +102575,7 @@ GROUP ECAM Secondary
       ROUNDING ROUND_ROUND
 
     gen_LED RAT RPM 100s
-      POS 1792.000000 578.500000
+      POS 1838.000000 578.500000
       IMAGE LED/airbus_display_LED_18_no_Lzero_green
       DATAREF laminar/A333/ecam/hyd/ram_air_turbine_RPM
       SHOW_LESS 999.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -98428,7 +102594,7 @@ GROUP ECAM Secondary
       ROUNDING ROUND_ROUND
 
     gen_rotary RAT status
-      POS 1792.000000 597.000000
+      POS 1838.000000 597.000000
       IMAGE ECAM SECONDARY/HYD/rat_status
       DATAREF laminar/A333/ecam/hyd/rat_status[0]
       LOCKED
@@ -98450,7 +102616,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary RAT RPM ind
-      POS 1792.000000 559.000000
+      POS 1838.000000 559.000000
       IMAGE ECAM SECONDARY/HYD/rat_rpm
       DATAREF [0]
       SHOW_GREATER 99.500000 laminar/A333/ecam/hyd/ram_air_turbine_RPM
@@ -98473,7 +102639,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary RAT arrow
-      POS 1759.000000 598.000000
+      POS 1805.000000 598.000000
       IMAGE ECAM SECONDARY/HYD/rat_arrow_ind
       DATAREF laminar/A333/ecam/hyd/rat_arrow_enum[0]
       LOCKED
@@ -98496,7 +102662,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Engine num1
-      POS 1612.000000 549.000000
+      POS 1622.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_number1
       DATAREF sim/cockpit2/engine/indicators/N2_percent[0]
       LOCKED
@@ -98518,7 +102684,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Engine num2
-      POS 1880.000000 549.000000
+      POS 1962.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_number2
       DATAREF sim/cockpit2/engine/indicators/N2_percent[1]
       LOCKED
@@ -98540,7 +102706,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Eng pump Green 1
-      POS 1642.000000 549.000000
+      POS 1652.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_pump
       DATAREF laminar/A333/ecam/hyd_green_eng1_pump_pos[0]
       LOCKED
@@ -98563,7 +102729,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Eng pump Blue
-      POS 1746.000000 549.000000
+      POS 1792.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_pump
       DATAREF laminar/A333/ecam/hyd/blue_elec_pump_box[0]
       LOCKED
@@ -98586,7 +102752,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Eng pump Yellow
-      POS 1850.000000 549.000000
+      POS 1932.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/engine_pump
       DATAREF laminar/A333/ecam/hyd_yellow_eng2_pump_pos[0]
       LOCKED
@@ -98612,7 +102778,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_rotary Green1 segment 1st
-        POS 1642.000000 462.000000
+        POS 1652.000000 462.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common3
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1[0]
         LOCKED
@@ -98635,7 +102801,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Blue segment 1st
-        POS 1746.000000 462.000000
+        POS 1792.000000 462.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common3
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3[0]
         LOCKED
@@ -98658,7 +102824,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Yellow segment 1st
-        POS 1850.000000 462.000000
+        POS 1932.000000 462.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common3
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2[0]
         LOCKED
@@ -98681,7 +102847,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Green1 segment int
-        POS 1642.000000 518.000000
+        POS 1652.000000 518.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_green_eng1_fire_valve_pos[0]
         LOCKED
@@ -98704,7 +102870,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Blue segment int
-        POS 1746.000000 518.000000
+        POS 1792.000000 518.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_blue_eng1_fire_valve_pos[0]
         LOCKED
@@ -98727,7 +102893,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Yellow segment int
-        POS 1850.000000 518.000000
+        POS 1932.000000 518.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_yellow_eng2_fire_valve_pos[0]
         LOCKED
@@ -98750,7 +102916,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Green1 segment int2
-        POS 1642.000000 580.000000
+        POS 1652.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_green_eng1_pump_pos[0]
         LOCKED
@@ -98774,7 +102940,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Blue segment int2
-        POS 1746.000000 580.000000
+        POS 1792.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd/blue_elec_pump_box[0]
         LOCKED
@@ -98798,7 +102964,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Yellow segment int2
-        POS 1850.000000 580.000000
+        POS 1932.000000 580.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
         DATAREF laminar/A333/ecam/hyd_yellow_eng2_pump_pos[0]
         LOCKED
@@ -98822,8 +102988,8 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Green1 segment fin
-        POS 1642.000000 617.000000
-        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_green1_upper
+        POS 1652.000000 622.000000
+        IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common2
         DATAREF laminar/A333/ecam/hyd/green1_line_fin_status[0]
         LOCKED
         HIDE
@@ -98844,7 +103010,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Blue segment fin
-        POS 1746.000000 622.000000
+        POS 1792.000000 622.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common2
         DATAREF laminar/A333/ecam/hyd/blue_line_fin_status[0]
         LOCKED
@@ -98866,7 +103032,7 @@ GROUP ECAM Secondary
         CLICK_DY 0
 
       gen_rotary Yellow segment fin
-        POS 1850.000000 622.000000
+        POS 1932.000000 622.000000
         IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common2
         DATAREF laminar/A333/ecam/hyd/yellow_line_fin_status[0]
         LOCKED
@@ -98889,7 +103055,7 @@ GROUP ECAM Secondary
 
     END_GROUP
     gen_rotary Fire valve eng1
-      POS 1642.000000 486.000000
+      POS 1652.000000 486.000000
       IMAGE ECAM SECONDARY/HYD/fire_valve
       DATAREF laminar/A333/ecam/hyd_green_eng1_fire_valve_pos[0]
       LOCKED
@@ -98912,7 +103078,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Fire valve eng1
-      POS 1746.000000 486.000000
+      POS 1792.000000 486.000000
       IMAGE ECAM SECONDARY/HYD/linear_synoptics/line_segment_common
       DATAREF laminar/A333/ecam/hyd_blue_eng1_fire_valve_pos[0]
       LOCKED
@@ -98935,7 +103101,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Fire valve eng2
-      POS 1850.000000 486.000000
+      POS 1932.000000 486.000000
       IMAGE ECAM SECONDARY/HYD/fire_valve
       DATAREF laminar/A333/ecam/hyd_yellow_eng2_fire_valve_pos[0]
       LOCKED
@@ -98958,7 +103124,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Elec Blue sts
-      POS 1704.000000 549.000000
+      POS 1750.000000 549.000000
       IMAGE ECAM SECONDARY/HYD/elec_ind
       DATAREF laminar/A333/ecam/hyd/elec_blue_status[0]
       LOCKED
@@ -98980,7 +103146,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary green rsvr lo_air
-      POS 1675.000000 415.000000
+      POS 1685.000000 415.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
       DATAREF laminar/A333/ecam/hyd/green_rsvr_lo_air
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/green_rsvr_lo_air
@@ -99003,7 +103169,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary green rsvr ovht
-      POS 1675.000000 448.000000
+      POS 1685.000000 448.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_ovht
       DATAREF laminar/A333/ecam/hyd/green_rsvr_ovht
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/green_rsvr_ovht
@@ -99026,7 +103192,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary blue rsvr lo_air
-      POS 1779.000000 415.000000
+      POS 1825.000000 415.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
       DATAREF laminar/A333/ecam/hyd/blue_rsvr_lo_air
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/blue_rsvr_lo_air
@@ -99049,7 +103215,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary blue rsvr ovht
-      POS 1779.000000 448.000000
+      POS 1825.000000 448.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_ovht
       DATAREF laminar/A333/ecam/hyd/blue_rsvr_ovht
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/blue_rsvr_ovht
@@ -99072,7 +103238,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary yellow rsvr lo_air
-      POS 1883.000000 415.000000
+      POS 1965.000000 415.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_lo_air
       DATAREF laminar/A333/ecam/hyd/yellow_rsvr_lo_air
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/yellow_rsvr_lo_air
@@ -99095,7 +103261,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary yellow rsvr ovht
-      POS 1883.000000 448.000000
+      POS 1965.000000 448.000000
       IMAGE ECAM SECONDARY/HYD/rsvr_ovht
       DATAREF laminar/A333/ecam/hyd/yellow_rsvr_ovht
       SHOW_EQUAL 1.000000 laminar/A333/ecam/hyd/yellow_rsvr_ovht
@@ -99118,7 +103284,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary PTU
-      POS 1746.000000 632.000000
+      POS 1792.000000 632.000000
       IMAGE ECAM SECONDARY/HYD/ptu
       DATAREF laminar/A333/ecam/hyd/ptu_enum
       LOCKED
@@ -99142,7 +103308,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Elec Yellow sts
-      POS 1902.000000 597.000000
+      POS 1984.000000 597.000000
       IMAGE ECAM SECONDARY/HYD/elec_ind
       DATAREF laminar/A333/ecam/hyd/elec_yellow_status[0]
       LOCKED
@@ -99164,7 +103330,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Elec Yellow arrow
-      POS 1863.000000 598.000000
+      POS 1945.000000 598.000000
       IMAGE ECAM SECONDARY/HYD/hyd_arrow_ind_r
       DATAREF laminar/A333/ecam/hyd/elec_yellow_arrow_enum[0]
       LOCKED
@@ -99188,7 +103354,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Green Status eng1
-      POS 1643.000000 688.000000
+      POS 1653.000000 698.000000
       IMAGE ECAM SECONDARY/HYD/green_status
       DATAREF laminar/A333/ecam/hyd_green_status
       LOCKED
@@ -99210,7 +103376,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Blue Status
-      POS 1747.000000 698.000000
+      POS 1793.000000 698.000000
       IMAGE ECAM SECONDARY/HYD/blue_status
       DATAREF laminar/A333/ecam/hyd_blue_status
       LOCKED
@@ -99232,7 +103398,7 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
     gen_rotary Yellow Status
-      POS 1850.000000 698.000000
+      POS 1932.000000 698.000000
       IMAGE ECAM SECONDARY/HYD/yellow_status
       DATAREF laminar/A333/ecam/hyd_yellow_status
       LOCKED
@@ -99257,7 +103423,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_LED Green PSI
-        POS 1642.000000 650.000000
+        POS 1652.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_green
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         SHOW_GREATER 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
@@ -99275,7 +103441,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Green PSI AMB 1000
-        POS 1642.000000 650.000000
+        POS 1652.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         SHOW_LESS 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
@@ -99294,7 +103460,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Green PSI AMB 100
-        POS 1642.000000 650.000000
+        POS 1652.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         SHOW_LESS 999.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
@@ -99313,7 +103479,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Green PSI AMB 10
-        POS 1642.000000 650.000000
+        POS 1652.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         SHOW_LESS 99.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
@@ -99332,7 +103498,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Green PSI AMB 1
-        POS 1642.000000 650.000000
+        POS 1652.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
         SHOW_LESS 9.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1
@@ -99354,7 +103520,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_LED Blue PSI
-        POS 1746.000000 660.000000
+        POS 1792.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_green
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         SHOW_GREATER 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
@@ -99372,7 +103538,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Blue PSI AMB 1000
-        POS 1746.000000 660.000000
+        POS 1792.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         SHOW_LESS 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
@@ -99391,7 +103557,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Blue PSI AMB 100
-        POS 1746.000000 660.000000
+        POS 1792.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         SHOW_LESS 999.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
@@ -99410,7 +103576,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Blue PSI AMB 10
-        POS 1746.000000 660.000000
+        POS 1792.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         SHOW_LESS 99.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
@@ -99429,7 +103595,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Blue PSI AMB 1
-        POS 1746.000000 660.000000
+        POS 1792.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
         SHOW_LESS 9.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3
@@ -99451,7 +103617,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_LED Yellow PSI
-        POS 1850.000000 660.000000
+        POS 1932.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_green
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         SHOW_GREATER 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
@@ -99469,7 +103635,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Yellow PSI AMB 1000
-        POS 1850.000000 660.000000
+        POS 1932.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         SHOW_LESS 1449.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
@@ -99488,7 +103654,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Yellow PSI AMB 100
-        POS 1850.000000 660.000000
+        POS 1932.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         SHOW_LESS 999.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
@@ -99507,7 +103673,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Yellow PSI AMB 10
-        POS 1850.000000 660.000000
+        POS 1932.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         SHOW_LESS 99.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
@@ -99526,7 +103692,7 @@ GROUP ECAM Secondary
         ROUNDING ROUND_ROUND
 
       gen_LED Yellow PSI AMB 1
-        POS 1850.000000 660.000000
+        POS 1932.000000 660.000000
         IMAGE LED/airbus_display_LED_20_rnd_tens_amber
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
         SHOW_LESS 9.500000 sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2
@@ -99548,7 +103714,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_pointer Green Fulid Ratio
-        POS 1636.000000 408.000000
+        POS 1646.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1
         SHOW_GREATER 0.210000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1
@@ -99565,7 +103731,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_pointer Green Fulid RAT AMB
-        POS 1636.000000 408.000000
+        POS 1646.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind_amb
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1
         SHOW_LESS 0.210000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1
@@ -99582,7 +103748,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_rotary Green QNTY endcap
-        POS 1637.000000 354.000000
+        POS 1647.000000 354.000000
         IMAGE ECAM SECONDARY/HYD/quantity_endcap
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1
         LOCKED
@@ -99610,7 +103776,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_pointer Blue Fulid Ratio
-        POS 1740.000000 408.000000
+        POS 1786.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3
         SHOW_GREATER 0.200000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3
@@ -99627,7 +103793,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_pointer Blue Fulid RAT AMB
-        POS 1740.000000 408.000000
+        POS 1786.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind_amb
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3
         SHOW_LESS 0.200000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3
@@ -99644,7 +103810,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_rotary Blue QNTY endcap
-        POS 1741.000000 354.000000
+        POS 1787.000000 354.000000
         IMAGE ECAM SECONDARY/HYD/quantity_endcap
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3
         LOCKED
@@ -99672,7 +103838,7 @@ GROUP ECAM Secondary
       LOCKED
       HIDE
       gen_pointer Yellow Fulid Ratio 
-        POS 1844.000000 408.000000
+        POS 1926.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2
         SHOW_GREATER 0.300000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2
@@ -99689,7 +103855,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_pointer Yellow Fulid RAT AM
-        POS 1844.000000 408.000000
+        POS 1926.000000 408.000000
         IMAGE ECAM SECONDARY/HYD/quantity_ind_amb
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2
         SHOW_LESS 0.300000 sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2
@@ -99706,7 +103872,7 @@ GROUP ECAM Secondary
         OFFSET 0.000000
 
       gen_rotary Yellow QNTY endcap
-        POS 1845.000000 354.000000
+        POS 1927.000000 354.000000
         IMAGE ECAM SECONDARY/HYD/quantity_endcap
         DATAREF sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2
         LOCKED
@@ -99756,8 +103922,1167 @@ GROUP ECAM Secondary
       CLICK_DY 0
 
   END_GROUP
-  GROUP APU
+  GROUP APU A320
     SHOW_EQUAL 8.000000 laminar/A333/enums/ecam/sys_page
+    HIDE
+    gen_rotary APU320 bg
+      POS 1792.000000 561.000000
+      IMAGE ECAM SECONDARY/APU/background_apu
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle APU320 n
+      POS 1678.000000 492.000000
+      IMAGE ECAM SECONDARY/APU/apu_gauge_needles
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_GREATER 10.000000 laminar/A333/ecam/apu320/n_c
+      SHOW_LESS 30.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -29.000000 1.000000
+      KEY_FRAME 100.000000 121.000000 1.000000
+      KEY_FRAME 110.000000 136.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle APU320 n_red
+      POS 1678.000000 492.000000
+      IMAGE ECAM SECONDARY/APU/apu_gauge_needles_red
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_GREATER 30.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -29.000000 1.000000
+      KEY_FRAME 100.000000 121.000000 1.000000
+      KEY_FRAME 110.000000 136.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle APU320 egt_max
+      POS 1678.000000 390.000000
+      IMAGE ECAM SECONDARY/APU/EGT_max
+      DATAREF sim/cockpit2/electrical/APU_N1_percent[0]
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/apu320/valid
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 164.250000 1.000000
+      KEY_FRAME 10.000000 164.250000 1.000000
+      KEY_FRAME 15.000000 142.000000 1.000000
+      KEY_FRAME 30.000000 135.000000 1.000000
+      KEY_FRAME 40.000000 135.000000 1.000000
+      KEY_FRAME 70.000000 111.375000 1.000000
+      KEY_FRAME 100.000000 92.250000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_rotary APU320 egt_mask
+      POS 1705.000000 370.000000
+      IMAGE ECAM SECONDARY/APU/EGT_max_mask
+      DATAREF 
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_needle APU320 egt
+      POS 1678.000000 390.000000
+      IMAGE ECAM SECONDARY/APU/apu_gauge_needles
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_GREATER 10.000000 laminar/A333/ecam/apu320/egt_c
+      SHOW_LESS 30.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -30.000000 1.000000
+      KEY_FRAME 300.000000 -30.000000 1.000000
+      KEY_FRAME 500.000000 40.000000 1.000000
+      KEY_FRAME 700.000000 109.000000 1.000000
+      KEY_FRAME 1100.000000 150.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_needle APU320 egt_red
+      POS 1678.000000 390.000000
+      IMAGE ECAM SECONDARY/APU/apu_gauge_needles_red
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_GREATER 30.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 -30.000000 1.000000
+      KEY_FRAME 300.000000 -30.000000 1.000000
+      KEY_FRAME 500.000000 40.000000 1.000000
+      KEY_FRAME 700.000000 109.000000 1.000000
+      KEY_FRAME 1100.000000 150.000000
+      IS_DRAGGABLE 0
+      OFFSET 0.000000
+
+    gen_LED APU320 n_val green 1
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val green 2
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val green 3
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val amber 1
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val amber 2
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val amber 3
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val red 1
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val red 2
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 n_val red 3
+      POS 1691.000000 475.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/n
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/apu320/n_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val green 1
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val green 2
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val green 3
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val green 4
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 14.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val amber 1
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val amber 2
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val amber 3
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val amber 4
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 24.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val red 1
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 31.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val red 2
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 32.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val red 3
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 33.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 egt_val red 4
+      POS 1691.000000 372.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_red
+      DATAREF laminar/A333/ecam/apu320/egt
+      SHOW_EQUAL 34.000000 laminar/A333/ecam/apu320/egt_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 4
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary APU320 n_xx
+      POS 1691.000000 475.500000
+      IMAGE ECAM SECONDARY/APU_A320/n_xx
+      DATAREF laminar/A333/ecam/apu320/xx
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 egt_xx
+      POS 1691.000000 372.500000
+      IMAGE ECAM SECONDARY/APU_A320/egt_xx
+      DATAREF laminar/A333/ecam/apu320/xx
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 avail
+      POS 1793.000000 700.000000
+      IMAGE ECAM SECONDARY/APU_A320/avail
+      DATAREF laminar/A333/ecam/apu320/avail
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 flap
+      POS 1879.000000 451.000000
+      IMAGE ECAM SECONDARY/APU_A320/flap
+      DATAREF laminar/A333/ecam/apu320/flap
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 fuel_lo_pr
+      POS 1879.000000 422.000000
+      IMAGE ECAM SECONDARY/APU_A320/fuel_lo_pr
+      DATAREF laminar/A333/ecam/apu320/fuel_lo_pr
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 bleed_v
+      POS 1923.000000 677.000000
+      IMAGE ECAM SECONDARY/BLEED_A320/vvalve
+      DATAREF laminar/A333/ecam/apu320/bleed_v
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000 1.000000
+      KEY_FRAME 3.000000 3.000000 1.000000
+      KEY_FRAME 4.000000 4.000000 1.000000
+      KEY_FRAME 5.000000 5.000000
+      DIGITS 6
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED APU320 bleed_psi green 1
+      POS 1905.000000 620.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/bleed_psi
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/bleed_psi_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 bleed_psi green 2
+      POS 1905.000000 620.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/bleed_psi
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/bleed_psi_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 bleed_psi amber 1
+      POS 1905.000000 620.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/bleed_psi
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/bleed_psi_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 bleed_psi amber 2
+      POS 1905.000000 620.500000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/bleed_psi
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/bleed_psi_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_rotary APU320 bleed_xx
+      POS 1905.000000 620.500000
+      IMAGE ECAM SECONDARY/APU_A320/bleed_xx
+      DATAREF laminar/A333/ecam/apu320/bleed_xx
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 gen_box
+      POS 1664.000000 646.000000
+      IMAGE ECAM SECONDARY/APU_A320/gen_box
+      DATAREF laminar/A333/ecam/apu320/gen_box
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 gen_lbl
+      POS 1664.000000 675.000000
+      IMAGE ECAM SECONDARY/APU_A320/gen_lbl
+      DATAREF laminar/A333/ecam/apu320/gen_lbl
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000 1.000000
+      KEY_FRAME 2.000000 2.000000
+      DIGITS 3
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 gen_arrow
+      POS 1664.000000 695.000000
+      IMAGE ECAM SECONDARY/APU_A320/gen_arrow
+      DATAREF laminar/A333/ecam/apu320/gen_arrow
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary APU320 gen_off
+      POS 1664.000000 637.000000
+      IMAGE ECAM SECONDARY/APU_A320/gen_off
+      DATAREF laminar/A333/ecam/apu320/gen_off
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 2
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_LED APU320 gen_load green 1
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_load green 2
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_load green 3
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_load amber 1
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_load amber 2
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_load amber 3
+      POS 1654.000000 656.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_load
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/apu320/gen_load_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v green 1
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v green 2
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v green 3
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v amber 1
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v amber 2
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_v amber 3
+      POS 1654.000000 637.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_v
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/apu320/gen_v_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz green 1
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 11.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz green 2
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 12.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz green 3
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_green
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 13.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz amber 1
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 21.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 1
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz amber 2
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 22.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 2
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+    gen_LED APU320 gen_hz amber 3
+      POS 1654.000000 618.000000
+      IMAGE LED/airbus_display_LED_20_no_zeros_amber
+      DATAREF laminar/A333/ecam/apu320/gen_hz
+      SHOW_EQUAL 23.000000 laminar/A333/ecam/apu320/gen_hz_c
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 3
+      BUS_SRC 1
+      KEY_FRAME -1000.000000 -1000.000000 1.000000
+      KEY_FRAME 100000.000000 100000.000000
+      DIGITS 3
+      DECIMALS 0
+      PERIOD_WIDTH 8
+      LED_ROWS 6
+      ROUNDING ROUND_ROUND
+
+  END_GROUP
+  GROUP APU
+    SHOW_EQUAL 99.000000 laminar/A333/enums/ecam/sys_page
     LOCKED
     HIDE
     gen_rotary APU background

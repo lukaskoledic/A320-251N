@@ -196,8 +196,13 @@ simDR_apu_bleed_status				= find_dataref("sim/cockpit2/bleedair/actuators/apu_bl
 simDR_engine_bleed1_fail			= find_dataref("sim/operation/failures/rel_bleed_air_lft")
 simDR_engine_bleed2_fail			= find_dataref("sim/operation/failures/rel_bleed_air_rgt")
 simDR_apu_bleed_fail				= find_dataref("sim/operation/failures/rel_APU_press")
+A333_ann_apu_bleed_pb				= find_dataref("laminar/A333/buttons/apu_bleed_pos")
+A333_ann_apu_bleed_fault			= find_dataref("laminar/A333/apu/bleed_fault")
 
 simDR_pack_left_on					= find_dataref("sim/cockpit2/bleedair/actuators/pack_left")
+-- PACK OFF follows the pushbutton (DITCHING closes the valves without OFF)
+A333_ann_pack1_pb						= find_dataref("laminar/A333/buttons/pack_1_pos")
+A333_ann_pack2_pb						= find_dataref("laminar/A333/buttons/pack_2_pos")
 simDR_pack_right_on					= find_dataref("sim/cockpit2/bleedair/actuators/pack_right")
 simDR_bleed_air_avail_left			= find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_left")
 simDR_bleed_air_avail_right			= find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_right")
@@ -397,6 +402,8 @@ A333_annun_elec_gen2_fault				= create_dataref("laminar/A333/annun/elec/gen2_fau
 A333_annun_elec_gen2_off_reset			= create_dataref("laminar/A333/annun/elec/gen2_off_reset","number")
 A333_annun_elec_apu_gen_fault			= create_dataref("laminar/A333/annun/elec/apu_gen_fault","number")
 A333_annun_elec_apu_gen_off_reset		= create_dataref("laminar/A333/annun/elec/apu_gen_off_reset","number")
+A333_ann_apu_gen_sel					= find_dataref("laminar/A333/apu/gen_sel")
+A333_ann_apu_gen_fault					= find_dataref("laminar/A333/apu/gen_fault")
 
 A333_annun_elec_idg1_fault				= create_dataref("laminar/A333/annun/elec/idg1_fault","number")
 A333_annun_elec_idg1_off				= create_dataref("laminar/A333/annun/elec/idg1_off","number")
@@ -429,6 +436,8 @@ A333_annun_pack2_fault					= create_dataref("laminar/A333/annun/pack2_fault","nu
 A333_annun_pack2_off					= create_dataref("laminar/A333/annun/pack2_off","number")
 A333_annun_ram_air_on					= create_dataref("laminar/A333/annun/ram_air_on","number")
 A333_annun_hot_air1_off					= create_dataref("laminar/A333/annun/hot_air1_off","number")
+A333_annun_hot_air_fault				= create_dataref("laminar/A333/annun/hot_air_fault","number")	-- duct overheat (A333.systems)
+A333_cond_hot_air_fault				= find_dataref("laminar/A333/cond/hot_air_fault")
 A333_annun_hot_air2_off					= create_dataref("laminar/A333/annun/hot_air2_off","number")
 
 -- TIMERS
@@ -1290,6 +1299,7 @@ function A333_annunciators_ELEC()
 	A333_annun_elec_galley_fault = (test and 1 or A333_elec_galley_fault) * simDR_annun_brightness
 	A333_annun_elec_gen1_line_off = (test and 1 or (A333_elec_gen1_line == 0 and 1 or 0)) * simDR_annun_brightness
 	A333_annun_elec_rat_emer_gen_fault = (test and 1 or A333_elec_rat_emer_gen_fault) * simDR_annun_brightness
+	A333_annun_hot_air_fault = (test and 1 or A333_cond_hot_air_fault) * simDR_annun_brightness
 	-- GPWS: LDG FLAP 3 ON, TERR / SYS FAULT (A333.gpws)
 	A333_annun_gpws_ldg_flap3_on = (test and 1 or A333_gpws_ldg3_status) * simDR_annun_brightness
 	A333_annun_gpws_terr_fault_lt = (test and 1 or A333_gpws_terr_fault) * simDR_annun_brightness
@@ -1352,11 +1362,8 @@ function A333_annunciators_ELEC()
 
 		annun_elec_gen2_off_reset_target = A333_elec_gen2_pb >= 0.5 and 0 or 1
 
-		if simDR_APU_generator == 1 then
-			annun_elec_apu_gen_off_reset_target = 0
-		elseif simDR_APU_generator == 0 then
-			annun_elec_apu_gen_off_reset_target = 1
-		end
+		-- APU GEN OFF: the pushbutton (A333.apu; the generator itself connects only with APU AVAIL)
+		annun_elec_apu_gen_off_reset_target = A333_ann_apu_gen_sel >= 0.5 and 0 or 1
 
 		--[[
 		if simDR_bus_tie == 1 then
@@ -1395,19 +1402,9 @@ function A333_annunciators_ELEC()
 		annun_elec_gen1_fault_target = (A333_elec_gen1_fault == 1 or simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6) and 1 or 0
 		annun_elec_gen2_fault_target = (A333_elec_gen2_fault == 1 or simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6) and 1 or 0
 
-		if simDR_APU_generator == 0 then
-			annun_elec_apu_gen_fault_target = 0
-		elseif simDR_APU_generator == 1 then
-			if simDR_apu_n1 < 14 then
-				annun_elec_apu_gen_fault_target = 0
-			elseif simDR_apu_n1 >= 14 then
-				if simDR_apu_gen_amps < 5 then
-					annun_elec_apu_gen_fault_target = 1
-				elseif simDR_apu_gen_amps >= 5 then
-					annun_elec_apu_gen_fault_target = 0
-				end
-			end
-		end
+		-- APU GEN FAULT: protection trip (A333.apu), not at low APU speed or with EXT PWR / engine
+		-- generators supplying
+		annun_elec_apu_gen_fault_target = A333_ann_apu_gen_fault
 
 		annun_elec_ext_a_on_target = simDR_ext_a_status
 
@@ -1595,15 +1592,8 @@ function A333_annunciators_AIR()
 
 	if A333_ann_light_switch_pos <= 1 then
 
-		if simDR_apu_bleed_status == 0 then
-			annun_apu_bleed_on_target = 0
-		elseif simDR_apu_bleed_status == 1 then
-			if simDR_apu_n1 < 95 then
-				annun_apu_bleed_on_target = 0
-			elseif simDR_apu_n1 >= 95 then
-				annun_apu_bleed_on_target = 1
-			end
-		end
+		-- APU BLEED ON: the pushbutton (A320), FAULT: leak (A333.apu)
+		annun_apu_bleed_on_target = A333_ann_apu_bleed_pb >= 0.5 and 1 or 0
 
 		if A333_eng1_bleed_memory == 0 then
 			annun_eng1_bleed_off_target = 1
@@ -1617,55 +1607,18 @@ function A333_annunciators_AIR()
 			annun_eng2_bleed_off_target = 0
 		end
 
-		if simDR_apu_bleed_fail == 6 then
-			annun_apu_bleed_fault_target = 1
-		elseif simDR_apu_bleed_fail ~= 6 then
-			annun_apu_bleed_fault_target = 0
-		end
+		annun_apu_bleed_fault_target = A333_ann_apu_bleed_fault
 
-		if simDR_engine_bleed1_fail == 6 then
-			annun_eng1_bleed_fault_target = 1
-		elseif simDR_engine_bleed1_fail ~= 6 then
-			if A333_eng1_bleed_memory == simDR_engine_bleed1_status then
-				annun_eng1_bleed_fault_target = 0
-			elseif A333_eng1_bleed_memory ~= simDR_engine_bleed1_status then
-				annun_eng1_bleed_fault_target = 1
-			end
-		end
+		-- ENG BLEED FAULT: overpressure / overheat / leak (X-Plane's bleed failure). A bleed valve that
+		-- closes by itself (APU bleed on, engine start) is not a fault on the A320.
+		annun_eng1_bleed_fault_target = (simDR_engine_bleed1_fail == 6 and A333_eng1_bleed_memory == 1) and 1 or 0
+		annun_eng2_bleed_fault_target = (simDR_engine_bleed2_fail == 6 and A333_eng2_bleed_memory == 1) and 1 or 0
 
-		if simDR_engine_bleed2_fail == 6 then
-			annun_eng2_bleed_fault_target = 1
-		elseif simDR_engine_bleed2_fail ~= 6 then
-			if A333_eng2_bleed_memory == simDR_engine_bleed2_status then
-				annun_eng2_bleed_fault_target = 0
-			elseif A333_eng2_bleed_memory ~= simDR_engine_bleed2_status then
-				annun_eng2_bleed_fault_target = 1
-			end
-		end
-
-		if simDR_pack_left_on == 1 then
-			annun_pack1_off_target = 0
-			if simDR_bleed_air_avail_left <= 0.5 then
-				annun_pack1_fault_target = 1
-			elseif simDR_bleed_air_avail_left > 0.5 then
-				annun_pack1_fault_target = 0
-			end
-		elseif simDR_pack_left_on == 0 then
-			annun_pack1_off_target = 1
-			annun_pack1_fault_target = 0
-		end
-
-		if simDR_pack_right_on == 1 then
-			annun_pack2_off_target = 0
-			if simDR_bleed_air_avail_right <= 0.5 then
-				annun_pack2_fault_target = 1
-			elseif simDR_bleed_air_avail_right > 0.5 then
-				annun_pack2_fault_target = 0
-			end
-		elseif simDR_pack_right_on == 0 then
-			annun_pack2_off_target = 1
-			annun_pack2_fault_target = 0
-		end
+		-- OFF: pushbutton OFF. FAULT: valve commanded open without bleed pressure (valve disagree)
+		annun_pack1_off_target = A333_ann_pack1_pb < 0.5 and 1 or 0
+		annun_pack1_fault_target = (A333_ann_pack1_pb >= 0.5 and simDR_pack_left_on == 1 and simDR_bleed_air_avail_left <= 0.5) and 1 or 0
+		annun_pack2_off_target = A333_ann_pack2_pb < 0.5 and 1 or 0
+		annun_pack2_fault_target = (A333_ann_pack2_pb >= 0.5 and simDR_pack_right_on == 1 and simDR_bleed_air_avail_right <= 0.5) and 1 or 0
 
 		if A333_switches_ram_air_pos == 0 then
 			annun_ram_air_on_target = 0
