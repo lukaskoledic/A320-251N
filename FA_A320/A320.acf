@@ -9511,7 +9511,7 @@ P _engn/0/_part_x -19.049999237
 P _engn/0/_part_y -7.500000000
 P _engn/0/_part_z 52.000000000
 P _engn/0/_power_max_limit 0.000000000
-P _engn/0/_thrust_max_limit 2.929E4
+P _engn/0/_thrust_max_limit 2.712E4
 P _engn/0/_type JET_2SPOOL
 P _engn/1/_RSC_max_pwr_ENGN 1.000000000
 P _engn/1/_RSC_redline_ENGN 1.000000000
@@ -9529,7 +9529,7 @@ P _engn/1/_part_x 19.049999237
 P _engn/1/_part_y -7.500000000
 P _engn/1/_part_z 52.000000000
 P _engn/1/_power_max_limit 0.000000000
-P _engn/1/_thrust_max_limit 2.929E4
+P _engn/1/_thrust_max_limit 2.712E4
 P _engn/1/_type JET_2SPOOL
 P _engn/count 16
 P _gear/0/_axiE 0.000000000
@@ -31575,16 +31575,16 @@ P _wing/8/_inc_vect/9 0
 P _wing/8/_inc_vect/count 10
 P _wing/8/_incid_chrd_inc 0.000000000
 P _wing/8/_incid_full_up 0.000000000
-P _wing/8/_incidence/0 -4.000000000
-P _wing/8/_incidence/1 -4.000000000
-P _wing/8/_incidence/2 -4.000000000
-P _wing/8/_incidence/3 -4.000000000
-P _wing/8/_incidence/4 -4.000000000
-P _wing/8/_incidence/5 -4.000000000
-P _wing/8/_incidence/6 -4.000000000
-P _wing/8/_incidence/7 -4.000000000
-P _wing/8/_incidence/8 -4.000000000
-P _wing/8/_incidence/9 -4.000000000
+P _wing/8/_incidence/0 4.000000000
+P _wing/8/_incidence/1 4.000000000
+P _wing/8/_incidence/2 4.000000000
+P _wing/8/_incidence/3 4.000000000
+P _wing/8/_incidence/4 4.000000000
+P _wing/8/_incidence/5 4.000000000
+P _wing/8/_incidence/6 4.000000000
+P _wing/8/_incidence/7 4.000000000
+P _wing/8/_incidence/8 4.000000000
+P _wing/8/_incidence/9 4.000000000
 P _wing/8/_incidence/count 10
 P _wing/8/_is_right_mult -1.000000000
 P _wing/8/_locked/0,0 0
@@ -33378,16 +33378,16 @@ P _wing/9/_inc_vect/9 0
 P _wing/9/_inc_vect/count 10
 P _wing/9/_incid_chrd_inc 0.000000000
 P _wing/9/_incid_full_up 0.000000000
-P _wing/9/_incidence/0 -4.000000000
-P _wing/9/_incidence/1 -4.000000000
-P _wing/9/_incidence/2 -4.000000000
-P _wing/9/_incidence/3 -4.000000000
-P _wing/9/_incidence/4 -4.000000000
-P _wing/9/_incidence/5 -4.000000000
-P _wing/9/_incidence/6 -4.000000000
-P _wing/9/_incidence/7 -4.000000000
-P _wing/9/_incidence/8 -4.000000000
-P _wing/9/_incidence/9 -4.000000000
+P _wing/9/_incidence/0 4.000000000
+P _wing/9/_incidence/1 4.000000000
+P _wing/9/_incidence/2 4.000000000
+P _wing/9/_incidence/3 4.000000000
+P _wing/9/_incidence/4 4.000000000
+P _wing/9/_incidence/5 4.000000000
+P _wing/9/_incidence/6 4.000000000
+P _wing/9/_incidence/7 4.000000000
+P _wing/9/_incidence/8 4.000000000
+P _wing/9/_incidence/9 4.000000000
 P _wing/9/_incidence/count 10
 P _wing/9/_is_right_mult 1.000000000
 P _wing/9/_locked/0,0 0
@@ -34930,8 +34930,8 @@ P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY -4.000000000
 P acf/_cgZ 52.000000000
-P acf/_cgZ_aft 54.500000000
-P acf/_cgZ_fwd 49.500000000
+P acf/_cgZ_aft 55.074
+P acf/_cgZ_fwd 51.723
 P acf/_cg_in_mac 0
 P acf/_chaff_max 0
 P acf/_chute_line_len/0 0.000000000
@@ -36088,13 +36088,13 @@ P acf/_face_jet 57.000000000
 P acf/_face_rocket 0.000000000
 P acf/_fadec_EQ_mixture 0
 P acf/_fadec_EQ_rpm_limit 0
-P acf/_fadec_parameter 2
+P acf/_fadec_parameter 1
 P acf/_fadec_prevents_overboost 1
-P acf/_fadec_prevents_temp_EGT 1
+P acf/_fadec_prevents_temp_EGT 0
 P acf/_fadec_prevents_temp_ITT 0
-P acf/_fadec_target/0 1.600000024
-P acf/_fadec_target/1 1.500000000
-P acf/_fadec_target/2 1.399999976
+P acf/_fadec_target/0 83.800000000
+P acf/_fadec_target/1 82.500000000
+P acf/_fadec_target/2 81.500000000
 P acf/_fadec_target/count 3
 P acf/_fadec_tla/0 1.000000000
 P acf/_fadec_tla/1 0.759999990
@@ -36109,14 +36109,14 @@ P acf/_feather_on_mixt_pull_EQ 0
 P acf/_feather_on_prop_pull_EQ 0
 P acf/_feather_prop_with_oilp 0
 P acf/_feathered_pitch 0.000000000
-P acf/_ff_rat_idle_JET 0.054000001
+P acf/_ff_rat_idle_JET 0.110000000
 P acf/_ff_rat_idle_PRP 0.100000001
 P acf/_ff_rat_idle_turbo 0.100000001
 P acf/_file_writer_version 122103
-P acf/_fixed_max/0 2.6E4
-P acf/_fixed_max/1 2.6E4
-P acf/_fixed_max/2 5000.000000000
-P acf/_fixed_max/3 1E4
+P acf/_fixed_max/0 1.884952E4
+P acf/_fixed_max/1 1.884952E4
+P acf/_fixed_max/2 7.500126E3
+P acf/_fixed_max/3 1.439839E4
 P acf/_fixed_max/4 0.000000000
 P acf/_fixed_max/5 0.000000000
 P acf/_fixed_max/6 0.000000000
@@ -36168,17 +36168,17 @@ P acf/_fixed_role/7 0
 P acf/_fixed_role/8 0
 P acf/_fixed_role/count 9
 P acf/_flap1_cd 0.075000003
-P acf/_flap1_cl 1.200000048
+P acf/_flap1_cl 1.750000000
 P acf/_flap1_cm -0.194999993
 P acf/_flap1_cratR 0.140000001
 P acf/_flap1_cratT 0.219999999
 P acf/_flap1_dn/0 0.000000000
-P acf/_flap1_dn/1 8.000000000
+P acf/_flap1_dn/1 10.000000000
 P acf/_flap1_dn/10 0.000000000
 P acf/_flap1_dn/11 0.000000000
-P acf/_flap1_dn/2 14.000000000
-P acf/_flap1_dn/3 22.000000000
-P acf/_flap1_dn/4 32.000000000
+P acf/_flap1_dn/2 15.000000000
+P acf/_flap1_dn/3 20.000000000
+P acf/_flap1_dn/4 35.000000000
 P acf/_flap1_dn/5 0.000000000
 P acf/_flap1_dn/6 0.000000000
 P acf/_flap1_dn/7 0.000000000
@@ -36192,17 +36192,17 @@ P acf/_flap1_roll 0.000000000
 P acf/_flap1_roll_above_50 0
 P acf/_flap1_type 2
 P acf/_flap2_cd 0.075000003
-P acf/_flap2_cl 1.200000048
+P acf/_flap2_cl 1.750000000
 P acf/_flap2_cm -0.194999993
 P acf/_flap2_cratR 0.270000011
 P acf/_flap2_cratT 0.270000011
 P acf/_flap2_dn/0 0.000000000
-P acf/_flap2_dn/1 8.000000000
+P acf/_flap2_dn/1 10.000000000
 P acf/_flap2_dn/10 0.000000000
 P acf/_flap2_dn/11 0.000000000
-P acf/_flap2_dn/2 14.000000000
-P acf/_flap2_dn/3 22.000000000
-P acf/_flap2_dn/4 32.000000000
+P acf/_flap2_dn/2 15.000000000
+P acf/_flap2_dn/3 20.000000000
+P acf/_flap2_dn/4 35.000000000
 P acf/_flap2_dn/5 0.000000000
 P acf/_flap2_dn/6 0.000000000
 P acf/_flap2_dn/7 0.000000000
@@ -36324,7 +36324,7 @@ P acf/_govnr_dot 0.010000000
 P acf/_gps_has_429_output0 0
 P acf/_gps_has_429_output1 0
 P acf/_green_hi_CHT 0.000000000
-P acf/_green_hi_EGT 900.000000000
+P acf/_green_hi_EGT 1025.000000000
 P acf/_green_hi_EPR 0.000000000
 P acf/_green_hi_FF 0.000000000
 P acf/_green_hi_ITT 940.000000000
@@ -36499,7 +36499,7 @@ P acf/_hyd_rat_pump_0123 4
 P acf/_hyd_slats 5
 P acf/_hyd_thrust_rev_L 1
 P acf/_hyd_thrust_rev_R 2
-P acf/_idle_rat/0 0.589999974
+P acf/_idle_rat/0 0.520000000
 P acf/_idle_rat/1 1.299999952
 P acf/_idle_rat/count 2
 P acf/_incidence_with_flaps 0
@@ -36530,18 +36530,18 @@ P acf/_jato_dur 0.000000000
 P acf/_jato_sfc 5.000000000
 P acf/_jato_theta 0.000000000
 P acf/_jato_thrust 0.000000000
-P acf/_jet_Mach_climb 0.800000012
-P acf/_jet_Mach_hicrz 0.800000012
-P acf/_jet_Mach_locrz 0.689999998
+P acf/_jet_Mach_climb 0.650000000
+P acf/_jet_Mach_hicrz 0.780000000
+P acf/_jet_Mach_locrz 0.700000000
 P acf/_jet_Mach_takeoff 0.000000000
-P acf/_jet_N1_climb 97.000000000
-P acf/_jet_N1_hicrz 91.000000000
-P acf/_jet_N1_locrz 85.000000000
-P acf/_jet_N1_takeoff 91.000000000
-P acf/_jet_SFC_climb 0.310000002
-P acf/_jet_SFC_hicrz 0.289999992
-P acf/_jet_SFC_locrz 0.270000011
-P acf/_jet_SFC_takeoff 0.363999993
+P acf/_jet_N1_climb 88.000000000
+P acf/_jet_N1_hicrz 85.000000000
+P acf/_jet_N1_locrz 82.000000000
+P acf/_jet_N1_takeoff 84.000000000
+P acf/_jet_SFC_climb 0.400000000
+P acf/_jet_SFC_hicrz 0.465000000
+P acf/_jet_SFC_locrz 0.430000000
+P acf/_jet_SFC_takeoff 0.215000000
 P acf/_jett_is_acft 0
 P acf/_jett_is_pipe 0
 P acf/_jett_is_ret 0
@@ -36561,11 +36561,11 @@ P acf/_lock_with_elev_EQ 0
 P acf/_m_displaced 0.000000000
 P acf/_m_displaced_Y 0.000000000
 P acf/_m_empty 9.39E4
-P acf/_m_fuel_max_tot 18730.0
+P acf/_m_fuel_max_tot 4.108535E4
 P acf/_m_fuel_xfer_start 61.200000763
 P acf/_m_fuel_xfer_stop 1.000000000
 P acf/_m_jett 0.000000000
-P acf/_m_max 1.746E5
+P acf/_m_max 1.741652E5
 P acf/_m_shift 0.000000000
 P acf/_m_shift_dx 0.000000000
 P acf/_m_shift_dz 0.000000000
@@ -36575,7 +36575,7 @@ P acf/_manufacturer Airlony
 P acf/_mast_bump_cyclic_ailn 0.000000000
 P acf/_mast_bump_cyclic_roll 0.000000000
 P acf/_max_CHT 500.000000000
-P acf/_max_EGT 830.000000000
+P acf/_max_EGT 1060.000000000
 P acf/_max_ITT 940.000000000
 P acf/_max_MP_limit 29.920000076
 P acf/_max_atc_alt_ft 3.98E4
@@ -36617,7 +36617,7 @@ P acf/_min_vec_on_ground 0.000000000
 P acf/_mixt_x_ctr 0.000000000
 P acf/_n1_power_curve1 2.000000000
 P acf/_n1_power_curve2 3.000000000
-P acf/_n1_rated_thrust 100.000000000
+P acf/_n1_rated_thrust 83.800000000
 P acf/_n2_power_curve 3.099999905
 P acf/_name Airbus A320 Neo
 P acf/_new_plot_XP3D_cock/0 1
@@ -36691,7 +36691,7 @@ P acf/_pitch_cyc_with_v1_kts 0.000000000
 P acf/_pitch_cyc_with_v2_deg 0.000000000
 P acf/_pitch_cyc_with_v2_kts 0.000000000
 P acf/_power_max_limit 0.000000000
-P acf/_prim_is_epr 1
+P acf/_prim_is_epr 0
 P acf/_prop_inlet_recovery_v12 0.000000000
 P acf/_prop_pitch_deg_per_sec 45.000000000
 P acf/_prop_pitch_deg_per_sec_unfeather 5.000000000
@@ -36725,14 +36725,14 @@ P acf/_radiator_frontal_area 0.000000000
 P acf/_radiator_in_propwash 0
 P acf/_radio_alt_callout_advance 0.000000000
 P acf/_red_hi_CHT 0.000000000
-P acf/_red_hi_EGT 900.000000000
+P acf/_red_hi_EGT 1060.000000000
 P acf/_red_hi_EPR 0.000000000
 P acf/_red_hi_FF 0.000000000
 P acf/_red_hi_ITT 989.799987793
 P acf/_red_hi_MP 0.000000000
 P acf/_red_hi_N1 101.000000000
 P acf/_red_hi_N1_apu 0.000000000
-P acf/_red_hi_N2 105.000000000
+P acf/_red_hi_N2 116.500000000
 P acf/_red_hi_TRQ 0.000000000
 P acf/_red_hi_bat_amp 0.000000000
 P acf/_red_hi_bat_temp 0.000000000
@@ -36950,7 +36950,7 @@ P acf/_spoi2_v2 0.000000000
 P acf/_spoi2_with_flit_sbrk 30.000000000
 P acf/_spoi2_with_grnd_pitch 0.000000000
 P acf/_spoi2_with_grnd_sbrk 50.000000000
-P acf/_spool_time_compressor_jet 5.000000000
+P acf/_spool_time_compressor_jet 6.000000000
 P acf/_spool_time_compressor_prop 10.000000000
 P acf/_spot1_3d_rgb/0 0.000000000
 P acf/_spot1_3d_rgb/1 0.000000000
@@ -37069,11 +37069,11 @@ P acf/_tank_psi/6 0.000000000
 P acf/_tank_psi/7 0.000000000
 P acf/_tank_psi/8 0.000000000
 P acf/_tank_psi/count 9
-P acf/_tank_rat/0 0.290229578
-P acf/_tank_rat/1 0.345755473
-P acf/_tank_rat/2 0.290229578
-P acf/_tank_rat/3 0.036892686
-P acf/_tank_rat/4 0.036892686
+P acf/_tank_rat/0 0.289171496
+P acf/_tank_rat/1 0.347499463
+P acf/_tank_rat/2 0.289171496
+P acf/_tank_rat/3 0.037078772
+P acf/_tank_rat/4 0.037078772
 P acf/_tank_rat/5 0.000000000
 P acf/_tank_rat/6 0.000000000
 P acf/_tank_rat/7 0.000000000
@@ -37101,19 +37101,19 @@ P acf/_tank_role/8 0
 P acf/_tank_role/count 9
 P acf/_tank_xyz/0,0 -17.500000000
 P acf/_tank_xyz/0,1 -2.000000000
-P acf/_tank_xyz/0,2 60.299999237
+P acf/_tank_xyz/0,2 50.600000000
 P acf/_tank_xyz/1,0 0.000000000
 P acf/_tank_xyz/1,1 -5.280000210
 P acf/_tank_xyz/1,2 46.299999237
 P acf/_tank_xyz/2,0 17.500000000
 P acf/_tank_xyz/2,1 -2.000000000
-P acf/_tank_xyz/2,2 60.299999237
+P acf/_tank_xyz/2,2 50.600000000
 P acf/_tank_xyz/3,0 -38.000000000
 P acf/_tank_xyz/3,1 0.200000003
-P acf/_tank_xyz/3,2 74.000000000
+P acf/_tank_xyz/3,2 61.200000000
 P acf/_tank_xyz/4,0 38.000000000
 P acf/_tank_xyz/4,1 0.200000003
-P acf/_tank_xyz/4,2 74.000000000
+P acf/_tank_xyz/4,2 61.200000000
 P acf/_tank_xyz/5,0 0.000000000
 P acf/_tank_xyz/5,1 1.000000000
 P acf/_tank_xyz/5,2 91.000000000
@@ -37163,9 +37163,9 @@ P acf/_thro_x_ctr 0.000000000
 P acf/_throt_max_fwd_emr 1.019999981
 P acf/_throt_max_fwd_nrm 1.009999990
 P acf/_throt_max_rev 0.589999974
-P acf/_throt_time_jet 0.100000001
+P acf/_throt_time_jet 2.500000000
 P acf/_throt_time_prop 2.500000000
-P acf/_throttle_drives_EPR 1
+P acf/_throttle_drives_EPR 0
 P acf/_throttle_drives_N2 0
 P acf/_thrust_max_limit 1.029E5
 P acf/_thrust_rev_dep_time 2.200000048
@@ -39190,8 +39190,8 @@ GROUP ECAM
   LOCKED
   HIDE
   gen_rotary ECAM background
-    POS 1277.000000 611.000000
-    IMAGE ECAM/background
+    POS 1277.000000 641.000000
+    IMAGE ECAM/background_n1
     DATAREF 
     LOCKED
     HIDE
@@ -39200,6 +39200,121 @@ GROUP ECAM
     BUS_SRC 8
     KEY_FRAME 0.000000 0.000000 1.000000
     KEY_FRAME 1.000000 1.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary N1 box 1
+    POS 1206.500000 683.000000
+    IMAGE ECAM/EPR_window
+    DATAREF 
+    SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 2
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary N1 box 2
+    POS 1402.500000 683.000000
+    IMAGE ECAM/EPR_window
+    DATAREF 
+    SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 2
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary AVAIL 1
+    POS 1182.000000 754.000000
+    IMAGE ECAM/avail_ind
+    DATAREF 
+    SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[0]
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 2
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary AVAIL 2
+    POS 1378.000000 754.000000
+    IMAGE ECAM/avail_ind
+    DATAREF 
+    SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[1]
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 2
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary A.FLOOR
+    POS 1072.000000 722.000000
+    IMAGE ECAM/afloor_ind
+    DATAREF 
+    SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/afloor
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 2
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
     DIGITS 1
     ROTARY_TYPE NO_CLICK
     CLICK_RADIUS 10.000000
@@ -39355,8 +39470,8 @@ GROUP ECAM
     BUS_SRC 8
     KEY_FRAME 0.000000 0.000000 1.000000
     KEY_FRAME 100.000000 100.000000
-    DIGITS 4
-    DECIMALS 3
+    DIGITS 3
+    DECIMALS 1
     PERIOD_WIDTH 0
     LED_ROWS 1
     ROUNDING ROUND_ROUND
@@ -39443,10 +39558,10 @@ GROUP ECAM
       LIGHT_RHEOSTAT 2
       BUS_SRC 8
       KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 8.000000 33.000000 1.000000
-      KEY_FRAME 14.000000 57.750000 1.000000
-      KEY_FRAME 22.000000 82.750000 1.000000
-      KEY_FRAME 32.000000 108.000000
+      KEY_FRAME 10.000000 33.000000 1.000000
+      KEY_FRAME 15.000000 57.750000 1.000000
+      KEY_FRAME 20.000000 82.750000 1.000000
+      KEY_FRAME 35.000000 108.000000
       IS_DRAGGABLE 0
       IS_VERTICAL 0
       OFFSET 0.000000
@@ -39782,10 +39897,10 @@ GROUP ECAM
       DATAREF sim/flightmodel2/wing/flap1_deg[0]
       POS 28.000000 1.000000
       KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 8.000000 -6.250000 1.000000
-      KEY_FRAME 14.000000 -10.750000 1.000000
-      KEY_FRAME 22.000000 -15.500000 1.000000
-      KEY_FRAME 32.000000 -20.000000
+      KEY_FRAME 10.000000 -6.250000 1.000000
+      KEY_FRAME 15.000000 -10.750000 1.000000
+      KEY_FRAME 20.000000 -15.500000 1.000000
+      KEY_FRAME 35.000000 -20.000000
       IS_VERTICAL 1
       OFFSET 0.000000
       GROUP Flap Pointer Horz
@@ -39797,10 +39912,10 @@ GROUP ECAM
         DATAREF sim/flightmodel2/wing/flap1_deg[0]
         POS 0.000000 0.000000
         KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 8.000000 33.000000 1.000000
-        KEY_FRAME 14.000000 57.750000 1.000000
-        KEY_FRAME 22.000000 82.750000 1.000000
-        KEY_FRAME 32.000000 108.000000
+        KEY_FRAME 10.000000 33.000000 1.000000
+        KEY_FRAME 15.000000 57.750000 1.000000
+        KEY_FRAME 20.000000 82.750000 1.000000
+        KEY_FRAME 35.000000 108.000000
         IS_VERTICAL 0
         OFFSET 0.000000
         gen_rotary Flap Pointer Flash
@@ -39913,50 +40028,6 @@ GROUP ECAM
   GROUP Arcs Needles
     LOCKED
     HIDE
-    gen_rotary EPR1_arc
-      POS 1182.000000 703.000000
-      IMAGE ECAM/EPR_arc
-      DATAREF laminar/A333/ecam/engine1_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 2
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary EPR2_arc
-      POS 1378.000000 703.000000
-      IMAGE ECAM/EPR_arc
-      DATAREF laminar/A333/ecam/engine2_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 2
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
     GROUP EPR1 rev hide
       SHOW_LESS 0.010000 [0]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display[0]
@@ -39965,32 +40036,34 @@ GROUP ECAM
       gen_needle EPR1_setting
         POS 1182.000000 698.000000
         IMAGE ECAM/EPR_setting
-        DATAREF sim/flightmodel2/engines/EPR_FADEC[0]
+        DATAREF laminar/A333/ecam/n1_tla[0]
         SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-        SHOW_EQUAL 0.020000 [0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
         LIGHT_RHEOSTAT 2
         BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
+        KEY_FRAME 0.000000 -25.000000 1.000000
+        KEY_FRAME 20.000000 -25.000000 1.000000
+        KEY_FRAME 100.000000 157.000000 1.000000
+        KEY_FRAME 110.000000 179.750000
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
       gen_needle EPR1_limit
         POS 1182.000000 698.000000
         IMAGE ECAM/EPR_limit
-        DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+        DATAREF laminar/A333/ecam/thrust_limit_epr[1]
         SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-        SHOW_EQUAL 0.040000 [0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
         LIGHT_RHEOSTAT 2
         BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
+        KEY_FRAME 0.000000 -25.000000 1.000000
+        KEY_FRAME 20.000000 -25.000000 1.000000
+        KEY_FRAME 100.000000 157.000000 1.000000
+        KEY_FRAME 110.000000 179.750000
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
@@ -40003,32 +40076,34 @@ GROUP ECAM
       gen_needle EPR2_setting
         POS 1378.000000 698.000000
         IMAGE ECAM/EPR_setting
-        DATAREF sim/flightmodel2/engines/EPR_FADEC[1]
+        DATAREF laminar/A333/ecam/n1_tla[1]
         SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-        SHOW_EQUAL 0.020000 [1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
         LIGHT_RHEOSTAT 2
         BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
+        KEY_FRAME 0.000000 -25.000000 1.000000
+        KEY_FRAME 20.000000 -25.000000 1.000000
+        KEY_FRAME 100.000000 157.000000 1.000000
+        KEY_FRAME 110.000000 179.750000
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
       gen_needle EPR2_limit
         POS 1378.000000 698.000000
         IMAGE ECAM/EPR_limit
-        DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+        DATAREF laminar/A333/ecam/thrust_limit_epr[1]
         SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-        SHOW_EQUAL 0.040000 [1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
         LIGHT_RHEOSTAT 2
         BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
+        KEY_FRAME 0.000000 -25.000000 1.000000
+        KEY_FRAME 20.000000 -25.000000 1.000000
+        KEY_FRAME 100.000000 157.000000 1.000000
+        KEY_FRAME 110.000000 179.750000
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
@@ -40063,36 +40138,6 @@ GROUP ECAM
       IS_DRAGGABLE 0
       OFFSET 0.000000
 
-    gen_needle EPR1_needle
-      POS 1182.000000 698.000000
-      IMAGE ECAM/EPR_needle
-      DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.800000 -41.000000 1.000000
-      KEY_FRAME 1.900000 192.000000
-      IS_DRAGGABLE 0
-      OFFSET 0.000000
-
-    gen_needle EPR2_needle
-      POS 1378.000000 698.000000
-      IMAGE ECAM/EPR_needle
-      DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.800000 -41.000000 1.000000
-      KEY_FRAME 1.900000 192.000000
-      IS_DRAGGABLE 0
-      OFFSET 0.000000
-
     GROUP EGT needle 1
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
       LOCKED
@@ -40100,8 +40145,8 @@ GROUP ECAM
       gen_needle EGT1_needle
         POS 1182.000000 601.000000
         IMAGE ECAM/EGT_needle
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-        SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+        DATAREF laminar/A333/ecam/ewd320/egt[0]
+        SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40117,8 +40162,8 @@ GROUP ECAM
       gen_needle EGT1_needle red
         POS 1182.000000 601.000000
         IMAGE ECAM/EGT_needle_red
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-        SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+        DATAREF laminar/A333/ecam/ewd320/egt[0]
+        SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40139,8 +40184,8 @@ GROUP ECAM
       gen_needle EGT2_needle
         POS 1378.000000 601.000000
         IMAGE ECAM/EGT_needle
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-        SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+        DATAREF laminar/A333/ecam/ewd320/egt[1]
+        SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40156,8 +40201,8 @@ GROUP ECAM
       gen_needle EGT2_needle red
         POS 1378.000000 601.000000
         IMAGE ECAM/EGT_needle_red
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-        SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+        DATAREF laminar/A333/ecam/ewd320/egt[1]
+        SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40176,7 +40221,7 @@ GROUP ECAM
       LOCKED
       HIDE
       gen_needle N1 eng1_needle
-        POS 1182.000000 533.000000
+        POS 1182.000000 698.000000
         IMAGE ECAM/EPR_needle
         DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
         SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -40192,7 +40237,7 @@ GROUP ECAM
         OFFSET 0.000000
 
       gen_needle N1 eng1_needle red
-        POS 1182.000000 533.000000
+        POS 1182.000000 698.000000
         IMAGE ECAM/EPR_needle_red
         DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
         SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -40213,7 +40258,7 @@ GROUP ECAM
       LOCKED
       HIDE
       gen_needle N1 eng2_needle
-        POS 1378.000000 533.000000
+        POS 1378.000000 698.000000
         IMAGE ECAM/EPR_needle
         DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
         SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -40229,7 +40274,7 @@ GROUP ECAM
         OFFSET 0.000000
 
       gen_needle N1 eng2_needle red
-        POS 1378.000000 533.000000
+        POS 1378.000000 698.000000
         IMAGE ECAM/EPR_needle_red
         DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
         SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -40273,29 +40318,6 @@ GROUP ECAM
       CLICK_DX 0
       CLICK_DY 0
 
-    gen_rotary EPR_window 1
-      POS 1203.000000 675.000000
-      IMAGE ECAM/EPR_window
-      DATAREF [0]
-      SHOW_GREATER 0.010000 [0]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
   END_GROUP
   GROUP EPR2 elements
     SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -40314,29 +40336,6 @@ GROUP ECAM
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 0.980000 1.000000
       DIGITS 2
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary EPR_window 2
-      POS 1399.000000 675.000000
-      IMAGE ECAM/EPR_window
-      DATAREF [0]
-      SHOW_GREATER 0.010000 [1]
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 1
       ROTARY_TYPE NO_CLICK
       CLICK_RADIUS 10.000000
       CLICK_RADIUS_DY 0.000000
@@ -40400,7 +40399,7 @@ GROUP ECAM
     LOCKED
     HIDE
     gen_rotary N3 grey1
-      POS 1074.000000 531.000000
+      POS 1194.000000 545.000000
       IMAGE ECAM/greyN3
       DATAREF sim/flightmodel2/engines/starter_is_running[0]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -40423,7 +40422,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary N3 grey2
-      POS 1484.000000 531.000000
+      POS 1370.000000 545.000000
       IMAGE ECAM/greyN3
       DATAREF sim/flightmodel2/engines/starter_is_running[1]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -40446,7 +40445,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_LED N3 eng1
-      POS 1070.000000 530.500000
+      POS 1190.000000 545.000000
       IMAGE LED/airbus_display_LED_18_16dec_green
       DATAREF sim/cockpit2/engine/indicators/N2_percent[0]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -40464,7 +40463,7 @@ GROUP ECAM
       ROUNDING ROUND_ROUND
 
     gen_LED N3 eng2
-      POS 1480.000000 530.500000
+      POS 1366.000000 545.000000
       IMAGE LED/airbus_display_LED_18_16dec_green
       DATAREF sim/cockpit2/engine/indicators/N2_percent[1]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -40486,10 +40485,10 @@ GROUP ECAM
       LOCKED
       HIDE
       gen_LED N1 eng1
-        POS 1202.000000 517.500000
+        POS 1202.000000 682.500000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-        SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+        SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40504,10 +40503,28 @@ GROUP ECAM
         ROUNDING ROUND_ROUND
 
       gen_LED N1 eng1 red
-        POS 1202.000000 517.500000
+        POS 1202.000000 682.500000
         IMAGE LED/airbus_display_LED_18_16dec_red
         DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-        SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+        SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[0]
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 2
+        BUS_SRC 8
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 100.000000 100.000000
+        DIGITS 4
+        DECIMALS 1
+        PERIOD_WIDTH 9
+        LED_ROWS 4
+        ROUNDING ROUND_ROUND
+
+      gen_LED N1 eng1 amber
+        POS 1202.000000 682.500000
+        IMAGE LED/airbus_display_LED_18_16dec_amber
+        DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
+        SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40527,10 +40544,10 @@ GROUP ECAM
       LOCKED
       HIDE
       gen_LED N1 eng2
-        POS 1398.000000 517.500000
+        POS 1398.000000 682.500000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-        SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+        SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40545,10 +40562,28 @@ GROUP ECAM
         ROUNDING ROUND_ROUND
 
       gen_LED N1 eng2 red
-        POS 1398.000000 517.500000
+        POS 1398.000000 682.500000
         IMAGE LED/airbus_display_LED_18_16dec_red
         DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-        SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+        SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[1]
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 2
+        BUS_SRC 8
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 100.000000 100.000000
+        DIGITS 4
+        DECIMALS 1
+        PERIOD_WIDTH 9
+        LED_ROWS 4
+        ROUNDING ROUND_ROUND
+
+      gen_LED N1 eng2 amber
+        POS 1398.000000 682.500000
+        IMAGE LED/airbus_display_LED_18_16dec_amber
+        DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
+        SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40564,7 +40599,7 @@ GROUP ECAM
 
     END_GROUP
     gen_LED FF eng1
-      POS 1075.000000 586.500000
+      POS 1190.000000 515.000000
       IMAGE LED/airbus_display_LED_18_rnd_tens_green
       DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[0]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -40582,7 +40617,7 @@ GROUP ECAM
       ROUNDING ROUND_ROUND
 
     gen_LED FF eng2
-      POS 1484.000000 586.500000
+      POS 1366.000000 515.000000
       IMAGE LED/airbus_display_LED_18_rnd_tens_green
       DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[1]
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -40599,42 +40634,6 @@ GROUP ECAM
       LED_ROWS 5
       ROUNDING ROUND_ROUND
 
-    gen_LED EPR eng1
-      POS 1198.500000 674.500000
-      IMAGE LED/airbus_display_LED_18_green
-      DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 100.000000 100.000000
-      DIGITS 4
-      DECIMALS 3
-      PERIOD_WIDTH 0
-      LED_ROWS 1
-      ROUNDING ROUND_ROUND
-
-    gen_LED EPR eng2
-      POS 1394.500000 674.500000
-      IMAGE LED/airbus_display_LED_18_green
-      DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 100.000000 100.000000
-      DIGITS 4
-      DECIMALS 3
-      PERIOD_WIDTH 0
-      LED_ROWS 1
-      ROUNDING ROUND_ROUND
-
     GROUP EGT eng1
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
       LOCKED
@@ -40642,8 +40641,8 @@ GROUP ECAM
       gen_LED EGT eng1
         POS 1181.000000 602.500000
         IMAGE LED/airbus_display_LED_18_no_Lzero_green
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-        SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+        DATAREF laminar/A333/ecam/ewd320/egt[0]
+        SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40660,8 +40659,8 @@ GROUP ECAM
       gen_LED EGT eng1 red
         POS 1181.000000 602.500000
         IMAGE LED/airbus_display_LED_18_no_Lzero_red
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-        SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+        DATAREF laminar/A333/ecam/ewd320/egt[0]
+        SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40683,8 +40682,8 @@ GROUP ECAM
       gen_LED EGT eng2
         POS 1377.000000 602.500000
         IMAGE LED/airbus_display_LED_18_no_Lzero_green
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-        SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+        DATAREF laminar/A333/ecam/ewd320/egt[1]
+        SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40701,8 +40700,8 @@ GROUP ECAM
       gen_LED EGT eng2 red
         POS 1377.000000 602.500000
         IMAGE LED/airbus_display_LED_18_no_Lzero_red
-        DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-        SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+        DATAREF laminar/A333/ecam/ewd320/egt[1]
+        SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
         LOCKED
         HIDE
         LIGHT_MODE GLASS_AUTO
@@ -40764,7 +40763,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX N1 1
-      POS 1207.000000 518.000000
+      POS 1207.000000 683.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -40787,7 +40786,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX N1 2
-      POS 1403.000000 518.000000
+      POS 1403.000000 683.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -40810,7 +40809,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX N3 1
-      POS 1075.000000 531.000000
+      POS 1195.000000 545.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -40833,7 +40832,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX N3 2
-      POS 1485.000000 531.000000
+      POS 1371.000000 545.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -40856,7 +40855,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX FF 1
-      POS 1076.000000 587.000000
+      POS 1191.000000 515.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -40879,7 +40878,7 @@ GROUP ECAM
       CLICK_DY 0
 
     gen_rotary XX FF 2
-      POS 1485.000000 587.000000
+      POS 1366.000000 515.000000
       IMAGE ECAM/amber_XX_size18
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -134571,12 +134570,12 @@ GROUP PFD captain
       IS_VERTICAL 1
       OFFSET 0.000000
       GROUP S Speed Hide
-        SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[4]
+        SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[4]
         HIDE
         gen_pointer S Speed
           POS 83.000000 509.000000
           IMAGE PFD/Tapes/S_speed_ind
-          DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[4]
+          DATAREF laminar/A333/PFD/a320/spd[4]
           SHOW_LESS 0.260000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_GREATER 0.240000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
@@ -134594,12 +134593,12 @@ GROUP PFD captain
 
       END_GROUP
       GROUP F Speed Hide
-        SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[3]
+        SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[3]
         HIDE
         gen_pointer F Speed
           POS 83.000000 509.000000
           IMAGE PFD/Tapes/F_speed_ind
-          DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[3]
+          DATAREF laminar/A333/PFD/a320/spd[3]
           SHOW_LESS 0.760000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_GREATER 0.490000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
@@ -134671,7 +134670,7 @@ GROUP PFD captain
       gen_pointer VLS Tape
         POS 70.000000 459.000000
         IMAGE PFD/Tapes/Vls_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[7]
+        DATAREF laminar/A333/PFD/a320/spd[7]
         SHOW_GREATER 1.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
         LOCKED
@@ -134689,7 +134688,7 @@ GROUP PFD captain
       gen_pointer Alpha Protect
         POS 71.000000 459.000000
         IMAGE PFD/Tapes/alpha_prot_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[8]
+        DATAREF laminar/A333/PFD/a320/spd[8]
         SHOW_GREATER 5.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/pfd_alpha_prot
         LOCKED
@@ -134707,7 +134706,7 @@ GROUP PFD captain
       gen_pointer Alpha Max
         POS 71.000000 459.000000
         IMAGE PFD/Tapes/alpha_max_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[9]
+        DATAREF laminar/A333/PFD/a320/spd[9]
         SHOW_GREATER 5.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
         LOCKED
@@ -135524,7 +135523,7 @@ GROUP PFD captain
   END_GROUP
   GROUP Green Dot Translate
     SHOW_EQUAL 0.000000 [5]
-    SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[5]
+    SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[5]
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -135540,7 +135539,7 @@ GROUP PFD captain
     gen_pointer Green Dot
       POS 66.000000 509.000000
       IMAGE PFD/green_dot
-      DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[5]
+      DATAREF laminar/A333/PFD/a320/spd[5]
       SHOW_LESS 0.010000 sim/cockpit2/controls/flap_handle_request_ratio
       SHOW_EQUAL 0.000000 laminar/A333/PFD/capt_green_dot_mode
       SHOW_GREATER 0.500000 laminar/A333/fctl/fac
@@ -139011,12 +139010,12 @@ GROUP PFD FO
       IS_VERTICAL 1
       OFFSET 0.000000
       GROUP S Speed Hide 2
-        SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[4]
+        SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[4]
         HIDE
         gen_pointer S Speed 2
           POS 83.000000 -3.000000
           IMAGE PFD/Tapes/S_speed_ind
-          DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[4]
+          DATAREF laminar/A333/PFD/a320/spd[4]
           SHOW_LESS 0.260000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_GREATER 0.240000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
@@ -139034,12 +139033,12 @@ GROUP PFD FO
 
       END_GROUP
       GROUP F Speed Hide 2
-        SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[3]
+        SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[3]
         HIDE
         gen_pointer F Speed 2
           POS 83.000000 -3.000000
           IMAGE PFD/Tapes/F_speed_ind
-          DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[3]
+          DATAREF laminar/A333/PFD/a320/spd[3]
           SHOW_LESS 0.760000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_GREATER 0.490000 sim/cockpit2/controls/flap_handle_request_ratio
           SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
@@ -139111,7 +139110,7 @@ GROUP PFD FO
       gen_pointer VLS Tape 2
         POS 70.000000 -53.000000
         IMAGE PFD/Tapes/Vls_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[7]
+        DATAREF laminar/A333/PFD/a320/spd[7]
         SHOW_GREATER 1.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
         LOCKED
@@ -139129,7 +139128,7 @@ GROUP PFD FO
       gen_pointer Alpha Protect 2
         POS 71.000000 -53.000000
         IMAGE PFD/Tapes/alpha_prot_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[8]
+        DATAREF laminar/A333/PFD/a320/spd[8]
         SHOW_GREATER 5.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/pfd_alpha_prot
         LOCKED
@@ -139147,7 +139146,7 @@ GROUP PFD FO
       gen_pointer Alpha Max 2
         POS 71.000000 -53.000000
         IMAGE PFD/Tapes/alpha_max_ind
-        DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[9]
+        DATAREF laminar/A333/PFD/a320/spd[9]
         SHOW_GREATER 5.000000 laminar/A333/PFD/airspeed_ind/off_ground_timer
         SHOW_EQUAL 1.000000 laminar/A333/fctl/fac
         LOCKED
@@ -139964,7 +139963,7 @@ GROUP PFD FO
   END_GROUP
   GROUP Green Dot Translate
     SHOW_EQUAL 0.000000 [5]
-    SHOW_GREATER 0.000000 sim/cockpit2/gauges/actuators/airspeed_bugs[5]
+    SHOW_GREATER 0.000000 laminar/A333/PFD/a320/spd[5]
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE TRANSLATE
@@ -139980,7 +139979,7 @@ GROUP PFD FO
     gen_pointer Green Dot 2
       POS 66.000000 -3.000000
       IMAGE PFD/green_dot
-      DATAREF sim/cockpit2/gauges/actuators/airspeed_bugs[5]
+      DATAREF laminar/A333/PFD/a320/spd[5]
       SHOW_LESS 0.010000 sim/cockpit2/controls/flap_handle_request_ratio
       SHOW_EQUAL 0.000000 laminar/A333/PFD/fo_green_dot_mode
       SHOW_GREATER 0.500000 laminar/A333/fctl/fac
@@ -146797,8 +146796,8 @@ GROUP NDs
     LOCKED
     HIDE
     gen_rotary ECAM background 2
-      POS 765.000000 611.000000
-      IMAGE ECAM/background
+      POS 765.000000 641.000000
+      IMAGE ECAM/background_n1
       DATAREF 
       LOCKED
       HIDE
@@ -146807,6 +146806,121 @@ GROUP NDs
       BUS_SRC 8
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary N1 box 1 2
+      POS 694.500000 683.000000
+      IMAGE ECAM/EPR_window
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary N1 box 2 2
+      POS 890.500000 683.000000
+      IMAGE ECAM/EPR_window
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary AVAIL 1 2
+      POS 670.000000 754.000000
+      IMAGE ECAM/avail_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary AVAIL 2 2
+      POS 866.000000 754.000000
+      IMAGE ECAM/avail_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary A.FLOOR 2
+      POS 560.000000 722.000000
+      IMAGE ECAM/afloor_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/afloor
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
       DIGITS 1
       ROTARY_TYPE NO_CLICK
       CLICK_RADIUS 10.000000
@@ -146923,8 +147037,8 @@ GROUP NDs
       BUS_SRC 8
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 100.000000 100.000000
-      DIGITS 4
-      DECIMALS 3
+      DIGITS 3
+      DECIMALS 1
       PERIOD_WIDTH 0
       LED_ROWS 1
       ROUNDING ROUND_ROUND
@@ -146978,50 +147092,6 @@ GROUP NDs
     GROUP Arcs Needles 2
       LOCKED
       HIDE
-      gen_rotary EPR1_arc 2
-        POS 670.000000 703.000000
-        IMAGE ECAM/EPR_arc
-        DATAREF laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary EPR2_arc 2
-        POS 866.000000 703.000000
-        IMAGE ECAM/EPR_arc
-        DATAREF laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
       GROUP EPR1 rev hide 2
         SHOW_LESS 0.010000 [0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display[0]
@@ -147030,32 +147100,34 @@ GROUP NDs
         gen_needle EPR1_setting 2
           POS 670.000000 698.000000
           IMAGE ECAM/EPR_setting
-          DATAREF sim/flightmodel2/engines/EPR_FADEC[0]
+          DATAREF laminar/A333/ecam/n1_tla[0]
           SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-          SHOW_EQUAL 0.020000 [0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 1
           BUS_SRC 8
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
         gen_needle EPR1_limit 2
           POS 670.000000 698.000000
           IMAGE ECAM/EPR_limit
-          DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+          DATAREF laminar/A333/ecam/thrust_limit_epr[1]
           SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-          SHOW_EQUAL 0.040000 [0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 1
           BUS_SRC 8
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
@@ -147068,32 +147140,34 @@ GROUP NDs
         gen_needle EPR2_setting 2
           POS 866.000000 698.000000
           IMAGE ECAM/EPR_setting
-          DATAREF sim/flightmodel2/engines/EPR_FADEC[1]
+          DATAREF laminar/A333/ecam/n1_tla[1]
           SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-          SHOW_EQUAL 0.020000 [1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 1
           BUS_SRC 8
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
         gen_needle EPR2_limit 2
           POS 866.000000 698.000000
           IMAGE ECAM/EPR_limit
-          DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+          DATAREF laminar/A333/ecam/thrust_limit_epr[1]
           SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-          SHOW_EQUAL 0.040000 [1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 1
           BUS_SRC 8
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
@@ -147128,36 +147202,6 @@ GROUP NDs
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
-      gen_needle EPR1_needle 2
-        POS 670.000000 698.000000
-        IMAGE ECAM/EPR_needle
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
-        IS_DRAGGABLE 0
-        OFFSET 0.000000
-
-      gen_needle EPR2_needle 2
-        POS 866.000000 698.000000
-        IMAGE ECAM/EPR_needle
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
-        IS_DRAGGABLE 0
-        OFFSET 0.000000
-
       GROUP EGT needle 1 2
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
         LOCKED
@@ -147165,8 +147209,8 @@ GROUP NDs
         gen_needle EGT1_needle 2
           POS 670.000000 601.000000
           IMAGE ECAM/EGT_needle
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147182,8 +147226,8 @@ GROUP NDs
         gen_needle EGT1_needle red 2
           POS 670.000000 601.000000
           IMAGE ECAM/EGT_needle_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147204,8 +147248,8 @@ GROUP NDs
         gen_needle EGT2_needle 2
           POS 866.000000 601.000000
           IMAGE ECAM/EGT_needle
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147221,8 +147265,8 @@ GROUP NDs
         gen_needle EGT2_needle red 2
           POS 866.000000 601.000000
           IMAGE ECAM/EGT_needle_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147241,7 +147285,7 @@ GROUP NDs
         LOCKED
         HIDE
         gen_needle N1 eng1_needle 2
-          POS 670.000000 533.000000
+          POS 670.000000 698.000000
           IMAGE ECAM/EPR_needle
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
           SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -147257,7 +147301,7 @@ GROUP NDs
           OFFSET 0.000000
 
         gen_needle N1 eng1_needle red
-          POS 670.000000 533.000000
+          POS 670.000000 698.000000
           IMAGE ECAM/EPR_needle_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
           SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -147278,7 +147322,7 @@ GROUP NDs
         LOCKED
         HIDE
         gen_needle N1 eng2_needle 2
-          POS 866.000000 533.000000
+          POS 866.000000 698.000000
           IMAGE ECAM/EPR_needle
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
           SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -147294,7 +147338,7 @@ GROUP NDs
           OFFSET 0.000000
 
         gen_needle N1 eng2_needle red
-          POS 866.000000 533.000000
+          POS 866.000000 698.000000
           IMAGE ECAM/EPR_needle_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
           SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -147338,29 +147382,6 @@ GROUP NDs
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary EPR_window 1 2
-        POS 691.000000 675.000000
-        IMAGE ECAM/EPR_window
-        DATAREF [0]
-        SHOW_GREATER 0.010000 [0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
     END_GROUP
     GROUP EPR2 elements 2
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -147379,29 +147400,6 @@ GROUP NDs
         KEY_FRAME 0.000000 0.000000 1.000000
         KEY_FRAME 0.980000 1.000000
         DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary EPR_window 2 2
-        POS 887.000000 675.000000
-        IMAGE ECAM/EPR_window
-        DATAREF [0]
-        SHOW_GREATER 0.010000 [1]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
         ROTARY_TYPE NO_CLICK
         CLICK_RADIUS 10.000000
         CLICK_RADIUS_DY 0.000000
@@ -147465,7 +147463,7 @@ GROUP NDs
       LOCKED
       HIDE
       gen_rotary N3 grey1 2
-        POS 562.000000 531.000000
+        POS 682.000000 545.000000
         IMAGE ECAM/greyN3
         DATAREF sim/flightmodel2/engines/starter_is_running[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -147488,7 +147486,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary N3 grey2 2
-        POS 972.000000 531.000000
+        POS 858.000000 545.000000
         IMAGE ECAM/greyN3
         DATAREF sim/flightmodel2/engines/starter_is_running[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -147511,7 +147509,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_LED N3 eng1 2
-        POS 558.000000 530.500000
+        POS 678.000000 545.000000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N2_percent[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -147529,7 +147527,7 @@ GROUP NDs
         ROUNDING ROUND_ROUND
 
       gen_LED N3 eng2 2
-        POS 968.000000 530.500000
+        POS 854.000000 545.000000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N2_percent[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -147551,10 +147549,10 @@ GROUP NDs
         LOCKED
         HIDE
         gen_LED N1 eng1 2
-          POS 690.000000 517.500000
+          POS 690.000000 682.500000
           IMAGE LED/airbus_display_LED_18_16dec_green
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-          SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147569,10 +147567,28 @@ GROUP NDs
           ROUNDING ROUND_ROUND
 
         gen_LED N1 eng1 red 2
-          POS 690.000000 517.500000
+          POS 690.000000 682.500000
           IMAGE LED/airbus_display_LED_18_16dec_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-          SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[0]
+          LOCKED
+          HIDE
+          LIGHT_MODE GLASS_AUTO
+          LIGHT_RHEOSTAT 1
+          BUS_SRC 8
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 100.000000 100.000000
+          DIGITS 4
+          DECIMALS 1
+          PERIOD_WIDTH 9
+          LED_ROWS 4
+          ROUNDING ROUND_ROUND
+
+        gen_LED N1 eng1 amber 2
+          POS 690.000000 682.500000
+          IMAGE LED/airbus_display_LED_18_16dec_amber
+          DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147592,10 +147608,10 @@ GROUP NDs
         LOCKED
         HIDE
         gen_LED N1 eng2 2
-          POS 886.000000 517.500000
+          POS 886.000000 682.500000
           IMAGE LED/airbus_display_LED_18_16dec_green
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-          SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147610,10 +147626,28 @@ GROUP NDs
           ROUNDING ROUND_ROUND
 
         gen_LED N1 eng2 red 2
-          POS 886.000000 517.500000
+          POS 886.000000 682.500000
           IMAGE LED/airbus_display_LED_18_16dec_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-          SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[1]
+          LOCKED
+          HIDE
+          LIGHT_MODE GLASS_AUTO
+          LIGHT_RHEOSTAT 1
+          BUS_SRC 8
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 100.000000 100.000000
+          DIGITS 4
+          DECIMALS 1
+          PERIOD_WIDTH 9
+          LED_ROWS 4
+          ROUNDING ROUND_ROUND
+
+        gen_LED N1 eng2 amber 2
+          POS 886.000000 682.500000
+          IMAGE LED/airbus_display_LED_18_16dec_amber
+          DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147629,7 +147663,7 @@ GROUP NDs
 
       END_GROUP
       gen_LED FF eng1 2
-        POS 563.000000 586.500000
+        POS 678.000000 515.000000
         IMAGE LED/airbus_display_LED_18_rnd_tens_green
         DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -147647,7 +147681,7 @@ GROUP NDs
         ROUNDING ROUND_ROUND
 
       gen_LED FF eng2 2
-        POS 972.000000 586.500000
+        POS 854.000000 515.000000
         IMAGE LED/airbus_display_LED_18_rnd_tens_green
         DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -147664,42 +147698,6 @@ GROUP NDs
         LED_ROWS 5
         ROUNDING ROUND_ROUND
 
-      gen_LED EPR eng1 2
-        POS 686.500000 674.500000
-        IMAGE LED/airbus_display_LED_18_green
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 100.000000 100.000000
-        DIGITS 4
-        DECIMALS 3
-        PERIOD_WIDTH 0
-        LED_ROWS 1
-        ROUNDING ROUND_ROUND
-
-      gen_LED EPR eng2 2
-        POS 882.500000 674.500000
-        IMAGE LED/airbus_display_LED_18_green
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 1
-        BUS_SRC 8
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 100.000000 100.000000
-        DIGITS 4
-        DECIMALS 3
-        PERIOD_WIDTH 0
-        LED_ROWS 1
-        ROUNDING ROUND_ROUND
-
       GROUP EGT eng1 2
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
         LOCKED
@@ -147707,8 +147705,8 @@ GROUP NDs
         gen_LED EGT eng1 2
           POS 669.000000 602.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_green
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147725,8 +147723,8 @@ GROUP NDs
         gen_LED EGT eng1 red 2
           POS 669.000000 602.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147748,8 +147746,8 @@ GROUP NDs
         gen_LED EGT eng2 2
           POS 865.000000 602.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_green
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147766,8 +147764,8 @@ GROUP NDs
         gen_LED EGT eng2 red 2
           POS 865.000000 602.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -147829,7 +147827,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N1 1 2
-        POS 695.000000 518.000000
+        POS 695.000000 683.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -147852,7 +147850,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N1 2 2
-        POS 891.000000 518.000000
+        POS 891.000000 683.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -147875,7 +147873,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N3 1 2
-        POS 563.000000 531.000000
+        POS 683.000000 545.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -147898,7 +147896,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N3 2 2
-        POS 973.000000 531.000000
+        POS 859.000000 545.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -147921,7 +147919,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX FF 1 2
-        POS 564.000000 587.000000
+        POS 679.000000 515.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -147944,7 +147942,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX FF 2 2
-        POS 973.000000 587.000000
+        POS 854.000000 515.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -147973,8 +147971,8 @@ GROUP NDs
     LOCKED
     HIDE
     gen_rotary ECAM background 2 2
-      POS 765.000000 99.000000
-      IMAGE ECAM/background
+      POS 765.000000 129.000000
+      IMAGE ECAM/background_n1
       DATAREF 
       LOCKED
       HIDE
@@ -147983,6 +147981,121 @@ GROUP NDs
       BUS_SRC 2
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary N1 box 1 2 2
+      POS 694.500000 171.000000
+      IMAGE ECAM/EPR_window
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary N1 box 2 2 2
+      POS 890.500000 171.000000
+      IMAGE ECAM/EPR_window
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary AVAIL 1 2 2
+      POS 670.000000 242.000000
+      IMAGE ECAM/avail_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[0]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary AVAIL 2 2 2
+      POS 866.000000 242.000000
+      IMAGE ECAM/avail_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/avail[1]
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary A.FLOOR 2 2
+      POS 560.000000 210.000000
+      IMAGE ECAM/afloor_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/afloor
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 0.000000
       DIGITS 1
       ROTARY_TYPE NO_CLICK
       CLICK_RADIUS 10.000000
@@ -148099,8 +148212,8 @@ GROUP NDs
       BUS_SRC 2
       KEY_FRAME 0.000000 0.000000 1.000000
       KEY_FRAME 100.000000 100.000000
-      DIGITS 4
-      DECIMALS 3
+      DIGITS 3
+      DECIMALS 1
       PERIOD_WIDTH 0
       LED_ROWS 1
       ROUNDING ROUND_ROUND
@@ -148154,50 +148267,6 @@ GROUP NDs
     GROUP Arcs Needles 2 2
       LOCKED
       HIDE
-      gen_rotary EPR1_arc 2 2
-        POS 670.000000 191.000000
-        IMAGE ECAM/EPR_arc
-        DATAREF laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary EPR2_arc 2 2
-        POS 866.000000 191.000000
-        IMAGE ECAM/EPR_arc
-        DATAREF laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
       GROUP EPR1 rev hide 2 2
         SHOW_LESS 0.010000 [0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display[0]
@@ -148206,32 +148275,34 @@ GROUP NDs
         gen_needle EPR1_setting 2 2
           POS 670.000000 186.000000
           IMAGE ECAM/EPR_setting
-          DATAREF sim/flightmodel2/engines/EPR_FADEC[0]
+          DATAREF laminar/A333/ecam/n1_tla[0]
           SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-          SHOW_EQUAL 0.020000 [0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 4
           BUS_SRC 2
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
         gen_needle EPR1_limit 2 2
           POS 670.000000 186.000000
           IMAGE ECAM/EPR_limit
-          DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+          DATAREF laminar/A333/ecam/thrust_limit_epr[1]
           SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]
-          SHOW_EQUAL 0.040000 [0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 4
           BUS_SRC 2
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
@@ -148244,32 +148315,34 @@ GROUP NDs
         gen_needle EPR2_setting 2 2
           POS 866.000000 186.000000
           IMAGE ECAM/EPR_setting
-          DATAREF sim/flightmodel2/engines/EPR_FADEC[1]
+          DATAREF laminar/A333/ecam/n1_tla[1]
           SHOW_LESS 0.050000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-          SHOW_EQUAL 0.020000 [1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 4
           BUS_SRC 2
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
         gen_needle EPR2_limit 2 2
           POS 866.000000 186.000000
           IMAGE ECAM/EPR_limit
-          DATAREF sim/flightmodel/engine/ENGN_fadec_targets[0]
+          DATAREF laminar/A333/ecam/thrust_limit_epr[1]
           SHOW_LESS 0.100000 sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]
-          SHOW_EQUAL 0.040000 [1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
           LIGHT_RHEOSTAT 4
           BUS_SRC 2
-          KEY_FRAME 0.800000 -41.000000 1.000000
-          KEY_FRAME 1.900000 192.000000
+          KEY_FRAME 0.000000 -25.000000 1.000000
+          KEY_FRAME 20.000000 -25.000000 1.000000
+          KEY_FRAME 100.000000 157.000000 1.000000
+          KEY_FRAME 110.000000 179.750000
           IS_DRAGGABLE 0
           OFFSET 0.000000
 
@@ -148304,36 +148377,6 @@ GROUP NDs
         IS_DRAGGABLE 0
         OFFSET 0.000000
 
-      gen_needle EPR1_needle 2 2
-        POS 670.000000 186.000000
-        IMAGE ECAM/EPR_needle
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
-        IS_DRAGGABLE 0
-        OFFSET 0.000000
-
-      gen_needle EPR2_needle 2 2
-        POS 866.000000 186.000000
-        IMAGE ECAM/EPR_needle
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.800000 -41.000000 1.000000
-        KEY_FRAME 1.900000 192.000000
-        IS_DRAGGABLE 0
-        OFFSET 0.000000
-
       GROUP EGT needle 1 2 2
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
         LOCKED
@@ -148341,8 +148384,8 @@ GROUP NDs
         gen_needle EGT1_needle 2 2
           POS 670.000000 89.000000
           IMAGE ECAM/EGT_needle
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148358,8 +148401,8 @@ GROUP NDs
         gen_needle EGT1_needle red 2 2
           POS 670.000000 89.000000
           IMAGE ECAM/EGT_needle_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148380,8 +148423,8 @@ GROUP NDs
         gen_needle EGT2_needle 2 2
           POS 866.000000 89.000000
           IMAGE ECAM/EGT_needle
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148397,8 +148440,8 @@ GROUP NDs
         gen_needle EGT2_needle red 2 2
           POS 866.000000 89.000000
           IMAGE ECAM/EGT_needle_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148417,7 +148460,7 @@ GROUP NDs
         LOCKED
         HIDE
         gen_needle N1 eng1_needle 2 2
-          POS 670.000000 21.000000
+          POS 670.000000 186.000000
           IMAGE ECAM/EPR_needle
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
           SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -148433,7 +148476,7 @@ GROUP NDs
           OFFSET 0.000000
 
         gen_needle N1 eng1_needle red
-          POS 670.000000 21.000000
+          POS 670.000000 186.000000
           IMAGE ECAM/EPR_needle_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
           SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
@@ -148454,7 +148497,7 @@ GROUP NDs
         LOCKED
         HIDE
         gen_needle N1 eng2_needle 2 2
-          POS 866.000000 21.000000
+          POS 866.000000 186.000000
           IMAGE ECAM/EPR_needle
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
           SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -148470,7 +148513,7 @@ GROUP NDs
           OFFSET 0.000000
 
         gen_needle N1 eng2_needle red
-          POS 866.000000 21.000000
+          POS 866.000000 186.000000
           IMAGE ECAM/EPR_needle_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
           SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
@@ -148514,29 +148557,6 @@ GROUP NDs
         CLICK_DX 0
         CLICK_DY 0
 
-      gen_rotary EPR_window 1 2 2
-        POS 691.000000 163.000000
-        IMAGE ECAM/EPR_window
-        DATAREF [0]
-        SHOW_GREATER 0.010000 [0]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
     END_GROUP
     GROUP EPR2 elements 2 2
       SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -148555,29 +148575,6 @@ GROUP NDs
         KEY_FRAME 0.000000 0.000000 1.000000
         KEY_FRAME 0.980000 1.000000
         DIGITS 2
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 10.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary EPR_window 2 2 2
-        POS 887.000000 163.000000
-        IMAGE ECAM/EPR_window
-        DATAREF [0]
-        SHOW_GREATER 0.010000 [1]
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
         ROTARY_TYPE NO_CLICK
         CLICK_RADIUS 10.000000
         CLICK_RADIUS_DY 0.000000
@@ -148641,7 +148638,7 @@ GROUP NDs
       LOCKED
       HIDE
       gen_rotary N3 grey1 2 2
-        POS 562.000000 19.000000
+        POS 682.000000 33.000000
         IMAGE ECAM/greyN3
         DATAREF sim/flightmodel2/engines/starter_is_running[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -148664,7 +148661,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary N3 grey2 2 2
-        POS 972.000000 19.000000
+        POS 858.000000 33.000000
         IMAGE ECAM/greyN3
         DATAREF sim/flightmodel2/engines/starter_is_running[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -148687,7 +148684,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_LED N3 eng1 2 2
-        POS 558.000000 18.500000
+        POS 678.000000 33.000000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N2_percent[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -148705,7 +148702,7 @@ GROUP NDs
         ROUNDING ROUND_ROUND
 
       gen_LED N3 eng2 2 2
-        POS 968.000000 18.500000
+        POS 854.000000 33.000000
         IMAGE LED/airbus_display_LED_18_16dec_green
         DATAREF sim/cockpit2/engine/indicators/N2_percent[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -148727,10 +148724,10 @@ GROUP NDs
         LOCKED
         HIDE
         gen_LED N1 eng1 2 2
-          POS 690.000000 5.500000
+          POS 690.000000 170.500000
           IMAGE LED/airbus_display_LED_18_16dec_green
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-          SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148745,10 +148742,28 @@ GROUP NDs
           ROUNDING ROUND_ROUND
 
         gen_LED N1 eng1 red 2 2
-          POS 690.000000 5.500000
+          POS 690.000000 170.500000
           IMAGE LED/airbus_display_LED_18_16dec_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
-          SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[0]
+          LOCKED
+          HIDE
+          LIGHT_MODE GLASS_AUTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 2
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 100.000000 100.000000
+          DIGITS 4
+          DECIMALS 1
+          PERIOD_WIDTH 9
+          LED_ROWS 4
+          ROUNDING ROUND_ROUND
+
+        gen_LED N1 eng1 amber 2 2
+          POS 690.000000 170.500000
+          IMAGE LED/airbus_display_LED_18_16dec_amber
+          DATAREF sim/cockpit2/engine/indicators/N1_percent[0]
+          SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148768,10 +148783,10 @@ GROUP NDs
         LOCKED
         HIDE
         gen_LED N1 eng2 2 2
-          POS 886.000000 5.500000
+          POS 886.000000 170.500000
           IMAGE LED/airbus_display_LED_18_16dec_green
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-          SHOW_LESS 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 1.000000 laminar/A333/ecam/ewd320/n1_c[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148786,10 +148801,28 @@ GROUP NDs
           ROUNDING ROUND_ROUND
 
         gen_LED N1 eng2 red 2 2
-          POS 886.000000 5.500000
+          POS 886.000000 170.500000
           IMAGE LED/airbus_display_LED_18_16dec_red
           DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
-          SHOW_GREATER 101.000000 sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 3.000000 laminar/A333/ecam/ewd320/n1_c[1]
+          LOCKED
+          HIDE
+          LIGHT_MODE GLASS_AUTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 2
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 100.000000 100.000000
+          DIGITS 4
+          DECIMALS 1
+          PERIOD_WIDTH 9
+          LED_ROWS 4
+          ROUNDING ROUND_ROUND
+
+        gen_LED N1 eng2 amber 2 2
+          POS 886.000000 170.500000
+          IMAGE LED/airbus_display_LED_18_16dec_amber
+          DATAREF sim/cockpit2/engine/indicators/N1_percent[1]
+          SHOW_EQUAL 2.000000 laminar/A333/ecam/ewd320/n1_c[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148805,7 +148838,7 @@ GROUP NDs
 
       END_GROUP
       gen_LED FF eng1 2 2
-        POS 563.000000 74.500000
+        POS 678.000000 3.000000
         IMAGE LED/airbus_display_LED_18_rnd_tens_green
         DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[0]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
@@ -148823,7 +148856,7 @@ GROUP NDs
         ROUNDING ROUND_ROUND
 
       gen_LED FF eng2 2 2
-        POS 972.000000 74.500000
+        POS 854.000000 3.000000
         IMAGE LED/airbus_display_LED_18_rnd_tens_green
         DATAREF sim/cockpit2/engine/indicators/fuel_flow_kg_sec[1]
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
@@ -148840,42 +148873,6 @@ GROUP NDs
         LED_ROWS 5
         ROUNDING ROUND_ROUND
 
-      gen_LED EPR eng1 2 2
-        POS 686.500000 162.500000
-        IMAGE LED/airbus_display_LED_18_green
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[0]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 100.000000 100.000000
-        DIGITS 4
-        DECIMALS 3
-        PERIOD_WIDTH 0
-        LED_ROWS 1
-        ROUNDING ROUND_ROUND
-
-      gen_LED EPR eng2 2 2
-        POS 882.500000 162.500000
-        IMAGE LED/airbus_display_LED_18_green
-        DATAREF sim/cockpit2/engine/indicators/EPR_ratio[1]
-        SHOW_EQUAL 1.000000 laminar/A333/ecam/engine2_display
-        LOCKED
-        HIDE
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 4
-        BUS_SRC 2
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 100.000000 100.000000
-        DIGITS 4
-        DECIMALS 3
-        PERIOD_WIDTH 0
-        LED_ROWS 1
-        ROUNDING ROUND_ROUND
-
       GROUP EGT eng1 2 2
         SHOW_EQUAL 1.000000 laminar/A333/ecam/engine1_display
         LOCKED
@@ -148883,8 +148880,8 @@ GROUP NDs
         gen_LED EGT eng1 2 2
           POS 669.000000 90.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_green
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148901,8 +148898,8 @@ GROUP NDs
         gen_LED EGT eng1 red 2 2
           POS 669.000000 90.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[0]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[0]
+          DATAREF laminar/A333/ecam/ewd320/egt[0]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[0]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148924,8 +148921,8 @@ GROUP NDs
         gen_LED EGT eng2 2 2
           POS 865.000000 90.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_green
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_LESS 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_LESS 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -148942,8 +148939,8 @@ GROUP NDs
         gen_LED EGT eng2 red 2 2
           POS 865.000000 90.500000
           IMAGE LED/airbus_display_LED_18_no_Lzero_red
-          DATAREF sim/cockpit2/engine/indicators/EGT_deg_C[1]
-          SHOW_GREATER 919.500000 sim/cockpit2/engine/indicators/EGT_deg_C[1]
+          DATAREF laminar/A333/ecam/ewd320/egt[1]
+          SHOW_GREATER 1060.000000 laminar/A333/ecam/ewd320/egt[1]
           LOCKED
           HIDE
           LIGHT_MODE GLASS_AUTO
@@ -149005,7 +149002,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N1 1 2 2
-        POS 695.000000 6.000000
+        POS 695.000000 171.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -149028,7 +149025,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N1 2 2 2
-        POS 891.000000 6.000000
+        POS 891.000000 171.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -149051,7 +149048,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N3 1 2 2
-        POS 563.000000 19.000000
+        POS 683.000000 33.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -149074,7 +149071,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX N3 2 2 2
-        POS 973.000000 19.000000
+        POS 859.000000 33.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display
@@ -149097,7 +149094,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX FF 1 2 2
-        POS 564.000000 75.000000
+        POS 679.000000 3.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine1_display
@@ -149120,7 +149117,7 @@ GROUP NDs
         CLICK_DY 0
 
       gen_rotary XX FF 2 2 2
-        POS 973.000000 75.000000
+        POS 854.000000 3.000000
         IMAGE ECAM/amber_XX_size18
         DATAREF 
         SHOW_EQUAL 0.000000 laminar/A333/ecam/engine2_display

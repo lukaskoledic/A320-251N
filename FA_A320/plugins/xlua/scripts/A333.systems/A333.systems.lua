@@ -500,6 +500,7 @@ simDR_gps1_cdi_sense			= find_dataref("sim/cockpit/radios/gps_cdi_sensitivity")
 simDR_gps2_cdi_sense			= find_dataref("sim/cockpit/radios/gps2_cdi_sensitivity")
 
 simDR_airspeed_bugs				= find_dataref("sim/cockpit2/gauges/actuators/airspeed_bugs")
+A320DR_pfd_spd					= find_dataref("laminar/A333/PFD/a320/spd")		-- A320 green dot (A333.speeds320)
 
 simDR_alpha						= find_dataref("sim/flightmodel2/position/alpha")
 
@@ -660,10 +661,12 @@ A333_apu_fire_handle_pos = find_dataref("laminar/A333/fire/switches/apu_handle")
 
 -- ENGINE LIMITS MANAGEMENT
 
-A333DR_epr_limit_to = find_dataref("laminar/A333/engine/epr_limit_to[2]")
-A333DR_epr_limit_flex = find_dataref("laminar/A333/engine/epr_limit_flex[2]")
-A333DR_epr_limit_mc = find_dataref("laminar/A333/engine/epr_limit_mc[2]")
-A333DR_epr_limit_ga = find_dataref("laminar/A333/engine/epr_limit_ga[2]")
+-- A320neo (LEAP-1A, N1 rated): the FADEC limits are N1 % (A333.fadec320)
+A333DR_epr_limit_to = find_dataref("laminar/A333/engine/n1_limit_to")
+A333DR_epr_limit_flex = find_dataref("laminar/A333/engine/n1_limit_flex")
+A333DR_epr_limit_mc = find_dataref("laminar/A333/engine/n1_limit_mc")
+A333DR_epr_limit_ga = find_dataref("laminar/A333/engine/n1_limit_ga")
+A333DR_n1_limit_clb = find_dataref("laminar/A333/engine/n1_limit_clb")
 
 
 -- TEMPERATURE
@@ -1610,16 +1613,38 @@ local center_right_transfer_enum = 0
 -- FAULT lights: wing pump with no pressure (empty inner cell); XFR with more than 250 kg in
 -- the centre tank and less than 5000 kg in its wing tank; MODE SEL in AUTO with more than
 -- 250 kg in the centre tank and less than 5000 kg in a wing tank.
-A320_FUEL_INNER_MAX = 5436
+A320_FUEL_INNER_MAX = 5389			-- A320neo: wing 15 490 l (inner 6 865 l + outer 880 l per side) at 0.785 kg/l
 A320_FUEL_CTR_XFR_RATE = 60 / 60			-- kg/s per side
 A320_FUEL_OUTER_XFR_RATE = 100 / 60
 A320_fuel = {xfr = {false, false}, outer_open = {false, false}, outer_xfr = {false, false}}
+
+-- Refuelling on the ground (X-Plane's fuel menu fills all tanks in proportion): the fuel is put
+-- where the A320's refuel sequence puts it, the wing tanks first (outer cells, then inner cells,
+-- both sides alike), the rest into the centre tank. Detected as a jump in the total.
+A320_FUEL_OUTER_MAX = 691
+A320_FUEL_CTR_MAX = 6476
+A320_fuel_total_last = nil
+function A320_fuel_refuel_distribution(m)
+	local total = 0
+	for i = 0, 8 do total = total + m[i] end
+	local last = A320_fuel_total_last
+	A320_fuel_total_last = total
+	if simDR_gear_on_ground ~= 1 then return end
+	if last ~= nil and math.abs(total - last) < 50 then return end
+	local wing = math.min(total / 2, A320_FUEL_OUTER_MAX + A320_FUEL_INNER_MAX)
+	local outer = math.min(wing, A320_FUEL_OUTER_MAX)
+	m[3], m[4] = outer, outer
+	m[0], m[2] = wing - outer, wing - outer
+	m[1] = math.min(total - 2 * wing, A320_FUEL_CTR_MAX)
+	for i = 5, 8 do m[i] = 0 end
+end
 
 function A333_fuel_system()
 
 	local dt = SIM_PERIOD
 	local m = simDR_fuel320_m
 	local st = A320_fuel
+	A320_fuel_refuel_distribution(m)
 
 	-- wing pumps: each tank's own two pumps
 	local wing_pumps = {A333DR_left_pump1_pos >= 1 or A333DR_left_pump2_pos >= 1,
@@ -1902,7 +1927,7 @@ function A333_FADEC_limits_set()
 		simDR_fadec_engine_limits_mct_flx = A333DR_epr_limit_flex
 	end
 
-	simDR_fadec_engine_limits_clb = A333DR_epr_limit_mc * 0.97
+	simDR_fadec_engine_limits_clb = A333DR_n1_limit_clb
 
 	local starter_temp_multiplier = A333_rescale(-40, 1.18, 15, 1, simDR_external_temp)
 	local starter_baro_multiplier = A333_rescale(29.92, 1, 32, 1.05, simDR_sealevel_baro)
@@ -2020,24 +2045,25 @@ function A333_ECAM()
 		end
 	end
 
+	-- LEAP-1A EGT limits (EASA TCDS E.110): ground start 750 C, take-off 1060 C
 	if simDR_gear_on_ground == 1 then
 		if simDR_engine1_starting == 1 then
-			A333_EGT1_limit = 700
+			A333_EGT1_limit = 750
 		elseif simDR_engine1_starting == 0 then
-			A333_EGT1_limit = 900
+			A333_EGT1_limit = 1060
 		end
 	elseif simDR_gear_on_ground == 0 then
-		A333_EGT1_limit = 900
+		A333_EGT1_limit = 1060
 	end
 
 	if simDR_gear_on_ground == 1 then
 		if simDR_engine2_starting == 1 then
-			A333_EGT2_limit = 700
+			A333_EGT2_limit = 750
 		elseif simDR_engine2_starting == 0 then
-			A333_EGT2_limit = 900
+			A333_EGT2_limit = 1060
 		end
 	elseif simDR_gear_on_ground == 0 then
-		A333_EGT2_limit = 900
+		A333_EGT2_limit = 1060
 	end
 
 	if A333_ECAM_engine1_display == 1 then
@@ -2078,13 +2104,14 @@ function A333_ECAM()
 		A333_ECAM_engine_display = 2
 	end
 
-	if simDR_eng1_N1 > 22.6 and simDR_eng2_N1 > 22.6 then
+	-- A320: IDLE (E/WD) in flight only, both engines running with both thrust levers at idle
+	if simDR_eng1_N1 > 15 and simDR_eng2_N1 > 15 and simDR_gear_on_ground == 0 then
 		if simDR_throttle1_used < 0.01 and simDR_throttle2_used < 0.01 then
 			A333_ECAM_idle_status = 1
 		elseif simDR_throttle1_used >= 0.01 or simDR_throttle2_used >= 0.01 then
 			A333_ECAM_idle_status = 0
 		end
-	elseif simDR_eng1_N1 <= 22.6 or simDR_eng2_N1 <= 22.6 then
+	else
 		A333_ECAM_idle_status = 0
 	end
 
@@ -4901,19 +4928,19 @@ function A333_PFD_indicators()
 
 	-- GREEN DOT SPEED SHOW/HIDE
 
-	if simDR_airspeed_bugs[5] >= capt_airspeed_conversion - 41.9047619048 and simDR_airspeed_bugs[5] <= capt_airspeed_conversion + 41.9047619048 then
+	if A320DR_pfd_spd[5] >= capt_airspeed_conversion - 41.9047619048 and A320DR_pfd_spd[5] <= capt_airspeed_conversion + 41.9047619048 then
 		A333_capt_green_dot_mode = 0
-	elseif simDR_airspeed_bugs[5] > capt_airspeed_conversion + 41.9047619048 then
+	elseif A320DR_pfd_spd[5] > capt_airspeed_conversion + 41.9047619048 then
 		A333_capt_green_dot_mode = 1
-	elseif simDR_airspeed_bugs[5] < capt_airspeed_conversion - 41.9047619048 then
+	elseif A320DR_pfd_spd[5] < capt_airspeed_conversion - 41.9047619048 then
 		A333_capt_green_dot_mode = -1
 	end
 
-	if simDR_airspeed_bugs[5] >= fo_airspeed_conversion - 41.9047619048 and simDR_airspeed_bugs[5] <= fo_airspeed_conversion + 41.9047619048 then
+	if A320DR_pfd_spd[5] >= fo_airspeed_conversion - 41.9047619048 and A320DR_pfd_spd[5] <= fo_airspeed_conversion + 41.9047619048 then
 		A333_fo_green_dot_mode = 0
-	elseif simDR_airspeed_bugs[5] > fo_airspeed_conversion + 41.9047619048 then
+	elseif A320DR_pfd_spd[5] > fo_airspeed_conversion + 41.9047619048 then
 		A333_fo_green_dot_mode = 1
-	elseif simDR_airspeed_bugs[5] < fo_airspeed_conversion - 41.9047619048 then
+	elseif A320DR_pfd_spd[5] < fo_airspeed_conversion - 41.9047619048 then
 		A333_fo_green_dot_mode = -1
 	end
 
@@ -5494,15 +5521,15 @@ function A333_FMAs()
 	-- SET GREEN DOT SPEED FMA
 
 	if single_engine_status == 1 and simDR_vnav_speed_window_open == 1 then
-		if simDR_airspeed_bugs[5] - simDR_autopilot_speed_set >= 10 then
+		if A320DR_pfd_spd[5] - simDR_autopilot_speed_set >= 10 then
 			A333_set_green_dot_spd = 1
-		elseif simDR_airspeed_bugs[5] - simDR_autopilot_speed_set <= -10 then
+		elseif A320DR_pfd_spd[5] - simDR_autopilot_speed_set <= -10 then
 			if simDR_altitude_mode ~= 6 then
 				A333_set_green_dot_spd = 1
 			elseif simDR_altitude_mode == 6 then
 				A333_set_green_dot_spd = 0
 			end
-		elseif math.abs(simDR_airspeed_bugs[5] - simDR_autopilot_speed_set) < 10 then
+		elseif math.abs(A320DR_pfd_spd[5] - simDR_autopilot_speed_set) < 10 then
 			A333_set_green_dot_spd = 0
 		end
 	elseif single_engine_status == 0 or simDR_vnav_speed_window_open == 0 then
