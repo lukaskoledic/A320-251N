@@ -906698,18 +906698,20 @@ IDX	823802
 	ANIM_end
 		ANIM_begin
 		ANIM_trans	-0.024639999	-0.01449	2.3141501	-0.024639999	-0.01449	2.3141501
-		ANIM_rotate_begin	1	0	-0	laminar/A333/switches/engine1_start_pos
-		ANIM_rotate_key	1	0
-		ANIM_rotate_key	0	24.999867
+		ANIM_rotate_begin	1	0	-0	laminar/A333/switches/engine1_master_anim
+		ANIM_rotate_key	0	38.5
+		ANIM_rotate_key	1	8.5
 		ANIM_rotate_end
+		ANIM_trans	0	0	0	0	0.006	0	0	0.006	laminar/A333/switches/engine1_master_lift
 		TRIS	13845 1026
 		ANIM_end
 		ANIM_begin
 		ANIM_trans	0.024639999	-0.01449	2.3141501	0.024639999	-0.01449	2.3141501
-		ANIM_rotate_begin	1	0	-0	laminar/A333/switches/engine2_start_pos
-		ANIM_rotate_key	1	0
-		ANIM_rotate_key	0	24.999867
+		ANIM_rotate_begin	1	0	-0	laminar/A333/switches/engine2_master_anim
+		ANIM_rotate_key	0	38.5
+		ANIM_rotate_key	1	8.5
 		ANIM_rotate_end
+		ANIM_trans	0	0	0	0	0.006	0	0	0.006	laminar/A333/switches/engine2_master_lift
 		TRIS	20412 1026
 		ANIM_end
 	ANIM_begin
@@ -906785,9 +906787,12 @@ IDX	823802
 	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0.01472	-0.027690001	2.5487599	0.01472	-0.027690001	2.5487599
-	ANIM_rotate_begin	0	1	-0	sim/cockpit2/controls/parking_brake_ratio
-	ANIM_rotate_key	1	90.000207
+	ANIM_trans	0	0	0	0	0.01	0	0	0.01	laminar/A333/switches/park_brake_lift
+	ANIM_rotate_begin	0	1	-0	laminar/A333/switches/park_brake_pos
 	ANIM_rotate_key	0	179.99985
+	ANIM_rotate_key	0.25	179.99985
+	ANIM_rotate_key	0.75	90.000207
+	ANIM_rotate_key	1	90.000207
 	ANIM_rotate_end
 		TRIS	14871 2280
 	ANIM_end

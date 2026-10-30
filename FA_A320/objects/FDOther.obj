@@ -268740,7 +268740,18 @@ IDX	27962
 	ANIM_rotate_end
 	TRIS	87156 876
 	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.00030	0.00000	2.60310	-0.00030	0.00000	2.60310
+	ANIM_rotate_begin	0	1	0	laminar/A333/gear/grav_crank_turns
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	3	-1080
+	ANIM_rotate_end
+	ANIM_trans	0.00030	-0.00000	-2.60310	0.00030	-0.00000	-2.60310
+	ANIM_trans	0.00000	-0.01275	2.60155	0.00000	-0.01275	2.60155
+	ANIM_rotate	1	0	0	0	-90	0	1	laminar/A333/gear/grav_handle_up
+	ANIM_trans	-0.00000	0.01275	-2.60155	-0.00000	0.01275	-2.60155
 		TRIS	88032 1230
+	ANIM_end
 	TRIS	89262 138
 	TRIS	89400 138
 	TRIS	89538 138

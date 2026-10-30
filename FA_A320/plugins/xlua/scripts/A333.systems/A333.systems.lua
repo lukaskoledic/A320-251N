@@ -898,6 +898,12 @@ A333_ECAM_hyd_green2_line_fin = create_dataref("laminar/A333/ecam/hyd/green2_lin
 A333_ECAM_hyd_rat_arrow_enum = create_dataref("laminar/A333/ecam/hyd/rat_arrow_enum", "number")
 A333_ECAM_hyd_rat_rpm = create_dataref("laminar/A333/ecam/hyd/ram_air_turbine_RPM", "number")
 A333_ECAM_hyd_rat_status = create_dataref("laminar/A333/ecam/hyd/rat_status", "number")
+-- RAT on the fuselage (Fuselage.obj doors, StaticElements.obj RAT): 0 stowed .. 0.2 doors open .. 1 RAT down
+A320_rat_deploy = create_dataref("laminar/A333/hyd/rat_deploy", "number")
+A320_rat_prop_angle = create_dataref("laminar/A333/hyd/rat_prop_angle", "number")
+-- the RAT is out with X-Plane's hydraulic RAT or its electric one (EMER GEN, deployed with the AC lost)
+simDR_rat_gen_extended = find_dataref("sim/cockpit2/electrical/RAT_generator_extended")
+A320_rat_prop_rpm = 0
 -- A320 HYD page: the blue electric pump box (0 off, 1 on, 2 LO) and the PTU
 -- (0 standby, 1 green to yellow, 2 yellow to green, 3 amber: no pressure on either side)
 A333_ECAM_hyd_blue_elec_box = create_dataref("laminar/A333/ecam/hyd/blue_elec_pump_box", "number")
@@ -2147,9 +2153,10 @@ end
 
 ---- ECAM HYDRAULICS PAGE
 
-local green_hyd_pressure_store = 0
-local yellow_hyd_pressure_store = 0
-local blue_hyd_pressure_store = 0
+local function A320_hyd_status(status, psi)
+	if psi >= 1500 then return 1 elseif psi <= 1450 then return 0 end
+	return status
+end
 local RAT_RPM_target = 0
 
 function A333_ecam_page_HYD()
@@ -2162,45 +2169,21 @@ function A333_ecam_page_HYD()
 		A333_ECAM_hyd_rat_rpm = A333_set_animation_position(A333_ECAM_hyd_rat_rpm, RAT_RPM_target, 0, 6500, 0.2)
 	end
 
-	if simDR_green_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_green_status = 1
-	elseif simDR_green_hydraulic_pressure < 1750 and simDR_green_hydraulic_pressure > 1450 then
-		if simDR_green_hydraulic_pressure >= green_hyd_pressure_store then
-			A333_ECAM_hyd_green_status = 1
-		elseif simDR_green_hydraulic_pressure < green_hyd_pressure_store then
-			A333_ECAM_hyd_green_status = 0
-		end
-	elseif simDR_green_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_green_status = 0
-	end
+	-- RAT extension: the doors open, then the RAT swings down by gravity, about 3 s (X-Plane's RAT is on or off);
+	-- the propeller turns at the RAT speed itself (rpm x 6 deg/s; at frame rate it strobes, as on a camera)
+	local rat_out = simDR_rat_on == 1 or simDR_rat_gen_extended == 1
+	if rat_out then A320_rat_deploy = math.min(1, A320_rat_deploy + SIM_PERIOD / 3)
+	else A320_rat_deploy = math.max(0, A320_rat_deploy - SIM_PERIOD / 6) end
+	local prop_tgt = A320_rat_deploy >= 1 and RAT_RPM_target or 0
+	A320_rat_prop_rpm = A320_rat_prop_rpm + (prop_tgt - A320_rat_prop_rpm) * math.min(1, SIM_PERIOD / 3)
+	A320_rat_prop_angle = (A320_rat_prop_angle + A320_rat_prop_rpm * 6 * SIM_PERIOD) % 360
 
-	if simDR_yellow_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_yellow_status = 1
-	elseif simDR_yellow_hydraulic_pressure < 1750 and simDR_yellow_hydraulic_pressure > 1450 then
-		if simDR_yellow_hydraulic_pressure >= yellow_hyd_pressure_store then
-			A333_ECAM_hyd_yellow_status = 1
-		elseif simDR_yellow_hydraulic_pressure < yellow_hyd_pressure_store then
-			A333_ECAM_hyd_yellow_status = 0
-		end
-	elseif simDR_yellow_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_yellow_status = 0
-	end
-
-	if simDR_blue_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_blue_status = 1
-	elseif simDR_blue_hydraulic_pressure < 1750 and simDR_blue_hydraulic_pressure > 1450 then
-		if simDR_blue_hydraulic_pressure >= blue_hyd_pressure_store then
-			A333_ECAM_hyd_blue_status = 1
-		elseif simDR_blue_hydraulic_pressure < blue_hyd_pressure_store then
-			A333_ECAM_hyd_blue_status = 0
-		end
-	elseif simDR_blue_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_blue_status = 0
-	end
-
-	green_hyd_pressure_store = simDR_green_hydraulic_pressure
-	yellow_hyd_pressure_store = simDR_yellow_hydraulic_pressure
-	blue_hyd_pressure_store = simDR_blue_hydraulic_pressure
+	-- system label and triangle (HYD page): green above 1500 psi, amber below 1450 psi, unchanged between
+	-- (the pressure value turns amber below 1450 psi). The A330 logic followed the pressure trend between
+	-- 1450 and 1750 psi and flashed with a steady pressure there (the RAT gives about 1700 psi).
+	A333_ECAM_hyd_green_status = A320_hyd_status(A333_ECAM_hyd_green_status, simDR_green_hydraulic_pressure)
+	A333_ECAM_hyd_yellow_status = A320_hyd_status(A333_ECAM_hyd_yellow_status, simDR_yellow_hydraulic_pressure)
+	A333_ECAM_hyd_blue_status = A320_hyd_status(A333_ECAM_hyd_blue_status, simDR_blue_hydraulic_pressure)
 
 	--
 

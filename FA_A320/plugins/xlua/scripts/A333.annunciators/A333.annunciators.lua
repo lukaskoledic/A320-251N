@@ -105,8 +105,9 @@ simDR_wing_heat_fault_right		= find_dataref("sim/operation/failures/rel_ice_surf
 simDR_engine1_fire_annun		= find_dataref("sim/cockpit2/annunciators/engine_fires[0]")
 simDR_engine2_fire_annun		= find_dataref("sim/cockpit2/annunciators/engine_fires[1]")
 
-simDR_engine1_starter_fault		= find_dataref("sim/operation/failures/rel_startr0")
-simDR_engine2_starter_fault		= find_dataref("sim/operation/failures/rel_startr1")
+-- pedestal ENG FAULT: automatic start abort (A333.engpanel)
+simDR_engine1_starter_fault		= find_dataref("laminar/A333/eng/fault1")
+simDR_engine2_starter_fault		= find_dataref("laminar/A333/eng/fault2")
 
 simDR_transponder_failure		= find_dataref("sim/operation/failures/rel_xpndr")
 
@@ -143,6 +144,8 @@ A333_emer_exit_lt_switch_pos		= find_dataref("laminar/a333/switches/emer_exit_lt
 A333_probe_window_heat_monitor		= find_dataref("laminar/A333/monitors/probe_window_heat")
 
 A333_cockpit_door_lock_pos			= find_dataref("laminar/A333/switches/cockpit_door_lock_pos")
+A320DR_cdls_open					= find_dataref("laminar/A333/cockpit_door/open")
+A320DR_cdls_fault					= find_dataref("laminar/A333/cockpit_door/fault")
 
 A333DR_elt_annun					= find_dataref("laminar/A333/lights/elt")
 
@@ -551,7 +554,6 @@ local cockpit_door_open_annun_target = 0
 local cockpit_door_fault_annun = 0
 local cockpit_door_fault_annun_target = 0
 
-local cockpit_door_fault_blink = 0
 
 local transponder_fail = 0
 local transponder_fail_target = 0
@@ -850,43 +852,22 @@ function A333_annunciators2()
 
 -- ENGINE STARTER FAULT
 
-		if simDR_engine1_starter_fault == 6 then
+		if simDR_engine1_starter_fault == 1 then
 			engine1_starter_fault_annun_target = 1
-		elseif simDR_engine1_starter_fault ~= 6 then
+		elseif simDR_engine1_starter_fault ~= 1 then
 			engine1_starter_fault_annun_target = 0
 		end
 
-		if simDR_engine2_starter_fault == 6 then
+		if simDR_engine2_starter_fault == 1 then
 			engine2_starter_fault_annun_target = 1
-		elseif simDR_engine2_starter_fault ~= 6 then
+		elseif simDR_engine2_starter_fault ~= 1 then
 			engine2_starter_fault_annun_target = 0
 		end
 
--- COCKPIT DOOR LOCK
+-- COCKPIT DOOR (CDLS logic in A333.switches): OPEN door open or unlocked, FAULT no CDLS power
 
-
-		if simDR_cockpit_door == 0 then
-			if A333_cockpit_door_lock_pos == 1 then			-- need to wire up the door status when the door is set. If DOOR is open, the light stays ON.
-				cockpit_door_open_annun_target = 1
-			elseif A333_cockpit_door_lock_pos ~= 1 then
-				cockpit_door_open_annun_target = 0
-			end
-		elseif simDR_cockpit_door > 0 then
-			cockpit_door_open_annun_target = 1
-		end
-
-		cockpit_door_fault_blink = A333_set_animation_position(cockpit_door_fault_blink, A333_cockpit_door_lock_pos, 0, 1, 20)
-
-
-		if A333_cockpit_door_lock_pos == 1 then
-			if cockpit_door_fault_blink ~= 0 and cockpit_door_fault_blink ~= 1 then
-				cockpit_door_fault_annun_target = 1
-			elseif cockpit_door_fault_blink == 0 or cockpit_door_fault_blink == 1 then
-				cockpit_door_fault_annun_target = 0
-			end
-		elseif A333_cockpit_door_lock_pos ~= 1 then
-			cockpit_door_fault_annun_target = 0
-		end
+		cockpit_door_open_annun_target = A320DR_cdls_open
+		cockpit_door_fault_annun_target = A320DR_cdls_fault
 
 -- transponder fail
 

@@ -131813,49 +131813,61 @@ IDX	119588
 	TRIS	75675 108
 	ANIM_begin
 	ANIM_trans	-0.29401001	-1.8456	16.39756	-0.29401001	-1.8456	16.39756
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[1]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[1]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-8.0025015
 	ANIM_rotate_key	0.19999999	-25.047422
 	ANIM_rotate_key	0.89999998	-8.0471923
 	ANIM_rotate_key	1	-0.047555496
 	ANIM_rotate_end
+	ATTR_no_cull
 	TRIS	75783 84
+	ATTR_cull
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.29190001	-1.8456	16.39756	0.29190001	-1.8456	16.39756
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[2]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[2]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.10000002	8.00021
 	ANIM_rotate_key	0.2	24.999867
 	ANIM_rotate_key	0.89999998	8.00021
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
+	ATTR_no_cull
 	TRIS	75867 84
+	ATTR_cull
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.25020999	-2.16431	17.12072	-0.25020999	-2.16431	17.12072
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[1]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[1]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-57.000135
 	ANIM_rotate_key	0.2	-90.000207
 	ANIM_rotate_key	0.89999998	-57.000135
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
+			ATTR_no_cull
 			TRIS	75951 84
+			ATTR_cull
+			ATTR_no_cull
 			TRIS	80367 378
+			ATTR_cull
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.24811	-2.16431	17.12072	0.24811	-2.16431	17.12072
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[2]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[2]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	56.966329
 	ANIM_rotate_key	0.2	90.035731
 	ANIM_rotate_key	0.89999998	57.035655
 	ANIM_rotate_key	1	0.036096342
 	ANIM_rotate_end
+			ATTR_no_cull
 			TRIS	76035 84
+			ATTR_cull
+			ATTR_no_cull
 			TRIS	80745 378
+			ATTR_cull
 	ANIM_end
 	TRIS	76119 3552
 	TRIS	79671 348
@@ -131929,59 +131941,63 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.5201	-1.86382	4.0454702	-0.5201	-1.86382	4.0454702
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	8.0580787
 	ANIM_rotate_key	0.25	16.964134
 	ANIM_rotate_key	0.80000001	12.657211
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	-0
 	ANIM_rotate_key	0.1	59.669543
 	ANIM_rotate_key	0.25	74.300594
 	ANIM_rotate_key	0.80000001	69.479724
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	4.6885138
 	ANIM_rotate_key	0.1	9.3151477
 	ANIM_rotate_key	0.25	17.581783
 	ANIM_rotate_key	0.80000001	13.483989
 	ANIM_rotate_key	1	4.6885138
 	ANIM_rotate_end
+			ATTR_no_cull
 			TRIS	81555 96
+			ATTR_cull
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.51740998	-1.86382	4.0454702	0.51740998	-1.86382	4.0454702
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-8.2207986
 	ANIM_rotate_key	0.25	-17.291293
 	ANIM_rotate_key	0.80000001	-12.908166
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	-0
 	ANIM_rotate_key	0.1	-59.655794
 	ANIM_rotate_key	0.25	-74.271948
 	ANIM_rotate_key	0.80000001	-69.45853
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/deploy_ratio[0]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/gear/door_ratio[0]
 	ANIM_rotate_key	0	4.7847703
 	ANIM_rotate_key	0.1	9.5036507
 	ANIM_rotate_key	0.25	17.922119
 	ANIM_rotate_key	0.80000001	13.752133
 	ANIM_rotate_key	1	4.7847703
 	ANIM_rotate_end
+			ATTR_no_cull
 			TRIS	81651 96
+			ATTR_cull
 	ANIM_end
 	TRIS	81867 180
 	TRIS	82047 60
 	ANIM_begin
 	ANIM_trans	-1.75457	-1.99183	15.74095	-1.75457	-1.99183	15.74095
-	ANIM_rotate_begin	0	0	-1	sim/cockpit2/hydraulics/actuators/ram_air_turbine_on
+	ANIM_rotate_begin	0	0	-1	laminar/A333/hyd/rat_deploy
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.19999999	50.020935
 	ANIM_rotate_key	1	74.604831
@@ -131990,7 +132006,7 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-1.53283	-2.1385601	15.74102	-1.53283	-2.1385601	15.74102
-	ANIM_rotate_begin	0	0	-1	sim/cockpit2/hydraulics/actuators/ram_air_turbine_on
+	ANIM_rotate_begin	0	0	-1	laminar/A333/hyd/rat_deploy
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.2	-73.099102
 	ANIM_rotate_key	1	-80.593965

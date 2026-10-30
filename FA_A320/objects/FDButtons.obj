@@ -219030,14 +219030,17 @@ IDX	198029
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.1411	-0.01124	2.49913	-0.1411	-0.01124	2.49913
-	ANIM_rotate_begin	1	0	-0	laminar/A333/status/cockpit_door_locked
-	ANIM_rotate_key	2	5.9473018
-	ANIM_rotate_key	1	-11.178406
-	ANIM_rotate_key	0	-35.689542
+	ANIM_rotate_begin	1	0	-0	laminar/A333/switches/cockpit_door_lock_pos
+	ANIM_rotate_key	-1	20.8
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-20.8
 	ANIM_rotate_end
 	TRIS	10965 954
 	ANIM_end
+	ANIM_begin
+	ANIM_trans	0	0	0	0	-0.0015	0	0	1	laminar/A333/buttons/cockpit_door_video_pos
 	TRIS	11919 234
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	TRIS	12153 36
 	ANIM_begin
@@ -221417,8 +221420,8 @@ IDX	198029
 	ANIM_trans	-0.00001	-0.01446	2.3417499	-0.00001	-0.01446	2.3417499
 	ANIM_rotate_begin	0	1	-0	sim/cockpit2/engine/actuators/eng_mode_selector
 	ANIM_rotate_key	0	0
-	ANIM_rotate_key	-1	54.033357
-	ANIM_rotate_key	1	-47.208857
+	ANIM_rotate_key	-1	48
+	ANIM_rotate_key	1	-48
 	ANIM_rotate_end
 	TRIS	149160 1251
 	ANIM_end
