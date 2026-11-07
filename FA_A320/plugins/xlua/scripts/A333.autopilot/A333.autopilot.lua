@@ -538,7 +538,10 @@ end
 function A333_heading_knob_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_heading_push_pos = -1
-		if simDR_gpss_status == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: on the ground the push arms NAV (with a flight plan); it engages after lift-off, at 30 ft
+			if simDR_nav_route_index >= 0 then A320_nav_armed = 1 end
+		elseif simDR_gpss_status == 0 then
 			simCMD_gpss_on:once()
 		end
 	elseif phase == 2 then
@@ -549,6 +552,7 @@ end
 function A333_heading_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_heading_push_pos = 1
+		A320_nav_armed = 0							-- a selected heading instead of the armed NAV
 		if simDR_heading_mode ~= 1 and simDR_heading_mode ~= 18 then
 			simCMD_heading:once()
 		elseif simDR_heading_mode == 1 or simDR_heading_mode == 18 then
@@ -578,7 +582,9 @@ end
 function A333_altitude_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_altitude_push_pos = 1
-		simCMD_level_change:once()
+		if simDR_gear_on_ground == 0 then				-- A320: no OP CLB / OP DES on the ground
+			simCMD_level_change:once()
+		end
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
 	elseif phase == 2 then
 		A333_altitude_push_pos = 0
@@ -589,7 +595,9 @@ function A333_vertical_knob_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_vertical_push_pos = -1
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
-		if simDR_trk_fpa_mode == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: no level-off V/S 0 on the ground either
+		elseif simDR_trk_fpa_mode == 0 then
 			if simDR_vvi_status == 0 then
 				simCMD_alt_vs:once()
 				simDR_vvi_setting = 0
@@ -619,7 +627,9 @@ function A333_vertical_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_vertical_push_pos = 1
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
-		if simDR_trk_fpa_mode == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: no V/S or FPA on the ground (the knob moves, no mode)
+		elseif simDR_trk_fpa_mode == 0 then
 			if simDR_vvi_status == 0 then
 				simCMD_alt_vs:once()
 			end
@@ -913,6 +923,121 @@ function A333_autopilot()
 end
 
 
+-- NAV armed on the ground (A320): with a flight plan (an active FMS waypoint) the FD on arms it, so does a HDG push;
+-- a HDG pull disarms it. It engages (X-Plane's GPSS) after lift-off, at 30 ft radio height. The HDG window shows
+-- dashes and the managed dot while NAV is armed or on (hdg_nav_dot, the FCU display in the acf panel).
+simDR_nav_route_index		= find_dataref("sim/cockpit/gps/destination_index")
+simDR_nav_radio_alt			= find_dataref("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot")
+simDR_nav_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+A320_nav_armed				= create_dataref("laminar/A333/autopilot/nav_armed", "number")
+A320_hdg_nav_dot			= create_dataref("laminar/A333/autopilot/hdg_nav_dot", "number")
+local nav_prev_ready = false
+
+function A320_nav_arm()
+	local ready = simDR_nav_route_index >= 0 and simDR_nav_fd1 > 0
+	if simDR_gear_on_ground == 1 then
+		if ready and not nav_prev_ready and simDR_gpss_status == 0 then A320_nav_armed = 1 end
+		if simDR_nav_route_index < 0 then A320_nav_armed = 0 end
+	elseif A320_nav_armed == 1 and simDR_nav_radio_alt > 30 then
+		if simDR_gpss_status == 0 then simCMD_gpss_on:once() end
+		A320_nav_armed = 0
+	end
+	nav_prev_ready = ready
+	if A320_nav_armed == 1 and hdg_timer_running == 0 then A333_hdg_window_open = 0 end
+	A320_hdg_nav_dot = (A320_nav_armed == 1 or simDR_gpss_status >= 1) and 1 or 0
+end
+
+-- managed speed on the ground (A320): the SPD window shows dashes and the dot from the start; the V2 from the MCDU
+-- (X-Plane's airspeed bug 2) is the target
+simDR_spd_bugs				= find_dataref("sim/cockpit2/gauges/actuators/airspeed_bugs")
+simDR_spd_dial				= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
+local spd_prev_v2 = -1
+
+function A320_ground_managed_speed()
+	if simDR_gear_on_ground ~= 1 then spd_prev_v2 = -1 return end
+	local v2 = simDR_spd_bugs[2]
+	if v2 > 0 and v2 ~= spd_prev_v2 then
+		if simDR_speed_window_open == 1 then simCMD_spd_intervention:once() end
+		simDR_spd_dial = v2
+	end
+	spd_prev_v2 = v2
+end
+
+-- EXPED (A320): from the FCU altitude against the aircraft's, EXP CLB = open climb at green dot speed (followed as the
+-- aircraft climbs) or EXP DES = open descent at 340 kt / M .80; only airborne with an FD or AP on. Off by a second
+-- push, by any other vertical mode (ALT knob, V/S knob, altitude capture), on the ground. The EXPED light shows it.
+simDR_exped_spd_dial		= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
+simDR_exped_is_mach			= find_dataref("sim/cockpit/autopilot/airspeed_is_mach")
+simDR_exped_alt_dial		= find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
+simDR_exped_press_alt		= find_dataref("sim/flightmodel2/position/pressure_altitude")
+simDR_exped_mass			= find_dataref("sim/flightmodel/weight/m_total")
+simDR_exped_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+simDR_exped_fd2				= find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
+simDR_exped_servos			= find_dataref("sim/cockpit2/autopilot/servos_on")
+simDR_exped_alts_captured	= find_dataref("sim/cockpit2/autopilot/alts_captured")
+A333_exped_on				= create_dataref("laminar/A333/autopilot/exped_on", "number")
+
+local exped_dir = 0			-- 1 climb, -1 descent
+
+local function A333_exped_speed()
+	if exped_dir == 1 then
+		local gd = 2 * simDR_exped_mass / 1000 + 85 + math.max(0, (simDR_exped_press_alt - 20000) / 1000)
+		simDR_exped_is_mach = 0
+		simDR_exped_spd_dial = math.floor(gd + 0.5)
+	elseif exped_dir == -1 then
+		if simDR_exped_press_alt > 29300 then			-- above the 340 kt / M .80 crossover
+			simDR_exped_is_mach = 1
+			simDR_exped_spd_dial = 0.80
+		else
+			simDR_exped_is_mach = 0
+			simDR_exped_spd_dial = 340
+		end
+	end
+end
+
+local function A333_exped_off()
+	A333_exped_on = 0
+	exped_dir = 0
+end
+
+function A333_exped_CMDhandler(phase, duration)
+	if phase == 0 then
+		A333_alt_pos = 1
+		if A333_exped_on == 1 then
+			A333_exped_off()
+			return
+		end
+		local guided = simDR_exped_fd1 > 0 or simDR_exped_fd2 > 0 or simDR_exped_servos > 0
+		local dalt = simDR_exped_alt_dial - simDR_exped_press_alt
+		if simDR_gear_on_ground == 1 or not guided or math.abs(dalt) < 250 then
+			return
+		end
+		exped_dir = dalt > 0 and 1 or -1
+		if simDR_vertical_mode ~= 5 then
+			simCMD_level_change:once()					-- OP CLB / OP DES
+		end
+		if simDR_speed_window_open == 0 then
+			simCMD_spd_intervention:once()				-- the EXPED speed is a selected one
+		end
+		A333_exped_on = 1
+		A333_exped_speed()
+	elseif phase == 2 then
+		A333_alt_pos = 0
+	end
+end
+
+function A333_exped()
+	if A333_exped_on == 0 then return end
+	if simDR_gear_on_ground == 1 or simDR_exped_alts_captured == 1 or simDR_vertical_mode ~= 5 then
+		A333_exped_off()
+		return
+	end
+	if exped_dir == 1 then A333_exped_speed() end	-- green dot rises with altitude
+end
+
+A333CMD_exped_push			= create_command("laminar/A333/autopilot/exped_push", "EXPED: expedite climb / descent", A333_exped_CMDhandler)
+
+
 function A333_autothrust()
 
 	if simDR_eng1_N2 >= 5 then
@@ -1020,6 +1145,9 @@ end
 function flight_start()
 
 	A333_flight_start_autopilot()
+	if simDR_gear_on_ground == 1 and simDR_speed_window_open == 1 then
+		simCMD_spd_intervention:once()					-- A320: managed speed (dashes, dot) on the ground
+	end
 
 end
 
@@ -1031,6 +1159,9 @@ function after_physics()
 
 	A333_autopilot_monitor_AI()
 	A333_autopilot()
+	A320_nav_arm()
+	A320_ground_managed_speed()
+	A333_exped()
 	A333_autothrust()
 
 end

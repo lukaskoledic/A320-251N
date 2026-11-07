@@ -9847,7 +9847,306 @@ P _obja/9/_v10_att_y_acf_prt_ref 0.000000000
 P _obja/9/_v10_att_z_acf_prt_ref 0.000000000
 P _obja/9/_v10_is_internal 0
 P _obja/9/_v10_steers_with_gear 0
-P _obja/count 16
+P _obja/16/_obj_flags 9
+P _obja/16/_v10_att_body -1
+P _obja/16/_v10_att_file_stl ATCPanel.obj
+P _obja/16/_v10_att_gear -1
+P _obja/16/_v10_att_phi_ref 0.000000000
+P _obja/16/_v10_att_psi_ref 0.000000000
+P _obja/16/_v10_att_the_ref 0.000000000
+P _obja/16/_v10_att_wing -1
+P _obja/16/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/16/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/16/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/16/_v10_is_internal 0
+P _obja/16/_v10_steers_with_gear 0
+P _obja/17/_obj_flags 9
+P _obja/17/_v10_att_body -1
+P _obja/17/_v10_att_file_stl RMPPanel.obj
+P _obja/17/_v10_att_gear -1
+P _obja/17/_v10_att_phi_ref 0.000000000
+P _obja/17/_v10_att_psi_ref 0.000000000
+P _obja/17/_v10_att_the_ref 0.000000000
+P _obja/17/_v10_att_wing -1
+P _obja/17/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/17/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/17/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/17/_v10_is_internal 0
+P _obja/17/_v10_steers_with_gear 0
+P _obja/18/_obj_flags 9
+P _obja/18/_v10_att_body -1
+P _obja/18/_v10_att_file_stl ACPPanel.obj
+P _obja/18/_v10_att_gear -1
+P _obja/18/_v10_att_phi_ref 0.000000000
+P _obja/18/_v10_att_psi_ref 0.000000000
+P _obja/18/_v10_att_the_ref 0.000000000
+P _obja/18/_v10_att_wing -1
+P _obja/18/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/18/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/18/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/18/_v10_is_internal 0
+P _obja/18/_v10_steers_with_gear 0
+P _obja/19/_obj_flags 9
+P _obja/19/_v10_att_body -1
+P _obja/19/_v10_att_file_stl PedPanel.obj
+P _obja/19/_v10_att_gear -1
+P _obja/19/_v10_att_phi_ref 0.000000000
+P _obja/19/_v10_att_psi_ref 0.000000000
+P _obja/19/_v10_att_the_ref 0.000000000
+P _obja/19/_v10_att_wing -1
+P _obja/19/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/19/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/19/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/19/_v10_is_internal 0
+P _obja/19/_v10_steers_with_gear 0
+P _obja/20/_obj_flags 9
+P _obja/20/_v10_att_body -1
+P _obja/20/_v10_att_file_stl OvhPanel1.obj
+P _obja/20/_v10_att_gear -1
+P _obja/20/_v10_att_phi_ref 0.000000000
+P _obja/20/_v10_att_psi_ref 0.000000000
+P _obja/20/_v10_att_the_ref 0.000000000
+P _obja/20/_v10_att_wing -1
+P _obja/20/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/20/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/20/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/20/_v10_is_internal 0
+P _obja/20/_v10_steers_with_gear 0
+P _obja/21/_obj_flags 9
+P _obja/21/_v10_att_body -1
+P _obja/21/_v10_att_file_stl OvhPanel2.obj
+P _obja/21/_v10_att_gear -1
+P _obja/21/_v10_att_phi_ref 0.000000000
+P _obja/21/_v10_att_psi_ref 0.000000000
+P _obja/21/_v10_att_the_ref 0.000000000
+P _obja/21/_v10_att_wing -1
+P _obja/21/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/21/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/21/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/21/_v10_is_internal 0
+P _obja/21/_v10_steers_with_gear 0
+P _obja/22/_obj_flags 9
+P _obja/22/_v10_att_body -1
+P _obja/22/_v10_att_file_stl OvhPanel3.obj
+P _obja/22/_v10_att_gear -1
+P _obja/22/_v10_att_phi_ref 0.000000000
+P _obja/22/_v10_att_psi_ref 0.000000000
+P _obja/22/_v10_att_the_ref 0.000000000
+P _obja/22/_v10_att_wing -1
+P _obja/22/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/22/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/22/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/22/_v10_is_internal 0
+P _obja/22/_v10_steers_with_gear 0
+P _obja/23/_obj_flags 9
+P _obja/23/_v10_att_body -1
+P _obja/23/_v10_att_file_stl OvhPanel4.obj
+P _obja/23/_v10_att_gear -1
+P _obja/23/_v10_att_phi_ref 0.000000000
+P _obja/23/_v10_att_psi_ref 0.000000000
+P _obja/23/_v10_att_the_ref 0.000000000
+P _obja/23/_v10_att_wing -1
+P _obja/23/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/23/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/23/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/23/_v10_is_internal 0
+P _obja/23/_v10_steers_with_gear 0
+P _obja/24/_obj_flags 9
+P _obja/24/_v10_att_body -1
+P _obja/24/_v10_att_file_stl EcpPanel1.obj
+P _obja/24/_v10_att_gear -1
+P _obja/24/_v10_att_phi_ref 0.000000000
+P _obja/24/_v10_att_psi_ref 0.000000000
+P _obja/24/_v10_att_the_ref 0.000000000
+P _obja/24/_v10_att_wing -1
+P _obja/24/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/24/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/24/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/24/_v10_is_internal 0
+P _obja/24/_v10_steers_with_gear 0
+P _obja/25/_obj_flags 9
+P _obja/25/_v10_att_body -1
+P _obja/25/_v10_att_file_stl EcpKeys.obj
+P _obja/25/_v10_att_gear -1
+P _obja/25/_v10_att_phi_ref 0.000000000
+P _obja/25/_v10_att_psi_ref 0.000000000
+P _obja/25/_v10_att_the_ref 0.000000000
+P _obja/25/_v10_att_wing -1
+P _obja/25/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/25/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/25/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/25/_v10_is_internal 0
+P _obja/25/_v10_steers_with_gear 0
+P _obja/26/_obj_flags 9
+P _obja/26/_v10_att_body -1
+P _obja/26/_v10_att_file_stl McduKeys.obj
+P _obja/26/_v10_att_gear -1
+P _obja/26/_v10_att_phi_ref 0.000000000
+P _obja/26/_v10_att_psi_ref 0.000000000
+P _obja/26/_v10_att_the_ref 0.000000000
+P _obja/26/_v10_att_wing -1
+P _obja/26/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/26/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/26/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/26/_v10_is_internal 0
+P _obja/26/_v10_steers_with_gear 0
+P _obja/27/_obj_flags 9
+P _obja/27/_v10_att_body -1
+P _obja/27/_v10_att_file_stl ThrPanel1.obj
+P _obja/27/_v10_att_gear -1
+P _obja/27/_v10_att_phi_ref 0.000000000
+P _obja/27/_v10_att_psi_ref 0.000000000
+P _obja/27/_v10_att_the_ref 0.000000000
+P _obja/27/_v10_att_wing -1
+P _obja/27/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/27/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/27/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/27/_v10_is_internal 0
+P _obja/27/_v10_steers_with_gear 0
+P _obja/28/_obj_flags 9
+P _obja/28/_v10_att_body -1
+P _obja/28/_v10_att_file_stl XfrPanel1.obj
+P _obja/28/_v10_att_gear -1
+P _obja/28/_v10_att_phi_ref 0.000000000
+P _obja/28/_v10_att_psi_ref 0.000000000
+P _obja/28/_v10_att_the_ref 0.000000000
+P _obja/28/_v10_att_wing -1
+P _obja/28/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/28/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/28/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/28/_v10_is_internal 0
+P _obja/28/_v10_steers_with_gear 0
+P _obja/29/_obj_flags 9
+P _obja/29/_v10_att_body -1
+P _obja/29/_v10_att_file_stl TndPanel1.obj
+P _obja/29/_v10_att_gear -1
+P _obja/29/_v10_att_phi_ref 0.000000000
+P _obja/29/_v10_att_psi_ref 0.000000000
+P _obja/29/_v10_att_the_ref 0.000000000
+P _obja/29/_v10_att_wing -1
+P _obja/29/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/29/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/29/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/29/_v10_is_internal 0
+P _obja/29/_v10_steers_with_gear 0
+P _obja/30/_obj_flags 9
+P _obja/30/_v10_att_body -1
+P _obja/30/_v10_att_file_stl GlsPanel1.obj
+P _obja/30/_v10_att_gear -1
+P _obja/30/_v10_att_phi_ref 0.000000000
+P _obja/30/_v10_att_psi_ref 0.000000000
+P _obja/30/_v10_att_the_ref 0.000000000
+P _obja/30/_v10_att_wing -1
+P _obja/30/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/30/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/30/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/30/_v10_is_internal 0
+P _obja/30/_v10_steers_with_gear 0
+P _obja/31/_obj_flags 9
+P _obja/31/_v10_att_body -1
+P _obja/31/_v10_att_file_stl PrioLights.obj
+P _obja/31/_v10_att_gear -1
+P _obja/31/_v10_att_phi_ref 0.000000000
+P _obja/31/_v10_att_psi_ref 0.000000000
+P _obja/31/_v10_att_the_ref 0.000000000
+P _obja/31/_v10_att_wing -1
+P _obja/31/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/31/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/31/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/31/_v10_is_internal 0
+P _obja/31/_v10_steers_with_gear 0
+P _obja/32/_obj_flags 9
+P _obja/32/_v10_att_body -1
+P _obja/32/_v10_att_file_stl GearPanel1.obj
+P _obja/32/_v10_att_gear -1
+P _obja/32/_v10_att_phi_ref 0.000000000
+P _obja/32/_v10_att_psi_ref 0.000000000
+P _obja/32/_v10_att_the_ref 0.000000000
+P _obja/32/_v10_att_wing -1
+P _obja/32/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/32/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/32/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/32/_v10_is_internal 0
+P _obja/32/_v10_steers_with_gear 0
+P _obja/33/_obj_flags 9
+P _obja/33/_v10_att_body -1
+P _obja/33/_v10_att_file_stl IsisPanel1.obj
+P _obja/33/_v10_att_gear -1
+P _obja/33/_v10_att_phi_ref 0.000000000
+P _obja/33/_v10_att_psi_ref 0.000000000
+P _obja/33/_v10_att_the_ref 0.000000000
+P _obja/33/_v10_att_wing -1
+P _obja/33/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/33/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/33/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/33/_v10_is_internal 0
+P _obja/33/_v10_steers_with_gear 0
+P _obja/34/_obj_flags 9
+P _obja/34/_v10_att_body -1
+P _obja/34/_v10_att_file_stl ClockPanel1.obj
+P _obja/34/_v10_att_gear -1
+P _obja/34/_v10_att_phi_ref 0.000000000
+P _obja/34/_v10_att_psi_ref 0.000000000
+P _obja/34/_v10_att_the_ref 0.000000000
+P _obja/34/_v10_att_wing -1
+P _obja/34/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/34/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/34/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/34/_v10_is_internal 0
+P _obja/34/_v10_steers_with_gear 0
+P _obja/35/_obj_flags 9
+P _obja/35/_v10_att_body -1
+P _obja/35/_v10_att_file_stl TabletKeys.obj
+P _obja/35/_v10_att_gear -1
+P _obja/35/_v10_att_phi_ref 0.000000000
+P _obja/35/_v10_att_psi_ref 0.000000000
+P _obja/35/_v10_att_the_ref 0.000000000
+P _obja/35/_v10_att_wing -1
+P _obja/35/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/35/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/35/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/35/_v10_is_internal 0
+P _obja/35/_v10_steers_with_gear 0
+P _obja/36/_obj_flags 9
+P _obja/36/_v10_att_body -1
+P _obja/36/_v10_att_file_stl BrakePanel1.obj
+P _obja/36/_v10_att_gear -1
+P _obja/36/_v10_att_phi_ref 0.000000000
+P _obja/36/_v10_att_psi_ref 0.000000000
+P _obja/36/_v10_att_the_ref 0.000000000
+P _obja/36/_v10_att_wing -1
+P _obja/36/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/36/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/36/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/36/_v10_is_internal 0
+P _obja/36/_v10_steers_with_gear 0
+P _obja/37/_obj_flags 9
+P _obja/37/_v10_att_body -1
+P _obja/37/_v10_att_file_stl PlacardPanel1.obj
+P _obja/37/_v10_att_gear -1
+P _obja/37/_v10_att_phi_ref 0.000000000
+P _obja/37/_v10_att_psi_ref 0.000000000
+P _obja/37/_v10_att_the_ref 0.000000000
+P _obja/37/_v10_att_wing -1
+P _obja/37/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/37/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/37/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/37/_v10_is_internal 0
+P _obja/37/_v10_steers_with_gear 0
+P _obja/38/_obj_flags 9
+P _obja/38/_v10_att_body -1
+P _obja/38/_v10_att_file_stl TillerScale.obj
+P _obja/38/_v10_att_gear -1
+P _obja/38/_v10_att_phi_ref 0.000000000
+P _obja/38/_v10_att_psi_ref 0.000000000
+P _obja/38/_v10_att_the_ref 0.000000000
+P _obja/38/_v10_att_wing -1
+P _obja/38/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/38/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/38/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/38/_v10_is_internal 0
+P _obja/38/_v10_steers_with_gear 0
+P _obja/count 39
 P _prop/0/_des_AOA_pwr 1.000000000
 P _prop/0/_des_AOA_root 0.000000000
 P _prop/0/_des_AOA_tip 0.000000000
@@ -37742,6 +38041,7 @@ GROUP MISC
     POS 1677.000000 -212.500000
     IMAGE 7segment/transponder
     DATAREF sim/cockpit2/radios/actuators/transponder_code[0]
+    SHOW_EQUAL 0.000000 laminar/A333/transponder/disp_mode
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
@@ -37750,6 +38050,60 @@ GROUP MISC
     KEY_FRAME 0.000000 0.000000 1.000000
     KEY_FRAME 7777.000000 7777.000000
     DIGITS 4
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 4
+    ROUNDING ROUND_ROUND
+
+  gen_LED Transponder entry 1
+    POS 1677.000000 -212.500000
+    IMAGE 7segment/transponder
+    DATAREF laminar/A333/transponder/entry_value
+    SHOW_EQUAL 1.000000 laminar/A333/transponder/disp_mode
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 3
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 7777.000000 7777.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 4
+    ROUNDING ROUND_ROUND
+
+  gen_LED Transponder entry 2
+    POS 1677.000000 -212.500000
+    IMAGE 7segment/transponder
+    DATAREF laminar/A333/transponder/entry_value
+    SHOW_EQUAL 2.000000 laminar/A333/transponder/disp_mode
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 3
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 7777.000000 7777.000000
+    DIGITS 2
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 4
+    ROUNDING ROUND_ROUND
+
+  gen_LED Transponder entry 3
+    POS 1677.000000 -212.500000
+    IMAGE 7segment/transponder
+    DATAREF laminar/A333/transponder/entry_value
+    SHOW_EQUAL 3.000000 laminar/A333/transponder/disp_mode
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 3
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 7777.000000 7777.000000
+    DIGITS 3
     DECIMALS 0
     PERIOD_WIDTH 0
     LED_ROWS 4
@@ -37804,13 +38158,13 @@ GROUP Chronograph
   LOCKED
   HIDE
   GROUP Elapsed Time
-    SHOW_GREATER 0.010000 sim/cockpit2/clock_timer/elapsed_time[0]
+    SHOW_EQUAL 1.000000 laminar/A333/clock320/et_show
     LOCKED
     HIDE
     gen_LED Elapsed Time Hours
       POS 1808.000000 -83.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/elapsed_timer_hours[0]
+      DATAREF laminar/A333/clock320/et_h
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37827,7 +38181,7 @@ GROUP Chronograph
     gen_LED Elapsed Time Hours
       POS 1878.000000 -83.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/elapsed_timer_minutes[0]
+      DATAREF laminar/A333/clock320/et_m
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37845,7 +38199,7 @@ GROUP Chronograph
       POS 1844.000000 -85.000000
       IMAGE 7segment/Chrono/separator
       DATAREF 
-      SHOW_EQUAL 1.000000 sim/cockpit2/clock_timer/elapsed_running[0]
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/et_show
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37866,13 +38220,13 @@ GROUP Chronograph
 
   END_GROUP
   GROUP Chrono
-    SHOW_GREATER 0.010000 sim/cockpit2/clock_timer/chrono_time[0]
+    SHOW_EQUAL 1.000000 laminar/A333/clock320/chr_show
     LOCKED
     HIDE
     gen_LED Chrono Minutes
       POS 1808.000000 27.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/chrono_timer_minutes[0]
+      DATAREF laminar/A333/clock320/chr_min
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37889,7 +38243,7 @@ GROUP Chronograph
     gen_LED Chrono Seconds
       POS 1878.000000 27.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/chrono_timer_seconds[0]
+      DATAREF laminar/A333/clock320/chr_sec
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37907,7 +38261,7 @@ GROUP Chronograph
       POS 1844.000000 26.000000
       IMAGE 7segment/Chrono/separator
       DATAREF 
-      SHOW_EQUAL 1.000000 sim/cockpit2/clock_timer/chrono_running[0]
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/chr_show
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37928,13 +38282,14 @@ GROUP Chronograph
 
   END_GROUP
   GROUP Zulu
-    SHOW_EQUAL 0.000000 sim/cockpit2/clock_timer/date_is_showing
+    SHOW_EQUAL 1.000000 laminar/A333/clock320/time_show
     LOCKED
     HIDE
     gen_LED Zulu Hours
       POS 1780.000000 -27.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/zulu_time_hours[0]
+      DATAREF laminar/A333/clock320/utc_h
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/utc_h_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37951,7 +38306,8 @@ GROUP Chronograph
     gen_LED Zulu Minutes
       POS 1850.000000 -27.500000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/zulu_time_minutes[0]
+      DATAREF laminar/A333/clock320/utc_m
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/utc_m_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -37968,7 +38324,8 @@ GROUP Chronograph
     gen_LED Zulu Minutes 2
       POS 1912.000000 -29.000000
       IMAGE 7segment/Chrono/small_digits
-      DATAREF sim/cockpit2/clock_timer/zulu_time_seconds[0]
+      DATAREF laminar/A333/clock320/utc_s
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/utc_s_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -38006,13 +38363,14 @@ GROUP Chronograph
 
   END_GROUP
   GROUP Date
-    SHOW_EQUAL 1.000000 sim/cockpit2/clock_timer/date_is_showing
+    SHOW_EQUAL 1.000000 laminar/A333/clock320/date_show
     LOCKED
     HIDE
     gen_LED Month
       POS 1780.000000 -28.000000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/current_month[0]
+      DATAREF laminar/A333/clock320/date_mo
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/date_mo_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -38029,7 +38387,8 @@ GROUP Chronograph
     gen_LED Day
       POS 1850.000000 -28.000000
       IMAGE 7segment/Chrono/large_digits
-      DATAREF sim/cockpit2/clock_timer/current_day[0]
+      DATAREF laminar/A333/clock320/date_dy
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/date_dy_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -38046,7 +38405,8 @@ GROUP Chronograph
     gen_LED Year
       POS 1912.000000 -29.000000
       IMAGE 7segment/Chrono/small_digits
-      DATAREF laminar/A333/clock/year[0]
+      DATAREF laminar/A333/clock320/date_yy
+      SHOW_EQUAL 1.000000 laminar/A333/clock320/date_yy_vis
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -38416,7 +38776,7 @@ GROUP Autopilot
     POS 1280.000000 -163.000000
     IMAGE 7segment/Autopilot/circle_indicator
     DATAREF 
-    SHOW_GREATER 1.000000 sim/cockpit2/autopilot/gpss_status
+    SHOW_GREATER 0.500000 laminar/A333/autopilot/hdg_nav_dot
     LOCKED
     HIDE
     LIGHT_MODE BACK_LIT_AUTO
@@ -38569,6 +38929,7 @@ GROUP Autopilot
 
 END_GROUP
 GROUP Radio Tune Panel L
+  SHOW_EQUAL 99.000000 laminar/A333/rmp320/act1_code
   LOCKED
   HIDE
   gen_rotary COM3 ACTIVE
@@ -38775,6 +39136,7 @@ GROUP Radio Tune Panel L
   END_GROUP
 END_GROUP
 GROUP Radio Tune Panel R
+  SHOW_EQUAL 99.000000 laminar/A333/rmp320/act1_code
   LOCKED
   HIDE
   gen_rotary COM3 ACTIVE 2
@@ -38979,6 +39341,788 @@ GROUP Radio Tune Panel R
       ROUNDING ROUND_ROUND
 
   END_GROUP
+END_GROUP
+GROUP RMP320 1
+  gen_LED act1 int 11
+    POS 1493.333333 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_int
+    SHOW_EQUAL 11.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 int 12
+    POS 1475.666667 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_int
+    SHOW_EQUAL 12.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 2
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 int 13
+    POS 1458.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_int
+    SHOW_EQUAL 13.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 int 23
+    POS 1458.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_int
+    SHOW_EQUAL 23.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 int 24
+    POS 1440.333333 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_int
+    SHOW_EQUAL 24.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 4
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 frac3
+    POS 1511.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_frac
+    SHOW_GREATER 10.500000 laminar/A333/rmp320/act1_code
+    SHOW_LESS 13.500000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1.000000
+    DIGITS 3
+    DECIMALS 3
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act1 frac1
+    POS 1511.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act1_frac
+    SHOW_GREATER 22.500000 laminar/A333/rmp320/act1_code
+    SHOW_LESS 24.500000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 10.000000 1.000000
+    DIGITS 1
+    DECIMALS 1
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_rotary act1 DATA
+    POS 1494.000000 27.000000
+    IMAGE 7segment/Radios/DATA
+    DATAREF 
+    SHOW_EQUAL 50.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary act1 dashes
+    POS 1494.000000 27.000000
+    IMAGE 7segment/Radios/DASHES
+    DATAREF 
+    SHOW_EQUAL 60.000000 laminar/A333/rmp320/act1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_LED stby1 int 11
+    POS 1660.333333 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_int
+    SHOW_EQUAL 11.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 int 12
+    POS 1642.666667 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_int
+    SHOW_EQUAL 12.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 2
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 int 13
+    POS 1625.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_int
+    SHOW_EQUAL 13.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 int 23
+    POS 1625.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_int
+    SHOW_EQUAL 23.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 int 24
+    POS 1607.333333 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_int
+    SHOW_EQUAL 24.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 4
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 frac3
+    POS 1678.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_frac
+    SHOW_GREATER 10.500000 laminar/A333/rmp320/stby1_code
+    SHOW_LESS 13.500000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1.000000
+    DIGITS 3
+    DECIMALS 3
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby1 frac1
+    POS 1678.000000 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_frac
+    SHOW_GREATER 22.500000 laminar/A333/rmp320/stby1_code
+    SHOW_LESS 24.500000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 10.000000 1.000000
+    DIGITS 1
+    DECIMALS 1
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_rotary stby1 DATA
+    POS 1661.000000 27.000000
+    IMAGE 7segment/Radios/DATA
+    DATAREF 
+    SHOW_EQUAL 50.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary stby1 dashes
+    POS 1661.000000 27.000000
+    IMAGE 7segment/Radios/DASHES
+    DATAREF 
+    SHOW_EQUAL 60.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary stby1 C-
+    POS 1641.666667 27.000000
+    IMAGE 7segment/Radios/CRS
+    DATAREF 
+    SHOW_EQUAL 70.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_LED stby1 course
+    POS 1659.333333 27.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby1_crs
+    SHOW_EQUAL 70.000000 laminar/A333/rmp320/stby1_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+END_GROUP
+GROUP RMP320 2
+  gen_LED act2 int 11
+    POS 1493.333333 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_int
+    SHOW_EQUAL 11.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 int 12
+    POS 1475.666667 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_int
+    SHOW_EQUAL 12.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 2
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 int 13
+    POS 1458.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_int
+    SHOW_EQUAL 13.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 int 23
+    POS 1458.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_int
+    SHOW_EQUAL 23.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 int 24
+    POS 1440.333333 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_int
+    SHOW_EQUAL 24.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 4
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 frac3
+    POS 1511.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_frac
+    SHOW_GREATER 10.500000 laminar/A333/rmp320/act2_code
+    SHOW_LESS 13.500000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1.000000
+    DIGITS 3
+    DECIMALS 3
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED act2 frac1
+    POS 1511.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/act2_frac
+    SHOW_GREATER 22.500000 laminar/A333/rmp320/act2_code
+    SHOW_LESS 24.500000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 10.000000 1.000000
+    DIGITS 1
+    DECIMALS 1
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_rotary act2 DATA
+    POS 1494.000000 -34.000000
+    IMAGE 7segment/Radios/DATA
+    DATAREF 
+    SHOW_EQUAL 50.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary act2 dashes
+    POS 1494.000000 -34.000000
+    IMAGE 7segment/Radios/DASHES
+    DATAREF 
+    SHOW_EQUAL 60.000000 laminar/A333/rmp320/act2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_LED stby2 int 11
+    POS 1660.333333 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_int
+    SHOW_EQUAL 11.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 int 12
+    POS 1642.666667 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_int
+    SHOW_EQUAL 12.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 2
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 int 13
+    POS 1625.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_int
+    SHOW_EQUAL 13.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 int 23
+    POS 1625.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_int
+    SHOW_EQUAL 23.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 int 24
+    POS 1607.333333 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_int
+    SHOW_EQUAL 24.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 100000.000000 100000.000000
+    DIGITS 4
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 frac3
+    POS 1678.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_frac
+    SHOW_GREATER 10.500000 laminar/A333/rmp320/stby2_code
+    SHOW_LESS 13.500000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1.000000
+    DIGITS 3
+    DECIMALS 3
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_LED stby2 frac1
+    POS 1678.000000 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_frac
+    SHOW_GREATER 22.500000 laminar/A333/rmp320/stby2_code
+    SHOW_LESS 24.500000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 10.000000 1.000000
+    DIGITS 1
+    DECIMALS 1
+    PERIOD_WIDTH 19
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
+  gen_rotary stby2 DATA
+    POS 1661.000000 -34.000000
+    IMAGE 7segment/Radios/DATA
+    DATAREF 
+    SHOW_EQUAL 50.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary stby2 dashes
+    POS 1661.000000 -34.000000
+    IMAGE 7segment/Radios/DASHES
+    DATAREF 
+    SHOW_EQUAL 60.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_rotary stby2 C-
+    POS 1641.666667 -34.000000
+    IMAGE 7segment/Radios/CRS
+    DATAREF 
+    SHOW_EQUAL 70.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 6.000000
+    DIGITS 1
+    ROTARY_TYPE NO_CLICK
+    CLICK_RADIUS 10.000000
+    CLICK_RADIUS_DY 0.000000
+    OFFSET 0.000000
+    STEP1 1.000000
+    STEP2 1.000000
+    CURSOR DEFAULT
+    CLICK_DX 0
+    CLICK_DY 0
+
+  gen_LED stby2 course
+    POS 1659.333333 -34.000000
+    IMAGE 7segment/Radios/RadioOrange
+    DATAREF laminar/A333/rmp320/stby2_crs
+    SHOW_EQUAL 70.000000 laminar/A333/rmp320/stby2_code
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 11
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1000.000000 1000.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 0
+    ROUNDING ROUND_ROUND
+
 END_GROUP
 GROUP Radio Tune Panel C
   LOCKED
@@ -131808,9 +132952,11 @@ GROUP ECAM Secondary
 
 END_GROUP
 GROUP Standby
+  SHOW_EQUAL 1.000000 laminar/A333/isis/powered
   LOCKED
   HIDE
   GROUP horizon
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_valid
     LOCKED
     HIDE
     gen_needle horizon
@@ -132624,6 +133770,7 @@ GROUP Standby
     POS 1214.000000 55.500000
     IMAGE Standby/roll_needle
     DATAREF sim/cockpit2/gauges/indicators/roll_electric_deg_pilot
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_valid
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
@@ -132635,6 +133782,7 @@ GROUP Standby
     OFFSET 63.000000
 
   GROUP horizon slip needle
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_valid
     LOCKED
     HIDE
     GROUP_ANIMATE_MODE ROTATE
@@ -132661,32 +133809,28 @@ GROUP Standby
       OFFSET 55.000000
 
   END_GROUP
-  gen_rotary baro slash
+  gen_pointer baro slash
     POS 1224.000000 -93.000000
     IMAGE Standby/baro_slash
-    DATAREF 
+    DATAREF laminar/A333/isis/std
+    SHOW_EQUAL 0.000000 laminar/A333/isis/std
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
     LIGHT_RHEOSTAT 9
     BUS_SRC 8
+    CLIP
     KEY_FRAME 0.000000 0.000000 1.000000
-    KEY_FRAME 1.000000 6.000000
-    DIGITS 1
-    ROTARY_TYPE NO_CLICK
-    CLICK_RADIUS 10.000000
-    CLICK_RADIUS_DY 0.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
     OFFSET 0.000000
-    STEP1 1.000000
-    STEP2 1.000000
-    CURSOR DEFAULT
-    CLICK_DX 0
-    CLICK_DY 0
 
   gen_pointer speed_tape
     POS 1066.000000 64.000000
     IMAGE Standby/speed_tape
     DATAREF sim/cockpit2/gauges/indicators/airspeed_kts_stby
+    SHOW_EQUAL 0.000000 laminar/A333/isis/spd_failed
     LOCKED
     HIDE
     CLIP
@@ -132704,6 +133848,7 @@ GROUP Standby
     POS 1257.000000 222.000000
     IMAGE Standby/standby_LED_green
     DATAREF sim/cockpit2/gauges/indicators/altitude_ft_stby
+    SHOW_EQUAL 1.000000 laminar/A333/isis/metric
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
@@ -132721,6 +133866,7 @@ GROUP Standby
     POS 1268.000000 -93.000000
     IMAGE Standby/standby_LED_cyan
     DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_stby
+    SHOW_EQUAL 0.000000 laminar/A333/isis/std
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
@@ -132738,6 +133884,7 @@ GROUP Standby
     POS 1180.000000 -93.000000
     IMAGE Standby/standby_LED_cyan
     DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_stby
+    SHOW_EQUAL 0.000000 laminar/A333/isis/std
     LOCKED
     HIDE
     LIGHT_MODE GLASS_AUTO
@@ -132770,6 +133917,7 @@ GROUP Standby
     ROUNDING ROUND_ROUND
 
   GROUP alt tapes
+    SHOW_EQUAL 0.000000 laminar/A333/isis/alt_failed
     LOCKED
     HIDE
     gen_pointer alt_tape1
@@ -132879,6 +134027,7 @@ GROUP Standby
     POS 1346.500000 53.000000
     IMAGE Standby/scrolling_digits_alt
     DATAREF sim/cockpit2/gauges/indicators/altitude_ft_stby
+    SHOW_EQUAL 0.000000 laminar/A333/isis/alt_failed
     LOCKED
     HIDE
     CLIP
@@ -132937,6 +134086,7 @@ GROUP Standby
     CLICK_DY 0
 
   GROUP Rolling 20s
+    SHOW_EQUAL 0.000000 laminar/A333/isis/alt_failed
     LOCKED
     HIDE
     gen_pointer rolling 20s pos
@@ -132999,14 +134149,13 @@ GROUP Standby
 
   END_GROUP
   GROUP HSI dots
+    SHOW_EQUAL 1.000000 laminar/A333/isis/ls
     LOCKED
     HIDE
     gen_rotary hpath_dots_backgrou
       POS 1214.000000 -51.000000
       IMAGE Standby/h_path_dots_background
       DATAREF 
-      SHOW_EQUAL 1.000000 sim/cockpit2/radios/indicators/hsi_display_horizontal_pilot
-      SHOW_GREATER 1.000000 sim/cockpit2/radios/indicators/hsi_flag_from_to_pilot
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -133029,8 +134178,7 @@ GROUP Standby
       POS 1214.000000 -51.000000
       IMAGE Standby/h_dots_indicator
       DATAREF sim/cockpit2/radios/indicators/hsi_hdef_dots_pilot
-      SHOW_EQUAL 1.000000 sim/cockpit2/radios/indicators/hsi_display_horizontal_pilot
-      SHOW_GREATER 1.000000 sim/cockpit2/radios/indicators/hsi_flag_from_to_pilot
+      SHOW_EQUAL 1.000000 laminar/A333/isis/loc_valid
       LOCKED
       HIDE
       CLIP
@@ -133049,8 +134197,6 @@ GROUP Standby
       POS 1281.000000 53.000000
       IMAGE Standby/v_path_dots_background
       DATAREF 
-      SHOW_LESS 0.000000 sim/cockpit2/radios/indicators/hsi_flag_glideslope_pilot
-      SHOW_GREATER 1.000000 sim/cockpit2/radios/indicators/hsi_display_vertical_pilot
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -133073,8 +134219,7 @@ GROUP Standby
       POS 1281.000000 53.000000
       IMAGE Standby/v_dots_indicator
       DATAREF sim/cockpit2/radios/indicators/hsi_vdef_dots_pilot
-      SHOW_LESS 0.000000 sim/cockpit2/radios/indicators/hsi_flag_glideslope_pilot
-      SHOW_GREATER 1.000000 sim/cockpit2/radios/indicators/hsi_display_vertical_pilot
+      SHOW_EQUAL 1.000000 laminar/A333/isis/gs_valid
       LOCKED
       HIDE
       CLIP
@@ -133090,6 +134235,490 @@ GROUP Standby
       OFFSET 0.000000
 
   END_GROUP
+  gen_pointer ISIS v2 ATT flag
+    POS 1225.000000 120.000000
+    IMAGE Standby/att_flag
+    DATAREF laminar/A333/isis/att_amber
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_amber
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 ATT tens
+    POS 1208.000000 92.000000
+    IMAGE Standby/standby_LED_amber
+    DATAREF laminar/A333/isis/att_tens
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_tens_show
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 9.000000 9.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_LED ISIS v2 ATT units
+    POS 1225.000000 92.000000
+    IMAGE Standby/standby_LED_amber
+    DATAREF laminar/A333/isis/att_units
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_secs_show
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 9.000000 9.000000
+    DIGITS 1
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 ATT s
+    POS 1243.000000 92.000000
+    IMAGE Standby/att_sec
+    DATAREF laminar/A333/isis/att_secs_show
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_secs_show
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 ATT RST
+    POS 1225.000000 92.000000
+    IMAGE Standby/att_rst
+    DATAREF laminar/A333/isis/att_rst_msg
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_rst_msg
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 ATT fail
+    POS 1225.000000 120.000000
+    IMAGE Standby/att_fail
+    DATAREF laminar/A333/isis/att_failed
+    SHOW_EQUAL 1.000000 laminar/A333/isis/att_failed
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 SPD fail
+    POS 1066.000000 64.000000
+    IMAGE Standby/spd_fail
+    DATAREF laminar/A333/isis/spd_failed
+    SHOW_EQUAL 1.000000 laminar/A333/isis/spd_failed
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 -10.000000 1.000000
+    KEY_FRAME 1.000000 -10.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 ALT fail
+    POS 1361.000000 64.000000
+    IMAGE Standby/alt_fail
+    DATAREF laminar/A333/isis/alt_failed
+    SHOW_EQUAL 1.000000 laminar/A333/isis/alt_failed
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 -10.000000 1.000000
+    KEY_FRAME 1.000000 -10.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 STD
+    POS 1228.000000 -93.000000
+    IMAGE Standby/std_flag
+    DATAREF laminar/A333/isis/std
+    SHOW_EQUAL 1.000000 laminar/A333/isis/std
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 SPD BUG 1
+    POS 1066.000000 64.000000
+    IMAGE Standby/bug_spd1
+    DATAREF laminar/A333/isis/spd_bug1_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/spd_bug1_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -100.000000 -310.000000 1.000000
+    KEY_FRAME 100.000000 290.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 SPD BUG 2
+    POS 1066.000000 64.000000
+    IMAGE Standby/bug_spd2
+    DATAREF laminar/A333/isis/spd_bug2_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/spd_bug2_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -100.000000 -310.000000 1.000000
+    KEY_FRAME 100.000000 290.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 SPD BUG 3
+    POS 1066.000000 64.000000
+    IMAGE Standby/bug_spd3
+    DATAREF laminar/A333/isis/spd_bug3_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/spd_bug3_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -100.000000 -310.000000 1.000000
+    KEY_FRAME 100.000000 290.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 SPD BUG 4
+    POS 1066.000000 64.000000
+    IMAGE Standby/bug_spd4
+    DATAREF laminar/A333/isis/spd_bug4_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/spd_bug4_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -100.000000 -310.000000 1.000000
+    KEY_FRAME 100.000000 290.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 ALT BUG 1
+    POS 1361.000000 64.000000
+    IMAGE Standby/bug_alt1
+    DATAREF laminar/A333/isis/alt_bug1_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/alt_bug1_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -2000.000000 -390.000000 1.000000
+    KEY_FRAME 2000.000000 370.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 ALT BUG 2
+    POS 1361.000000 64.000000
+    IMAGE Standby/bug_alt2
+    DATAREF laminar/A333/isis/alt_bug2_d
+    SHOW_EQUAL 1.000000 laminar/A333/isis/alt_bug2_on
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME -2000.000000 -390.000000 1.000000
+    KEY_FRAME 2000.000000 370.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 1
+    OFFSET 0.000000
+
+  gen_pointer ISIS v2 BUGS menu
+    POS 1235.000000 70.000000
+    IMAGE Standby/bugs_menu
+    DATAREF laminar/A333/isis/bugs_menu
+    SHOW_EQUAL 1.000000 laminar/A333/isis/bugs_menu
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 SPD BUG 1 value
+    POS 1181.500000 100.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/spd_bug1
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug1_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 999.000000 999.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 SPD BUG 1 OFF
+    POS 1181.000000 100.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_spd_bug1_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug1_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 SPD BUG 2 value
+    POS 1181.500000 78.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/spd_bug2
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug2_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 999.000000 999.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 SPD BUG 2 OFF
+    POS 1181.000000 78.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_spd_bug2_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug2_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 SPD BUG 3 value
+    POS 1181.500000 56.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/spd_bug3
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug3_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 999.000000 999.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 SPD BUG 3 OFF
+    POS 1181.000000 56.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_spd_bug3_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug3_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 SPD BUG 4 value
+    POS 1181.500000 34.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/spd_bug4
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug4_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 999.000000 999.000000
+    DIGITS 3
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 SPD BUG 4 OFF
+    POS 1181.000000 34.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_spd_bug4_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_spd_bug4_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 ALT BUG 1 value
+    POS 1276.500000 100.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/alt_bug1
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_alt_bug1_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 99999.000000 99999.000000
+    DIGITS 5
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 ALT BUG 1 OFF
+    POS 1276.000000 100.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_alt_bug1_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_alt_bug1_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
+  gen_LED ISIS v2 ALT BUG 2 value
+    POS 1276.500000 78.000000
+    IMAGE Standby/standby_LED_cyan
+    DATAREF laminar/A333/isis/alt_bug2
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_alt_bug2_val
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 99999.000000 99999.000000
+    DIGITS 5
+    DECIMALS 0
+    PERIOD_WIDTH 0
+    LED_ROWS 1
+    ROUNDING ROUND_ROUND
+
+  gen_pointer ISIS v2 ALT BUG 2 OFF
+    POS 1276.000000 78.000000
+    IMAGE Standby/bugs_off
+    DATAREF laminar/A333/isis/m_alt_bug2_off
+    SHOW_EQUAL 1.000000 laminar/A333/isis/m_alt_bug2_off
+    LOCKED
+    HIDE
+    LIGHT_MODE GLASS_AUTO
+    LIGHT_RHEOSTAT 9
+    BUS_SRC 8
+    CLIP
+    KEY_FRAME 0.000000 0.000000 1.000000
+    KEY_FRAME 1.000000 0.000000
+    IS_DRAGGABLE 0
+    IS_VERTICAL 0
+    OFFSET 0.000000
+
 END_GROUP
 GROUP PFD captain
   SHOW_EQUAL 1.000000 laminar/A333/PFD/displays_powered

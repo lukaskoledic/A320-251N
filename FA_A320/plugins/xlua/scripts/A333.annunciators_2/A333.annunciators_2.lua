@@ -186,6 +186,7 @@ simDR_loc_status					= find_dataref("sim/cockpit2/autopilot/nav_status") -- 1 = 
 
 simDR_alts_captured					= find_dataref("sim/cockpit2/autopilot/alts_captured")
 simDR_altv_captured					= find_dataref("sim/cockpit2/autopilot/altv_captured")
+A320_exped_on						= find_dataref("laminar/A333/autopilot/exped_on")		-- A333.autopilot
 
 -- AIR
 
@@ -244,6 +245,8 @@ A333_gpws_flap_status				= find_dataref("laminar/A333/buttons/gpws/flap_status")
 A333_gpws_ldg3_status					= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
 A333_gpws_sys_fault					= find_dataref("laminar/A333/gpws/sys_fault")
 A333_gpws_terr_fault					= find_dataref("laminar/A333/gpws/terr_fault")
+A320_gpws_pull_up_lt					= find_dataref("laminar/A333/gpws/pull_up_lt")
+A320_gpws_gs_lt							= find_dataref("laminar/A333/gpws/gs_lt")
 A333_annun_gpws_ldg_flap3_on			= create_dataref("laminar/A333/annun/gpws/ldg_flap3_on", "number")
 A333_annun_gpws_terr_fault_lt			= create_dataref("laminar/A333/annun/gpws/terr_fault", "number")
 A333_annun_gpws_sys_fault_lt			= create_dataref("laminar/A333/annun/gpws/sys_fault", "number")
@@ -796,19 +799,13 @@ local sim_time_factor3 = math.fmod(simDR_flight_time, 0.50)
 		annun_atc_comm_target = 0
 	end
 
-	local below_gs = 0
-		if simDR_nav1_vert_signal == 1
-		and simDR_gs_flag == 0
-		and simDR_nav1_vdef_dots < -1
-		and simDR_aircraft_on_ground == 0 then
-			below_gs = 1
-		end
-
 	if A333_ann_light_switch_pos <= 1 then
 
 		annun_master_caution_target = simDR_master_caution_anunn
-		annun_GPWS_warn_target = simDR_gpws_warn_annun
-		annun_GS_warn_target = below_gs
+		-- the pilots' PULL UP / GPWS pushbutton (A333.gpws): GS_warn is its upper, red PULL UP legend (modes 1 to 4,
+		-- terrain), GPWS_warn the lower, amber GPWS legend (mode 5, below the glideslope)
+		annun_GS_warn_target = A320_gpws_pull_up_lt
+		annun_GPWS_warn_target = A320_gpws_gs_lt
 
 		annun_capt_flight_director_on_target = simDR_flight_director_capt
 		annun_fo_flight_director_on_target = simDR_flight_director_fo
@@ -1534,11 +1531,8 @@ function A333_annunciators_AP()
 		annun_autopilot_ap1_mode_target = simDR_autopilot1_on
 		annun_autopilot_ap2_mode_target = simDR_autopilot2_on
 
-		if simDR_altitude_hold_status == 2 and simDR_alts_captured == 0 and simDR_altv_captured == 0 then
-			annun_autopilot_alt_mode_target = 1
-		elseif simDR_altitude_hold_status == 0 or simDR_alts_captured == 1 or simDR_altv_captured == 1 then
-			annun_autopilot_alt_mode_target = 0
-		end
+		-- the EXPED key's light: EXP CLB / EXP DES on (A333.autopilot), not X-Plane's altitude hold
+		annun_autopilot_alt_mode_target = A320_exped_on
 
 		if simDR_approach_status >= 1 then
 			annun_autopilot_appr_mode_target = 1

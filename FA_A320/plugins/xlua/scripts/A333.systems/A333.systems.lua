@@ -338,7 +338,7 @@ simDR_flap_deg = find_dataref("sim/flightmodel2/wing/flap1_deg[0]")
 simDR_slat_ratio = find_dataref("sim/flightmodel2/controls/slat2_deploy_ratio")
 simDR_flap_handle_request = find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
 simDR_flap_handle_ratio = find_dataref("sim/cockpit2/controls/flap_handle_deploy_ratio")
-simDR_flap_config = find_dataref("sim/cockpit2/controls/flap_config")
+simDR_flap_config = find_dataref("laminar/A333/levers320/flap_config")		-- X-Plane's, one-frame flips filtered (A333.levers320)
 
 simDR_APU_starter_switch = find_dataref("sim/cockpit2/electrical/APU_starter_switch")
 simDR_APU_N1 = find_dataref("sim/cockpit2/electrical/APU_N1_percent")
@@ -578,6 +578,7 @@ simDR_flex_temp	= find_dataref("sim/flightmodel/engine/ENGN_assumed_temp[0]")
 simDR_OAT = find_dataref("sim/cockpit2/temperature/outside_air_temp_degc")
 simDR_vnav_speed_window_open = find_dataref("sim/cockpit2/autopilot/vnav_speed_window_open") -- 1 = open, 0 = closed
 simDR_vnav_speed_status = find_dataref("sim/cockpit2/autopilot/vnav_speed_status")
+A320_fmgc_lvr_clb = find_dataref("laminar/A333/fmgc/lvr_clb")		-- A333.fmgc320
 simDR_ian_mode = find_dataref("sim/cockpit2/radios/indicators/ian_mode")	-- 0 = none (MMR gets ILS or GLS), 1 = GP only, for LOC, 2 = FAC/GP for all RNAV, RNP and overlay approaches
 
 -- ELEV FAIL
@@ -5661,7 +5662,11 @@ function A333_FMAs()
 
 	A333_lvr_clb_mct_flasher = A333_set_animation_position(A333_lvr_clb_mct_flasher, pfd_flasher, 0, 1, 10)
 
-	if (simDR_vnav_speed_status == 2 and simDR_autothrottle_mode > -1) or simDR_autothrottle_mode > 0 then
+	if A320_fmgc_lvr_clb == 1 then
+		-- A320: past the thrust reduction altitude with the A/THR armed and the levers beyond CL (A333.fmgc320)
+		A333_lvr_clb_status = 1
+		A333_lvr_mct_status = 0
+	elseif (simDR_vnav_speed_status == 2 and simDR_autothrottle_mode > -1) or simDR_autothrottle_mode > 0 then
 		if single_engine_status == 0 then
 			if (simDR_throttle_loc_eng1 >= 2 and simDR_throttle_loc_eng2 >= 2) or simDR_throttle_loc_eng1 == 0 or simDR_throttle_loc_eng2 == 0 then
 				A333_lvr_clb_status = 1

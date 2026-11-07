@@ -1334,7 +1334,7 @@ end
 
 function A333_ALL_audio()
 
-	A333_audio_selections()
+	-- A320: the audio selections are made by A333.acp320 (ACP 1 / 2)
 	A333_audio_monitor_AI()
 
 

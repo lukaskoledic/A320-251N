@@ -475,6 +475,8 @@ A333_capt_flight_director_pos		= create_dataref("laminar/A333/buttons/capt_fd_po
 A333_fo_flight_director_pos			= create_dataref("laminar/A333/buttons/fo_fd_pos", "number")
 A333_capt_ils_bars_pos				= create_dataref("laminar/A333/buttons/capt_ls_pos", "number")
 A333_fo_ils_bars_pos				= create_dataref("laminar/A333/buttons/fo_ls_pos", "number")
+A333_chrono_capt_pos				= create_dataref("laminar/A333/buttons/chrono_capt_pos", "number")	-- glareshield CHRONO pushbuttons, 1 while held
+A333_chrono_fo_pos					= create_dataref("laminar/A333/buttons/chrono_fo_pos", "number")
 
 A333_capt_ls_bars_status			= create_dataref("laminar/A333/status/capt_ls_bars", "number")
 A333_fo_ls_bars_status				= create_dataref("laminar/A333/status/fo_ls_bars", "number")
@@ -1935,6 +1937,16 @@ simCMD_yaw_damper_tog		= wrap_command("sim/systems/yaw_damper_toggle", simCMD_ya
 
 -- FDS
 
+function A333_chrono_capt_beforeCMDhandler(phase, duration) end
+function A333_chrono_capt_afterCMDhandler(phase, duration)
+	if phase == 0 then A333_chrono_capt_pos = 1 elseif phase == 2 then A333_chrono_capt_pos = 0 end
+end
+function A333_chrono_fo_beforeCMDhandler(phase, duration) end
+function A333_chrono_fo_afterCMDhandler(phase, duration)
+	if phase == 0 then A333_chrono_fo_pos = 1 elseif phase == 2 then A333_chrono_fo_pos = 0 end
+end
+simCMD_chrono_capt			= wrap_command("sim/instruments/chrono2_cycle", A333_chrono_capt_beforeCMDhandler, A333_chrono_capt_afterCMDhandler)
+simCMD_chrono_fo			= wrap_command("sim/instruments/chrono3_cycle", A333_chrono_fo_beforeCMDhandler, A333_chrono_fo_afterCMDhandler)
 simCMD_capt_flight_director	= wrap_command("sim/autopilot/fdir_command_bars_toggle", simCMD_capt_flight_directorbeforeCMDhandler, simCMD_capt_flight_directorafterCMDhandler)
 simCMD_fo_flight_director	= wrap_command("sim/autopilot/fdir2_command_bars_toggle", simCMD_fo_flight_directorbeforeCMDhandler, simCMD_fo_flight_directorafterCMDhandler)
 
@@ -2046,9 +2058,7 @@ function A333_capt_EFIS_knob_right_CMDhandler(phase, duration)
 		elseif A333_EFIS_mode_knob_captain == 2 then
 			A333_EFIS_mode_knob_captain = 3
 		elseif A333_EFIS_mode_knob_captain == 3 then
-			A333_EFIS_mode_knob_captain = 4
-		elseif A333_EFIS_mode_knob_captain == 4 then
-			A333_EFIS_mode_knob_captain = 5
+			A333_EFIS_mode_knob_captain = 4				-- PLAN is the last position (the A330's ENG is not on the A320)
 		end
 	end
 end
@@ -2078,9 +2088,7 @@ function A333_fo_EFIS_knob_right_CMDhandler(phase, duration)
 		elseif A333_EFIS_mode_knob_fo == 2 then
 			A333_EFIS_mode_knob_fo = 3
 		elseif A333_EFIS_mode_knob_fo == 3 then
-			A333_EFIS_mode_knob_fo = 4
-		elseif A333_EFIS_mode_knob_fo == 4 then
-			A333_EFIS_mode_knob_fo = 5
+			A333_EFIS_mode_knob_fo = 4					-- PLAN is the last position (the A330's ENG is not on the A320)
 		end
 	end
 end
@@ -4309,6 +4317,19 @@ function A333_pull_std_fo_pullCMDhandler(phase, duration)
 	end
 end
 
+-- one click on the baro knob: pull for STD when on QNH, push back to QNH when on STD (as on the A320)
+local capt_std_toggle_pull, fo_std_toggle_pull = true, true
+
+function A333_baro_std_capt_toggleCMDhandler(phase, duration)
+	if phase == 0 then capt_std_toggle_pull = (A333_capt_baro_mode == 0) end
+	if capt_std_toggle_pull then A333_pull_std_capt_pullCMDhandler(phase, duration) else A333_pull_std_capt_pushCMDhandler(phase, duration) end
+end
+
+function A333_baro_std_fo_toggleCMDhandler(phase, duration)
+	if phase == 0 then fo_std_toggle_pull = (A333_fo_baro_mode == 0) end
+	if fo_std_toggle_pull then A333_pull_std_fo_pullCMDhandler(phase, duration) else A333_pull_std_fo_pushCMDhandler(phase, duration) end
+end
+
 
 
 function A333_capt_inHg_CMDhandler(phase, duration)
@@ -4800,6 +4821,8 @@ A333CMD_pull_std_capt_push				= create_command("laminar/A333/push/baro/capt_std"
 A333CMD_pull_std_fo_push				= create_command("laminar/A333/push/baro/fo_std", "F/O Baro STANDARD PUSH", A333_pull_std_fo_pushCMDhandler)
 A333CMD_pull_std_capt_pull				= create_command("laminar/A333/pull/baro/capt_std", "Captain Baro STANDARD PULL", A333_pull_std_capt_pullCMDhandler)
 A333CMD_pull_std_fo_pull				= create_command("laminar/A333/pull/baro/fo_std", "F/O Baro STANDARD PULL", A333_pull_std_fo_pullCMDhandler)
+A333CMD_baro_std_capt_toggle			= create_command("laminar/A333/buttons/baro/capt_std_toggle", "Captain baro knob: pull for STD / push for QNH", A333_baro_std_capt_toggleCMDhandler)
+A333CMD_baro_std_fo_toggle				= create_command("laminar/A333/buttons/baro/fo_std_toggle", "F/O baro knob: pull for STD / push for QNH", A333_baro_std_fo_toggleCMDhandler)
 
 
 A333CMD_capt_inHg						= create_command("laminar/A333/knob/baro/capt_inHg", "Captain Baro in Hg", A333_capt_inHg_CMDhandler)
@@ -5460,6 +5483,9 @@ BASIC GPWS MODE 1 TO MODE 5 ARE STILL OPERATIVE IF THE SYS PUSH BUTTON SWITCH LI
 
 
 function A333_EFIS_mode()
+
+	if A333_EFIS_mode_knob_captain > 4 then A333_EFIS_mode_knob_captain = 4 end		-- no ENG position on the A320
+	if A333_EFIS_mode_knob_fo > 4 then A333_EFIS_mode_knob_fo = 4 end
 
 	if A333_EFIS_mode_knob_captain == 0 then					-- ROSE LS
 		simDR_EFIS_map_mode = 0

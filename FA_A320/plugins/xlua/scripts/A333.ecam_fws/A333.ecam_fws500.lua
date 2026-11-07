@@ -2324,7 +2324,7 @@ function A333_ewd_msg.LDG_MEMO.Action()
 	m.S = bOR(m.E1, m.E2)
 
 	local n = {E1 = j.S, E2 = l.S, E3 = NAPPRAL}
-	n.S = bOR3(n.E1, n.E2, g.E3)
+	n.S = bOR3(n.E1, n.E2, n.E3)
 
 	local o = {E1 = bNOT(CSIGNSONP), E2 = bNOT(EEMER)}
 	o.S = bAND(o.E1, o.E2)

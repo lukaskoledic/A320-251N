@@ -32,8 +32,7 @@ END_TELEPORT_HOTSPOT
 # MANIPULATORS (VR settings taken from the Laminar A330 where the command matches)
 ################################
 
-BEGIN_MANIP command_switch_left_right sim/autopilot/airspeed_up sim/autopilot/airspeed_down
-	HOLD_MANIP
+BEGIN_MANIP command_knob sim/autopilot/airspeed_up sim/autopilot/airspeed_down
 END_MANIP
 
 BEGIN_MANIP command_knob laminar/A333/autopilot/hdg_knob_up laminar/A333/autopilot/hdg_knob_dn

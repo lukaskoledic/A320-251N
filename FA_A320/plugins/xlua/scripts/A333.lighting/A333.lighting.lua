@@ -471,7 +471,7 @@ local MCDU_KEYS = {"airport", "data", "dir_intc", "down", "fuel_pred", "index", 
 	"key_V", "key_W", "key_X", "key_Y", "key_Z", "key_clear", "key_minus", "key_overfly",
 	"key_period", "key_slash", "key_space", "legs", "ls_1l", "ls_1r", "ls_2l", "ls_2r", "ls_3l",
 	"ls_3r", "ls_4l", "ls_4r", "ls_5l", "ls_5r", "ls_6l", "ls_6r", "menu", "navrad", "next",
-	"perf", "prev", "prog", "up"}
+	"perf", "prev", "prog", "up", "sec_fpln", "atc_comm"}
 A333_mcdu_key_pos = {}
 local mcdu_key_wraps = {}
 
