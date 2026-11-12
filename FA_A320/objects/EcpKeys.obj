@@ -1523,6 +1523,7 @@ IDX	755
 
 # A320 ECAM control panel key legends (20 px/mm), the old surfaces with their press animation
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 ANIM_begin
 	ANIM_trans	0	0	0	0	-0.00099	-0.00016	0	1	laminar/A333/buttons/ecam/eng_pos
 	TRIS	0 42

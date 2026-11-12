@@ -187,6 +187,7 @@ IDX	34
 
 
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 # ISIS legends (12 px/mm), 0.3 mm over the faces; the keys' ones go in with their keys
 TRIS	0 36
 ANIM_begin

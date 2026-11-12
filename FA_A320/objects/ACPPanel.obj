@@ -107,6 +107,7 @@ IDX	22
 
 # A320 ACP 1 / 2 legends (16 px/mm) over panel-coloured patches, 0.3 mm over the face; VOICE / RESET key legends
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 TRIS	0 12
 TRIS	12 12
 ANIM_begin

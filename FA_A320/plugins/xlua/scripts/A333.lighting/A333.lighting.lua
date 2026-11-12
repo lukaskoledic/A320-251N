@@ -92,7 +92,6 @@ simDR_battery1_on				= find_dataref("sim/cockpit2/electrical/battery_on[0]")
 simDR_battery2_on				= find_dataref("sim/cockpit2/electrical/battery_on[1]")
 simDR_external_pwr_on			= find_dataref("sim/cockpit2/annunciators/external_power_on")
 
-simDR_capt_PFD_brightness		= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[0]")
 simDR_avitab_brightness			= find_dataref("avitab/brightness")	-- AviTab plugin, 0..1
 simDR_avitab_powered			= find_dataref("avitab/panel_powered")
 simDR_FMS1_brightness			= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[6]")
@@ -180,6 +179,14 @@ A320_stby_compass_on			= create_dataref("laminar/A333/lights/stby_compass_on", "
 A320_compass_target				= create_dataref("laminar/A333/misc/stby_compass_target", "number")
 A320_compass_deploy				= create_dataref("laminar/A333/misc/stby_compass_deploy", "number")
 A320_ovhd_integ_knob = 0.7
+-- pedestal lighting panels: FLOOD LT MAIN PNL and INTEG LT MAIN PNL & PED (captain's side), FLOOD LT PED (F/O's side)
+A320_flood_main_knob			= create_dataref("laminar/A333/lights/flood_main_knob", "number", A320_intlt_written)
+A320_integ_main_knob			= create_dataref("laminar/A333/lights/integ_main_knob", "number", A320_intlt_written)
+A320_flood_ped_knob				= create_dataref("laminar/A333/lights/flood_ped_knob", "number", A320_intlt_written)
+A320_main_integ_level			= create_dataref("laminar/A333/lights/main_integ_level", "number")
+A320_integ_main_knob = 0.7
+simDR_flood_main				= find_dataref("sim/cockpit2/switches/panel_brightness_ratio[1]")	-- the main panel flood spills (FDOther)
+simDR_flood_ped					= find_dataref("sim/cockpit2/switches/panel_brightness_ratio[2]")	-- the pedestal flood spill (FDOther)
 A320DR_intlt_ac1				= find_dataref("laminar/A333/ecam/elec320/ac1")
 simDR_dome_spill				= find_dataref("sim/cockpit2/switches/panel_brightness_ratio[3]")
 simDR_stby_compass_light		= find_dataref("sim/cockpit2/switches/generic_lights_switch[23]")
@@ -389,17 +396,7 @@ end
 --
 
 
-function A333_capt_pfd_brightness_up_CMDhandler(phase, duration)
-	if phase == 0 then
-		simDR_capt_PFD_brightness = math.min(1, simDR_capt_PFD_brightness + 0.1)
-	end
-end
-
-function A333_capt_pfd_brightness_dn_CMDhandler(phase, duration)
-	if phase == 0 then
-		simDR_capt_PFD_brightness = math.max(0, simDR_capt_PFD_brightness - 0.1)
-	end
-end
+-- (the captain's PFD brightness commands: A333.ilcp320, on his PFD knob)
 
 -- Tablet BRT / DIM buttons (AviTab has no brightness commands, only the dataref).
 -- Not below 0.1, so the screen never goes fully dark.
@@ -581,8 +578,6 @@ A320CMD_ice_ind_dn				= create_command("laminar/A333/toggle_switch/ice_ind_dn", 
 A333CMD_emer_exit_lt_switch_up	= create_command("laminar/A333/toggle_switch/emer_exit_lt_up", "Emergency Exit Light Switch Up", A333_emer_exit_lt_up_CMDhandler)
 A333CMD_emer_exit_lt_switch_dn	= create_command("laminar/A333/toggle_switch/emer_exit_lt_dn", "Emergency Exit Light Switch Down", A333_emer_exit_lt_dn_CMDhandler)
 
-A333CMD_capt_pfd_brightness_up	= create_command("laminar/A333/buttons/capt_pfd_brightness_up", "Captain PFD Brightness Increase", A333_capt_pfd_brightness_up_CMDhandler)
-A333CMD_capt_pfd_brightness_dn	= create_command("laminar/A333/buttons/capt_pfd_brightness_dn", "Captain PFD Brightness Decrease", A333_capt_pfd_brightness_dn_CMDhandler)
 
 A333CMD_tablet_brightness_up	= create_command("laminar/A333/buttons/tablet_brightness_up", "Tablet Brightness BRT", A333_tablet_brightness_up_CMDhandler)
 A333CMD_tablet_capt_power		= create_command("laminar/A333/buttons/tablet_capt_power", "Captain Tablet On/Off", A333_tablet_capt_power_CMDhandler)
@@ -667,6 +662,8 @@ end
 --   one on DC ESS (it works on batteries), the right one on DC 1.
 --   OVHD INTEG LT: the overhead panel integral lighting (its LIT texture, FDMain), OFF .. BRT, needs AC.
 --   ICE IND & STBY COMPASS ON / OFF: the ice indicator and standby compass lights (DC ESS).
+-- Pedestal lighting panels: FLOOD LT MAIN PNL, FLOOD LT PED (floodlights, DC), INTEG LT MAIN PNL & PED (the main
+-- panel and pedestal legends, laminar/A333/lights/main_integ_level, AC), OFF .. BRT.
 function A333_dome_lighting()
 
 	local factor = ({0, 0.3, 1})[math.floor(A333_dome_brightness_pos + 0.5) + 1] or 0
@@ -677,6 +674,12 @@ function A333_dome_lighting()
 
 	local ac = A320DR_intlt_ac1 > 0.5 or A320DR_intlt_ac2 > 0.5 or A320DR_intlt_ac_ess > 0.5
 	A320_ovhd_integ_level = ac and A320_ovhd_integ_knob or 0
+	-- FLOOD LT MAIN PNL / FLOOD LT PED: the floodlights (DC); INTEG LT MAIN PNL & PED: the main panel and pedestal
+	-- legends' integral lighting (AC), as OVHD INTEG LT for the overhead
+	local dc = A320DR_intlt_dc_ess > 0.5 or A320DR_intlt_dc1 > 0.5
+	simDR_flood_main = dc and A320_flood_main_knob or 0
+	simDR_flood_ped = dc and A320_flood_ped_knob or 0
+	A320_main_integ_level = ac and A320_integ_main_knob or 0
 	A320_stby_compass_on = (A320_ice_ind_compass >= 1 and A320DR_intlt_dc_ess > 0.5) and 1 or 0
 	simDR_stby_compass_light = A320_stby_compass_on		-- the light at the compass card (FDOther)
 	local step = SIM_PERIOD / 0.6

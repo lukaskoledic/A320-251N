@@ -1834,6 +1834,44 @@ BEGIN_SOUND_ATTACHMENT
 END_SOUND_ATTACHMENT
 
 # PULL UP / GPWS pushbuttons (CAPT, F/O)
+# weather radar panel: SYS, MULTISCAN, CCS, PWS levers and the MODE selector (GAIN / TILT: no detents, silent)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ -0.18 0.6 -15.3
+	EVENT_START_COND DELTA=laminar/A333/switches/weather_radar_pos
+	EVENT_START_COND DELTA=laminar/A333/wxr/multiscan
+	EVENT_START_COND DELTA=laminar/A333/wxr/ccs
+	EVENT_START_COND DELTA=laminar/A333/wxr/pws
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpSA
+	VEH_XYZ -0.18 0.6 -15.3
+	EVENT_START_COND DELTA=laminar/A333/wxr/mode
+END_SOUND_ATTACHMENT
+
+# instrument lighting control panels: CONSOLE/FLOOR and FOOT WARMER toggles, PFD/ND XFR pushbuttons
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=sim/cockpit2/switches/generic_lights_switch[10]
+	EVENT_START_COND DELTA=sim/cockpit2/switches/generic_lights_switch[13]
+	EVENT_START_COND DELTA=laminar/A333/switches/misc/capt_foot_warmer_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/misc/fo_foot_warmer_pos
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/ilcp/capt_xfr_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/ilcp/fo_xfr_pos > 0.5
+END_SOUND_ATTACHMENT
+
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7

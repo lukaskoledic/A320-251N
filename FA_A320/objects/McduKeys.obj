@@ -13511,6 +13511,7 @@ IDX	6749
 
 # A320 MCDU 1 / 2 key legends (20 px/mm), the old key tops with their press animation
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 ANIM_begin
 	ANIM_trans	0	0	0	0	-0.00079	-0.000125	0	1	laminar/A333/buttons/mcdu1/key_minus
 	TRIS	0 66

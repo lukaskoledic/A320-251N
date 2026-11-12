@@ -36,6 +36,9 @@ simDR_f320_running		= find_dataref("sim/flightmodel/engine/ENGN_running")
 simDR_f320_n1			= find_dataref("sim/cockpit2/engine/indicators/N1_percent")
 simDR_f320_targets		= find_dataref("sim/flightmodel/engine/ENGN_fadec_targets")
 F320_idle = {20, 20}
+F320_idle_last = {0, 0}			-- the N1 last frame (the idle is learnt only once it has settled)
+F320_idle_time = {0, 0}			-- how long the lever has been at the idle stop
+simDR_f320_period		= find_dataref("sim/operation/misc/frame_rate_period")
 
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
 
@@ -89,7 +92,19 @@ function A320_fadec320_run()
 	-- CL 0.53, FLX/MCT 0.76, TOGA 1.0; idle: the engine's own idle N1, learned at idle)
 	for i = 0, 1 do
 		local tla = simDR_f320_throttle[i]
-		if tla < 0.005 and simDR_f320_running[i] == 1 then F320_idle[i + 1] = simDR_f320_n1[i] end
+		-- idle: learnt at the idle stop, only after 8 s there with N1 settled (changing less than 0.2 %/s); until then the
+		-- idle learnt before. (Learning at once took the N1 of the thrust the lever was just brought back from, as the
+		-- engine had not started to spool down yet: the mark jumped back to the needle and stayed there.)
+		local n1 = simDR_f320_n1[i]
+		local dt = math.max(simDR_f320_period, 0.001)
+		local rate = math.abs(n1 - F320_idle_last[i + 1]) / dt
+		F320_idle_last[i + 1] = n1
+		if tla < 0.005 and simDR_f320_running[i] == 1 then
+			F320_idle_time[i + 1] = F320_idle_time[i + 1] + dt
+			if F320_idle_time[i + 1] > 8 and rate < 0.2 then F320_idle[i + 1] = n1 end
+		else
+			F320_idle_time[i + 1] = 0
+		end
 		local idle = F320_idle[i + 1]
 		local mct = simDR_f320_targets[1]
 		local n

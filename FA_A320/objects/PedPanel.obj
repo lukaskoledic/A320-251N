@@ -798,4 +798,5 @@ IDX	125
 # A320 pedestal panel legends (16 px/mm), 0.3 mm over the faces: ENG, SPEED BRAKE, COCKPIT DOOR, RUD TRIM,
 # FLAPS and the flap gate scale, PARKING BRK, GEAR
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 TRIS	0 660

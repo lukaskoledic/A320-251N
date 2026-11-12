@@ -171,6 +171,7 @@ IDX	39
 
 # ATC/TCAS panel (A320): legends decal 0.3 mm over the panel face (14 px/mm) and key-top decals (22 px/mm)
 ATTR_no_shadow
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 TRIS	0 12
 ANIM_begin
 ANIM_trans	0	0	0	-0.00000	-0.00118	-0.00020	0	1	laminar/A333/transponder/1_pos

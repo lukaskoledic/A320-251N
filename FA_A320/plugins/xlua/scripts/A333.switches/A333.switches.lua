@@ -378,6 +378,8 @@ simDR_fo_nav2_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volu
 simDR_fo_adf1_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_adf1_copilot")
 simDR_fo_adf2_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_adf2_copilot")
 simDR_fo_marker_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_mark_copilot")
+A320DR_ilcp_capt_loud				= find_dataref("laminar/A333/ilcp/capt_loud")	-- LOUD SPEAKER knobs (A333.ilcp320)
+A320DR_ilcp_fo_loud					= find_dataref("laminar/A333/ilcp/fo_loud")
 
 -- LIGHTING LEVELS
 
@@ -5982,6 +5984,16 @@ function A333_audio_sel_volume()
 		simDR_fo_marker_volume = A333DR_audio_panel_fo_volume_8
 
 	end
+
+	-- the radios are heard on the loudspeakers: each pilot's LOUD SPEAKER knob (OFF .. MAX) sets his side's volumes
+	-- (the aural alerts and voice messages are not on these)
+	local lc, lf = A320DR_ilcp_capt_loud, A320DR_ilcp_fo_loud
+	simDR_capt_com1_volume, simDR_capt_com2_volume = simDR_capt_com1_volume * lc, simDR_capt_com2_volume * lc
+	simDR_capt_LS_volume, simDR_capt_nav1_volume, simDR_capt_nav2_volume = simDR_capt_LS_volume * lc, simDR_capt_nav1_volume * lc, simDR_capt_nav2_volume * lc
+	simDR_capt_adf1_volume, simDR_capt_adf2_volume, simDR_capt_marker_volume = simDR_capt_adf1_volume * lc, simDR_capt_adf2_volume * lc, simDR_capt_marker_volume * lc
+	simDR_fo_com1_volume, simDR_fo_com2_volume = simDR_fo_com1_volume * lf, simDR_fo_com2_volume * lf
+	simDR_fo_LS_volume, simDR_fo_nav1_volume, simDR_fo_nav2_volume = simDR_fo_LS_volume * lf, simDR_fo_nav1_volume * lf, simDR_fo_nav2_volume * lf
+	simDR_fo_adf1_volume, simDR_fo_adf2_volume, simDR_fo_marker_volume = simDR_fo_adf1_volume * lf, simDR_fo_adf2_volume * lf, simDR_fo_marker_volume * lf
 
 end
 

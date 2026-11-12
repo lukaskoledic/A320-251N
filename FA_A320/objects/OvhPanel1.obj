@@ -15663,4 +15663,6 @@ ATTR_light_level	0	1	laminar/A333/lights/ovhd_integ_level
 TRIS	0 11196
 ATTR_light_level_reset
 # pedestal FLOOD LT / INTEG LT, weather radar and AIDS / DFDR panels (pedestal panel lighting)
+ATTR_light_level	0	1	laminar/A333/lights/main_integ_level
 TRIS	11196 540
+ATTR_light_level_reset
