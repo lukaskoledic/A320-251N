@@ -157,8 +157,8 @@ A333DR_init_autopilot_CD           	= create_dataref("laminar/A333/init_CD/autop
 
 function A333_trkfpa_toggle_beforeCMDhandler(phase, duration) end
 function A333_spd_mach_toggle_beforeCMDhandler(phase, duration) end
-function A333_ap1_toggle_beforeCMDhandler(phase, duration) end
-function A333_ap2_toggle_beforeCMDhandler(phase, duration) end
+function A333_ap1_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(1) end end
+function A333_ap2_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(2) end end
 function A333_loc_toggle_beforeCMDhandler(phase, duration) end
 function A333_appr_toggle_beforeCMDhandler(phase, duration) end
 function A333_alt_toggle_beforeCMDhandler(phase, duration) end
@@ -184,6 +184,7 @@ end
 
 function A333_ap1_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
+		A320_ap_after(1)
 		A333_ap1_pos = 1
 	elseif phase == 2 then
 		A333_ap1_pos = 0
@@ -192,6 +193,7 @@ end
 
 function A333_ap2_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
+		A320_ap_after(2)
 		A333_ap2_pos = 1
 	elseif phase == 2 then
 		A333_ap2_pos = 0
@@ -900,7 +902,7 @@ function A333_autopilot()
 		hdg_timer_count = hdg_timer_count + SIM_PERIOD
 	end
 
-	if hdg_timer_count >= 15 then
+	if hdg_timer_count >= 45 then					-- A320: a HDG turned in NAV shows for 45 s
 		hdg_timer_running = 0
 		hdg_timer_count = 0
 	end
@@ -1038,6 +1040,78 @@ end
 A333CMD_exped_push			= create_command("laminar/A333/autopilot/exped_push", "EXPED: expedite climb / descent", A333_exped_CMDhandler)
 
 
+-- AP 1 / AP 2 engagement (A320): X-Plane's AP n is its flight director n in mode 2 (servos).
+--  - Not on the ground with an engine running, nor in the first 5 s after lift-off: the AP pushbutton does nothing.
+--  - Both APs together only with APPR armed or engaged (LOC + G/S, or FINAL), in LAND / FLARE / ROLL OUT, or in a
+--    go-around flown with both. Otherwise engaging one disengages the other; when the dual condition ends (e.g. the
+--    APPR key pressed again), the AP engaged last disengages.
+-- The pushbuttons are X-Plane's servos_toggle / servos2_toggle (wrapped above), so the logic works from hardware too.
+simDR_ap_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+simDR_ap_fd2				= find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
+simDR_ap_appr				= find_dataref("sim/cockpit2/autopilot/approach_status")
+simDR_ap_gs					= find_dataref("sim/cockpit2/autopilot/glideslope_status")
+simDR_ap_flare				= find_dataref("sim/cockpit2/autopilot/flare_status")
+simDR_ap_rollout			= find_dataref("sim/cockpit2/autopilot/rollout_status")
+simDR_ap_eng_running		= find_dataref("sim/flightmodel/engine/ENGN_running")
+A320_ap_inhibit				= create_dataref("laminar/A333/autopilot/ap_engage_inhibit", "number")
+local ap_fd_before = {0, 0}
+local ap_airborne_sec = 0
+local ap_order = {0, 0}		-- when each AP engaged (a counter), 0 = off
+local ap_count = 0
+local ap_dual_seen = false
+
+-- (XLua reads and writes a dataref only through its global)
+local function ap_fd(n) if n == 1 then return simDR_ap_fd1 end return simDR_ap_fd2 end
+local function ap_set(n, v) if n == 1 then simDR_ap_fd1 = v else simDR_ap_fd2 = v end end
+
+local function A320_ap_dual_ok()
+	return simDR_ap_appr >= 1 or simDR_ap_gs >= 1 or simDR_ap_flare >= 1 or simDR_ap_rollout >= 1
+		or (simDR_vertical_mode == 10 and simDR_gear_on_ground == 0 and ap_dual_seen)
+end
+
+local function A320_ap_inhibited()
+	if simDR_gear_on_ground == 1 then
+		return simDR_ap_eng_running[0] == 1 or simDR_ap_eng_running[1] == 1
+	end
+	return ap_airborne_sec < 5
+end
+
+function A320_ap_before(n)
+	ap_fd_before[n] = ap_fd(n)
+end
+
+function A320_ap_after(n)
+	if ap_fd_before[n] == 2 or ap_fd(n) ~= 2 then return end	-- not an engagement
+	if A320_ap_inhibited() then
+		ap_set(n, ap_fd_before[n])								-- refused: the AP does not engage
+		return
+	end
+	ap_count = ap_count + 1
+	ap_order[n] = ap_count
+	local o = 3 - n
+	if ap_fd(o) == 2 and not A320_ap_dual_ok() then
+		ap_set(o, 1)												-- the other AP disengages (its FD stays)
+		ap_order[o] = 0
+	end
+end
+
+function A320_ap_monitor()
+	if simDR_gear_on_ground == 1 then ap_airborne_sec = 0 else ap_airborne_sec = ap_airborne_sec + SIM_PERIOD end
+	A320_ap_inhibit = A320_ap_inhibited() and 1 or 0
+	for n = 1, 2 do
+		if ap_fd(n) ~= 2 then ap_order[n] = 0 elseif ap_order[n] == 0 then ap_count = ap_count + 1 ap_order[n] = ap_count end
+	end
+	local both = ap_fd(1) == 2 and ap_fd(2) == 2
+	if both and not A320_ap_dual_ok() then
+		local last = ap_order[2] > ap_order[1] and 2 or 1
+		ap_set(last, 1)
+		ap_order[last] = 0
+		both = false
+	end
+	if both and simDR_vertical_mode ~= 10 then ap_dual_seen = true end
+	if not both then ap_dual_seen = false end
+end
+
 function A333_autothrust()
 
 	if simDR_eng1_N2 >= 5 then
@@ -1162,6 +1236,7 @@ function after_physics()
 	A320_nav_arm()
 	A320_ground_managed_speed()
 	A333_exped()
+	A320_ap_monitor()
 	A333_autothrust()
 
 end

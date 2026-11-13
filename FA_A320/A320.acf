@@ -36026,7 +36026,7 @@ P acf/_cyclic_dn_trim_rat 0.000000000
 P acf/_cyclic_lf_trim_rat 0.000000000
 P acf/_cyclic_rt_trim_rat 0.000000000
 P acf/_cyclic_up_trim_rat 0.000000000
-P acf/_default_livery_name Default
+P acf/_default_livery_name Lufthansa
 P acf/_deg_psi_per_deg_def 10.000000000
 P acf/_deg_the_per_deg_def 6.000000000
 P acf/_delta3 0.000000000
@@ -143817,6 +143817,53 @@ GROUP FMAs Captain
       CLICK_DX 0
       CLICK_DY 0
 
+    gen_rotary WS AHEAD RED
+      POS 165.000000 517.000000
+      IMAGE PFD/FMA/multi/ws_ahead_red
+      DATAREF 
+      SHOW_GREATER 2.500000 sim/cockpit2/annunciators/windshear_warning_systems
+      SHOW_LESS 4.500000 sim/cockpit2/annunciators/windshear_warning_systems
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary WS AHEAD AMBER
+      POS 165.000000 517.000000
+      IMAGE PFD/FMA/multi/ws_ahead_amber
+      DATAREF 
+      SHOW_EQUAL 2.000000 sim/cockpit2/annunciators/windshear_warning_systems
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
     gen_rotary HDG FLAG
       POS 225.000000 289.000000
       IMAGE PFD/FMA/multi/hdg_flag
@@ -146219,6 +146266,53 @@ GROUP FMAs FO
       IMAGE PFD/FMA/multi/att_flag
       DATAREF 
       SHOW_EQUAL 0.000000 laminar/A333/adirs/fo_att_ok
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary WS AHEAD RED
+      POS 165.000000 5.000000
+      IMAGE PFD/FMA/multi/ws_ahead_red
+      DATAREF 
+      SHOW_GREATER 2.500000 sim/cockpit2/annunciators/windshear_warning_systems
+      SHOW_LESS 4.500000 sim/cockpit2/annunciators/windshear_warning_systems
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary WS AHEAD AMBER
+      POS 165.000000 5.000000
+      IMAGE PFD/FMA/multi/ws_ahead_amber
+      DATAREF 
+      SHOW_EQUAL 2.000000 sim/cockpit2/annunciators/windshear_warning_systems
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO

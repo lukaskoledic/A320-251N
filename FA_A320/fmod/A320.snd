@@ -297,9 +297,7 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/bleedair/actuators/apu_bleed
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/APU_generator_on
 	EVENT_START_COND DELTA=sim/cockpit/electrical/avionics_on
-	EVENT_START_COND DELTA=sim/cockpit2/autopilot/flight_director_mode
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_tcas_on
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_weather_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/custom_slider_on[0]
 END_SOUND_ATTACHMENT
 
@@ -930,7 +928,21 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/autopilot/a_thr_thr2_discon_pos == 1
 END_SOUND_ATTACHMENT
 
-# FCU AP 2 and A/THR pushbuttons: one click per press like AP 1 (button position set by A333.autopilot, 1 while held)
+# FCU AP 1 and captain FD pushbuttons: one click per press (they clicked on any flight_director_mode change, so
+# also when the A320 AP logic disengaged AP 1 for AP 2)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/ap1_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_fd_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU AP 2 and A/THR pushbuttons: one click per press (button position set by A333.autopilot, 1 while held)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
@@ -944,7 +956,6 @@ BEGIN_SOUND_ATTACHMENT
 END_SOUND_ATTACHMENT
 
 # F/O FD, LS (both sides), LOC and APPR pushbuttons: one click per press (1 while held).
-# The captain FD already clicks through flight_director_mode in the McpBA list above.
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7

@@ -158640,10 +158640,10 @@ IDX	76927
 	TRIS	83502 12
 	ATTR_manip_command	button	laminar/A333/buttons/dfdr_event	DFDR EVENT pushbutton
 	TRIS	83514 12
-	ATTR_manip_drag_rotate	rotate_medium	-0.22360000	0.00161000	2.32785000	-0.00000000	-0.98657709	-0.16329621	-135	135	0	0	1	0	0	laminar/A333/wxr/gain_knob	none	WXR GAIN (drag round or the wheel)
+	ATTR_manip_drag_rotate	rotate_medium	-0.22360000	0.00161000	2.32785000	-0.00000000	-0.98657709	-0.16329621	-122	122	0	0	1	0	0	laminar/A333/wxr/gain_knob	none	WXR GAIN (drag round or the wheel)
 	ATTR_manip_wheel	0.02
 	TRIS	83526 240
-	ATTR_manip_drag_rotate	rotate_medium	-0.14160000	0.00162000	2.32782000	-0.00000000	-0.98657709	-0.16329621	-127	127	0	0	1	0	0	laminar/A333/wxr/tilt_knob	none	WXR TILT (drag round or the wheel)
+	ATTR_manip_drag_rotate	rotate_medium	-0.14160000	0.00162000	2.32782000	-0.00000000	-0.98657709	-0.16329621	-134	134	0	0	1	0	0	laminar/A333/wxr/tilt_knob	none	WXR TILT (drag round or the wheel)
 	ATTR_manip_wheel	0.01
 	TRIS	83766 240
 	ATTR_manip_command_knob	rotate_medium	laminar/A333/wxr/mode_cw	laminar/A333/wxr/mode_ccw	WXR MODE: WX / WX+T / TURB / MAP
