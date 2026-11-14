@@ -5687,6 +5687,12 @@ function A333_FMAs()
 		A333_lvr_clb_status = 0
 	end
 
+	-- A320: the FMA's third line shows one message; LVR CLB / LVR MCT before LVR ASYM (they were drawn on top of
+	-- each other)
+	if A333_lvr_clb_status == 1 or A333_lvr_mct_status == 1 then
+		A333_lvr_assym = 0
+	end
+
 
 end
 

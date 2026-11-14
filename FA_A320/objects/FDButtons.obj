@@ -234902,7 +234902,7 @@ ANIM_end
 	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ANIM_end
 	ANIM_begin
-	ANIM_show	1	0	sim/cockpit2/EFIS/EFIS_terrain_onsim/cockpit2/EFIS/EFIS_terrain_on_copilot
+	ANIM_show	1	0	sim/cockpit2/EFIS/EFIS_terrain_on_copilot
 	ANIM_hide	0	0	sim/cockpit2/EFIS/EFIS_terrain_on_copilot
 	ATTR_light_level	0	1	laminar/A333/annun/legend_brightness
 	TRIS	189750 12

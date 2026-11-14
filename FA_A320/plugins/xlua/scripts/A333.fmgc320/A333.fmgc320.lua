@@ -89,28 +89,75 @@ local function srs_exit_to_climb()
 	end
 end
 
+-- TO/GA in flight (X-Plane engages it with the levers in TOGA, and itself as a speed protection):
+--  - with the slats / flaps in (FLAPS 0) there is no go-around on the A320: the vertical and lateral modes go back to
+--    the ones before (ALT, CLB / DES; V/S, FPA and the rest as OP CLB / OP DES, which hold the speed), the thrust
+--    stays the levers' (TOGA). If X-Plane engages TO/GA again within 5 s (its speed protection), that is accepted and
+--    flown as SRS: the speed held on pitch.
+--  - with them out: the go-around, SRS (the speed it had, 130 kt at least), with or without a V2 in the MCDU (without
+--    one X-Plane's TO/GA held a fixed pitch with no speed control: the speed fell to the stall).
+simCMD_f_alt_hold		= find_command("sim/autopilot/altitude_hold")
+simCMD_f_gpss			= find_command("sim/autopilot/gpss")
+simCMD_f_heading		= find_command("sim/autopilot/heading")
+simDR_f_hdg_mode		= find_dataref("sim/cockpit2/autopilot/heading_mode")
+simDR_f_gpss_status		= find_dataref("sim/cockpit2/autopilot/gpss_status")
+simDR_f_ga_flap_req		= find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
+A320_toga_reverted		= create_dataref("laminar/A333/fmgc/toga_clean_reverted", "number")	-- counts the reverts
+local prev_alt_mode = 0
+local prev_hdg_mode = 0
+local prev_gpss = 0
+local revert_time = -100
+local sim_time = 0
+
+local function toga_clean_revert()
+	A320_toga_reverted = A320_toga_reverted + 1
+	revert_time = sim_time
+	local m = prev_alt_mode
+	if m == 6 then
+		simCMD_f_alt_hold:once()
+	elseif m == 20 or m == 9 then
+		simDR_f_fms_vnav = 1
+	else
+		simCMD_f_level_change:once()
+	end
+	if prev_gpss >= 1 then
+		if simDR_f_gpss_status == 0 then simCMD_f_gpss:once() end
+	elseif prev_hdg_mode == 1 then
+		simCMD_f_heading:once()
+	end
+end
+
 function A320_srs()
 	local levers = levers_flx_toga()
+	sim_time = sim_time + SIM_PERIOD
 	if exit_pending and simDR_f_alt_mode ~= 10 then exit_pending = false end
 
-	if srs == 0 and not exit_pending and simDR_f_bugs[2] > 0 then
+	if srs == 0 and not exit_pending then
 		if simDR_f_on_ground == 1 then
 			-- take-off: levers to FLX / TOGA with the FD on, or a TO/GA already on (levers short of the detent)
-			if (levers and not levers_prev and fd_on()) or simDR_f_alt_mode == 10 then
+			if simDR_f_bugs[2] > 0 and ((levers and not levers_prev and fd_on()) or simDR_f_alt_mode == 10) then
 				srs_engage_takeoff(simDR_f_elev * 3.28084)
 			end
 		elseif simDR_f_alt_mode == 10 then
 			srs_cmd = math.max(5, math.min(18, simDR_f_pitch))
-			if simDR_f_radio_alt < 1500 and simDR_f_ias < simDR_f_bugs[2] + 40 then
+			if simDR_f_bugs[2] > 0 and simDR_f_radio_alt < 1500 and simDR_f_ias < simDR_f_bugs[2] + 40 then
 				srs_engage_takeoff(simDR_f_elev * 3.28084 - simDR_f_radio_alt)	-- a take-off going on (script reloaded)
 				srs_cmd = math.max(5, math.min(18, simDR_f_pitch))
+			elseif simDR_f_ga_flap_req < 0.05 and sim_time - revert_time > 5 and prev_alt_mode ~= 10 then
+				toga_clean_revert()						-- FLAPS 0: no go-around
 			else
-				srs = 2									-- go-around: the speed it had, 130 kt at least
+				srs = 2									-- go-around (or X-Plane's speed protection): the speed it had
 				srs_ga_target = math.max(simDR_f_ias, 130)
+				srs_cmd = math.max(0, math.min(18, simDR_f_pitch))
 			end
 		end
 	end
 	levers_prev = levers
+	if simDR_f_alt_mode ~= 10 then
+		prev_alt_mode = simDR_f_alt_mode
+		prev_hdg_mode = simDR_f_hdg_mode
+		prev_gpss = simDR_f_gpss_status
+	end
 
 	if srs == 0 then return end
 	if simDR_f_alt_mode ~= 10 then					-- another vertical mode taken by the pilot / the AP
@@ -138,7 +185,7 @@ function A320_srs()
 	-- FD pitch (X-Plane's own TO/GA pitch logic did not follow TOGA_pitch_deg): the bars and the AP fly it.
 	if simDR_f_on_ground == 0 and simDR_f_radio_alt > 5 then
 		local want = simDR_f_pitch + 0.5 * (simDR_f_ias - A320_srs_target) + 3.0 * simDR_f_accel
-		want = math.max(5, math.min(18, want))
+		want = math.max(srs == 2 and 0 or 5, math.min(18, want))		-- a go-around may lower the nose to 0 deg
 		local d = math.max(-1.5 * SIM_PERIOD, math.min(1.5 * SIM_PERIOD, want - srs_cmd))
 		srs_cmd = srs_cmd + d
 	end

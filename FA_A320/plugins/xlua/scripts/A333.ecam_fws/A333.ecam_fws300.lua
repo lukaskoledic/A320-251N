@@ -2482,6 +2482,21 @@ function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.WarningMonitor()
 
 end
 
+-- A320 THR LK (A333.ecam_fws200)
+function A333_ewd_msg.ENG_THRUST_LOCKED.WarningMonitor()
+
+	A333_ewd_msg.ENG_THRUST_LOCKED.Monitor.audio.IN = bool2logic(ENGTHRLOCKEDCHIME)	-- low 0.2 s every 5 s: chimes again
+	A333_ewd_msg.ENG_THRUST_LOCKED.Monitor.video.IN = bool2logic(ENGTHRLOCKED)
+
+end
+
+function A333_ewd_msg.AUTO_FLT_ATHR_OFF.WarningMonitor()
+
+	A333_ewd_msg.AUTO_FLT_ATHR_OFF.Monitor.audio.IN = bool2logic(AUTOFLTATHROFF)
+	A333_ewd_msg.AUTO_FLT_ATHR_OFF.Monitor.video.IN = bool2logic(AUTOFLTATHROFF)
+
+end
+
 -- A320 GPWS panel (A333.ecam_fws200)
 function A333_ewd_msg.NAV_GPWS_FAULT.WarningMonitor()
 

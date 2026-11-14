@@ -480,7 +480,9 @@ A333_ewd_msg.HYD_GY_SYS_LO_PR.CmdInputs = ':CLR:RCL:C:EC:'
 A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine = {
 	{MsgColor = 4, MsgText = ' -GREEN ENG 1 PUMP...OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
 	{MsgColor = 4, MsgText = ' -YELLOW ENG 2 PUMP..OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -PTU................OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},		-- A320: the PTU off before the yellow elec pump
 	{MsgColor = 4, MsgText = ' -YELLOW ELEC PUMP....ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' MAX SPEED......320/.77 ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
 	{MsgColor = 4, MsgText = ' MANEUVER WITH CARE     ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
@@ -750,6 +752,18 @@ A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
 }
 
 
+
+-- A320 THR LK (A333.autopilot, see A333.ecam_fws200)
+A333_ewd_msg.ENG_THRUST_LOCKED = newEWDwarningMessage('ENG_THRUST_LOCKED', 'ENG$1', 'ENG', 'THRUST LOCKED', 1, 0, 1, 0, 1, 2, 2, 0, 2, 4497)
+A333_ewd_msg.ENG_THRUST_LOCKED.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.ENG_THRUST_LOCKED.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ENG_THRUST_LOCKED.MsgLine = {
+	{MsgColor = 4, MsgText = ' -THR LEVERS.........MOVE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AUTO_FLT_ATHR_OFF = newEWDwarningMessage('AUTO_FLT_ATHR_OFF', 'AUTO FLT$1', 'AUTO FLT', 'A/THR OFF', 1, 0, 1, 0, 1, 2, 2, 0, 2, 4496)
+A333_ewd_msg.AUTO_FLT_ATHR_OFF.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.AUTO_FLT_ATHR_OFF.CmdInputs = ':CLR:RCL:C:EC:'
 
 -- A320 GPWS panel (A333.gpws, see A333.ecam_fws200)
 A333_ewd_msg.NAV_GPWS_FAULT = newEWDwarningMessage('NAV_GPWS_FAULT', 'NAV$1', 'NAV', 'GPWS FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5270)

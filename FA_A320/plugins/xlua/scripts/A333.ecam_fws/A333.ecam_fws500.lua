@@ -1252,8 +1252,10 @@ function A333_ewd_msg.HYD_GY_SYS_LO_PR.Action()
 
 	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[1].MsgStatus = bool2logic(bNOT(HGPPBOF))
 	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[2].MsgStatus = bool2logic(bNOT(HYPPBOF))
-	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[3].MsgStatus = bool2logic(c.S)
-	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[4].MsgStatus = 1
+	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[3].MsgStatus = bool2logic(bNOT(HPTUOFF))	-- A320: PTU OFF
+	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[4].MsgStatus = bool2logic(c.S)
+	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[5].MsgStatus = 1
+	A333_ewd_msg.HYD_GY_SYS_LO_PR.MsgLine[6].MsgStatus = 1
 
 end
 
@@ -1799,6 +1801,12 @@ end
 function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Action()
 
 	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ENG_THRUST_LOCKED.Action()
+
+	A333_ewd_msg.ENG_THRUST_LOCKED.MsgLine[1].MsgStatus = 1
 
 end
 

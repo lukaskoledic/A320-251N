@@ -1746,6 +1746,13 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/sound/triple_click == 1
 END_SOUND_ATTACHMENT
 
+# A320 mode reversion (A333.autopilot: e.g. OP CLB to V/S with the FCU altitude set below the aircraft)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/triple_click
+	VEH_XYZ 0 1.1 -15.7
+	EVENT_START_COND laminar/A333/autopilot/mode_reversion == 1
+END_SOUND_ATTACHMENT
+
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /a330/equipment/alerts/cpdlc_ring
 	VEH_XYZ 0 1.1 -15.7
