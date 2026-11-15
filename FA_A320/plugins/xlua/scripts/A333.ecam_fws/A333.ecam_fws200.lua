@@ -214,18 +214,18 @@ function A333_fws_global_variable_assignment()
 
     FCTP1COF        = ternary(A333_ECAM_fuel_center_xfer_any == 0, true, false)
     FCTP2COF        = ternary(A333_ECAM_fuel_center_xfer_any == 0, true, false)
-    FLTP1LP         = ternary(simDR_tank_pump_psi[0] < 0.0, true, false)
-    FLTP12F         = ternary(A333_left_pump1_pos == 1 and A333_left_pump1_pos == 1.0 and simDR_tank_pump_psi[0] < 1.0, true, false)
+    FLTP1LP         = A333DR_fws_fuel_L1 == 2					-- A320neo: wing pump low pressure (A333.systems)
+    FLTP12F         = A333DR_fws_fuel_L1 == 2 and A333DR_fws_fuel_L2 == 2
     FLTP1COF        = ternary(A333_left_pump1_pos == 0.0, true, false)
     FLTP2COF        = ternary(A333_left_pump2_pos == 0.0, true, false)
-    FLTP2LP         = ternary(simDR_tank_pump_psi[0] < 0.0, true, false)
-    FLWTLLA         = ternary(simDR_fuel_left_wing < 1100.0, true, false)
-    FLWTLLB         = ternary(simDR_fuel_left_wing < 1100.0, true, false)
+    FLTP2LP         = A333DR_fws_fuel_L2 == 2
+    FLWTLLA         = ternary(simDR_fuel_left_wing < 750.0, true, false)		-- A320: wing tank low level 750 kg
+    FLWTLLB         = ternary(simDR_fuel_left_wing < 750.0, true, false)
     FRTP1COF        = ternary(A333_right_pump1_pos == 0.0, true, false)
-    FRTP12F         = ternary(A333_right_pump1_pos == 1 and A333_right_pump2_pos == 1.0 and simDR_tank_pump_psi[1] < 1.0, true, false)
+    FRTP12F         = A333DR_fws_fuel_R1 == 2 and A333DR_fws_fuel_R2 == 2
     FRTP2COF        = ternary(A333_right_pump2_pos == 0.0, true, false)
-    FRWTLLA         = ternary(simDR_fuel_right_wing < 1100.0, true, false)
-    FRWTLLB         = ternary(simDR_fuel_right_wing < 1100.0, true, false)
+    FRWTLLA         = ternary(simDR_fuel_right_wing < 750.0, true, false)
+    FRWTLLB         = ternary(simDR_fuel_right_wing < 750.0, true, false)
     FXFVFC          = ternary(A333_fuel_crossfeed_valve_pos == 0.0, true, false)
     FXFVPBON	    = ternary(A333DR_fuel_wing_crossfeed_pos == 1.0, true, false)
 
@@ -291,6 +291,73 @@ function A333_fws_global_variable_assignment()
     GNLLGCOMPR		= ternary(simDR_tire_deflection_mtr[1] > 0.15, true, false)
     GPBRKON         = ternary(simDR_park_brake >= 0.5, true, false)
     GASKDOFF        = ternary(simDR_nosewheel_steer_on == 0, true, false)	-- A/SKID & N/W STRG switch off
+    HYDGRSVRLOAIR = A333DR_fws_green_rsvr_lo_air == 1
+    -- A320 ELEC (A333.elec)
+    ELECGEN1FAULT = A333DR_fws_gen1_fault == 1
+    ELECGEN2FAULT = A333DR_fws_gen2_fault == 1
+    ELECAPUGENFAULT = A333DR_fws_apu_gen_fault == 1
+    ELECIDG1OVHT = A333DR_fws_idg1_ovht == 1
+    ELECIDG2OVHT = A333DR_fws_idg2_ovht == 1
+    ELECGALLEYSHED = A333DR_fws_galley_shed == 1
+    NAVGPWSFAULT = A333DR_fws_gpws_sys_fault == 1
+    NAVGPWSTERRFAULT = A333DR_fws_gpws_terr_fault == 1
+    CABPRSYS12FAULT = A333DR_fws_cabprsys12fault == 1
+    CABPRLDGELEVFAULT = A333DR_fws_cabprldgelevfault == 1
+    AIFWS_eng1_vlv_clsd = A333DR_fws_ai_eng1_vlv_clsd == 1
+    AIFWS_eng2_vlv_clsd = A333DR_fws_ai_eng2_vlv_clsd == 1
+    AIFWS_eng1_vlv_open = A333DR_fws_ai_eng1_vlv_open == 1
+    AIFWS_eng2_vlv_open = A333DR_fws_ai_eng2_vlv_open == 1
+    AIFWS_wing_l_lo_pr = A333DR_fws_ai_wing_l_lo_pr == 1
+    AIFWS_wing_r_lo_pr = A333DR_fws_ai_wing_r_lo_pr == 1
+    AIFWS_wing_lr_lo_pr = A333DR_fws_ai_wing_lr_lo_pr == 1
+    AIFWS_pitot_capt = A333DR_fws_ai_pitot_capt == 1
+    AIFWS_pitot_fo = A333DR_fws_ai_pitot_fo == 1
+    AIFWS_pitot_stby = A333DR_fws_ai_pitot_stby == 1
+    AIFWS_stat_capt = A333DR_fws_ai_stat_capt == 1
+    AIFWS_stat_fo = A333DR_fws_ai_stat_fo == 1
+    AIFWS_stat_stby = A333DR_fws_ai_stat_stby == 1
+    AIFWS_aoa_capt = A333DR_fws_ai_aoa_capt == 1
+    AIFWS_aoa_fo = A333DR_fws_ai_aoa_fo == 1
+    AIFWS_aoa_stby = A333DR_fws_ai_aoa_stby == 1
+    AIFWS_tat_capt = A333DR_fws_ai_tat_capt == 1
+    AIFWS_tat_fo = A333DR_fws_ai_tat_fo == 1
+    AIFWS_windshield_l = A333DR_fws_ai_windshield_l == 1
+    AIFWS_windshield_r = A333DR_fws_ai_windshield_r == 1
+    AIFWS_window_l = A333DR_fws_ai_window_l == 1
+    AIFWS_window_r = A333DR_fws_ai_window_r == 1
+    HYDGRSVROVHT = A333DR_fws_green_rsvr_ovht == 1
+    HYDBRSVRLOAIR = A333DR_fws_blue_rsvr_lo_air == 1
+    HYDBRSVROVHT = A333DR_fws_blue_rsvr_ovht == 1
+    HYDYRSVRLOAIR = A333DR_fws_yellow_rsvr_lo_air == 1
+    HYDYRSVROVHT = A333DR_fws_yellow_rsvr_ovht == 1
+    -- A320 ADIRS (A333.adirs): the combined faults replace the single ones
+    local adr = {A333DR_fws_adirs_adr1 == 1, A333DR_fws_adirs_adr2 == 1, A333DR_fws_adirs_adr3 == 1}
+    local ir = {A333DR_fws_adirs_ir1 == 1, A333DR_fws_adirs_ir2 == 1, A333DR_fws_adirs_ir3 == 1}
+    NAVADR123       = adr[1] and adr[2] and adr[3]
+    NAVADR12        = adr[1] and adr[2] and not NAVADR123
+    NAVADR13        = adr[1] and adr[3] and not NAVADR123
+    NAVADR23        = adr[2] and adr[3] and not NAVADR123
+    local adr2x = NAVADR123 or NAVADR12 or NAVADR13 or NAVADR23
+    NAVADR1         = adr[1] and not adr2x
+    NAVADR2         = adr[2] and not adr2x
+    NAVADR3         = adr[3] and not adr2x
+    local ir3x = ir[1] and ir[2] and ir[3]
+    NAVIR12         = ir[1] and ir[2] and not ir3x
+    NAVIR13         = ir[1] and ir[3] and not ir3x
+    NAVIR23         = ir[2] and ir[3] and not ir3x
+    local ir2x = ir3x or NAVIR12 or NAVIR13 or NAVIR23
+    NAVIR1          = ir[1] and not ir2x
+    NAVIR2          = ir[2] and not ir2x
+    NAVIR3          = ir[3] and not ir2x
+    IRS_IN_ALIGN_GT7 = A333DR_fws_align_minutes > 7
+    IRS_IN_ALIGN_7 = A333DR_fws_align_minutes == 7
+    IRS_IN_ALIGN_6 = A333DR_fws_align_minutes == 6
+    IRS_IN_ALIGN_5 = A333DR_fws_align_minutes == 5
+    IRS_IN_ALIGN_4 = A333DR_fws_align_minutes == 4
+    IRS_IN_ALIGN_3 = A333DR_fws_align_minutes == 3
+    IRS_IN_ALIGN_2 = A333DR_fws_align_minutes == 2
+    IRS_IN_ALIGN_1 = A333DR_fws_align_minutes == 1
+    IRS_IN_ALIGN_0 = A333DR_fws_align_minutes == 0
     FCTLDLAW        = simDR_fws_airbus_law == 3									-- A320 F/CTL (A333.fctl)
     FCTLALAW        = simDR_fws_airbus_law == 1 or simDR_fws_airbus_law == 2
     FCTLFAC12       = A333DR_fws_fctl_fac1 == 0 and A333DR_fws_fctl_fac2 == 0
@@ -354,18 +421,19 @@ function A333_fws_global_variable_assignment()
     HYRQLO          = ternary(HYRQ < 5.0, true, false)
     HYSLP           = ternary(A333_ECAM_hyd_yellow_status < 1.0, true, false)
 
-    IE1AIPBON       = ternary(A333_engine_anti_ice1 == 1, true, false)
-    IE1AIVF         = ternary(simDR_engine1_anti_ice_fail == 6, true, false)
-    IE1ID           = ternary(simDR_engine1_heat > 0.0, true, false)
-    IE2AIPBON       = ternary(A333_engine_anti_ice2 == 1, true, false)
-    IE2AIVF         = ternary(simDR_engine2_anti_ice_fail == 6, true, false)
-    IE2ID           = ternary(simDR_engine1_heat > 0.0, true, false)
+    -- A320 (A333.antiice): VF = valve not open with the pushbutton ON and the engine running
+    IE1AIPBON       = A333DR_fws_ai_eng1_sel == 1
+    IE1AIVF         = AIFWS_eng1_vlv_clsd
+    IE1ID           = false			-- no ice detector
+    IE2AIPBON       = A333DR_fws_ai_eng2_sel == 1
+    IE2AIVF         = AIFWS_eng2_vlv_clsd
+    IE2ID           = false
     ILWAILP         = ternary(A333_precooler1_psi < 0.25, true, false)
     ILWAIVC         = ternary(A333_wing_heat_valve_pos_left < 0.01, true, false)
     IRWAILP         = ternary(A333_precooler2_psi < 0.25, true, false)
     IRWAIVC         = ternary(A333_wing_heat_valve_pos_right < 0.01, true, false)
     IWAION		    = ternary(simDR_wing_heat_left == 1 and simDR_wing_heat_right == 1, true, false)
-    IWAIPBON        = ternary(A333_wing_anti_ice == 1.0, true, false)
+    IWAIPBON        = A333DR_fws_ai_wing_sel == 1
 
     JML1OFF         = ternary(A333_switches_engine1_start_pos == 0.0 and A333_switches_engine1_start_lift == 0.0, true, false)
     JML1ON			= ternary(A333_switches_engine1_start_pos == 1.0 and A333_switches_engine1_start_lift == 0.0, true, false)
@@ -467,7 +535,7 @@ function A333_fws_global_variable_assignment()
     NCAS_3			= simDR_cas_kts_stby
     NCAS_3_INV		= false
     NCAS_3_NCD		= ternary(NCAS_3 > 1024.0, true, false)
-    NFPBLDG3        = ternary(math.abs(simDR_flap_handle_ratio - 0.75) < 0.01 and A333_gpws_flap_status == 1, true, false)	-- float ratio: no exact compare
+    NFPBLDG3        = A333DR_fws_gpws_ldg3 == 1		-- A320: GPWS LDG FLAP 3 pushbutton ON
     NGPWSFMOF       = ternary(A333_gpws_flap_tog_pos < 0.01, true, false)
     NGPWSM          = false -- TODO: a GPWS aural alert 1 thru 5 is playing
     NGSVA           = toboolean(simDR_gs_annun)
@@ -479,7 +547,7 @@ function A333_fws_global_variable_assignment()
     NRADH_2_INV		= ternary(simDR_radio_alt_copilot_fail == 6, true, false)
     NRADH_1_NCD		= ternary(simDR_radio_alt_ht_pilot > 8192.0, true, false)
     NRADH_2_NCD		= ternary(simDR_radio_alt_ht_copilot > 8192.0, true, false)
-    NSFCONF3NS      = ternary(simDR_CONF_sel == 7, false, true)
+    NSFCONF3NS      = ternary(simDR_CONF_sel == 6, false, true)	-- CONF 3 = flap_config 6 (7 is FULL)
     NSTALL1         = ternary(simDR_stall_warning == 1, true, false)
     NTCASINIB       = toboolean(A333_audio_tcas_alert == 1)
     -- A320: VMO 350 KT / MMO 0.82 (the A330 code used 330 KT and no Mach limit)
@@ -562,7 +630,7 @@ function A333_fws_global_variable_assignment()
     UE2FIRE         = false
     UE2FPBOUT		= ternary(A333_eng2_fire_handle_pos > 0.99, true, false)
 
-    VAVEPBO         = ternary(A333_ventilation_extract_ovrd_pos >= 1.0, true, false)
+    VAVEPBO         = ternary(A333_ventilation_extract_ovrd_pos < 0.5, true, false)	-- OVRD (1 is AUTO)
 
     WALL_2			= ternary(A333_ecam_button_all_pos == 1, true, false)
     WAPU_2			= ternary(A333_ecam_button_apu_pos == 1, true, false)

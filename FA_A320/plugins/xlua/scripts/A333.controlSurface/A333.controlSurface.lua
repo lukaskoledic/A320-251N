@@ -2223,6 +2223,8 @@ end
 
 function get_conf()
 
+	-- A320 flap angles (acf): 1+F 10, 2 15, 3 20, FULL 35 deg
+
 	if simDR_flap1_deg[0] == 0.0
 		and simDR_flap1_deg[1] == 0.0
 		and simDR_flap2_deg[2] == 0.0
@@ -2292,24 +2294,24 @@ function get_conf()
 		cs.conf = '2s'
 	end
 
-	if simDR_flap1_deg[0] >= 22.0
-		and simDR_flap1_deg[1] >= 22.0
-		and simDR_flap2_deg[2] >= 22.0
-		and simDR_flap2_deg[3] >= 22.0
-		and simDR_flap2_deg[4] >= 22.0
-		and simDR_flap2_deg[5] >= 22.0
+	if simDR_flap1_deg[0] >= 19.0
+		and simDR_flap1_deg[1] >= 19.0
+		and simDR_flap2_deg[2] >= 19.0
+		and simDR_flap2_deg[3] >= 19.0
+		and simDR_flap2_deg[4] >= 19.0
+		and simDR_flap2_deg[5] >= 19.0
 		and tonumber(string.format('%.3f', simDR_slat1_ratio)) >= 1.0
 		and tonumber(string.format('%.3f', simDR_slat2_ratio)) >= 1.0
 	then
 		cs.conf = '3'
 	end
 
-	if simDR_flap1_deg[0] >= 32.0
-		and simDR_flap1_deg[1] >= 32.0
-		and simDR_flap2_deg[2] >= 32.0
-		and simDR_flap2_deg[3] >= 32.0
-		and simDR_flap2_deg[4] >= 32.0
-		and simDR_flap2_deg[5] >= 32.0
+	if simDR_flap1_deg[0] >= 33.0
+		and simDR_flap1_deg[1] >= 33.0
+		and simDR_flap2_deg[2] >= 33.0
+		and simDR_flap2_deg[3] >= 33.0
+		and simDR_flap2_deg[4] >= 33.0
+		and simDR_flap2_deg[5] >= 33.0
 		and tonumber(string.format('%.1f', simDR_slat1_ratio)) == 1.0
 		and tonumber(string.format('%.1f', simDR_slat2_ratio)) == 1.0
 	then

@@ -60,6 +60,14 @@ local wing_heat_valve_pos_right_target = 0
 
 simDR_annun_brightness			= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[15]")
 simDR_annun_brightness_switch	= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[15]")
+-- pushbutton legend glow (fd_buttons_LIT.png, ATTR_light_level in objects/FDButtons.obj): ANN LT BRT /
+-- TEST 100 %, DIM 35 %, nothing without DC power; legend_off keeps the rest of the object unlit
+A320_legend_brightness			= create_dataref("laminar/A333/annun/legend_brightness", "number")
+A320_legend_off					= create_dataref("laminar/A333/annun/legend_off", "number")
+A320DR_legend_dc1				= find_dataref("laminar/A333/ecam/elec320/dc1")
+A320DR_legend_dc2				= find_dataref("laminar/A333/ecam/elec320/dc2")
+A320DR_legend_dc_ess			= find_dataref("laminar/A333/ecam/elec320/dc_ess")
+A320DR_legend_dc_bat			= find_dataref("laminar/A333/ecam/elec320/dc_bat")
 simDR_annun_brightness2			= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[16]")
 simDR_annun_brightness2_switch	= find_dataref("sim/cockpit2/switches/instrument_brightness_ratio[16]")
 
@@ -97,8 +105,9 @@ simDR_wing_heat_fault_right		= find_dataref("sim/operation/failures/rel_ice_surf
 simDR_engine1_fire_annun		= find_dataref("sim/cockpit2/annunciators/engine_fires[0]")
 simDR_engine2_fire_annun		= find_dataref("sim/cockpit2/annunciators/engine_fires[1]")
 
-simDR_engine1_starter_fault		= find_dataref("sim/operation/failures/rel_startr0")
-simDR_engine2_starter_fault		= find_dataref("sim/operation/failures/rel_startr1")
+-- pedestal ENG FAULT: automatic start abort (A333.engpanel)
+simDR_engine1_starter_fault		= find_dataref("laminar/A333/eng/fault1")
+simDR_engine2_starter_fault		= find_dataref("laminar/A333/eng/fault2")
 
 simDR_transponder_failure		= find_dataref("sim/operation/failures/rel_xpndr")
 
@@ -135,6 +144,8 @@ A333_emer_exit_lt_switch_pos		= find_dataref("laminar/a333/switches/emer_exit_lt
 A333_probe_window_heat_monitor		= find_dataref("laminar/A333/monitors/probe_window_heat")
 
 A333_cockpit_door_lock_pos			= find_dataref("laminar/A333/switches/cockpit_door_lock_pos")
+A320DR_cdls_open					= find_dataref("laminar/A333/cockpit_door/open")
+A320DR_cdls_fault					= find_dataref("laminar/A333/cockpit_door/fault")
 
 A333DR_elt_annun					= find_dataref("laminar/A333/lights/elt")
 
@@ -156,6 +167,12 @@ A333_cargo_cond_bulk_isol_valve_pos	= find_dataref("laminar/A333/buttons/cargo_c
 A333_cargo_cond_hot_air_pos			= find_dataref("laminar/A333/buttons/cargo_cond/hot_air_pos")
 
 A333_ventilation_extract_ovrd_pos	= find_dataref("laminar/A333/buttons/ventilation_extract_ovrd_pos")
+-- BLOWER OVRD (it had the EXTRACT light); BLOWER / EXTRACT FAULT with avionics smoke
+A333_ventilation_blower_ovrd_pos	= find_dataref("laminar/A333/buttons/ventilation_blower_ovrd_pos")
+simDR_vent_avionics_smoke			= find_dataref("sim/operation/failures/rel_smoke_cpit")
+A333_annun_ventilation_blower_ovrd	= create_dataref("laminar/A333/annun/ventilation/blower_ovrd","number")
+A333_annun_ventilation_blower_fault	= create_dataref("laminar/A333/annun/ventilation/blower_fault","number")
+A333_annun_ventilation_extract_fault	= create_dataref("laminar/A333/annun/ventilation/extract_fault","number")
 A333_cabin_fan_pos					= find_dataref("laminar/A333/buttons/cabin_fan_pos")
 
 A333_adirs_ir1_mode					= find_dataref("laminar/A333/adirs/ir1_status")
@@ -192,6 +209,10 @@ A333DR_ecp_clr_pushbutton_annun			= find_dataref("laminar/A333/ecp/annun/clr_pus
 A333DR_ecp_sts_pushbutton_annun			= find_dataref("laminar/A333/ecp/annun/sts_pushbutton")
 
 A333DR_fws_apu_avail				= find_dataref("laminar/A333/fws_data/apu_avail")
+A333_ann_apu_master				= find_dataref("laminar/A333/buttons/APU_master")
+A333_ann_apu_fault					= find_dataref("laminar/A333/apu/fault")
+A333_ann_apu_start_on				= find_dataref("laminar/A333/apu/start_on")
+A333_ann_apu_avail					= find_dataref("laminar/A333/apu/avail")
 
 
 --*************************************************************************************--
@@ -230,6 +251,12 @@ A333_wing_anti_ice_fault_annun		= create_dataref("laminar/A333/annun/wing_anti_i
 
 A333_wing_heat_valve_pos_left		= create_dataref("laminar/A333/anti_ice/status/left_wing_valve_pos", "number")
 A333_wing_heat_valve_pos_right		= create_dataref("laminar/A333/anti_ice/status/right_wing_valve_pos", "number")
+A333_ann_ai_eng1_sel				= find_dataref("laminar/A333/anti_ice/eng1_sel")
+A333_ann_ai_eng2_sel				= find_dataref("laminar/A333/anti_ice/eng2_sel")
+A333_ann_ai_wing_sel				= find_dataref("laminar/A333/anti_ice/wing_sel")
+A333_ann_ai_eng1_fault				= find_dataref("laminar/A333/anti_ice/eng1_fault")
+A333_ann_ai_eng2_fault				= find_dataref("laminar/A333/anti_ice/eng2_fault")
+A333_ann_ai_wing_fault				= find_dataref("laminar/A333/anti_ice/wing_fault")
 
 A333_engine1_fire_annun				= create_dataref("laminar/A333/annun/engine1_fire", "number")
 A333_engine2_fire_annun				= create_dataref("laminar/A333/annun/engine2_fire", "number")
@@ -282,6 +309,15 @@ A333_annun_flt_ctl_turb_damp_off		= create_dataref("laminar/A333/annun/flt_ctl/t
 A333_annun_cargo_bulk_hot_air			= create_dataref("laminar/A333/annun/cargo/bulk_hot_air","number")
 A333_annun_cargo_bulk_isol_valves_off	= create_dataref("laminar/A333/annun/cargo/bulk_isol_valves_off","number")
 A333_annun_cargo_fwd_isol_valves_off	= create_dataref("laminar/A333/annun/cargo/fwd_isol_valves_off","number")
+-- CARGO VENT: the isolation valves follow the pushbuttons (AUTO open, OFF closed) and close with cargo smoke
+-- (the CARGO SMOKE test too); they take 3 s; FAULT: a valve not where it is commanded after 10 s
+A333_annun_cargo_fwd_isol_fault		= create_dataref("laminar/A333/annun/cargo/fwd_isol_fault","number")
+A333_annun_cargo_aft_isol_fault		= create_dataref("laminar/A333/annun/cargo/aft_isol_fault","number")
+A333DR_cargo_fwd_isol_valve			= create_dataref("laminar/A333/cargo/fwd_isol_valve", "number")
+A333DR_cargo_aft_isol_valve			= create_dataref("laminar/A333/cargo/aft_isol_valve", "number")
+A333DR_cargo_aft_extract_fan		= create_dataref("laminar/A333/cargo/aft_extract_fan", "number")
+A333DR_cargo_smoke_test				= find_dataref("laminar/A333/fire/cargo_test_on")
+A333_cargo_disagree = {0, 0}
 
 A333_annun_ventilation_cab_fans_off		= create_dataref("laminar/A333/annun/ventilation/cab_fans_off","number")
 A333_annun_ventilation_extract_ovrd		= create_dataref("laminar/A333/annun/ventilation/extract_ovrd","number")
@@ -301,6 +337,33 @@ A333_annun_adirs_ir1_fault				= create_dataref("laminar/A333/annun/adirs/ir1_fau
 A333_annun_adirs_ir2_fault				= create_dataref("laminar/A333/annun/adirs/ir2_fault","number")
 
 A333_annun_adirs_on_bat					= create_dataref("laminar/A333/annun/adirs/on_bat","number")
+A333_annun_adirs_adr3_fault				= create_dataref("laminar/A333/annun/adirs/adr3_fault","number")
+A333_annun_adirs_ir3_fault				= create_dataref("laminar/A333/annun/adirs/ir3_fault","number")
+
+-- A320 ADIRS (A333.adirs): FAULT = ADIRU selected on but the output lost; ON BAT
+A333_adirs_src = {
+	adr1 = find_dataref("laminar/A333/adirs/adr1_fault"),
+	adr2 = find_dataref("laminar/A333/adirs/adr2_fault"),
+	adr3 = find_dataref("laminar/A333/adirs/adr3_fault"),
+	ir1 = find_dataref("laminar/A333/adirs/ir1_fault"),
+	ir2 = find_dataref("laminar/A333/adirs/ir2_fault"),
+	ir3 = find_dataref("laminar/A333/adirs/ir3_fault"),
+	on_bat = find_dataref("laminar/A333/adirs/on_bat"),
+}
+A333_adirs3_fault = {adr = 0, ir = 0, adr_target = 0, ir_target = 0}
+
+-- IR ALIGN lights: steady while aligning, flashing on an alignment fault (A333.adirs)
+A333_annun_adirs_ir_align = {
+	ir1 = create_dataref("laminar/A333/annun/adirs/ir1_align","number"),
+	ir2 = create_dataref("laminar/A333/annun/adirs/ir2_align","number"),
+	ir3 = create_dataref("laminar/A333/annun/adirs/ir3_align","number"),
+}
+A333_adirs_align_src = {
+	ir1 = find_dataref("laminar/A333/adirs/ir1_align_lt"),
+	ir2 = find_dataref("laminar/A333/adirs/ir2_align_lt"),
+	ir3 = find_dataref("laminar/A333/adirs/ir3_align_lt"),
+}
+A333_adirs_align_lvl = {ir1 = 0, ir2 = 0, ir3 = 0, ir1_t = 0, ir2_t = 0, ir3_t = 0, flash = 0}
 
 -- GEAR
 
@@ -491,7 +554,6 @@ local cockpit_door_open_annun_target = 0
 local cockpit_door_fault_annun = 0
 local cockpit_door_fault_annun_target = 0
 
-local cockpit_door_fault_blink = 0
 
 local transponder_fail = 0
 local transponder_fail_target = 0
@@ -621,6 +683,9 @@ function A333_annunciators()
 	end
 
 	simDR_annun_brightness_switch = A333_set_animation_position(simDR_annun_brightness_switch, annun_brightness_switch_target, 0, 1, 13)
+	local legend_power = A320DR_legend_dc1 > 0.5 or A320DR_legend_dc2 > 0.5 or A320DR_legend_dc_ess > 0.5 or A320DR_legend_dc_bat > 0.5
+	A320_legend_brightness = legend_power and (A333_ann_light_switch_pos == 0 and 0.35 or 1) or 0
+	A320_legend_off = 0
 	simDR_annun_brightness2_switch = A333_set_animation_position(simDR_annun_brightness2_switch, annun_brightness_switch_target2, 0, 1, 13)
 
 -- annunciator conditions --
@@ -650,119 +715,23 @@ function A333_annunciators()
 		EFIS_terr_capt_annun_target = simDR_terr_on_nd_capt
 		EFIS_terr_fo_annun_target = simDR_terr_on_nd_fo
 
--- APU
+-- APU (A333.apu): MASTER SW ON = selection, FAULT = automatic shutdown; START ON during the
+-- start, AVAIL
 
-		if simDR_apu_fail == 6 then
-			apu_fault_annun_target = 1
-		elseif simDR_apu_fail < 6 then
-			apu_fault_annun_target = 0
-		end
+		apu_fault_annun_target = A333_ann_apu_fault
+		apu_master_on_annun_target = A333_ann_apu_master >= 0.5 and 1 or 0
+		apu_start_on_annun_target = A333_ann_apu_start_on
+		apu_avail_annun_target = A333_ann_apu_avail
 
-		if simDR_apu_mode >= 1 then
-			apu_master_on_annun_target = 1
-		elseif simDR_apu_mode < 1 then
-			apu_master_on_annun_target = 0
-		end
-
-		if simDR_apu_running == 0 then
-			apu_start_on_annun_target = 0
-			apu_avail_annun_target = 0
-		elseif simDR_apu_running == 1 then
-			if simDR_apu_N1 <= 95 then
-				apu_start_on_annun_target = 1
-				apu_avail_annun_target = 0
-			elseif simDR_apu_N1 > 95 then
-				apu_avail_annun_target = 1
-				apu_start_on_annun_target = 0
-			end
-		end
-
--- ANTI ICE
+-- ANTI ICE (A333.antiice): ON = pushbutton selection, FAULT = valve disagree / low pressure
 
 		window_probe_on_annun_target = A333_probe_window_heat_monitor
-
-		engine1_anti_ice_annun_target = simDR_engine1_heat
-		engine2_anti_ice_annun_target = simDR_engine2_heat
-
-		if simDR_wing_heat_left == 1 or simDR_wing_heat_right == 1 then
-			wing_anti_ice_annun_target = 1
-		elseif simDR_wing_heat_left == 0 and simDR_wing_heat_right == 0 then
-			wing_anti_ice_annun_target = 0
-		end
-
-		if simDR_engine1_heat == 0 then
-			engine1_heat_valve_pos_target = 0
-		elseif simDR_engine1_heat == 1 then
-			engine1_heat_valve_pos_target = 1
-		end
-
-		if simDR_engine2_heat == 0 then
-			engine2_heat_valve_pos_target = 0
-		elseif simDR_engine2_heat == 1 then
-			engine2_heat_valve_pos_target = 1
-		end
-
-		if simDR_wing_heat_left == 0 then
-			wing_heat_valve_pos_left_target = 0
-		elseif simDR_wing_heat_left == 1 then
-			wing_heat_valve_pos_left_target = 1
-		end
-
-		if simDR_wing_heat_right == 0 then
-			wing_heat_valve_pos_right_target = 0
-		elseif simDR_wing_heat_right == 1 then
-			wing_heat_valve_pos_right_target = 1
-		end
-
-		engine1_heat_valve_pos = A333_set_animation_position(engine1_heat_valve_pos, engine1_heat_valve_pos_target, 0, 1, 6)
-		engine2_heat_valve_pos = A333_set_animation_position(engine2_heat_valve_pos, engine2_heat_valve_pos_target, 0, 1, 6)
-
-		A333_wing_heat_valve_pos_left = A333_set_animation_position(A333_wing_heat_valve_pos_left, wing_heat_valve_pos_left_target, 0, 1, 4)
-		A333_wing_heat_valve_pos_right = A333_set_animation_position(A333_wing_heat_valve_pos_right, wing_heat_valve_pos_right_target, 0, 1, 4)
-
-	if simDR_engine1_anti_ice_fail ~= 6 then
-		if engine1_heat_valve_pos ~= 0 and engine1_heat_valve_pos ~= 1 then
-			engine1_anti_ice_fault_annun_target = 1
-		elseif engine1_heat_valve_pos == 1 or engine1_heat_valve_pos == 0 then
-			engine1_anti_ice_fault_annun_target = 0
-		end
-	elseif simDR_engine1_anti_ice_fail == 6 then
-		engine1_anti_ice_fault_annun_target = 1
-	end
-
-	if simDR_engine2_anti_ice_fail ~= 6 then
-		if engine2_heat_valve_pos ~= 0 and engine2_heat_valve_pos ~= 1 then
-			engine2_anti_ice_fault_annun_target = 1
-		elseif engine2_heat_valve_pos == 1 or engine2_heat_valve_pos == 0 then
-			engine2_anti_ice_fault_annun_target = 0
-		end
-	elseif simDR_engine2_anti_ice_fail == 6 then
-		engine2_anti_ice_fault_annun_target = 1
-	end
-
-	if A333_wing_heat_valve_pos_left ~= 0 and A333_wing_heat_valve_pos_left ~= 1 then
-		wing_anti_ice_fault_left_annun_target = 1
-	elseif A333_wing_heat_valve_pos_left == 1 or A333_wing_heat_valve_pos_left == 0 then
-		wing_anti_ice_fault_left_annun_target = 0
-	end
-
-	if A333_wing_heat_valve_pos_right ~= 0 and A333_wing_heat_valve_pos_right ~= 1 then
-		wing_anti_ice_fault_right_annun_target = 1
-	elseif A333_wing_heat_valve_pos_right == 1 or A333_wing_heat_valve_pos_right == 0 then
-		wing_anti_ice_fault_right_annun_target = 0
-	end
-
-	if simDR_wing_heat_fault_left ~= 6 and simDR_wing_heat_fault_right ~= 6 then
-
-		if wing_anti_ice_fault_left_annun_target == 0 and wing_anti_ice_fault_right_annun_target == 0 then
-			wing_anti_ice_fault_annun_target = 0
-		elseif wing_anti_ice_fault_left_annun_target == 1 or wing_anti_ice_fault_right_annun_target == 1 then
-			wing_anti_ice_fault_annun_target = 1
-		end
-
-	elseif simDR_wing_heat_fault_left == 6 or simDR_wing_heat_fault_right == 6 then
-		wing_anti_ice_fault_annun_target = 1
-	end
+		engine1_anti_ice_annun_target = A333_ann_ai_eng1_sel
+		engine2_anti_ice_annun_target = A333_ann_ai_eng2_sel
+		wing_anti_ice_annun_target = A333_ann_ai_wing_sel
+		engine1_anti_ice_fault_annun_target = A333_ann_ai_eng1_fault
+		engine2_anti_ice_fault_annun_target = A333_ann_ai_eng2_fault
+		wing_anti_ice_fault_annun_target = A333_ann_ai_wing_fault
 
 -- ANNUN TEST
 
@@ -883,43 +852,22 @@ function A333_annunciators2()
 
 -- ENGINE STARTER FAULT
 
-		if simDR_engine1_starter_fault == 6 then
+		if simDR_engine1_starter_fault == 1 then
 			engine1_starter_fault_annun_target = 1
-		elseif simDR_engine1_starter_fault ~= 6 then
+		elseif simDR_engine1_starter_fault ~= 1 then
 			engine1_starter_fault_annun_target = 0
 		end
 
-		if simDR_engine2_starter_fault == 6 then
+		if simDR_engine2_starter_fault == 1 then
 			engine2_starter_fault_annun_target = 1
-		elseif simDR_engine2_starter_fault ~= 6 then
+		elseif simDR_engine2_starter_fault ~= 1 then
 			engine2_starter_fault_annun_target = 0
 		end
 
--- COCKPIT DOOR LOCK
+-- COCKPIT DOOR (CDLS logic in A333.switches): OPEN door open or unlocked, FAULT no CDLS power
 
-
-		if simDR_cockpit_door == 0 then
-			if A333_cockpit_door_lock_pos == 1 then			-- need to wire up the door status when the door is set. If DOOR is open, the light stays ON.
-				cockpit_door_open_annun_target = 1
-			elseif A333_cockpit_door_lock_pos ~= 1 then
-				cockpit_door_open_annun_target = 0
-			end
-		elseif simDR_cockpit_door > 0 then
-			cockpit_door_open_annun_target = 1
-		end
-
-		cockpit_door_fault_blink = A333_set_animation_position(cockpit_door_fault_blink, A333_cockpit_door_lock_pos, 0, 1, 20)
-
-
-		if A333_cockpit_door_lock_pos == 1 then
-			if cockpit_door_fault_blink ~= 0 and cockpit_door_fault_blink ~= 1 then
-				cockpit_door_fault_annun_target = 1
-			elseif cockpit_door_fault_blink == 0 or cockpit_door_fault_blink == 1 then
-				cockpit_door_fault_annun_target = 0
-			end
-		elseif A333_cockpit_door_lock_pos ~= 1 then
-			cockpit_door_fault_annun_target = 0
-		end
+		cockpit_door_open_annun_target = A320DR_cdls_open
+		cockpit_door_fault_annun_target = A320DR_cdls_fault
 
 -- transponder fail
 
@@ -1196,75 +1144,19 @@ function A333_annunciators_ADIRS()
 			adirs_ir3_off_annun_target = 0
 		end
 
-	-- ADR FAULTS --
+	-- FAULT and ON BAT (A333.adirs) --
 
-		if A333_adirs_adr1_mode == 1 then
-			if simDR_adc1_fail_state == 6 then
-				adirs_adr1_fault_target = 1
-			elseif simDR_adc1_fail_state <=5 then
-				adirs_adr1_fault_target = 0
-			end
-		elseif A333_adirs_adr1_mode == 0 then
-			adirs_adr1_fault_target = 0
-		end
-
-		if A333_adirs_adr2_mode == 1 then
-			if simDR_adc2_fail_state == 6 then
-				adirs_adr2_fault_target = 1
-			elseif simDR_adc2_fail_state <= 5 then
-				adirs_adr2_fault_target = 0
-			end
-		elseif A333_adirs_adr2_mode == 0 then
-			adirs_adr2_fault_target = 0
-		end
-
-	-- IR FAULTS --
-
-		if A333_adirs_ir1_mode == 1 then
-			if A333_ahars1_starting == 0 then
-				if simDR_ahars1_fail_state == 6 then
-					adirs_ir1_fault_target = 1
-				elseif simDR_ahars1_fail_state <= 5 then
-					adirs_ir1_fault_target = 0
-				end
-			elseif A333_ahars1_starting == 1 then
-				adirs_ir1_fault_target = 0
-			end
-		elseif A333_adirs_ir1_mode == 0 then
-			adirs_ir1_fault_target = 0
-		end
-
-		if A333_adirs_ir2_mode == 1 then
-			if A333_ahars2_starting == 0 then
-				if simDR_ahars2_fail_state == 6 then
-					adirs_ir2_fault_target = 1
-				elseif simDR_ahars2_fail_state <= 5 then
-					adirs_ir2_fault_target = 0
-				end
-			elseif A333_ahars2_starting == 1 then
-				adirs_ir2_fault_target = 0
-			end
-		elseif A333_adirs_ir2_mode == 0 then
-			adirs_ir2_fault_target = 0
-		end
-
-	-- ON BAT ANNUN --
-
-
-
-
-		if (A333_adirs_ir1_mode == 1 and A333DR_adirs_ir1_knob >= 1) or (A333_adirs_ir2_mode == 1 and A333DR_adirs_ir2_knob >= 1) or (A333_adirs_ir3_mode == 1 and A333DR_adirs_ir3_knob >= 1) then
-			if simDR_battery1 == 1 or simDR_battery2 == 1 then
-				if simDR_gen1_amps == 0 and simDR_gen2_amps == 0 and simDR_apu_gen_amps == 0 then
-					adirs_on_bat_annun_target = 1
-				elseif simDR_gen1_amps > 0 or simDR_gen2_amps > 0 or simDR_apu_gen_amps > 0 then
-					adirs_on_bat_annun_target = 0
-				end
-			elseif simDR_battery1 == 0 and simDR_battery2 == 0 then
-				adirs_on_bat_annun_target = 0
-			end
-		elseif (A333_adirs_ir1_mode == 0 or A333DR_adirs_ir1_knob == 0) and (A333_adirs_ir2_mode == 0 or A333DR_adirs_ir2_knob == 0) and (A333_adirs_ir3_mode == 0 or A333DR_adirs_ir3_knob == 0) then
-			adirs_on_bat_annun_target = 0
+		adirs_adr1_fault_target = A333_adirs_src.adr1
+		adirs_adr2_fault_target = A333_adirs_src.adr2
+		A333_adirs3_fault.adr_target = A333_adirs_src.adr3
+		adirs_ir1_fault_target = A333_adirs_src.ir1
+		adirs_ir2_fault_target = A333_adirs_src.ir2
+		A333_adirs3_fault.ir_target = A333_adirs_src.ir3
+		adirs_on_bat_annun_target = A333_adirs_src.on_bat
+		A333_adirs_align_lvl.flash = (A333_adirs_align_lvl.flash + SIM_PERIOD) % 1
+		for _, k in ipairs({"ir1", "ir2", "ir3"}) do
+			local lt = A333_adirs_align_src[k]
+			A333_adirs_align_lvl[k .. "_t"] = (lt == 1 or (lt == 2 and A333_adirs_align_lvl.flash < 0.5)) and 1 or 0
 		end
 
 	elseif A333_ann_light_switch_pos == 2 then
@@ -1280,6 +1172,9 @@ function A333_annunciators_ADIRS()
 		adirs_adr2_fault_target = 1
 		adirs_ir1_fault_target = 1
 		adirs_ir2_fault_target = 1
+		A333_adirs3_fault.adr_target = 1
+		A333_adirs3_fault.ir_target = 1
+		A333_adirs_align_lvl.ir1_t, A333_adirs_align_lvl.ir2_t, A333_adirs_align_lvl.ir3_t = 1, 1, 1
 
 		adirs_on_bat_annun_target = 1
 
@@ -1300,6 +1195,8 @@ function A333_annunciators_ADIRS()
 	adirs_ir1_fault = A333_set_animation_position(adirs_ir1_fault, adirs_ir1_fault_target, 0, 1, 13)
 	adirs_ir2_fault = A333_set_animation_position(adirs_ir2_fault, adirs_ir2_fault_target, 0, 1, 13)
 	adirs_on_bat_annun = A333_set_animation_position(adirs_on_bat_annun, adirs_on_bat_annun_target, 0, 1, 13)
+	A333_adirs3_fault.adr = A333_set_animation_position(A333_adirs3_fault.adr, A333_adirs3_fault.adr_target, 0, 1, 13)
+	A333_adirs3_fault.ir = A333_set_animation_position(A333_adirs3_fault.ir, A333_adirs3_fault.ir_target, 0, 1, 13)
 
 -- annunciator brightness --
 
@@ -1315,6 +1212,12 @@ function A333_annunciators_ADIRS()
 	A333_annun_adirs_ir1_fault = adirs_ir1_fault * simDR_annun_brightness
 	A333_annun_adirs_ir2_fault = adirs_ir2_fault * simDR_annun_brightness
 	A333_annun_adirs_on_bat = adirs_on_bat_annun * simDR_annun_brightness
+	A333_annun_adirs_adr3_fault = A333_adirs3_fault.adr * simDR_annun_brightness
+	A333_annun_adirs_ir3_fault = A333_adirs3_fault.ir * simDR_annun_brightness
+	for _, k in ipairs({"ir1", "ir2", "ir3"}) do
+		A333_adirs_align_lvl[k] = A333_set_animation_position(A333_adirs_align_lvl[k], A333_adirs_align_lvl[k .. "_t"], 0, 1, 13)
+		A333_annun_adirs_ir_align[k] = A333_adirs_align_lvl[k] * simDR_annun_brightness
+	end
 
 end
 
@@ -1512,6 +1415,9 @@ end
 
 function A333_ecp_SetSystemPageAnnunciatorDatarefs()
 
+	-- A320: one ELEC page pushbutton, lit for the AC or the DC page
+	systemPagePushbuttonAnnunciatorTarget[4] = math.max(systemPagePushbuttonAnnunciatorTarget[4], systemPagePushbuttonAnnunciatorTarget[5])
+
 	A333_annun_ecam_mode_eng = A333_set_animation_position(A333_annun_ecam_mode_eng, systemPagePushbuttonAnnunciatorTarget[1], 0, 1, 18)
 	A333_annun_ecam_mode_bleed = A333_set_animation_position(A333_annun_ecam_mode_bleed, systemPagePushbuttonAnnunciatorTarget[2], 0, 1, 18)
 	A333_annun_ecam_mode_press = A333_set_animation_position(A333_annun_ecam_mode_press, systemPagePushbuttonAnnunciatorTarget[3], 0, 1, 18)
@@ -1590,9 +1496,37 @@ end
 
 --function before_physics()
 
+
+function A333_ventilation_lights()
+	local test = A333_ann_light_switch_pos == 2
+	local smoke = simDR_vent_avionics_smoke == 6
+	A333_annun_ventilation_blower_ovrd = ((test or A333_ventilation_blower_ovrd_pos == 0) and 1 or 0) * simDR_annun_brightness
+	A333_annun_ventilation_blower_fault = ((test or smoke) and 1 or 0) * simDR_annun_brightness
+	A333_annun_ventilation_extract_fault = ((test or smoke) and 1 or 0) * simDR_annun_brightness
+end
+
+function A333_cargo_vent()
+	local smoke = A333DR_cargo_smoke_test == 1
+	local test = A333_ann_light_switch_pos == 2
+	local cmd = {A333_cargo_cond_fwd_isol_valve_pos >= 1 and not smoke, A333_cargo_cond_bulk_isol_valve_pos >= 1 and not smoke}
+	local pos = {A333DR_cargo_fwd_isol_valve, A333DR_cargo_aft_isol_valve}
+	for v = 1, 2 do
+		local target = cmd[v] and 1 or 0
+		pos[v] = target > pos[v] and math.min(1, pos[v] + SIM_PERIOD / 3) or math.max(0, pos[v] - SIM_PERIOD / 3)
+		A333_cargo_disagree[v] = math.abs(pos[v] - target) > 0.01 and A333_cargo_disagree[v] + SIM_PERIOD or 0
+	end
+	A333DR_cargo_fwd_isol_valve = pos[1]
+	A333DR_cargo_aft_isol_valve = pos[2]
+	A333DR_cargo_aft_extract_fan = pos[2] > 0.99 and 1 or 0
+	A333_annun_cargo_fwd_isol_fault = ((test or A333_cargo_disagree[1] > 10) and 1 or 0) * simDR_annun_brightness
+	A333_annun_cargo_aft_isol_fault = ((test or A333_cargo_disagree[2] > 10) and 1 or 0) * simDR_annun_brightness
+end
+
 function after_physics()
 
 	A333_ALL_annunciators()
+	A333_cargo_vent()
+	A333_ventilation_lights()
 	A333DR_fws_apu_avail = apu_avail_annun_target
 
 end

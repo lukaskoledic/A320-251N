@@ -259,6 +259,22 @@ A333_ewd_msg.PARK_BRK_ON_CONFIG.CmdInputs = ':CLR:RCL:C:EC:'
 
 
 
+-- A320 CABIN PRESS (A333.cabpress, see A333.ecam_fws200)
+A333_ewd_msg.CAB_PR_SYS_12_FAULT = newEWDwarningMessage('CAB_PR_SYS_12_FAULT', 'CAB PR$1', 'CAB PR', 'SYS 1+2 FAULT', 1, 0, 1, 0, 1, 2, 2, 5, 2, 2910)
+A333_ewd_msg.CAB_PR_SYS_12_FAULT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.CAB_PR_SYS_12_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.CAB_PR_SYS_12_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -MODE SEL...........MAN', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -MAN V/S CTL....AS RQRD', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT = newEWDwarningMessage('CAB_PR_LDG_ELEV_FAULT', 'CAB PR$1', 'CAB PR', 'LDG ELEV FAULT', 1, 0, 1, 0, 1, 2, 2, 5, 2, 2920)
+A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -LDG ELEV....MAN ADJUST', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
 A333_ewd_msg.EXCESS_CAB_ALT = newEWDwarningMessage('EXCESS_CAB_ALT', 'CAB PR$1', 'CAB PR', 'EXCESS CAB ALT', 1, 0, 0, 0, 1, 3, 1, 3, 1, 2900)
 A333_ewd_msg.EXCESS_CAB_ALT.Inhibit = {0,1,1,1,1,0,1,1,1,1}
 A333_ewd_msg.EXCESS_CAB_ALT.CmdInputs = ':CLR:RCL:C:EC:'
@@ -733,6 +749,256 @@ A333_ewd_msg.BRAKES_ANTI_SKID_NWS_OFF.MsgLine = {
 	{MsgColor = 4, MsgText = ' MAX BRK PR......1000 PSI', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
 }
 
+
+
+-- A320 GPWS panel (A333.gpws, see A333.ecam_fws200)
+A333_ewd_msg.NAV_GPWS_FAULT = newEWDwarningMessage('NAV_GPWS_FAULT', 'NAV$1', 'NAV', 'GPWS FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5270)
+A333_ewd_msg.NAV_GPWS_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_GPWS_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_GPWS_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GPWS SYS............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT = newEWDwarningMessage('NAV_GPWS_TERR_DET_FAULT', 'NAV$1', 'NAV', 'GPWS TERR DET FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5275)
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GPWS TERR...........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+-- A320 ELEC (A333.elec, see A333.ecam_fws200)
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT = newEWDwarningMessage('ELEC_IDG_1_OIL_OVHT', 'ELEC$1', 'ELEC', 'IDG 1 OIL OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4250)
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -IDG 1..............DISC', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT = newEWDwarningMessage('ELEC_IDG_2_OIL_OVHT', 'ELEC$1', 'ELEC', 'IDG 2 OIL OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4255)
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -IDG 2..............DISC', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_GEN_1_FAULT = newEWDwarningMessage('ELEC_GEN_1_FAULT', 'ELEC$1', 'ELEC', 'GEN 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4260)
+A333_ewd_msg.ELEC_GEN_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_GEN_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GEN 1.......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = '   .IF UNSUCCESSFUL :   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -GEN 1...............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_APU_GEN_FAULT = newEWDwarningMessage('ELEC_APU_GEN_FAULT', 'ELEC$1', 'ELEC', 'APU GEN FAULT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4268)
+A333_ewd_msg.ELEC_APU_GEN_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_APU_GEN_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -APU GEN.....OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = '   .IF UNSUCCESSFUL :   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -APU GEN.............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.ELEC_GEN_2_FAULT = newEWDwarningMessage('ELEC_GEN_2_FAULT', 'ELEC$1', 'ELEC', 'GEN 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 4265)
+A333_ewd_msg.ELEC_GEN_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.ELEC_GEN_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GEN 2.......OFF THEN ON', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 3, MsgText = '   .IF UNSUCCESSFUL :   ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -GEN 2...............OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+-- A320 hydraulic reservoirs (A333.systems, see A333.ecam_fws200)
+A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR = newEWDwarningMessage('HYD_G_RSVR_LO_AIR_PR', 'HYD$1', 'HYD', 'G RSVR LO AIR PR', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5300)
+A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.MsgLine = {
+	{MsgColor = 3, MsgText = ' .IF PRESS FLUCTUATES :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -GREEN ENG 1 PUMP...OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.HYD_G_RSVR_OVHT = newEWDwarningMessage('HYD_G_RSVR_OVHT', 'HYD$1', 'HYD', 'G RSVR OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5305)
+A333_ewd_msg.HYD_G_RSVR_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_G_RSVR_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_G_RSVR_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -GREEN ENG 1 PUMP...OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR = newEWDwarningMessage('HYD_B_RSVR_LO_AIR_PR', 'HYD$1', 'HYD', 'B RSVR LO AIR PR', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5310)
+A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.MsgLine = {
+	{MsgColor = 3, MsgText = ' .IF PRESS FLUCTUATES :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -BLUE ELEC PUMP.....OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.HYD_B_RSVR_OVHT = newEWDwarningMessage('HYD_B_RSVR_OVHT', 'HYD$1', 'HYD', 'B RSVR OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5315)
+A333_ewd_msg.HYD_B_RSVR_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_B_RSVR_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_B_RSVR_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -BLUE ELEC PUMP.....OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR = newEWDwarningMessage('HYD_Y_RSVR_LO_AIR_PR', 'HYD$1', 'HYD', 'Y RSVR LO AIR PR', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5320)
+A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.MsgLine = {
+	{MsgColor = 3, MsgText = ' .IF PRESS FLUCTUATES :', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -YELLOW ENG 2 PUMP..OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -YELLOW ELEC PUMP...OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.HYD_Y_RSVR_OVHT = newEWDwarningMessage('HYD_Y_RSVR_OVHT', 'HYD$1', 'HYD', 'Y RSVR OVHT', 1, 0, 1, 0, 1, 2, 2, 6, 2, 5325)
+A333_ewd_msg.HYD_Y_RSVR_OVHT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.HYD_Y_RSVR_OVHT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.HYD_Y_RSVR_OVHT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -YELLOW ENG 2 PUMP..OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -YELLOW ELEC PUMP...OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+-- A320 ADIRS (inputs: A333.adirs, see A333.ecam_fws200)
+A333_ewd_msg.NAV_ADR_1_FAULT = newEWDwarningMessage('NAV_ADR_1_FAULT', 'NAV$1', 'NAV', 'ADR 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5200)
+A333_ewd_msg.NAV_ADR_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 1 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_2_FAULT = newEWDwarningMessage('NAV_ADR_2_FAULT', 'NAV$1', 'NAV', 'ADR 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5205)
+A333_ewd_msg.NAV_ADR_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 2 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_3_FAULT = newEWDwarningMessage('NAV_ADR_3_FAULT', 'NAV$1', 'NAV', 'ADR 3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5210)
+A333_ewd_msg.NAV_ADR_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ADR 3 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_1_2_FAULT = newEWDwarningMessage('NAV_ADR_1_2_FAULT', 'NAV$1', 'NAV', 'ADR 1+2 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5215)
+A333_ewd_msg.NAV_ADR_1_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_1_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_1_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 1 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 2 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_1_3_FAULT = newEWDwarningMessage('NAV_ADR_1_3_FAULT', 'NAV$1', 'NAV', 'ADR 1+3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5220)
+A333_ewd_msg.NAV_ADR_1_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_1_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_1_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 1 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 3 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_2_3_FAULT = newEWDwarningMessage('NAV_ADR_2_3_FAULT', 'NAV$1', 'NAV', 'ADR 2+3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5225)
+A333_ewd_msg.NAV_ADR_2_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_2_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_2_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 2 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 3 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_ADR_1_2_3_FAULT = newEWDwarningMessage('NAV_ADR_1_2_3_FAULT', 'NAV$1', 'NAV', 'ADR 1+2+3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5230)
+A333_ewd_msg.NAV_ADR_1_2_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_ADR_1_2_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_ADR_1_2_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -STBY INST..........USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 1 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 2 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -ADR 3 P/B..........OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_IR_1_FAULT = newEWDwarningMessage('NAV_IR_1_FAULT', 'NAV$1', 'NAV', 'IR 1 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5235)
+A333_ewd_msg.NAV_IR_1_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_1_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_1_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ATT HDG SWTG....CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_IR_2_FAULT = newEWDwarningMessage('NAV_IR_2_FAULT', 'NAV$1', 'NAV', 'IR 2 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5240)
+A333_ewd_msg.NAV_IR_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ATT HDG SWTG.....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_IR_3_FAULT = newEWDwarningMessage('NAV_IR_3_FAULT', 'NAV$1', 'NAV', 'IR 3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5245)
+A333_ewd_msg.NAV_IR_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_3_FAULT.MsgLine = {
+}
+
+A333_ewd_msg.NAV_IR_1_2_FAULT = newEWDwarningMessage('NAV_IR_1_2_FAULT', 'NAV$1', 'NAV', 'IR 1+2 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5250)
+A333_ewd_msg.NAV_IR_1_2_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_1_2_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_1_2_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ATT HDG SWTG....CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -STBY INST..........USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_IR_1_3_FAULT = newEWDwarningMessage('NAV_IR_1_3_FAULT', 'NAV$1', 'NAV', 'IR 1+3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5255)
+A333_ewd_msg.NAV_IR_1_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_1_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_1_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ATT HDG SWTG.....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -STBY INST..........USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.NAV_IR_2_3_FAULT = newEWDwarningMessage('NAV_IR_2_3_FAULT', 'NAV$1', 'NAV', 'IR 2+3 FAULT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 5260)
+A333_ewd_msg.NAV_IR_2_3_FAULT.Inhibit = {0,0,0,1,1,0,0,1,0,0}
+A333_ewd_msg.NAV_IR_2_3_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.NAV_IR_2_3_FAULT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -ATT HDG SWTG....CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' -STBY INST..........USE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.IRS_IN_ALIGN_GT7 = newEWDwarningMessage('IRS_IN_ALIGN_GT7', 'MEM0$0', 'IRS IN ALIGN > 7 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7930)
+A333_ewd_msg.IRS_IN_ALIGN_GT7.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_GT7.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_7 = newEWDwarningMessage('IRS_IN_ALIGN_7', 'MEM0$0', 'IRS IN ALIGN 7 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7931)
+A333_ewd_msg.IRS_IN_ALIGN_7.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_7.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_6 = newEWDwarningMessage('IRS_IN_ALIGN_6', 'MEM0$0', 'IRS IN ALIGN 6 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7932)
+A333_ewd_msg.IRS_IN_ALIGN_6.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_6.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_5 = newEWDwarningMessage('IRS_IN_ALIGN_5', 'MEM0$0', 'IRS IN ALIGN 5 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7933)
+A333_ewd_msg.IRS_IN_ALIGN_5.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_5.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_4 = newEWDwarningMessage('IRS_IN_ALIGN_4', 'MEM0$0', 'IRS IN ALIGN 4 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7934)
+A333_ewd_msg.IRS_IN_ALIGN_4.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_4.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_3 = newEWDwarningMessage('IRS_IN_ALIGN_3', 'MEM0$0', 'IRS IN ALIGN 3 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7935)
+A333_ewd_msg.IRS_IN_ALIGN_3.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_3.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_2 = newEWDwarningMessage('IRS_IN_ALIGN_2', 'MEM0$0', 'IRS IN ALIGN 2 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7936)
+A333_ewd_msg.IRS_IN_ALIGN_2.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_2.CmdInputs = ''
+
+A333_ewd_msg.IRS_IN_ALIGN_1 = newEWDwarningMessage('IRS_IN_ALIGN_1', 'MEM0$0', 'IRS IN ALIGN 1 MN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7937)
+A333_ewd_msg.IRS_IN_ALIGN_1.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_1.CmdInputs = ''
+
+-- alignment time over, waiting for the present position (MCDU INIT FROM/TO)
+A333_ewd_msg.IRS_IN_ALIGN_0 = newEWDwarningMessage('IRS_IN_ALIGN_0', 'MEM0$0', 'IRS IN ALIGN', '', 0, 0, 2, 0, 6, 0, 0, 0, 0, 7938)
+A333_ewd_msg.IRS_IN_ALIGN_0.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.IRS_IN_ALIGN_0.CmdInputs = ''
+
+
 -- A320 flight control computers and control laws (inputs: A333.fctl, see A333.ecam_fws200)
 A333_ewd_msg.F_CTL_DIRECT_LAW = newEWDwarningMessage('F_CTL_DIRECT_LAW', 'F/CTL$1', 'F/CTL', 'DIRECT LAW', 1, 0, 1, 0, 1, 2, 2, 12, 2, 5100)
 A333_ewd_msg.F_CTL_DIRECT_LAW.Inhibit = {0,0,0,0,0,0,0,0,0,0}
@@ -883,7 +1149,7 @@ A333_ewd_msg.X_BLEED_FAULT.MsgLine = {
 
 
 
-A333_ewd_msg.AI_ENG1_VALVE_CLOSED = newEWDwarningMessage('AI_ENG1_VALVE_CLOSED', 'ANTI ICE$2', 'ANTI ICE', 'ENG1 VALVE CLSD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6850)
+A333_ewd_msg.AI_ENG1_VALVE_CLOSED = newEWDwarningMessage('AI_ENG1_VALVE_CLOSED', 'ANTI ICE$2', 'ANTI ICE', 'ENG 1 VALVE CLSD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6850)
 A333_ewd_msg.AI_ENG1_VALVE_CLOSED.Inhibit = {0,0,1,1,1,0,1,1,0,0}
 A333_ewd_msg.AI_ENG1_VALVE_CLOSED.CmdInputs = ':CLR:RCL:C:EC:'
 A333_ewd_msg.AI_ENG1_VALVE_CLOSED.MsgLine = {
@@ -892,7 +1158,7 @@ A333_ewd_msg.AI_ENG1_VALVE_CLOSED.MsgLine = {
 
 
 
-A333_ewd_msg.AI_ENG2_VALVE_CLOSED = newEWDwarningMessage('AI_ENG2_VALVE_CLOSED', 'ANTI ICE$2', 'ANTI ICE', 'ENG2 VALVE CLSD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6852)
+A333_ewd_msg.AI_ENG2_VALVE_CLOSED = newEWDwarningMessage('AI_ENG2_VALVE_CLOSED', 'ANTI ICE$2', 'ANTI ICE', 'ENG 2 VALVE CLSD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6852)
 A333_ewd_msg.AI_ENG2_VALVE_CLOSED.Inhibit = {0,0,1,1,1,0,1,1,0,0}
 A333_ewd_msg.AI_ENG2_VALVE_CLOSED.CmdInputs = ':CLR:RCL:C:EC:'
 A333_ewd_msg.AI_ENG2_VALVE_CLOSED.MsgLine = {
@@ -903,6 +1169,159 @@ A333_ewd_msg.AI_ENG2_VALVE_CLOSED.MsgLine = {
 
 
 
+
+-- A320 ANTI ICE (A333.antiice, see A333.ecam_fws200)
+A333_ewd_msg.AI_ENG1_VALVE_OPEN = newEWDwarningMessage('AI_ENG1_VALVE_OPEN', 'ANTI ICE$2', 'ANTI ICE', 'ENG 1 VALVE OPEN', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6853)
+A333_ewd_msg.AI_ENG1_VALVE_OPEN.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_ENG1_VALVE_OPEN.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_ENG1_VALVE_OPEN.MsgLine = {
+}
+
+A333_ewd_msg.AI_ENG2_VALVE_OPEN = newEWDwarningMessage('AI_ENG2_VALVE_OPEN', 'ANTI ICE$2', 'ANTI ICE', 'ENG 2 VALVE OPEN', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6854)
+A333_ewd_msg.AI_ENG2_VALVE_OPEN.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_ENG2_VALVE_OPEN.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_ENG2_VALVE_OPEN.MsgLine = {
+}
+
+A333_ewd_msg.AI_L_WING_LO_PR = newEWDwarningMessage('AI_L_WING_LO_PR', 'ANTI ICE$2', 'ANTI ICE', 'L WING LO PR', 1, 0, 1, 0, 1, 2, 2, 2, 2, 6860)
+A333_ewd_msg.AI_L_WING_LO_PR.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_L_WING_LO_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_L_WING_LO_PR.MsgLine = {
+	{MsgColor = 4, MsgText = ' -X BLEED...........OPEN', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_R_WING_LO_PR = newEWDwarningMessage('AI_R_WING_LO_PR', 'ANTI ICE$2', 'ANTI ICE', 'R WING LO PR', 1, 0, 1, 0, 1, 2, 2, 2, 2, 6861)
+A333_ewd_msg.AI_R_WING_LO_PR.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_R_WING_LO_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_R_WING_LO_PR.MsgLine = {
+	{MsgColor = 4, MsgText = ' -X BLEED...........OPEN', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_LR_WING_LO_PR = newEWDwarningMessage('AI_LR_WING_LO_PR', 'ANTI ICE$2', 'ANTI ICE', 'L+R WING LO PR', 1, 0, 1, 0, 1, 2, 2, 2, 2, 6862)
+A333_ewd_msg.AI_LR_WING_LO_PR.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_LR_WING_LO_PR.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_LR_WING_LO_PR.MsgLine = {
+	{MsgColor = 4, MsgText = ' -WING ANTI ICE......OFF', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0},
+	{MsgColor = 4, MsgText = ' AVOID ICING CONDITIONS ', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_CAPT_PITOT = newEWDwarningMessage('AI_CAPT_PITOT', 'ANTI ICE$2', 'ANTI ICE', 'CAPT PITOT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6870)
+A333_ewd_msg.AI_CAPT_PITOT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_CAPT_PITOT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_CAPT_PITOT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_FO_PITOT = newEWDwarningMessage('AI_FO_PITOT', 'ANTI ICE$2', 'ANTI ICE', 'F/O PITOT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6871)
+A333_ewd_msg.AI_FO_PITOT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_FO_PITOT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_FO_PITOT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_STBY_PITOT = newEWDwarningMessage('AI_STBY_PITOT', 'ANTI ICE$2', 'ANTI ICE', 'STBY PITOT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6872)
+A333_ewd_msg.AI_STBY_PITOT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_STBY_PITOT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_STBY_PITOT.MsgLine = {
+}
+
+A333_ewd_msg.AI_CAPT_L_STAT = newEWDwarningMessage('AI_CAPT_L_STAT', 'ANTI ICE$2', 'ANTI ICE', 'CAPT L STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6873)
+A333_ewd_msg.AI_CAPT_L_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_CAPT_L_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_CAPT_L_STAT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_CAPT_R_STAT = newEWDwarningMessage('AI_CAPT_R_STAT', 'ANTI ICE$2', 'ANTI ICE', 'CAPT R STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6874)
+A333_ewd_msg.AI_CAPT_R_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_CAPT_R_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_CAPT_R_STAT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_FO_L_STAT = newEWDwarningMessage('AI_FO_L_STAT', 'ANTI ICE$2', 'ANTI ICE', 'F/O L STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6875)
+A333_ewd_msg.AI_FO_L_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_FO_L_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_FO_L_STAT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_FO_R_STAT = newEWDwarningMessage('AI_FO_R_STAT', 'ANTI ICE$2', 'ANTI ICE', 'F/O R STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6876)
+A333_ewd_msg.AI_FO_R_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_FO_R_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_FO_R_STAT.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_STBY_L_STAT = newEWDwarningMessage('AI_STBY_L_STAT', 'ANTI ICE$2', 'ANTI ICE', 'STBY L STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6877)
+A333_ewd_msg.AI_STBY_L_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_STBY_L_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_STBY_L_STAT.MsgLine = {
+}
+
+A333_ewd_msg.AI_STBY_R_STAT = newEWDwarningMessage('AI_STBY_R_STAT', 'ANTI ICE$2', 'ANTI ICE', 'STBY R STAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6878)
+A333_ewd_msg.AI_STBY_R_STAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_STBY_R_STAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_STBY_R_STAT.MsgLine = {
+}
+
+A333_ewd_msg.AI_CAPT_AOA = newEWDwarningMessage('AI_CAPT_AOA', 'ANTI ICE$2', 'ANTI ICE', 'CAPT AOA', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6879)
+A333_ewd_msg.AI_CAPT_AOA.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_CAPT_AOA.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_CAPT_AOA.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG...CAPT 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_FO_AOA = newEWDwarningMessage('AI_FO_AOA', 'ANTI ICE$2', 'ANTI ICE', 'F/O AOA', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6880)
+A333_ewd_msg.AI_FO_AOA.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_FO_AOA.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_FO_AOA.MsgLine = {
+	{MsgColor = 4, MsgText = ' -AIR DATA SWTG....F/O 3', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.AI_STBY_AOA = newEWDwarningMessage('AI_STBY_AOA', 'ANTI ICE$2', 'ANTI ICE', 'STBY AOA', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6881)
+A333_ewd_msg.AI_STBY_AOA.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_STBY_AOA.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_STBY_AOA.MsgLine = {
+}
+
+A333_ewd_msg.AI_CAPT_TAT = newEWDwarningMessage('AI_CAPT_TAT', 'ANTI ICE$2', 'ANTI ICE', 'CAPT TAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6882)
+A333_ewd_msg.AI_CAPT_TAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_CAPT_TAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_CAPT_TAT.MsgLine = {
+}
+
+A333_ewd_msg.AI_FO_TAT = newEWDwarningMessage('AI_FO_TAT', 'ANTI ICE$2', 'ANTI ICE', 'F/O TAT', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6883)
+A333_ewd_msg.AI_FO_TAT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_FO_TAT.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_FO_TAT.MsgLine = {
+}
+
+A333_ewd_msg.AI_L_WINDSHIELD = newEWDwarningMessage('AI_L_WINDSHIELD', 'ANTI ICE$2', 'ANTI ICE', 'L WINDSHIELD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6884)
+A333_ewd_msg.AI_L_WINDSHIELD.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_L_WINDSHIELD.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_L_WINDSHIELD.MsgLine = {
+}
+
+A333_ewd_msg.AI_R_WINDSHIELD = newEWDwarningMessage('AI_R_WINDSHIELD', 'ANTI ICE$2', 'ANTI ICE', 'R WINDSHIELD', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6885)
+A333_ewd_msg.AI_R_WINDSHIELD.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_R_WINDSHIELD.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_R_WINDSHIELD.MsgLine = {
+}
+
+A333_ewd_msg.AI_L_WINDOW = newEWDwarningMessage('AI_L_WINDOW', 'ANTI ICE$2', 'ANTI ICE', 'L WINDOW', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6886)
+A333_ewd_msg.AI_L_WINDOW.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_L_WINDOW.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_L_WINDOW.MsgLine = {
+}
+
+A333_ewd_msg.AI_R_WINDOW = newEWDwarningMessage('AI_R_WINDOW', 'ANTI ICE$2', 'ANTI ICE', 'R WINDOW', 1, 0, 1, 0, 1, 2, 2, 0, 2, 6887)
+A333_ewd_msg.AI_R_WINDOW.Inhibit = {0,0,1,1,1,0,1,1,0,0}
+A333_ewd_msg.AI_R_WINDOW.CmdInputs = ':CLR:RCL:C:EC:'
+A333_ewd_msg.AI_R_WINDOW.MsgLine = {
+}
+
+-- A330 (not on the A320: AI_*_WING_LO_PR)
 A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT = newEWDwarningMessage('WING_ANTI_ICE_SYS_FAULT', 'WING A.ICE$1', 'WING A.ICE', 'SYS FAULT', 1, 0, 1, 0, 1, 2, 2, 2, 2, 6900)
 A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Inhibit = {0,0,1,1,1,0,1,1,0,0}
 A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.CmdInputs = ':CLR:RCL:C:EC:'
@@ -1270,6 +1689,10 @@ A333_ewd_msg.AUTO_BRK_OFF.CmdInputs = ''
 A333_ewd_msg.CTR_TK_FEEDG = newEWDwarningMessage('CTR_TK_FEEDG', 'MEM1$19', 'CTR TK FEEDG', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9180)
 A333_ewd_msg.CTR_TK_FEEDG.Inhibit = {0,0,0,0,0,0,0,0,0,0}
 A333_ewd_msg.CTR_TK_FEEDG.CmdInputs = ''
+
+A333_ewd_msg.GALLEY_SHED = newEWDwarningMessage('GALLEY_SHED', 'MEM1$21', 'GALLEY SHED ', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9200)
+A333_ewd_msg.GALLEY_SHED.Inhibit = {0,0,0,0,0,0,0,0,0,0}
+A333_ewd_msg.GALLEY_SHED.CmdInputs = ''
 
 A333_ewd_msg.FUEL_X_FEED = newEWDwarningMessage('FUEL_X_FEED', 'MEM1$20', 'FUEL X FEED ', '', 0, 0, 2, 1, 6, 0, 0, 0, 0, 9190)
 A333_ewd_msg.FUEL_X_FEED.Inhibit = {0,0,0,0,0,0,0,0,0,0}

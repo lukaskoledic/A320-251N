@@ -1533,6 +1533,328 @@ end
 
 
 
+function A333_ewd_msg.NAV_ADR_1_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_1_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_air_data ~= -1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr1_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_2_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_2_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_air_data ~= 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_2_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr2_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_3_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_adr3_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_2_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_1_2_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_air_data ~= -1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_2_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr1_pb == 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_2_FAULT.MsgLine[3].MsgStatus = (A333DR_fws_adr2_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_1_3_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_air_data ~= 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_3_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr1_pb == 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_3_FAULT.MsgLine[3].MsgStatus = (A333DR_fws_adr3_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_2_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_2_3_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_air_data ~= -1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_2_3_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr2_pb == 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_2_3_FAULT.MsgLine[3].MsgStatus = (A333DR_fws_adr3_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_2_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.MsgLine[2].MsgStatus = (A333DR_fws_adr1_pb == 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.MsgLine[3].MsgStatus = (A333DR_fws_adr2_pb == 1) and 1 or 0
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.MsgLine[4].MsgStatus = (A333DR_fws_adr3_pb == 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_IR_1_FAULT.Action()
+
+	A333_ewd_msg.NAV_IR_1_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_att_hdg ~= -1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_IR_2_FAULT.Action()
+
+	A333_ewd_msg.NAV_IR_2_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_att_hdg ~= 1) and 1 or 0
+
+end
+
+function A333_ewd_msg.NAV_IR_3_FAULT.Action()
+
+
+end
+
+function A333_ewd_msg.NAV_IR_1_2_FAULT.Action()
+
+	A333_ewd_msg.NAV_IR_1_2_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_att_hdg ~= -1) and 1 or 0
+	A333_ewd_msg.NAV_IR_1_2_FAULT.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.NAV_IR_1_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_IR_1_3_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_att_hdg ~= 1) and 1 or 0
+	A333_ewd_msg.NAV_IR_1_3_FAULT.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.NAV_IR_2_3_FAULT.Action()
+
+	A333_ewd_msg.NAV_IR_2_3_FAULT.MsgLine[1].MsgStatus = (A333DR_fws_att_hdg ~= -1) and 1 or 0
+	A333_ewd_msg.NAV_IR_2_3_FAULT.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Action()
+
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Action()
+
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_GEN_1_FAULT.Action()
+
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_1_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_APU_GEN_FAULT.Action()
+
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.ELEC_GEN_2_FAULT.Action()
+
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.ELEC_GEN_2_FAULT.MsgLine[3].MsgStatus = 1
+
+end
+
+-- A320 ANTI ICE
+function A333_ewd_msg.AI_ENG1_VALVE_OPEN.Action()
+
+
+end
+
+function A333_ewd_msg.AI_ENG2_VALVE_OPEN.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_L_WING_LO_PR.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_R_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_R_WING_LO_PR.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_LR_WING_LO_PR.Action()
+
+	A333_ewd_msg.AI_LR_WING_LO_PR.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.AI_LR_WING_LO_PR.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_CAPT_PITOT.Action()
+
+	A333_ewd_msg.AI_CAPT_PITOT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_PITOT.Action()
+
+	A333_ewd_msg.AI_FO_PITOT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_PITOT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_L_STAT.Action()
+
+	A333_ewd_msg.AI_CAPT_L_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_CAPT_R_STAT.Action()
+
+	A333_ewd_msg.AI_CAPT_R_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_L_STAT.Action()
+
+	A333_ewd_msg.AI_FO_L_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_R_STAT.Action()
+
+	A333_ewd_msg.AI_FO_R_STAT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_L_STAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_STBY_R_STAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_AOA.Action()
+
+	A333_ewd_msg.AI_CAPT_AOA.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_FO_AOA.Action()
+
+	A333_ewd_msg.AI_FO_AOA.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.AI_STBY_AOA.Action()
+
+
+end
+
+function A333_ewd_msg.AI_CAPT_TAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_FO_TAT.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WINDSHIELD.Action()
+
+
+end
+
+function A333_ewd_msg.AI_R_WINDSHIELD.Action()
+
+
+end
+
+function A333_ewd_msg.AI_L_WINDOW.Action()
+
+
+end
+
+function A333_ewd_msg.AI_R_WINDOW.Action()
+
+
+end
+
+-- A320 CABIN PRESS
+function A333_ewd_msg.CAB_PR_SYS_12_FAULT.Action()
+
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Action()
+
+	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.NAV_GPWS_FAULT.Action()
+
+	A333_ewd_msg.NAV_GPWS_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Action()
+
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Action()
+
+	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_G_RSVR_OVHT.Action()
+
+	A333_ewd_msg.HYD_G_RSVR_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.Action()
+
+	A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.MsgLine[2].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_B_RSVR_OVHT.Action()
+
+	A333_ewd_msg.HYD_B_RSVR_OVHT.MsgLine[1].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.Action()
+
+	A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.MsgLine[2].MsgStatus = 1
+	A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.MsgLine[3].MsgStatus = 1
+
+end
+
+function A333_ewd_msg.HYD_Y_RSVR_OVHT.Action()
+
+	A333_ewd_msg.HYD_Y_RSVR_OVHT.MsgLine[1].MsgStatus = 1
+	A333_ewd_msg.HYD_Y_RSVR_OVHT.MsgLine[2].MsgStatus = 1
+
+end
+
 function A333_ewd_msg.F_CTL_DIRECT_LAW.Action()
 
 	A333_ewd_msg.F_CTL_DIRECT_LAW.MsgLine[1].MsgStatus = 1
@@ -2002,7 +2324,7 @@ function A333_ewd_msg.LDG_MEMO.Action()
 	m.S = bOR(m.E1, m.E2)
 
 	local n = {E1 = j.S, E2 = l.S, E3 = NAPPRAL}
-	n.S = bOR3(n.E1, n.E2, g.E3)
+	n.S = bOR3(n.E1, n.E2, n.E3)
 
 	local o = {E1 = bNOT(CSIGNSONP), E2 = bNOT(EEMER)}
 	o.S = bAND(o.E1, o.E2)

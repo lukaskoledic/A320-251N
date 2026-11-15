@@ -336,6 +336,9 @@ simDR_eng1_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_bu
 simDR_eng2_burning_fuel				= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
 simDR_crew_oxy						= find_dataref("sim/cockpit2/oxygen/actuators/o2_valve_on")
 simDR_pax_oxy_fail					= find_dataref("sim/operation/failures/rel_pass_o2_on")
+simDR_oxy_cabin_alt					= find_dataref("sim/cockpit2/pressurization/indicators/cabin_altitude_ft")
+A333DR_oxy_mask_guard				= create_dataref("laminar/A333/buttons/oxy/mask_guard", "number")
+A333DR_oxy_mask_guard_pos			= create_dataref("laminar/A333/buttons/oxy/mask_guard_pos", "number")
 
 simDR_ahars1_fail_state				= find_dataref("sim/operation/failures/rel_g_arthorz")
 simDR_ahars2_fail_state				= find_dataref("sim/operation/failures/rel_g_arthorz_2")
@@ -375,6 +378,8 @@ simDR_fo_nav2_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volu
 simDR_fo_adf1_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_adf1_copilot")
 simDR_fo_adf2_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_adf2_copilot")
 simDR_fo_marker_volume				= find_dataref("sim/cockpit2/radios/actuators/audio_volume_mark_copilot")
+A320DR_ilcp_capt_loud				= find_dataref("laminar/A333/ilcp/capt_loud")	-- LOUD SPEAKER knobs (A333.ilcp320)
+A320DR_ilcp_fo_loud					= find_dataref("laminar/A333/ilcp/fo_loud")
 
 -- LIGHTING LEVELS
 
@@ -472,6 +477,8 @@ A333_capt_flight_director_pos		= create_dataref("laminar/A333/buttons/capt_fd_po
 A333_fo_flight_director_pos			= create_dataref("laminar/A333/buttons/fo_fd_pos", "number")
 A333_capt_ils_bars_pos				= create_dataref("laminar/A333/buttons/capt_ls_pos", "number")
 A333_fo_ils_bars_pos				= create_dataref("laminar/A333/buttons/fo_ls_pos", "number")
+A333_chrono_capt_pos				= create_dataref("laminar/A333/buttons/chrono_capt_pos", "number")	-- glareshield CHRONO pushbuttons, 1 while held
+A333_chrono_fo_pos					= create_dataref("laminar/A333/buttons/chrono_fo_pos", "number")
 
 A333_capt_ls_bars_status			= create_dataref("laminar/A333/status/capt_ls_bars", "number")
 A333_fo_ls_bars_status				= create_dataref("laminar/A333/status/fo_ls_bars", "number")
@@ -480,11 +487,19 @@ A333_fo_ls_bars_status				= create_dataref("laminar/A333/status/fo_ls_bars", "nu
 
 A333_switches_seatbelts				= create_dataref("laminar/A333/switches/fasten_seatbelts", "number")
 A333_switches_no_smoking			= create_dataref("laminar/A333/switches/no_smoking", "number")
+simDR_signs_cabin_alt				= find_dataref("sim/cockpit2/pressurization/indicators/cabin_altitude_ft")
+A333DR_signs_ac1					= find_dataref("laminar/A333/ecam/elec320/ac1")
+A333DR_signs_dc_ess				= find_dataref("laminar/A333/ecam/elec320/dc_ess")
+A333DR_signs_dc_ess_shed			= find_dataref("laminar/A333/ecam/elec320/dc_ess_shed")
+A333_signs_emer_lights				= create_dataref("laminar/A333/lights/emer_lights_on", "number")
+A333_signs_exit_signs				= create_dataref("laminar/A333/lights/exit_signs_on", "number")
 
 ----- APU -------------------------------------------------------------------------------
 
 A333_buttons_APU_master				= create_dataref("laminar/A333/buttons/APU_master", "number")
 A333_buttons_APU_start				= create_dataref("laminar/A333/buttons/APU_start", "number")
+function A333_apu_start_request_DRhandler() end
+A333_apu_start_request				= create_dataref("laminar/A333/apu/start_request", "number", A333_apu_start_request_DRhandler)
 
 ----- ANTI ICE --------------------------------------------------------------------------
 
@@ -493,6 +508,10 @@ A333_probe_window_heat_monitor		= create_dataref("laminar/A333/monitors/probe_wi
 A333_engine_anti_ice1				= create_dataref("laminar/A333/buttons/engine_anti_ice1", "number")
 A333_engine_anti_ice2				= create_dataref("laminar/A333/buttons/engine_anti_ice2", "number")
 A333_wing_anti_ice					= create_dataref("laminar/A333/buttons/wing_anti_ice", "number")
+function A333_ai_sel_DRhandler() end
+A333_ai_eng1_sel					= create_dataref("laminar/A333/anti_ice/eng1_sel", "number", A333_ai_sel_DRhandler)
+A333_ai_eng2_sel					= create_dataref("laminar/A333/anti_ice/eng2_sel", "number", A333_ai_sel_DRhandler)
+A333_ai_wing_sel					= create_dataref("laminar/A333/anti_ice/wing_sel", "number", A333_ai_sel_DRhandler)
 
 A333_window1_temp					= create_dataref("laminar/A333/anti_ice/window_temp1", "number")
 A333_window2_temp					= create_dataref("laminar/A333/anti_ice/window_temp2", "number")
@@ -609,6 +628,39 @@ A333_elec_pump_blue_tog_pos			= create_dataref("laminar/A330/buttons/hyd/elec_bl
 A333_elec_pump_yellow_tog_pos		= create_dataref("laminar/A330/buttons/hyd/elec_yellow_tog_pos", "number")
 
 A333_ram_air_turbine_pos			= create_dataref("laminar/A330/buttons/hyd/rat_deploy_pos", "number")
+-- A320 RAT MAN ON: guarded pushbutton (guard 0 closed / 1 open, guard_pos animates it)
+A333DR_rat_guard					= create_dataref("laminar/A333/buttons/hyd/rat_guard", "number")
+A333DR_rat_guard_pos				= create_dataref("laminar/A333/buttons/hyd/rat_guard_pos", "number")
+A333DR_rat_man_pos					= create_dataref("laminar/A333/buttons/hyd/rat_man_pos", "number")
+-- BLUE ELEC PUMP guard (the pushbutton works with it open)
+A333DR_blue_pump_guard				= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard", "number")
+-- IDG 1 / 2 guards (the disconnect pushbuttons work with them open)
+A333DR_idg1_guard					= create_dataref("laminar/A333/buttons/elec/idg1_guard", "number")
+A333DR_idg1_guard_pos				= create_dataref("laminar/A333/buttons/elec/idg1_guard_pos", "number")
+A333DR_idg2_guard					= create_dataref("laminar/A333/buttons/elec/idg2_guard", "number")
+A333DR_idg2_guard_pos				= create_dataref("laminar/A333/buttons/elec/idg2_guard_pos", "number")
+simDR_idg_N2						= find_dataref("sim/cockpit2/engine/indicators/N2_percent")
+-- EMER ELEC PWR panel: GEN 1 LINE (1 normal, 0 OFF), EMER GEN TEST and RAT & EMER GEN MAN ON (guarded)
+function A333_gen1_line_written() end		-- writable: ready-to-fly / cold and dark
+A333DR_gen1_line					= create_dataref("laminar/A333/buttons/elec/gen1_line", "number", A333_gen1_line_written)
+A333DR_gen1_line_pos				= create_dataref("laminar/A333/buttons/elec/gen1_line_pos", "number")
+A333DR_emer_gen_test_guard			= create_dataref("laminar/A333/buttons/elec/emer_gen_test_guard", "number")
+A333DR_emer_gen_test_guard_pos		= create_dataref("laminar/A333/buttons/elec/emer_gen_test_guard_pos", "number")
+A333DR_emer_gen_test_pos			= create_dataref("laminar/A333/buttons/elec/emer_gen_test_pos", "number")
+A333DR_emer_man_on_guard			= create_dataref("laminar/A333/buttons/elec/emer_man_on_guard", "number")
+A333DR_emer_man_on_guard_pos		= create_dataref("laminar/A333/buttons/elec/emer_man_on_guard_pos", "number")
+A333DR_emer_man_on_pos				= create_dataref("laminar/A333/buttons/elec/emer_man_on_pos", "number")
+A333_gen_pb_target = {true, true}
+A333_emer_test_paged = false
+function A333_blue_pump_guard_pos_written() end		-- writable: the autostart opens the guard
+A333DR_blue_pump_guard_pos			= create_dataref("laminar/A333/buttons/hyd/blue_pump_guard_pos", "number", A333_blue_pump_guard_pos_written)
+simDR_hyd_ias						= find_dataref("sim/flightmodel/position/indicated_airspeed")
+simDR_rat_switch					= find_dataref("sim/cockpit2/switches/ram_air_turbine_on")
+simDR_rat_fail_on					= find_dataref("sim/operation/failures/ram_air_turbine_on")
+-- the RAT deploys only when commanded here (RAT MAN ON, AC BUS 1+2 lost); X-Plane's own
+-- deployment on a hydraulic loss (e.g. the blue pump off on the ground) is undone
+A333_rat_commanded = false
+simDR_hyd_on_ground					= find_dataref("sim/flightmodel/failures/onground_any")
 
 ---- GPWS -------------------------------------------------------------------------------
 
@@ -621,6 +673,8 @@ A333_gpws_terr_status				= create_dataref("laminar/A333/buttons/gpws/terrain_sta
 A333_gpws_sys_status				= create_dataref("laminar/A333/buttons/gpws/system_status", "number")
 A333_gpws_GS_status					= create_dataref("laminar/A333/buttons/gpws/glideslope_status", "number")
 A333_gpws_flap_status				= create_dataref("laminar/A333/buttons/gpws/flap_status", "number")
+A333_gpws_ldg3_tog_pos				= create_dataref("laminar/A333/buttons/gpws/ldg_flap3_pos", "number")
+A333_gpws_ldg3_status				= create_dataref("laminar/A333/buttons/gpws/ldg_flap3_status", "number")	-- 1 ON: CONF 3 is the landing configuration
 
 ---- CALL BUTTONS -----------------------------------------------------------------------
 
@@ -634,11 +688,20 @@ A333_call_mid_pos					= create_dataref("laminar/A333/buttons/call/mid_pos", "num
 A333_call_exit_pos					= create_dataref("laminar/A333/buttons/call/exit_pos", "number")
 A333_call_aft_pos					= create_dataref("laminar/A333/buttons/call/aft_pos", "number")
 A333_call_emergency_tog_pos			= create_dataref("laminar/A333/buttons/call/emergency_pos", "number")
+-- EMER CALL guard (the pushbutton works with it open)
+A333DR_call_emer_guard				= create_dataref("laminar/A333/buttons/call/emer_guard", "number")
+A333DR_call_emer_guard_pos			= create_dataref("laminar/A333/buttons/call/emer_guard_pos", "number")
+A333_call_emer_press_ok = false
 
 ---- MISC -------------------------------------------------------------------------------
 
 A333_rain_repellent_capt_pos		= create_dataref("laminar/A333/buttons/misc/rain_repellent_capt_pos", "number")
 A333_rain_repellent_fo_pos			= create_dataref("laminar/A333/buttons/misc/rain_repellent_fo_pos", "number")
+-- RAIN RPLNT: one push sprays repellent on that windshield, which then works for a while
+-- (X-Plane rain_repellent_switch); inhibited on the ground with the engines stopped
+simDR_rain_repellent				= find_dataref("sim/cockpit2/switches/rain_repellent_switch")
+A333_RAIN_RPLNT_TIME = 120
+A333_rain_rplnt_left = {0, 0}
 
 A333_foot_warmer_capt_pos			= create_dataref("laminar/A333/switches/misc/capt_foot_warmer_pos", "number")
 A333_foot_warmer_fo_pos				= create_dataref("laminar/A333/switches/misc/fo_foot_warmer_pos", "number")
@@ -651,6 +714,12 @@ A333_flight_recorder_ground_pos		= create_dataref("laminar/A333/buttons/rcdr/gro
 A333_flight_recorder_mode_on		= create_dataref("laminar/A333/buttons/rcdr/active_mode", "number") -- 0 - off, 1 - on, 2 - auto
 A333_cvr_erase_pos					= create_dataref("laminar/A333/buttons/cvr_erase_pos", "number")
 A333_cvr_test_pos					= create_dataref("laminar/A333/buttons/cvr_test_pos", "number")
+-- RCDR: recorders (CVR, DFDR) energized; CVR erased; CVR test tone (no tone in the sound banks)
+A333DR_rcdr_energized				= create_dataref("laminar/A333/rcdr/energized", "number")
+A333DR_rcdr_cvr_erased				= create_dataref("laminar/A333/rcdr/cvr_erased", "number")
+A333DR_rcdr_cvr_test_tone			= create_dataref("laminar/A333/rcdr/cvr_test_tone", "number")
+simDR_rcdr_bus_volts				= find_dataref("sim/cockpit2/electrical/bus_volts")
+A333_rcdr = {gnd_ctl = false, power_time = 0, shutdown_time = 1e9, erase_held = 0, test_held = false}
 
 A333_pax_sys_pos					= create_dataref("laminar/A333/buttons/pax_sys_pos", "number")
 A333_pax_satcom_pos					= create_dataref("laminar/A333/buttons/pax_satcom_pos", "number")
@@ -665,24 +734,59 @@ A333_cabin_fan_pos					= create_dataref("laminar/A333/buttons/cabin_fan_pos", "n
 
 A333_ditching_pos					= create_dataref("laminar/A333/buttons/ditching_pos", "number")
 A333_ditching_status				= create_dataref("laminar/A333/ditching_status", "number")
+A333DR_ditching_guard				= create_dataref("laminar/A333/buttons/ditching_guard", "number")
+-- aft overhead: PA IN USE (PA transmission key selected on an ACP) and COCKPIT DOOR VIDEO (OFF de-energises
+-- the cockpit door surveillance system; white OFF light)
+A320_door_video_off				= create_dataref("laminar/A333/buttons/door_video_off", "number")
+-- pedestal VIDEO pushbutton: the door cameras on the lower ECAM (laminar/A333/cockpit_door/video_sd:
+-- 0 off, 1 picture, 2 NO VIDEO with the CDSS off or unpowered)
+A320_door_video_pb_pos			= create_dataref("laminar/A333/buttons/cockpit_door_video_pos", "number")
+A320_door_video_sd				= create_dataref("laminar/A333/cockpit_door/video_sd", "number")
+A320_door_video_sel = false
+A320_door_video_on				= create_dataref("laminar/A333/cockpit_door/video_on", "number")
+A320_annun_door_video_off		= create_dataref("laminar/A333/annun/door_video_off", "number")
+A320_annun_pa_in_use				= create_dataref("laminar/A333/annun/pa_in_use", "number")
+A320DR_pa_capt					= find_dataref("laminar/A333/audio/capt/mic_status10")
+A320DR_pa_fo					= find_dataref("laminar/A333/audio/fo/mic_status10")
+A320DR_pa_obs					= find_dataref("laminar/A333/audio/obs/mic_status10")
+A320DR_cdss_dc					= find_dataref("laminar/A333/ecam/elec320/dc1")
+A320DR_aft_ovhd_brt				= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[15]")
+A320DR_aft_ovhd_ann_lt			= find_dataref("laminar/a333/switches/ann_light_pos")
+A333DR_ditching_guard_pos			= create_dataref("laminar/A333/buttons/ditching_guard_pos", "number")
 A333_ventilation_extract_ovrd_pos	= create_dataref("laminar/A333/buttons/ventilation_extract_ovrd_pos", "number")
 A333_ventilation_extract_status		= create_dataref("laminar/A333/status/ventilation_extract", "number")
+-- BLOWER: like EXTRACT, 1 AUTO, 0 OVRD (OVRD light)
+A333_ventilation_blower_ovrd_pos	= create_dataref("laminar/A333/buttons/ventilation_blower_ovrd_pos", "number")
 
 A333_door_locked_status				= create_dataref("laminar/A333/status/cockpit_door_locked", "number")
 A333_manipulator_show_hide_sts		= create_dataref("laminar/A333/status/cockpit_door_manip_hide", "number")
 A333_keypad_number					= create_dataref("laminar/A333/status/cockpit_door_keypad_value", "number")
+A320_cdls_open						= create_dataref("laminar/A333/cockpit_door/open", "number")
+A320_cdls_fault					= create_dataref("laminar/A333/cockpit_door/fault", "number")
+A320_cdls_chime					= create_dataref("laminar/A333/cockpit_door/chime", "number")		-- 1 for one frame per chime
 
 ---- EVAC -------------------------------------------------------------------------------
 
 A333_evac_command_pos				= create_dataref("laminar/A333/buttons/evac_command_pos", "number")
 A333_evac_horn_off_pos				= create_dataref("laminar/A333/buttons/evac_horn_off_pos", "number")
 A333_evac_capt_purs_pos				= create_dataref("laminar/A333/switches/evac_capt_purs_pos", "number")
+A333_evac_capt_purs_anim			= create_dataref("laminar/A333/switches/evac_capt_purs_anim", "number")
+-- COMMAND guard (the pushbutton works with it open)
+A333DR_evac_guard					= create_dataref("laminar/A333/buttons/evac_guard", "number")
+A333DR_evac_guard_pos				= create_dataref("laminar/A333/buttons/evac_guard_pos", "number")
+A333_evac_press_ok = false
 
 A333_evac_horn_on					= create_dataref("laminar/A333/sounds/evac_horn_on", "number")
 
 ---- GEAR -------------------------------------------------------------------------------
 
 A333_gear_gravity_extension_pos		= create_dataref("laminar/A333/switches/gear/grav_extension_pos", "number")
+-- A320 GRAVITY GEAR EXTN hand crank: handle folded up 0..1, turns 0..3, extended, a click every quarter turn
+A320_grav_handle_up					= create_dataref("laminar/A333/gear/grav_handle_up", "number")
+function A320_grav_crank_turns_DRhandler() end
+A320_grav_crank_turns				= create_dataref("laminar/A333/gear/grav_crank_turns", "number", A320_grav_crank_turns_DRhandler)
+A320_grav_extended					= create_dataref("laminar/A333/gear/grav_extended", "number")
+A320_grav_click						= create_dataref("laminar/A333/gear/grav_crank_click", "number")
 
 A333_auto_brake_low_pos				= create_dataref("laminar/A333/buttons/gear/auto_brake_low_pos", "number")
 A333_auto_brake_med_pos				= create_dataref("laminar/A333/buttons/gear/auto_brake_med_pos", "number")
@@ -812,6 +916,13 @@ A333_fo_visor_position			= create_dataref("laminar/a333/misc/fo_visor", "number"
 
 A333_cockpit_temp_knob_pos		= create_dataref("laminar/A333/knob/cockpit_temp", "number", A333_cockpit_temp_knob_pos_DRhandler)
 A333_cabin_temp_knob_pos		= create_dataref("laminar/A333/knob/cabin_temp", "number", A333_cabin_temp_knob_pos_DRhandler)
+-- A320: CKPT, FWD CABIN (the A330 cabin knob) and AFT CABIN selectors, -1 COLD (18 C) .. 1 HOT (30 C)
+function A333_aft_cabin_temp_knob_pos_DRhandler() end
+A333_aft_cabin_temp_knob_pos	= create_dataref("laminar/A333/knob/aft_cabin_temp", "number", A333_aft_cabin_temp_knob_pos_DRhandler)
+-- RAM AIR guard (the pushbutton works with it open)
+A333DR_ram_air_guard			= create_dataref("laminar/A333/buttons/ram_air_guard", "number")
+A333DR_ram_air_guard_pos		= create_dataref("laminar/A333/buttons/ram_air_guard_pos", "number")
+A333_ram_air_press_ok = false
 A333_fwd_cargo_temp_knob_pos	= create_dataref("laminar/A333/knob/fwd_cargo_temp", "number", A333_fwd_cargo_temp_knob_pos_DRhandler)
 A333_bulk_cargo_temp_knob_pos	= create_dataref("laminar/A333/knob/aft_cargo_temp", "number", A333_bulk_cargo_temp_knob_pos_DRhandler)
 
@@ -821,6 +932,13 @@ A333_switches_engine1_start_pos		= create_dataref("laminar/A333/switches/engine1
 A333_switches_engine2_start_pos		= create_dataref("laminar/A333/switches/engine2_start_pos", "number", A333_switches_engine2_start_pos_DRhandler)
 A333_switches_engine1_start_lift	= create_dataref("laminar/A333/switches/engine1_start_lift", "number", A333_switches_engine1_start_lift_DRhandler)
 A333_switches_engine2_start_lift	= create_dataref("laminar/A333/switches/engine2_start_lift", "number", A333_switches_engine2_start_lift_DRhandler)
+-- ENG MASTER levers (pedestal): pulled out, moved and let back into the detent; engineN_master_anim
+-- 0 OFF / 1 ON, engineN_master_lift in m. The switching (engineN_start_pos) when the lever is in the detent.
+A320_eng1_master_anim				= create_dataref("laminar/A333/switches/engine1_master_anim", "number")
+A320_eng2_master_anim				= create_dataref("laminar/A333/switches/engine2_master_anim", "number")
+A320_eng1_master_lift				= create_dataref("laminar/A333/switches/engine1_master_lift", "number")
+A320_eng2_master_lift				= create_dataref("laminar/A333/switches/engine2_master_lift", "number")
+simDR_eng_master_sw					= find_dataref("sim/cockpit2/engine/actuators/eng_master")
 
 --- FLAP / SPEEDBRAKE -------------------------------------------------------------------
 
@@ -977,98 +1095,53 @@ function A333_EFIS_fo_TERR_CMDhandler(phase, duration)
 	end
 end
 
-function A333_apu_off_beforeCMDhandler(phase, duration) end
-function A333_apu_on_beforeCMDhandler(phase, duration) end
-function A333_apu_start_beforeCMDhandler(phase, duration) end
-
-function A333_apu_off_afterCMDhandler(phase, duration)
-	if phase == 0 then
-		A333_buttons_APU_master = 0
-		simDR_apu_switch = 0
-	end
+-- A320 APU MASTER SW (alternate action) and START (momentary, latches the start request);
+-- the APU itself is A333.apu. X-Plane's APU on / off / start commands work the pushbuttons.
+function A333_apu_on_CMDhandler(phase, duration)
+	if phase == 0 then A333_buttons_APU_master = 1 end
 end
 
-function A333_apu_on_afterCMDhandler(phase, duration)
-	if phase == 0 then
-		A333_buttons_APU_master = 1
-		simDR_apu_switch = 1
-	end
+function A333_apu_off_CMDhandler(phase, duration)
+	if phase == 0 then A333_buttons_APU_master = 0 end
 end
 
-function A333_apu_start_afterCMDhandler(phase, duration)
+function A333_apu_start_CMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_buttons_APU_master == 1 then
-			simDR_apu_switch = 2
-			A333_buttons_APU_start = 1
-			if A333_switches_apu_bleed_pos == 1 then
-				apu_bleed_sentinel = 1
-			elseif A333_switches_apu_bleed_pos == 0 then
-			end
-		elseif A333_buttons_APU_master == 0 then
-			A333_buttons_APU_start = 1
-			A333_buttons_APU_master = 1
-		end
+		A333_buttons_APU_start = 1
+		A333_apu_start_request = 1
 	elseif phase == 2 then
 		A333_buttons_APU_start = 0
 	end
 end
 
+-- A320 ANTI ICE ENG 1 / ENG 2 / WING: alternate action pushbuttons; the selection is
+-- laminar/A333/anti_ice/*_sel, the valves are A333.antiice. X-Plane's electric (inlet / wing heat)
+-- and bleed (EAI / TAI) toggles all work the pushbuttons.
 function A333_inlet_heat_tog1_beforeCMDhandler(phase, duration) end
 function A333_inlet_heat_tog1_afterCMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_engine_anti_ice1 == 0 then
-			A333_engine_anti_ice1 = 1.2
-			simDR_engine1_heat = 1
-		elseif A333_engine_anti_ice1 == 1 then
-			A333_engine_anti_ice1 = 1.2
-			simDR_engine1_heat = 0
-		end
+		A333_ai_eng1_sel = 1 - A333_ai_eng1_sel
+		A333_engine_anti_ice1 = 1.2
 	elseif phase == 2 then
-		if simDR_engine1_heat == 1 then
-			A333_engine_anti_ice1 = 1
-		elseif simDR_engine1_heat == 0 then
-			A333_engine_anti_ice1 = 0
-		end
+		A333_engine_anti_ice1 = A333_ai_eng1_sel
 	end
 end
-
 function A333_inlet_heat_tog2_beforeCMDhandler(phase, duration) end
 function A333_inlet_heat_tog2_afterCMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_engine_anti_ice2 == 0 then
-			A333_engine_anti_ice2 = 1.2
-			simDR_engine2_heat = 1
-		elseif A333_engine_anti_ice2 == 1 then
-			A333_engine_anti_ice2 = 1.2
-			simDR_engine2_heat = 0
-		end
+		A333_ai_eng2_sel = 1 - A333_ai_eng2_sel
+		A333_engine_anti_ice2 = 1.2
 	elseif phase == 2 then
-		if simDR_engine2_heat == 1 then
-			A333_engine_anti_ice2 = 1
-		elseif simDR_engine2_heat == 0 then
-			A333_engine_anti_ice2 = 0
-		end
+		A333_engine_anti_ice2 = A333_ai_eng2_sel
 	end
 end
-
 function A333_wing_heat_tog_beforeCMDhandler(phase, duration) end
 function A333_wing_heat_tog_afterCMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_wing_anti_ice == 0 then
-			A333_wing_anti_ice = 1.2
-			simDR_wing_heat_left = 1
-			simDR_wing_heat_right = 1
-		elseif A333_wing_anti_ice == 1 then
-			A333_wing_anti_ice = 1.2
-			simDR_wing_heat_left = 0
-			simDR_wing_heat_right = 0
-		end
+		A333_ai_wing_sel = 1 - A333_ai_wing_sel
+		A333_wing_anti_ice = 1.2
 	elseif phase == 2 then
-		if simDR_wing_heat_left == 1 then
-			A333_wing_anti_ice = 1
-		elseif simDR_wing_heat_left == 0 then
-			A333_wing_anti_ice = 0
-		end
+		A333_wing_anti_ice = A333_ai_wing_sel
 	end
 end
 
@@ -1111,18 +1184,20 @@ function A333_engine2_cutoff_wrap_afterCMDhandler(phase, duration)
 	end
 end
 
+-- ENG MASTER levers
+
+function A320_eng_master1_on_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[1] = 1 end end
+function A320_eng_master1_off_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[1] = 0 end end
+function A320_eng_master2_on_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[2] = 1 end end
+function A320_eng_master2_off_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[2] = 0 end end
+
 -- PARKING BRAKE
 
 function A333_parking_brake_beforeCMDhandler(phase, duration) end
 function A333_parking_brake_afterCMDhandler(phase, duration)
+	-- the handle is pulled up, turned and let down in A333_knobs_switches
 	if phase == 0 then
-		if A333_switches_park_brake_pos == 0 then
-			A333_switches_park_brake_pos_tar = 1
-			A333_switches_park_brake_pos = 1
-		elseif A333_switches_park_brake_pos == 1 then
-			A333_switches_park_brake_pos_tar = 0
-			A333_switches_park_brake_pos = 0
-		end
+		A333_switches_park_brake_pos_tar = 1 - A333_switches_park_brake_pos_tar
 	end
 end
 
@@ -1212,17 +1287,14 @@ function sim_generator1_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_buttons_gen1_pos == 0 then
 			A333_buttons_gen1_pos = 1.2
-			simDR_simDR_generator1 = 1
+			A333_gen_pb_target[1] = true
 		elseif A333_buttons_gen1_pos == 1 then
 			A333_buttons_gen1_pos = 1.2
-			simDR_simDR_generator1 = 0
+			A333_gen_pb_target[1] = false
 		end
+		simDR_generator1 = (A333_gen_pb_target[1] and A333DR_gen1_line == 1) and 1 or 0
 	elseif phase == 2 then
-		if simDR_simDR_generator1 == 1 then
-			A333_buttons_gen1_pos = 1
-		elseif simDR_simDR_generator1 == 0 then
-			A333_buttons_gen1_pos = 0
-		end
+		A333_buttons_gen1_pos = A333_gen_pb_target[1] and 1 or 0
 	end
 end
 
@@ -1231,17 +1303,14 @@ function sim_generator2_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_buttons_gen2_pos == 0 then
 			A333_buttons_gen2_pos = 1.2
-			simDR_simDR_generator2 = 1
+			A333_gen_pb_target[2] = true
 		elseif A333_buttons_gen2_pos == 1 then
 			A333_buttons_gen2_pos = 1.2
-			simDR_simDR_generator2 = 0
+			A333_gen_pb_target[2] = false
 		end
+		simDR_generator2 = A333_gen_pb_target[2] and 1 or 0
 	elseif phase == 2 then
-		if simDR_simDR_generator2 == 1 then
-			A333_buttons_gen2_pos = 1
-		elseif simDR_simDR_generator2 == 0 then
-			A333_buttons_gen2_pos = 0
-		end
+		A333_buttons_gen2_pos = A333_gen_pb_target[2] and 1 or 0
 	end
 end
 
@@ -1355,24 +1424,13 @@ function sim_eng2_bleed_toggle_CMDhandler(phase, duration)
 end
 
 																	-- TODO, check and make sure that during APU shutdown, we can still control the APU gen 'actuator'
-function sim_apu_bleed_toggle_CMDhandler(phase, duration)			--	to ensure that we don't have button / state disparagement. It is self correcting, but after a button push.
+-- APU BLEED: the pushbutton selection; A333.apu opens the valve with APU AVAIL
+function sim_apu_bleed_toggle_CMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_switches_apu_bleed_pos == 0 then
-			A333_switches_apu_bleed_pos = 1.2
-			apu_bleed_pos = 1
-			apu_bleed_sentinel = 1
-		elseif A333_switches_apu_bleed_pos == 1 then
-			A333_switches_apu_bleed_pos = 1.2
-			apu_bleed_pos = 0
-			simDR_apu_bleed = 0
-			apu_bleed_sentinel = 0
-		end
+		apu_bleed_pos = A333_switches_apu_bleed_pos < 0.5 and 1 or 0
+		A333_switches_apu_bleed_pos = 1.2
 	elseif phase == 2 then
-		if apu_bleed_pos == 1 then
-			A333_switches_apu_bleed_pos = 1
-		elseif apu_bleed_pos == 0 then
-			A333_switches_apu_bleed_pos = 0
-		end
+		A333_switches_apu_bleed_pos = apu_bleed_pos
 	end
 end
 
@@ -1821,13 +1879,16 @@ simCMD_EFIS_fo_NDB	     	= wrap_command("sim/instruments/EFIS_copilot_ndb", A333
 simCMD_EFIS_capt_ARPT       = wrap_command("sim/instruments/EFIS_apt", A333_EFIS_capt_ARPT_beforeCMDhandler, A333_EFIS_capt_ARPT_afterCMDhandler)
 simCMD_EFIS_fo_ARPT	    	= wrap_command("sim/instruments/EFIS_copilot_apt", A333_EFIS_fo_ARPT_beforeCMDhandler, A333_EFIS_fo_ARPT_afterCMDhandler)
 
-simCMD_apu_off_wrap			= wrap_command("sim/electrical/APU_off", A333_apu_off_beforeCMDhandler, A333_apu_off_afterCMDhandler)
-simCMD_apu_on_wrap			= wrap_command("sim/electrical/APU_on", A333_apu_on_beforeCMDhandler, A333_apu_on_afterCMDhandler)
-simCMD_apu_start_wrap		= wrap_command("sim/electrical/APU_start", A333_apu_start_beforeCMDhandler, A333_apu_start_afterCMDhandler)
+simCMD_apu_off_wrap			= replace_command("sim/electrical/APU_off", A333_apu_off_CMDhandler)
+simCMD_apu_on_wrap			= replace_command("sim/electrical/APU_on", A333_apu_on_CMDhandler)
+simCMD_apu_start_wrap		= replace_command("sim/electrical/APU_start", A333_apu_start_CMDhandler)
 
 simCMD_inlet_heat1_tog		= wrap_command("sim/ice/inlet_heat0_tog", A333_inlet_heat_tog1_beforeCMDhandler, A333_inlet_heat_tog1_afterCMDhandler)
 simCMD_inlet_heat2_tog		= wrap_command("sim/ice/inlet_heat1_tog", A333_inlet_heat_tog2_beforeCMDhandler, A333_inlet_heat_tog2_afterCMDhandler)
 simCMD_wing_heat_tog		= wrap_command("sim/ice/wing_heat_tog", A333_wing_heat_tog_beforeCMDhandler, A333_wing_heat_tog_afterCMDhandler)
+simCMD_inlet_eai1_tog		= wrap_command("sim/ice/inlet_eai0_tog", A333_inlet_heat_tog1_beforeCMDhandler, A333_inlet_heat_tog1_afterCMDhandler)
+simCMD_inlet_eai2_tog		= wrap_command("sim/ice/inlet_eai1_tog", A333_inlet_heat_tog2_beforeCMDhandler, A333_inlet_heat_tog2_afterCMDhandler)
+simCMD_wing_tai_tog			= wrap_command("sim/ice/wing_tai_tog", A333_wing_heat_tog_beforeCMDhandler, A333_wing_heat_tog_afterCMDhandler)
 
 simCMD_engine1_start_wrap	= wrap_command("sim/starters/engage_starter_1", A333_engine1_start_wrap_beforeCMDhandler, A333_engine1_start_wrap_afterCMDhandler)
 simCMD_engine2_start_wrap	= wrap_command("sim/starters/engage_starter_2", A333_engine2_start_wrap_beforeCMDhandler, A333_engine2_start_wrap_afterCMDhandler)
@@ -1878,6 +1939,16 @@ simCMD_yaw_damper_tog		= wrap_command("sim/systems/yaw_damper_toggle", simCMD_ya
 
 -- FDS
 
+function A333_chrono_capt_beforeCMDhandler(phase, duration) end
+function A333_chrono_capt_afterCMDhandler(phase, duration)
+	if phase == 0 then A333_chrono_capt_pos = 1 elseif phase == 2 then A333_chrono_capt_pos = 0 end
+end
+function A333_chrono_fo_beforeCMDhandler(phase, duration) end
+function A333_chrono_fo_afterCMDhandler(phase, duration)
+	if phase == 0 then A333_chrono_fo_pos = 1 elseif phase == 2 then A333_chrono_fo_pos = 0 end
+end
+simCMD_chrono_capt			= wrap_command("sim/instruments/chrono2_cycle", A333_chrono_capt_beforeCMDhandler, A333_chrono_capt_afterCMDhandler)
+simCMD_chrono_fo			= wrap_command("sim/instruments/chrono3_cycle", A333_chrono_fo_beforeCMDhandler, A333_chrono_fo_afterCMDhandler)
 simCMD_capt_flight_director	= wrap_command("sim/autopilot/fdir_command_bars_toggle", simCMD_capt_flight_directorbeforeCMDhandler, simCMD_capt_flight_directorafterCMDhandler)
 simCMD_fo_flight_director	= wrap_command("sim/autopilot/fdir2_command_bars_toggle", simCMD_fo_flight_directorbeforeCMDhandler, simCMD_fo_flight_directorafterCMDhandler)
 
@@ -1942,12 +2013,10 @@ for i = 0, NUM_GUARD_COVERS-1 do
 
 end
 
--- A320 FIRE P/B: the guard is not animated in the model, so one click opens the
--- guard and pushes the button (the A333.fire handlers need the guard open).
+-- A320 FIRE P/B: the guard has its own click area (laminar/A333/guard_coverNN); the pushbutton only
+-- works with it open (A333.fire checks the guard).
 function A333_fire_pb_with_guard(cover, fire_push_cmd, phase)
 	if phase == 0 then
-		A333_guard_cover_pos_target[cover] = 1.0
-		A333_guard_cover_pos[cover] = 1.0
 		fire_push_cmd:start()
 	elseif phase == 2 then
 		fire_push_cmd:stop()
@@ -1991,9 +2060,7 @@ function A333_capt_EFIS_knob_right_CMDhandler(phase, duration)
 		elseif A333_EFIS_mode_knob_captain == 2 then
 			A333_EFIS_mode_knob_captain = 3
 		elseif A333_EFIS_mode_knob_captain == 3 then
-			A333_EFIS_mode_knob_captain = 4
-		elseif A333_EFIS_mode_knob_captain == 4 then
-			A333_EFIS_mode_knob_captain = 5
+			A333_EFIS_mode_knob_captain = 4				-- PLAN is the last position (the A330's ENG is not on the A320)
 		end
 	end
 end
@@ -2023,9 +2090,7 @@ function A333_fo_EFIS_knob_right_CMDhandler(phase, duration)
 		elseif A333_EFIS_mode_knob_fo == 2 then
 			A333_EFIS_mode_knob_fo = 3
 		elseif A333_EFIS_mode_knob_fo == 3 then
-			A333_EFIS_mode_knob_fo = 4
-		elseif A333_EFIS_mode_knob_fo == 4 then
-			A333_EFIS_mode_knob_fo = 5
+			A333_EFIS_mode_knob_fo = 4					-- PLAN is the last position (the A330's ENG is not on the A320)
 		end
 	end
 end
@@ -2088,24 +2153,13 @@ function A333_EFIS_tru_north_CMDhandler(phase, duration)
 	end
 end
 
+-- A320 SEAT BELTS: two positions, 0 OFF / 1 ON
 function A333_seatbelt_signs_up_CMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_switches_seatbelts == 0 then
-			A333_switches_seatbelts = 1
-		elseif A333_switches_seatbelts == 1 then
-			A333_switches_seatbelts = 2
-		end
-	end
+	if phase == 0 then A333_switches_seatbelts = 1 end
 end
 
 function A333_seatbelt_signs_dn_CMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_switches_seatbelts == 2 then
-			A333_switches_seatbelts = 1
-		elseif A333_switches_seatbelts == 1 then
-			A333_switches_seatbelts = 0
-		end
-	end
+	if phase == 0 then A333_switches_seatbelts = 0 end
 end
 
 function A333_smoking_signs_up_CMDhandler(phase, duration)
@@ -2130,71 +2184,12 @@ end
 
 function A333_apu_master_sw_toggle_CMDhandler(phase, duration)
 	if phase == 0 then
-		if simDR_battery_apu == 1 then
-			if simDR_apu_batt_volts > 10 then
-				if A333_buttons_APU_master == 0 then
-					A333_buttons_APU_master = 1.2
-					simDR_apu_switch = 1
-				elseif A333_buttons_APU_master == 1 then
-					A333_buttons_APU_master = 1.2
-					simDR_apu_switch = 0
-				end
-			elseif simDR_apu_batt_volts < 5 then
-				if A333_buttons_APU_master == 0 then
-					A333_buttons_APU_master = 1.2
-					apu_master_pos_when_bat_off = 1
-				elseif A333_buttons_APU_master == 1 then
-					A333_buttons_APU_master = 1.2
-					apu_master_pos_when_bat_off = 0
-					simDR_apu_switch = 0
-				end
-			end
-		elseif simDR_battery_apu == 0 then
-			if A333_buttons_APU_master == 0 then
-				A333_buttons_APU_master = 1.2
-				apu_master_pos_when_bat_off = 1
-			elseif A333_buttons_APU_master == 1 then
-				A333_buttons_APU_master = 1.2
-				apu_master_pos_when_bat_off = 0
-				simDR_apu_switch = 0
-			end
-		end
-	elseif phase == 2 then
-		if simDR_battery_apu == 1 then
-			if simDR_apu_batt_volts > 10 then
-				if simDR_apu_switch == 0 then
-					A333_buttons_APU_master = 0
-				elseif simDR_apu_switch >= 1 then
-					A333_buttons_APU_master = 1
-				end
-			elseif simDR_apu_batt_volts < 10 then
-				if apu_master_pos_when_bat_off == 0 then
-					A333_buttons_APU_master = 0
-				elseif apu_master_pos_when_bat_off >= 1 then
-					A333_buttons_APU_master = 1
-				end
-			end
-		elseif simDR_battery_apu == 0 then
-			if apu_master_pos_when_bat_off == 0 then
-				A333_buttons_APU_master = 0
-			elseif apu_master_pos_when_bat_off >= 1 then
-				A333_buttons_APU_master = 1
-			end
-		end
+		A333_buttons_APU_master = A333_buttons_APU_master < 0.5 and 1 or 0
 	end
 end
 
 function A333_apu_start_sw_toggle_CMDhandler(phase, duration)
-	if phase == 0 then
-		A333_buttons_APU_start = 1
-		if simDR_apu_switch == 1 then
-			simCMD_apu_start:start()
-		elseif simDR_apu_switch == 0 then
-		end
-	elseif phase == 2 then
-		A333_buttons_APU_start = 0
-		simCMD_apu_start:stop()
-	end
+	A333_apu_start_CMDhandler(phase, duration)
 end
 
 function A333_probe_window_heat_toggle_CMDhandler(phase, duration)
@@ -2262,42 +2257,17 @@ function A333_pfd_nd_fo_swapCMDhandler(phase, duration)
 end
 
 
--- COCKPIT DOOR
-
-	A333_cockpit_door_timer = function()
-		A333_cockpit_door_lock_pos = 0
-		A333_door_locked_status = 1
-	end
-
-	A333_cockpit_door_timer2 = function()
-		A333_door_locked_status = 1
-	end
-
+-- COCKPIT DOOR (CDLS, pedestal): the toggle is spring-loaded to NORM. UNLOCK (up) unlocks the door
+-- while it is held; LOCK (down) rejects a cabin access request and inhibits the keypad for 5 min.
 function A333_cockpit_door_lock_up_CMDhandler(phase, duration)
-	if phase == 0 then
-		A333_cockpit_door_lock_pos = 1
-		A333_door_locked_status = 0
-		if is_timer_scheduled(A333_cockpit_door_timer2) then
-			stop_timer(A333_cockpit_door_timer2)
-		end
-	elseif phase == 2 then
-		run_after_time(A333_cockpit_door_timer, 10)
-	end
+	if phase == 0 then A333_cockpit_door_lock_pos = 1 elseif phase == 2 then A333_cockpit_door_lock_pos = 0 end
 end
 
 function A333_cockpit_door_lock_dn_CMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_cockpit_door_lock_pos == 1 then
-			if is_timer_scheduled(A333_cockpit_door_timer) then
-                stop_timer(A333_cockpit_door_timer)
-            end
-			A333_cockpit_door_lock_pos = 0
-			A333_door_locked_status = 1
-		elseif A333_cockpit_door_lock_pos == 0 then
-			A333_cockpit_door_lock_pos = -1
-			A333_door_locked_status = 2
-			run_after_time(A333_cockpit_door_timer2, 1200)
-		end
+		A333_cockpit_door_lock_pos = -1
+		A320_cdls.deny = A320_CDLS_DENY_TIME
+		A320_cdls.emergency = 0
 	elseif phase == 2 then
 		A333_cockpit_door_lock_pos = 0
 	end
@@ -2343,45 +2313,94 @@ function A333_batt_sel_dn_CMDhandler(phase, duration)
 	end
 end
 
+-- APU GEN: the pushbutton selection; A333.apu connects the generator with APU AVAIL
 function A333_apu_gen_toggle_CMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_buttons_gen_apu_pos == 0 then
-			A333_buttons_gen_apu_pos = 1.2
-			simDR_APU_generator = 1
-		elseif A333_buttons_gen_apu_pos == 1 then
-			A333_buttons_gen_apu_pos = 1.2
-			simDR_APU_generator = 0
-		end
+		A333_apu_gen_sel = A333_buttons_gen_apu_pos < 0.5 and 1 or 0
+		A333_buttons_gen_apu_pos = 1.2
 	elseif phase == 2 then
-		if simDR_APU_generator == 1 then
-			A333_buttons_gen_apu_pos = 1
-		elseif simDR_APU_generator == 0 then
-			A333_buttons_gen_apu_pos = 0
-		end
+		A333_buttons_gen_apu_pos = A333_apu_gen_sel
 	end
 end
+A333_apu_gen_sel = 1
 
 -- IDG DISCONNECT
 
-function A333_idg1_disconnect_CMDhandler(phase, duration)
+function A333_idg_disconnect(eng, phase)
+	local guard = eng == 1 and A333DR_idg1_guard_pos or A333DR_idg2_guard_pos
+	if phase == 0 then A333_idg_press_ok[eng] = guard >= 0.8 end
+	if not A333_idg_press_ok[eng] then return end							-- guarded
+	local pos = phase == 2 and 0 or 1
+	if eng == 1 then A333_buttons_idg1_discon_pos = pos else A333_buttons_idg2_discon_pos = pos end
+	if phase ~= 2 and simDR_idg_N2[eng - 1] > 14 then
+		if eng == 1 then
+			simDR_IDG1_disconnect = 6
+			A333_IDG1_status = 0
+		else
+			simDR_IDG2_disconnect = 6
+			A333_IDG2_status = 0
+		end
+	end
+end
+A333_idg_press_ok = {false, false}
+
+function A333_idg1_disconnect_CMDhandler(phase, duration) A333_idg_disconnect(1, phase) end
+
+-- GEN 1 LINE: OFF opens the generator 1 line contactor (AC 1 then comes through the bus tie);
+-- the generator keeps running
+function A333_gen1_line_toggleCMDhandler(phase, duration)
 	if phase == 0 then
-		A333_buttons_idg1_discon_pos = 1
-		simDR_IDG1_disconnect = 6
+		A333DR_gen1_line = 1 - A333DR_gen1_line
+		A333DR_gen1_line_pos = 1
+		if A333DR_gen1_line == 0 then
+			simDR_generator1 = 0
+		elseif A333_buttons_gen1_pos >= 0.5 then
+			simDR_generator1 = 1
+		end
 	elseif phase == 2 then
-		A333_buttons_idg1_discon_pos = 0
-		A333_IDG1_status = 0
+		A333DR_gen1_line_pos = 0
 	end
 end
 
-function A333_idg2_disconnect_CMDhandler(phase, duration)
+function A333_emer_gen_test_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_emer_gen_test_guard = 1 - A333DR_emer_gen_test_guard end
+end
+
+function A333_emer_man_on_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_emer_man_on_guard = 1 - A333DR_emer_man_on_guard end
+end
+
+-- EMER GEN TEST (guarded, held): A333.elec runs the test while it is pressed; the ELEC page
+-- comes up for the test
+function A333_emer_gen_testCMDhandler(phase, duration)
+	if phase == 0 then A333_emer_test_ok = A333DR_emer_gen_test_guard_pos >= 0.8 end
+	if not A333_emer_test_ok then return end
 	if phase == 0 then
-		A333_buttons_idg2_discon_pos = 1
-		simDR_IDG2_disconnect = 6
+		A333DR_emer_gen_test_pos = 1
+		A333_emer_test_paged = A333DR_ecp_sys_page_pushbutton_annun[3] ~= 1
+		if A333_emer_test_paged then A333_emer_page_pulse = 2 end
 	elseif phase == 2 then
-		A333_buttons_idg2_discon_pos = 0
-		A333_IDG2_status = 0
+		A333DR_emer_gen_test_pos = 0
+		if A333_emer_test_paged and A333DR_ecp_sys_page_pushbutton_annun[3] == 1 then
+			A333_emer_page_pulse = 2
+		end
+		A333_emer_test_paged = false
 	end
 end
+A333_emer_test_ok = false
+A333_emer_page_pulse = 0		-- presses the ECAM ELEC key over two frames (the ECAM wants the edge)
+
+-- RAT & EMER GEN MAN ON (guarded): deploys the RAT; it stays out (stowed on the ground only)
+function A333_emer_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_emer_man_on_guard_pos > 0.8 then
+		A333DR_emer_man_on_pos = 1
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	elseif phase == 2 then
+		A333DR_emer_man_on_pos = 0
+	end
+end
+function A333_idg2_disconnect_CMDhandler(phase, duration) A333_idg_disconnect(2, phase) end
 
 function A333_ext_powerA_toggle_CMDhandler(phase, duration)
 	if phase == 0 then
@@ -2558,21 +2577,19 @@ function A333_hot_air2_toggle_CMDhandler(phase, duration)
 	end
 end
 
+function A333_ram_air_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_ram_air_guard = 1 - A333DR_ram_air_guard end
+end
+
 function A333_ram_air_toggle_CMDhandler(phase, duration)
+	if phase == 0 then A333_ram_air_press_ok = A333DR_ram_air_guard_pos >= 0.8 end
+	if not A333_ram_air_press_ok then return end
+	-- the pushbutton keeps its own state; the valve itself is A333_ram_air()
 	if phase == 0 then
-		if A333_switches_ram_air_pos == 0 then
-			A333_switches_ram_air_pos = 1.2
-			A333_status_ram_air_valve = 1
-		elseif A333_switches_ram_air_pos == 1 then
-			A333_switches_ram_air_pos = 1.2
-			A333_status_ram_air_valve = 0
-		end
+		A333_ram_air_pb = A333_switches_ram_air_pos < 0.5
+		A333_switches_ram_air_pos = 1.2
 	elseif phase == 2 then
-		if A333_status_ram_air_valve == 1 then
-			A333_switches_ram_air_pos = 1
-		elseif A333_status_ram_air_valve == 0 then
-			A333_switches_ram_air_pos = 0
-		end
+		A333_switches_ram_air_pos = A333_ram_air_pb and 1 or 0
 	end
 end
 
@@ -2824,11 +2841,39 @@ end
 
 -- HYDRAULICS
 
+function A333_rat_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_rat_guard = 1 - A333DR_rat_guard end
+end
+
+function A333_blue_pump_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_blue_pump_guard = 1 - A333DR_blue_pump_guard end
+end
+
+function A333_idg1_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_idg1_guard = 1 - A333DR_idg1_guard end
+end
+
+function A333_idg2_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_idg2_guard = 1 - A333DR_idg2_guard end
+end
+
+-- RAT MAN ON: momentary, works with the guard open; the RAT stays out (stowed on the ground only)
+function A333_rat_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_rat_guard_pos > 0.8 then
+		A333DR_rat_man_pos = 1
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	elseif phase == 2 then
+		A333DR_rat_man_pos = 0
+	end
+end
+
 function A333_ram_air_turbine_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_ram_air_turbine_pos == 0 then
 			A333_ram_air_turbine_pos = 1.2
 			RAT_pos = 1
+			A333_rat_commanded = true
 			simDR_ram_air_turbine = 1
 		elseif A333_ram_air_turbine_pos == 1 then
 			A333_ram_air_turbine_pos = 1.2
@@ -2899,6 +2944,8 @@ function A333_green_elec_hyd_pump_togCMDhandler(phase, duration)
 end
 
 function A333_blue_elec_hyd_pump_togCMDhandler(phase, duration)
+	if phase == 0 then A333_blue_pump_press_ok = A333DR_blue_pump_guard_pos >= 0.8 end
+	if not A333_blue_pump_press_ok then return end							-- guarded: needs the guard open
 	if phase == 0 then
 		if A333_elec_pump_blue_tog_pos == 0 then
 			A333_elec_pump_blue_tog_pos = 1.2
@@ -2992,6 +3039,15 @@ function A333_gpws_GS_toggleCMDhandler(phase, duration)
 	end
 end
 
+function A333_gpws_ldg3_toggleCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_gpws_ldg3_status = 1 - A333_gpws_ldg3_status
+		A333_gpws_ldg3_tog_pos = 1.2
+	elseif phase == 2 then
+		A333_gpws_ldg3_tog_pos = A333_gpws_ldg3_status
+	end
+end
+
 function A333_gpws_flap_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_gpws_flap_tog_pos == 0 then
@@ -3082,7 +3138,14 @@ function A333_call_aft_pushCMDhandler(phase, duration)
 	end
 end
 
+function A333_call_emer_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_call_emer_guard = 1 - A333DR_call_emer_guard end
+end
+
+-- EMER CALL (guarded): ON flashes ON and CALL until pressed again
 function A333_call_emergency_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333_call_emer_press_ok = A333DR_call_emer_guard_pos >= 0.8 end
+	if not A333_call_emer_press_ok then return end
 	if phase == 0 then
 		if A333_call_emergency_tog_pos == 0 then
 			A333_call_emergency_tog_pos = 1.2
@@ -3102,9 +3165,16 @@ end
 
 -- MISC
 
+function A333_rain_rplnt_spray(side)
+	local engines = simDR_engine1_running == 1 or simDR_engine2_running == 1
+	if simDR_gear_on_ground == 1 and not engines then return end
+	A333_rain_rplnt_left[side] = A333_RAIN_RPLNT_TIME
+end
+
 function A333_rain_repellent_capt_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_rain_repellent_capt_pos = 1
+		A333_rain_rplnt_spray(1)
 	elseif phase == 2 then
 		A333_rain_repellent_capt_pos = 0
 	end
@@ -3113,8 +3183,16 @@ end
 function A333_rain_repellent_fo_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_rain_repellent_fo_pos = 1
+		A333_rain_rplnt_spray(2)
 	elseif phase == 2 then
 		A333_rain_repellent_fo_pos = 0
+	end
+end
+
+function A333_rain_rplnt()
+	for s = 1, 2 do
+		A333_rain_rplnt_left[s] = math.max(0, A333_rain_rplnt_left[s] - SIM_PERIOD)
+		simDR_rain_repellent[s - 1] = A333_rain_rplnt_left[s] > 0 and 1 or 0
 	end
 end
 
@@ -3147,6 +3225,20 @@ function A333_foot_warmer_fo_dnCMDhandler(phase, duration)
 		if A333_foot_warmer_fo_pos == 1 then
 			A333_foot_warmer_fo_pos = 0
 		end
+	end
+end
+
+function A333_oxy_mask_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_oxy_mask_guard = 1 - A333DR_oxy_mask_guard end
+end
+
+-- MASK MAN ON (guarded): drops the passenger masks
+function A333_oxy_mask_man_onCMDhandler(phase, duration)
+	if phase == 0 and A333DR_oxy_mask_guard_pos > 0.8 then
+		simCMD_pax_oxy_drop:once()
+		A333_pax_oxy_pos = 1
+	elseif phase == 2 then
+		A333_pax_oxy_pos = 0
 	end
 end
 
@@ -3320,54 +3412,149 @@ end
 
 -- CVR
 
+-- CVR ERASE: held for 2 s on the ground with the parking brake set erases the CVR
 function A333_rcdr_cvr_erase_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_cvr_erase_pos = 1
+	elseif phase == 1 then
+		if duration >= 2 and A333_rcdr_ground_test_ok() then A333DR_rcdr_cvr_erased = 1 end
 	elseif phase == 2 then
 		A333_cvr_erase_pos = 0
 	end
 end
 
+-- CVR TEST: held, on the ground with the parking brake set and the recorders energized: test tone
 function A333_rcdr_cvr_test_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_cvr_test_pos = 1
+		A333_rcdr.test_held = true
 	elseif phase == 2 then
 		A333_cvr_test_pos = 0
+		A333_rcdr.test_held = false
 	end
 end
 
+function A333_rcdr_ground_test_ok()
+	return simDR_gear_on_ground == 1 and simDR_parking_brake > 0.5 and A333DR_rcdr_energized == 1
+end
+
+-- GND CTL: alternate action. ON (light ON): the recorders are energized on the ground too
 function A333_rcdr_ground_control_pushCMDhandler(phase, duration)
 	if phase == 0 then
-		A333_flight_recorder_ground_pos = 1
-		A333_flight_recorder_mode_on = 1
-		flight_rcdr_mode_store = 1
+		A333_rcdr.gnd_ctl = not A333_rcdr.gnd_ctl
+		A333_flight_recorder_ground_pos = 1.2
 	elseif phase == 2 then
-		A333_flight_recorder_ground_pos = 0
+		A333_flight_recorder_ground_pos = A333_rcdr.gnd_ctl and 1 or 0
 	end
 end
 
 -- GEAR
 
-function A333_ldg_grav_extn_upCMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_gear_gravity_extension_pos == -1 then
-			A333_gear_gravity_extension_pos = 0
-		elseif A333_gear_gravity_extension_pos == 0 then
-			A333_gear_gravity_extension_pos = 1
-			simCMD_ldg_gear_emer_off:once()
-		end
+-- A320 GRAVITY GEAR EXTN crank (aft pedestal). A click on the red arm pulls the handle up (it folds up about the
+-- forward end of the arm); then the handle is dragged round (Cockpit.obj drag-rotate on grav_crank_turns) 3 turns
+-- clockwise and the gear free-falls (X-Plane's emergency extension). Turned back to 0 the hydraulics are
+-- reconnected, and a click on the red arm folds the handle down. The gravity_extension_down / _up commands
+-- (held) do the same for key bindings: about 1.5 s per turn.
+-- X-Plane's landing_gear_emer_on only lets the gear down with the gear lever down; on the A320 the gear free-falls
+-- after the 3 turns whatever the lever: the deploy ratio is driven here (nose 10 s, mains 8 s) and held down until
+-- the crank is turned back.
+A320_GRAV_T_HANDLE, A320_GRAV_T_TURN = 0.4, 1.5
+A320_GRAV_T_FALL = {10, 8, 8}
+-- XLua wraps global tables: every key keeps a value (reading a missing one recurses without end and stops the
+-- script) and no table is stored in them (namespace_write fails on it), hence the three numbers
+A320_grav = {dir = 0, extended = false, up_tar = 0, falling = false, dep1 = 0, dep2 = 0, dep3 = 0, err = false, door_init = false, act_set = false}
+simDR_grav_gear_act_fail			= find_dataref("sim/operation/failures/rel_gear_act")
+simDR_grav_green_press				= find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1")
+-- gear doors (Fuselage.obj): the deploy ratio, but held at the doors-open point (nose 0.25, mains 0.2) while the
+-- gravity extension is selected: no hydraulics to close them; they close in about 1 s after the reset
+A320_gear_door						= create_dataref("laminar/A333/gear/door_ratio", "array[3]")
+simDR_grav_nose_deploy				= find_dataref("sim/flightmodel2/gear/deploy_ratio[0]")
+simDR_grav_gear_dep0				= find_dataref("sim/aircraft/parts/acf_gear_deploy[0]")
+simDR_grav_gear_dep1				= find_dataref("sim/aircraft/parts/acf_gear_deploy[1]")
+simDR_grav_gear_dep2				= find_dataref("sim/aircraft/parts/acf_gear_deploy[2]")
+
+local function A320_grav_free_fall(g)
+	if not g.falling then
+		g.falling = true
+		g.dep1, g.dep2, g.dep3 = simDR_grav_gear_dep0, simDR_grav_gear_dep1, simDR_grav_gear_dep2
 	end
+	g.dep1 = math.min(1, g.dep1 + SIM_PERIOD / A320_GRAV_T_FALL[1])
+	g.dep2 = math.min(1, g.dep2 + SIM_PERIOD / A320_GRAV_T_FALL[2])
+	g.dep3 = math.min(1, g.dep3 + SIM_PERIOD / A320_GRAV_T_FALL[3])
+	simDR_grav_gear_dep0 = g.dep1
+	simDR_grav_gear_dep1 = g.dep2
+	simDR_grav_gear_dep2 = g.dep3
+end
+
+function A333_ldg_grav_extn_upCMDhandler(phase, duration)
+	if phase == 2 then A320_grav.dir = 0 else A320_grav.dir = -1 end
 end
 
 function A333_ldg_grav_extn_dnCMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_gear_gravity_extension_pos == 1 then
-			A333_gear_gravity_extension_pos = 0
-		elseif A333_gear_gravity_extension_pos == 0 then
-			A333_gear_gravity_extension_pos = -1
-			simCMD_ldg_gear_emer_on:once()
-		end
+	if phase == 2 then A320_grav.dir = 0 else A320_grav.dir = 1 end
+end
+
+function A320_grav_handle_unfold_CMDhandler(phase, duration)
+	if phase == 0 then A320_grav.up_tar = 1 end
+end
+
+function A320_grav_handle_fold_CMDhandler(phase, duration)
+	if phase == 0 and A320_grav_crank_turns <= 0.001 then A320_grav.up_tar = 0 end
+end
+
+function A320_gear_gravity_crank()
+	local g = A320_grav
+	if g.dir > 0 then
+		if A320_grav_handle_up < 1 then g.up_tar = 1
+		else A320_grav_crank_turns = A320_grav_crank_turns + SIM_PERIOD / A320_GRAV_T_TURN end
+	elseif g.dir < 0 then
+		if A320_grav_crank_turns > 0 then A320_grav_crank_turns = A320_grav_crank_turns - SIM_PERIOD / A320_GRAV_T_TURN
+		else g.up_tar = 0 end
 	end
+	local step = SIM_PERIOD / A320_GRAV_T_HANDLE
+	if g.up_tar > A320_grav_handle_up then A320_grav_handle_up = math.min(1, A320_grav_handle_up + step)
+	elseif g.up_tar < A320_grav_handle_up then A320_grav_handle_up = math.max(0, A320_grav_handle_up - step) end
+	-- the crank turns only with the handle up (the drag writes the turns directly)
+	if A320_grav_handle_up < 1 then A320_grav_crank_turns = 0 end
+	A320_grav_crank_turns = math.max(0, math.min(3, A320_grav_crank_turns))
+	if A320_grav_crank_turns >= 2.98 and not g.extended then
+		g.extended = true
+		simCMD_ldg_gear_emer_on:once()
+	elseif A320_grav_crank_turns <= 0.02 and g.extended then
+		g.extended = false
+		simCMD_ldg_gear_emer_off:once()
+	end
+	-- free fall
+	if g.extended then
+		-- protected: an error here must not stop the rest of A333_ALL_switches
+		local ok, err = pcall(A320_grav_free_fall, g)
+		if not ok and not g.err then g.err = true; print("A320 gravity gear free fall: " .. tostring(err)) end
+	else
+		g.falling = false
+	end
+	-- the gear is moved by the green system: X-Plane moved it without any pressure. With the gravity extension
+	-- selected (hydraulics isolated) or green below 1500 psi the gear cannot move hydraulically: X-Plane's gear
+	-- actuator failure, the lever stays free; only a failure set here is cleared
+	local gear_hyd_off = g.extended or simDR_grav_green_press < 1500
+	if gear_hyd_off and simDR_grav_gear_act_fail ~= 6 then
+		simDR_grav_gear_act_fail = 6
+		g.act_set = true
+	elseif not gear_hyd_off and g.act_set then
+		simDR_grav_gear_act_fail = 0
+		g.act_set = false
+	end
+	local dep = {simDR_grav_nose_deploy, simDR_main_gear_L_deploy, simDR_main_gear_R_deploy}
+	local open = {0.25, 0.2, 0.2}
+	for i = 1, 3 do
+		local tgt = g.extended and math.min(dep[i], open[i]) or dep[i]
+		local cur = A320_gear_door[i - 1]
+		if not g.door_init then cur = tgt end
+		A320_gear_door[i - 1] = cur + math.max(-SIM_PERIOD, math.min(SIM_PERIOD, tgt - cur))
+	end
+	g.door_init = true
+	A320_grav_extended = g.extended and 1 or 0
+	A320_grav_click = math.floor(A320_grav_crank_turns * 4)
+	A333_gear_gravity_extension_pos = g.extended and -1 or 0
 end
 
 function A333_gear_brake_fan_togCMDhandler(phase, duration)
@@ -3455,11 +3642,9 @@ function A333_adirs_adr1_toggleCMDhandler(phase, duration)
 		if A333_adirs_adr1_pos == 0 then
 			A333_adirs_adr1_pos = 1.2
 			A333_adirs_adr1_mode = 1
-			simDR_adc1_fail_state = 0
 		elseif A333_adirs_adr1_pos == 1 then
 			A333_adirs_adr1_pos = 1.2
 			A333_adirs_adr1_mode = 0
-			simDR_adc1_fail_state = 6
 		end
 	elseif phase == 2 then
 		if A333_adirs_adr1_mode == 1 then
@@ -3494,11 +3679,9 @@ function A333_adirs_adr2_toggleCMDhandler(phase, duration)
 		if A333_adirs_adr2_pos == 0 then
 			A333_adirs_adr2_pos = 1.2
 			A333_adirs_adr2_mode = 1
-			simDR_adc2_fail_state = 0
 		elseif A333_adirs_adr2_pos == 1 then
 			A333_adirs_adr2_pos = 1.2
 			A333_adirs_adr2_mode = 0
-			simDR_adc2_fail_state = 6
 		end
 	elseif phase == 2 then
 		if A333_adirs_adr2_mode == 1 then
@@ -3786,15 +3969,12 @@ function A333_ecam_button_el_dc_CMDhandler(phase, duration)
 	end
 end
 
--- The A320 has one ELEC key for the A330's EL/AC and EL/DC pages:
--- first press AC page, second press DC page, third press back to automatic.
+-- The A320 has one ELEC key and one ELEC page (AC and DC together): it calls the page, a second
+-- press goes back to automatic.
 function A333_ecam_button_elec_CMDhandler(phase, duration)
 	if phase == 0 then
 		A333_ecam_button_el_ac_pos = 1
-		local systemPage = 4
-		if A333DR_ecp_sys_page_pushbutton_annun[3] == 1 or A333DR_ecp_sys_page_pushbutton_annun[4] == 1 then
-			systemPage = 5
-		end
+		local systemPage = A333DR_ecp_sys_page_pushbutton_annun[4] == 1 and 5 or 4
 		if A333DR_ecp_pushbutton_process_step[systemPage] == 0 then
 			A333DR_ecp_pushbutton_process_step[systemPage] = 1
 		end
@@ -3969,7 +4149,18 @@ end
 
 -- EVAC
 
+function A333_evac_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_evac_guard = 1 - A333DR_evac_guard end
+end
+
+function A333_evac_capt_purs_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333_evac_capt_purs_pos = 1 - A333_evac_capt_purs_pos end
+end
+
+-- EVAC COMMAND (guarded): ON sounds the horn and flashes EVAC; OFF stops both
 function A333_evac_command_togCMDhandler(phase, duration)
+	if phase == 0 then A333_evac_press_ok = A333DR_evac_guard_pos >= 0.8 end
+	if not A333_evac_press_ok then return end
 	if phase == 0 then
 		if A333_evac_command_pos == 0 then
 			A333_evac_command_pos = 1.2
@@ -3977,6 +4168,7 @@ function A333_evac_command_togCMDhandler(phase, duration)
 			evac_command_pos = 1
 		elseif A333_evac_command_pos == 1 then
 			A333_evac_command_pos = 1.2
+			A333_evac_horn_on = 0
 			evac_command_pos = 0
 		end
 	elseif phase == 2 then
@@ -4013,7 +4205,37 @@ function A333_evac_capt_purs_dnCMDhandler(phase, duration)
 	end
 end
 
+function A320_door_video_toggleCMDhandler(phase, duration)
+	if phase == 0 then A320_door_video_off = 1 - A320_door_video_off end
+end
+
+function A320_door_video_sd_CMDhandler(phase, duration)
+	if phase == 0 then
+		A320_door_video_sel = not A320_door_video_sel
+		A320_door_video_pb_pos = 1
+	elseif phase == 2 then
+		A320_door_video_pb_pos = 0
+	end
+end
+
+function A320_aft_ovhd_lights()
+	local test = A320DR_aft_ovhd_ann_lt == 2
+	local pa = A320DR_pa_capt >= 0.5 or A320DR_pa_fo >= 0.5 or A320DR_pa_obs >= 0.5
+	A320_annun_pa_in_use = ((test or pa) and 1 or 0) * A320DR_aft_ovhd_brt
+	A320_annun_door_video_off = ((test or A320_door_video_off >= 0.5) and 1 or 0) * A320DR_aft_ovhd_brt
+	A320_door_video_on = (A320_door_video_off < 0.5 and A320DR_cdss_dc > 0.5) and 1 or 0
+	if not A320_door_video_sel then A320_door_video_sd = 0 elseif A320_door_video_on == 1 then A320_door_video_sd = 1 else A320_door_video_sd = 2 end
+end
+
+-- DITCHING is guarded (laminar/A333/buttons/ditching_guard_pos, no sound)
+function A333_ditching_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_ditching_guard = 1 - A333DR_ditching_guard end
+end
+A333_ditching_press_ok = false
+
 function A333_ditching_togCMDhandler(phase, duration)
+	if phase == 0 then A333_ditching_press_ok = A333DR_ditching_guard_pos >= 0.8 end
+	if not A333_ditching_press_ok then return end
 	if phase == 0 then
 		if A333_ditching_pos == 0 then
 			A333_ditching_pos = 1.2
@@ -4030,6 +4252,16 @@ function A333_ditching_togCMDhandler(phase, duration)
 		end
 	end
 end
+
+function A333_ventilation_blower_ovrd_togCMDhandler(phase, duration)
+	if phase == 0 then
+		A333_vent_blower_auto = A333_ventilation_blower_ovrd_pos < 0.5
+		A333_ventilation_blower_ovrd_pos = 1.2
+	elseif phase == 2 then
+		A333_ventilation_blower_ovrd_pos = A333_vent_blower_auto and 1 or 0
+	end
+end
+A333_vent_blower_auto = true
 
 function A333_ventilation_extract_ovrd_togCMDhandler(phase, duration)
 	if phase == 0 then
@@ -4087,6 +4319,19 @@ function A333_pull_std_fo_pullCMDhandler(phase, duration)
 	end
 end
 
+-- one click on the baro knob: pull for STD when on QNH, push back to QNH when on STD (as on the A320)
+local capt_std_toggle_pull, fo_std_toggle_pull = true, true
+
+function A333_baro_std_capt_toggleCMDhandler(phase, duration)
+	if phase == 0 then capt_std_toggle_pull = (A333_capt_baro_mode == 0) end
+	if capt_std_toggle_pull then A333_pull_std_capt_pullCMDhandler(phase, duration) else A333_pull_std_capt_pushCMDhandler(phase, duration) end
+end
+
+function A333_baro_std_fo_toggleCMDhandler(phase, duration)
+	if phase == 0 then fo_std_toggle_pull = (A333_fo_baro_mode == 0) end
+	if fo_std_toggle_pull then A333_pull_std_fo_pullCMDhandler(phase, duration) else A333_pull_std_fo_pushCMDhandler(phase, duration) end
+end
+
 
 
 function A333_capt_inHg_CMDhandler(phase, duration)
@@ -4141,25 +4386,18 @@ end
 
 
 
-function A333_relock_door()
-	A333_door_locked_status = 1
-end
-
-
+-- Cabin keypad: one press is a routine access request (a chime in the cockpit, the crew unlocks the
+-- door with UNLOCK); a second press within 2 s is the emergency code: chimes every 2 s, and with no
+-- LOCK within 30 s the door unlocks for 5 s. The keypad is inhibited while access is denied.
 function A333_cockpit_door_keypadCMDhandler(phase, duration)
-	if phase == 0 then
-		if A333_door_locked_status == 2 then
-			A333_keypad_number = 0
-		elseif A333_door_locked_status == 1 then
-			if A333_keypad_number < 1 then
-				A333_keypad_number = A333_keypad_number + 0.25
-			elseif A333_keypad_number == 1 then
-				A333_keypad_number = 0
-				A333_door_locked_status = 0
-				run_after_time(A333_relock_door, 15)
-			end
-		end
+	if phase ~= 0 or A320_cdls.deny > 0 then return end
+	local now = A320_cdls.now
+	if now - A320_cdls.last_key < 2 and A320_cdls.emergency == 0 then
+		A320_cdls.emergency = A320_CDLS_EMER_DELAY
+	else
+		A320_cdls.chime = 1
 	end
+	A320_cdls.last_key = now
 end
 
 -- THREE POSITION LIGHTING SWITCHES
@@ -4393,6 +4631,7 @@ A333CMD_isol_valve_knob_right			= create_command("laminar/A333/knobs/press_isol_
 
 A333CMD_hot_air1_toggle					= create_command("laminar/A333/switches/hot_air1_toggle", "Hot Air 1 Toggle", A333_hot_air1_toggle_CMDhandler)
 A333CMD_hot_air2_toggle					= create_command("laminar/A333/switches/hot_air2_toggle", "Hot Air 2 Toggle", A333_hot_air2_toggle_CMDhandler)
+A333CMD_ram_air_guard_toggle			= create_command("laminar/A333/switches/ram_air_guard_toggle", "RAM AIR guard open/close", A333_ram_air_guard_toggleCMDhandler)
 A333CMD_ram_air_toggle					= create_command("laminar/A333/switches/ram_air_toggle", "Emergency Ram Air Toggle", A333_ram_air_toggle_CMDhandler)
 
 ----- FUEL SYSTEM -----
@@ -4419,13 +4658,23 @@ A333CMD_trim_tank_feed_mode_dn			= create_command("laminar/A333/switches/trim_ta
 
 ----- HYDRAULICS -----
 
+A333CMD_gen1_line_toggle				= create_command("laminar/A333/buttons/elec/gen1_line_toggle", "GEN 1 LINE", A333_gen1_line_toggleCMDhandler)
+A333CMD_emer_gen_test_guard_toggle		= create_command("laminar/A333/buttons/elec/emer_gen_test_guard_toggle", "EMER GEN TEST guard open/close", A333_emer_gen_test_guard_toggleCMDhandler)
+A333CMD_emer_gen_test					= create_command("laminar/A333/buttons/elec/emer_gen_test", "EMER GEN TEST (guard open, hold)", A333_emer_gen_testCMDhandler)
+A333CMD_emer_man_on_guard_toggle		= create_command("laminar/A333/buttons/elec/emer_man_on_guard_toggle", "RAT & EMER GEN MAN ON guard open/close", A333_emer_man_on_guard_toggleCMDhandler)
+A333CMD_emer_man_on					= create_command("laminar/A333/buttons/elec/emer_man_on", "RAT & EMER GEN MAN ON (guard open)", A333_emer_man_onCMDhandler)
+A333CMD_idg1_guard_toggle				= create_command("laminar/A333/buttons/elec/idg1_guard_toggle", "IDG 1 guard open/close", A333_idg1_guard_toggleCMDhandler)
+A333CMD_idg2_guard_toggle				= create_command("laminar/A333/buttons/elec/idg2_guard_toggle", "IDG 2 guard open/close", A333_idg2_guard_toggleCMDhandler)
+A333CMD_blue_pump_guard_toggle			= create_command("laminar/A333/buttons/hyd/blue_pump_guard_toggle", "BLUE ELEC PUMP guard open/close", A333_blue_pump_guard_toggleCMDhandler)
+A333CMD_rat_guard_toggle				= create_command("laminar/A333/buttons/hyd/rat_guard_toggle", "RAT MAN ON guard open/close", A333_rat_guard_toggleCMDhandler)
+A333CMD_rat_man_on						= create_command("laminar/A333/buttons/hyd/rat_man_on", "RAT MAN ON (guard open)", A333_rat_man_onCMDhandler)
 A333CMD_ram_air_turbine_toggle			= create_command("laminar/A330/buttons/hyd/ram_air_turbine_deploy", "Ram Air Turbine Manual Deploy", A333_ram_air_turbine_toggleCMDhandler)
 
 A333CMD_elec_green_on					= create_command("laminar/A330/buttons/hyd/elec_green_on", "Green Electric Hydraulic Pump ON", A333_green_elec_hyd_pump_onCMDhandler)
 A333CMD_elec_blue_on					= create_command("laminar/A330/buttons/hyd/elec_blue_on", "Blue Electric Hydraulic Pump ON", A333_blue_elec_hyd_pump_onCMDhandler)
 A333CMD_elec_yellow_on					= create_command("laminar/A330/buttons/hyd/elec_yellow_on", "Yellow Electric Hydraulic Pump ON", A333_yellow_elec_hyd_pump_onCMDhandler)
 
-A333CMD_elec_green_off_tog				= create_command("laminar/A330/buttons/hyd/elec_green_toggle", "Green Electric Hydraulic Pump OFF/AUTO", A333_green_elec_hyd_pump_togCMDhandler)
+A333CMD_elec_green_off_tog				= create_command("laminar/A330/buttons/hyd/elec_green_toggle", "PTU AUTO/OFF (A320; the A330 green electric pump pushbutton)", A333_green_elec_hyd_pump_togCMDhandler)
 A333CMD_elec_blue_off_tog				= create_command("laminar/A330/buttons/hyd/elec_blue_toggle", "Blue Electric Hydraulic Pump OFF/AUTO", A333_blue_elec_hyd_pump_togCMDhandler)
 A333CMD_elec_yellow_off_tog				= create_command("laminar/A330/buttons/hyd/elec_yellow_toggle", "Yellow Electric Hydraulic Pump OFF/AUTO", A333_yellow_elec_hyd_pump_togCMDhandler)
 
@@ -4434,6 +4683,7 @@ A333CMD_elec_yellow_off_tog				= create_command("laminar/A330/buttons/hyd/elec_y
 A333CMD_gpws_terr_tog					= create_command("laminar/A333/buttons/gpws/terr_toggle", "Terrain Awareness Display ON/OFF", A333_gpws_terr_toggleCMDhandler)
 A333CMD_gpws_system_tog					= create_command("laminar/A333/buttons/gpws/sys_toggle","GPWS System ON/OFF", A333_gpws_sys_toggleCMDhandler)
 A333CMD_gpws_GS_mode_tog				= create_command("laminar/A333/buttons/gpws/gs_mode_toggle", "GPWS Glide Slope Mode ON/OFF", A333_gpws_GS_toggleCMDhandler)
+A333CMD_gpws_ldg3_tog					= create_command("laminar/A333/buttons/gpws/ldg_flap3_toggle", "GPWS LDG FLAP 3 ON/OFF", A333_gpws_ldg3_toggleCMDhandler)
 A333CMD_gpws_flap_mode_tog				= create_command("laminar/A333/buttons/gpws/flap_mode_toggle", "GPWS Flap Mode ON/OFF", A333_gpws_flap_toggleCMDhandler)
 
 -- CALL BUTTONS
@@ -4447,12 +4697,13 @@ A333CMD_call_fwd						= create_command("laminar/A333/buttons/call/fwd_push", "FW
 A333CMD_call_mid						= create_command("laminar/A333/buttons/call/mid_push", "MID Station Call", A333_call_mid_pushCMDhandler)
 A333CMD_call_exit						= create_command("laminar/A333/buttons/call/exit_push", "Exit Station Call", A333_call_exit_pushCMDhandler)
 A333CMD_call_aft						= create_command("laminar/A333/buttons/call/aft_push", "AFT Station Call", A333_call_aft_pushCMDhandler)
+A333CMD_call_emer_guard_toggle			= create_command("laminar/A333/buttons/call/emer_guard_toggle", "CALLS EMER guard open/close", A333_call_emer_guard_toggleCMDhandler)
 A333CMD_call_emergency_tog				= create_command("laminar/A333/buttons/call/emergency_toggle", "Emergency Call", A333_call_emergency_toggleCMDhandler)
 
 -- MISC
 
-A333CMD_rain_repellent_capt				= create_command("laminar/A333/buttons/misc/rain_repellent_capt", "Captain Rain Repellent, DEACTIVATED", A333_rain_repellent_capt_pushCMDhandler)
-A333CMD_rain_repellent_fo				= create_command("laminar/A333/buttons/misc/rain_repellent_fo", "F/O Rain Repellent, DEACTIVATED", A333_rain_repellent_fo_pushCMDhandler)
+A333CMD_rain_repellent_capt				= create_command("laminar/A333/buttons/misc/rain_repellent_capt", "CAPT RAIN RPLNT", A333_rain_repellent_capt_pushCMDhandler)
+A333CMD_rain_repellent_fo				= create_command("laminar/A333/buttons/misc/rain_repellent_fo", "F/O RAIN RPLNT", A333_rain_repellent_fo_pushCMDhandler)
 
 A333CMD_foot_warmer_capt_up				= create_command("laminar/A333/switches/misc/capt_foot_warmer_up", "Captain Foot Warmer ON", A333_foot_warmer_capt_upCMDhandler)
 A333CMD_foot_warmer_capt_dn				= create_command("laminar/A333/switches/misc/capt_foot_warmer_dn", "Captain Foot Warmer OFF", A333_foot_warmer_capt_dnCMDhandler)
@@ -4464,6 +4715,8 @@ A333CMD_flight_recorder_push			= create_command("laminar/A333/buttons/rcdr/groun
 A333CMD_cvr_erase_push					= create_command("laminar/A333/buttons/rcdr/cvr_erase_push", "Cockpit Voice Recorder Erase", A333_rcdr_cvr_erase_pushCMDhandler)
 A333CMD_cvr_test_push					= create_command("laminar/A333/buttons/rcdr/cvr_test_push", "Cockpit Voice Recorder Test", A333_rcdr_cvr_test_pushCMDhandler)
 
+A333CMD_oxy_mask_guard_toggle			= create_command("laminar/A333/buttons/oxy/mask_guard_toggle", "OXYGEN MASK MAN ON guard open/close", A333_oxy_mask_guard_toggleCMDhandler)
+A333CMD_oxy_mask_man_on				= create_command("laminar/A333/buttons/oxy/mask_man_on", "OXYGEN MASK MAN ON (guard open)", A333_oxy_mask_man_onCMDhandler)
 A333CMD_oxy_reset_tog					= create_command("laminar/A333/buttons/oxygen/pax_reset_toggle", "Oxygen TMR Reset", A333_oxy_reset_togCMDhandler)
 
 A333CMD_pax_sys_tog						= create_command("laminar/A333/buttons/pax_sys_toggle", "Passenger Electrical System ON/OFF", A333_pax_sys_togCMDhandler)
@@ -4484,14 +4737,20 @@ A333CMD_pedals_disc_capt				= create_command("laminar/A333/buttons/pedals_disc_c
 A333CMD_pedals_disc_fo					= create_command("laminar/A333/buttons/pedals_disc_fo", "F/O PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_fo_CMDhandler)
 A333CMD_cabin_fan_tog					= create_command("laminar/A333/buttons/cabin_fan_tog", "Cabin Fans ON/OFF", A333_cabin_fan_togCMDhandler)
 
+A320CMD_door_video_sd				= create_command("laminar/A333/buttons/cockpit_door_video_toggle", "COCKPIT DOOR VIDEO on the lower ECAM", A320_door_video_sd_CMDhandler)
+A320CMD_door_video_toggle			= create_command("laminar/A333/buttons/door_video_toggle", "COCKPIT DOOR VIDEO ON/OFF", A320_door_video_toggleCMDhandler)
+A333CMD_ditching_guard_toggle			= create_command("laminar/A333/buttons/ditching_guard_toggle", "DITCHING guard open/close", A333_ditching_guard_toggleCMDhandler)
 A333CMD_ditching_tog					= create_command("laminar/A333/buttons/ditching_tog", "DITCHING ON/OFF", A333_ditching_togCMDhandler)
 
+A333CMD_ventilation_blower_ovrd_tog	= create_command("laminar/A333/buttons/ventilation_blower_ovrd_tog", "Ventilation Blower AUTO/OVRD", A333_ventilation_blower_ovrd_togCMDhandler)
 A333CMD_ventilation_extract_ovrd_tog	= create_command("laminar/A333/buttons/ventilation_extract_ovrd_tog", "Ventilation Extract AUTO/OVRD", A333_ventilation_extract_ovrd_togCMDhandler)
 
 A333CMD_cockpit_door_keypad				= create_command("laminar/A333/buttons/cockpit_door_keypad", "COCKPIT DOOR KEYPAD", A333_cockpit_door_keypadCMDhandler)
 
 -- EVAC
 
+A333CMD_evac_guard_toggle				= create_command("laminar/A333/buttons/evac_guard_toggle", "EVAC COMMAND guard open/close", A333_evac_guard_toggleCMDhandler)
+A333CMD_evac_capt_purs_toggle			= create_command("laminar/A333/buttons/evac_capt_purs_toggle", "EVAC CAPT & PURS / CAPT", A333_evac_capt_purs_toggleCMDhandler)
 A333CMD_evac_command_tog				= create_command("laminar/A333/buttons/evac_command_tog", "EVACUATION COMMAND", A333_evac_command_togCMDhandler)
 A333CMD_evac_horn_off_push				= create_command("laminar/A333/buttons/evac_horn_off_push", "EVACUATION HORN OFF", A333_evac_horn_off_pushCMDhandler)
 A333CMD_evac_capt_purs_up				= create_command("laminar/A333/buttons/evac_capt_purs_up", "EVAC Captain & Purser Priority", A333_evac_capt_purs_upCMDhandler)
@@ -4499,6 +4758,8 @@ A333CMD_evac_capt_purs_dn				= create_command("laminar/A333/buttons/evac_capt_pu
 
 -- GEAR
 
+A320CMD_grav_handle_unfold			= create_command("laminar/A333/gear/grav_handle_unfold", "GRAVITY GEAR EXTN handle up", A320_grav_handle_unfold_CMDhandler)
+A320CMD_grav_handle_fold				= create_command("laminar/A333/gear/grav_handle_fold", "GRAVITY GEAR EXTN handle down (at 0 turns)", A320_grav_handle_fold_CMDhandler)
 A333CMD_ldg_grav_extn_dn				= create_command("laminar/A333/switches/gear/gravity_extension_down", "Landing Gear Gravity Extension Down", A333_ldg_grav_extn_dnCMDhandler)
 A333CMD_ldg_grav_extn_up				= create_command("laminar/A333/switches/gear/gravity_extension_up", "Landing Gear Gravity Extension Up", A333_ldg_grav_extn_upCMDhandler)
 A333CMD_gear_brake_fan_tog				= create_command("laminar/A333/buttons/gear/brake_fan_tog", "Brake Fan ON/OFF", A333_gear_brake_fan_togCMDhandler)
@@ -4562,6 +4823,8 @@ A333CMD_pull_std_capt_push				= create_command("laminar/A333/push/baro/capt_std"
 A333CMD_pull_std_fo_push				= create_command("laminar/A333/push/baro/fo_std", "F/O Baro STANDARD PUSH", A333_pull_std_fo_pushCMDhandler)
 A333CMD_pull_std_capt_pull				= create_command("laminar/A333/pull/baro/capt_std", "Captain Baro STANDARD PULL", A333_pull_std_capt_pullCMDhandler)
 A333CMD_pull_std_fo_pull				= create_command("laminar/A333/pull/baro/fo_std", "F/O Baro STANDARD PULL", A333_pull_std_fo_pullCMDhandler)
+A333CMD_baro_std_capt_toggle			= create_command("laminar/A333/buttons/baro/capt_std_toggle", "Captain baro knob: pull for STD / push for QNH", A333_baro_std_capt_toggleCMDhandler)
+A333CMD_baro_std_fo_toggle				= create_command("laminar/A333/buttons/baro/fo_std_toggle", "F/O baro knob: pull for STD / push for QNH", A333_baro_std_fo_toggleCMDhandler)
 
 
 A333CMD_capt_inHg						= create_command("laminar/A333/knob/baro/capt_inHg", "Captain Baro in Hg", A333_capt_inHg_CMDhandler)
@@ -4588,6 +4851,10 @@ A333CMD_eng_mode_right					= create_command("laminar/A333/switch/eng_mode_right"
 
 -- PARKING BRAKE
 
+A320CMD_eng_master1_on				= create_command("laminar/A333/switches/eng_master1_on", "ENG MASTER 1 ON", A320_eng_master1_on_CMDhandler)
+A320CMD_eng_master1_off				= create_command("laminar/A333/switches/eng_master1_off", "ENG MASTER 1 OFF", A320_eng_master1_off_CMDhandler)
+A320CMD_eng_master2_on				= create_command("laminar/A333/switches/eng_master2_on", "ENG MASTER 2 ON", A320_eng_master2_on_CMDhandler)
+A320CMD_eng_master2_off				= create_command("laminar/A333/switches/eng_master2_off", "ENG MASTER 2 OFF", A320_eng_master2_off_CMDhandler)
 A333CMD_parking_brake_left				= create_command("laminar/A333/switch/parking_brake_left", "Parking Brake OFF", A333_parking_brake_left_CMDhandler)
 A333CMD_parking_brake_right				= create_command("laminar/A333/switch/parking_brake_right", "Parking Brake ON", A333_parking_brake_right_CMDhandler)
 
@@ -4661,7 +4928,9 @@ end
 function A333_guard_cover_animation()
 
 	for i = 0, NUM_GUARD_COVERS-1 do
-		A333_guard_cover_pos[i] = A333_set_animation_position(A333_guard_cover_pos[i], A333_guard_cover_pos_target[i], 0.0, 1.0, 20.0)
+		-- the FIRE pushbutton guards (3 APU, 8 ENG 1, 9 ENG 2) swing open slower
+		local cover_speed = (i == 3 or i == 8 or i == 9) and 4.0 or 20.0
+		A333_guard_cover_pos[i] = A333_set_animation_position(A333_guard_cover_pos[i], A333_guard_cover_pos_target[i], 0.0, 1.0, cover_speed)
 	end
 
 end
@@ -4674,9 +4943,7 @@ function A333_knobs_switches()
 		A333_trim_tank_feed_mode_pos = 0
 	end
 
-	if A333_guard_cover_pos[10] < 0.9 then
-		A333_gear_gravity_extension_pos = 0
-	end
+	-- (the A330 gravity extension switch guard, [10], has no switch on the A320: the crank is in A320_gear_gravity_crank)
 
 
 
@@ -4706,111 +4973,36 @@ function A333_knobs_switches()
 		simDR_parking_brake = 1
 	end
 
-	A333_switches_park_brake_pos = A333_set_animation_position(A333_switches_park_brake_pos, A333_switches_park_brake_pos_tar, 0, 1, 5)
-
-	if A333_switches_park_brake_pos < 0.1 then
-		A333_switches_park_brake_lift = A333_rescale(0, 0, 0.1, 0.005, A333_switches_park_brake_pos)
-	elseif A333_switches_park_brake_pos >= 0.1 and A333_switches_park_brake_pos < 0.9 then
-		A333_switches_park_brake_lift = A333_rescale(0.1, 0.005, 0.9, 0.005, A333_switches_park_brake_pos)
-	elseif A333_switches_park_brake_pos >= 0.9 then
-		A333_switches_park_brake_lift = A333_rescale(0.9, 0.005, 1, 0, A333_switches_park_brake_pos)
+	-- A320 handle: pulled up (0-0.25), turned 90° (0.25-0.75) and let down into the detent (0.75-1), about 0.6 s
+	local pb_step = SIM_PERIOD / 0.6
+	if A333_switches_park_brake_pos < A333_switches_park_brake_pos_tar then
+		A333_switches_park_brake_pos = math.min(A333_switches_park_brake_pos_tar, A333_switches_park_brake_pos + pb_step)
+	else
+		A333_switches_park_brake_pos = math.max(A333_switches_park_brake_pos_tar, A333_switches_park_brake_pos - pb_step)
 	end
+	A333_switches_park_brake_lift = 0.01 * math.max(0, math.min(1, A333_switches_park_brake_pos / 0.25, (1 - A333_switches_park_brake_pos) / 0.25))
 
 ---- SMOKING / SEATBELTS ----
 
-	if simDR_flaps_status > 0 or simDR_gear_status1 > 0 or simDR_gear_status2 > 0 or simDR_gear_status3 > 0 then
-		seatbelt_smoking_auto_status = 1
-	elseif simDR_flaps_status == 0 and simDR_gear_status1 == 0 and simDR_gear_status2 == 0 and simDR_gear_status3 == 0 then
-		seatbelt_smoking_auto_status = 0
-	end
+	-- A320: NO SMOKING AUTO = landing gear extended (the flaps play no part)
+	seatbelt_smoking_auto_status = (simDR_gear_status1 > 0 or simDR_gear_status2 > 0 or simDR_gear_status3 > 0) and 1 or 0
 
-	if A333_switches_seatbelts == 0 then
-		simDR_seatbelt_signs = 0
-	elseif A333_switches_seatbelts == 1 then
-		if seatbelt_smoking_auto_status == 0 then
-			simDR_seatbelt_signs = 0
-		elseif seatbelt_smoking_auto_status == 1 then
-			simDR_seatbelt_signs = 1
-		end
-	elseif A333_switches_seatbelts == 2 then
-		simDR_seatbelt_signs = 1
-	end
+	-- SEAT BELTS ON / OFF, NO SMOKING ON / AUTO / OFF; both signs come on above 11 300 ft cabin
+	-- altitude whatever the switches
+	local cabin_high = simDR_signs_cabin_alt > 11300
+	simDR_seatbelt_signs = (A333_switches_seatbelts >= 1 or cabin_high) and 1 or 0
+	simDR_smoking_signs = (A333_switches_no_smoking == 2 or (A333_switches_no_smoking == 1 and seatbelt_smoking_auto_status == 1)
+		or cabin_high) and 1 or 0
 
-	if A333_switches_no_smoking == 0 then
-		simDR_smoking_signs = 0
-	elseif A333_switches_no_smoking == 1 then
-		if seatbelt_smoking_auto_status == 0 then
-			simDR_smoking_signs = 0
-		elseif seatbelt_smoking_auto_status == 1 then
-			simDR_smoking_signs = 1
-		end
-	elseif A333_switches_no_smoking == 2 then
-		simDR_smoking_signs = 1
-	end
+	-- EMER EXIT LT: ON, or ARM with the normal supply lost (AC BUS 1 or DC SHED ESS): the overhead
+	-- emergency lights, EXIT signs and the escape path marking come on. In ARM the EXIT signs also
+	-- come on with the NO SMOKING signs.
+	local normal_lost = A333DR_signs_ac1 < 0.5 or A333DR_signs_dc_ess < 0.5 or A333DR_signs_dc_ess_shed > 0.5
+	local emer = A333DR_emer_exit_lt_switch_pos == 2 or (A333DR_emer_exit_lt_switch_pos == 1 and normal_lost)
+	A333_signs_emer_lights = emer and 1 or 0
+	A333_signs_exit_signs = (emer or (A333DR_emer_exit_lt_switch_pos == 1 and simDR_smoking_signs == 1)) and 1 or 0
 
----- ANTI ICE ----
-
-	if A333_probe_window_heat_monitor == 0 then
-		if simDR_gear_on_ground == 1 then
-			if simDR_engine1_running == 1 or simDR_engine2_running == 1 then
-				simDR_window_heat1 = 1
-				simDR_window_heat2 = 1
-				simDR_window_heat3 = 1
-				simDR_window_heat4 = 1
-				simDR_pitot_heat_pilot = 1
-				simDR_pitot_heat_copilot = 1
-				simDR_pitot_heat_stby = 1
-				simDR_AOA_heat_pilot = 1
-				simDR_AOA_heat_copilot = 1
-				simDR_static_heat_pilot = 1
-				simDR_static_heat_copilot = 1
-				simDR_static_heat_standby = 1
-				simDR_ice_detect = 1
-			elseif simDR_engine1_running == 0 and simDR_engine2_running == 0 then
-				simDR_window_heat1 = 0
-				simDR_window_heat2 = 0
-				simDR_window_heat3 = 0
-				simDR_window_heat4 = 0
-				simDR_pitot_heat_pilot = 0
-				simDR_pitot_heat_copilot = 0
-				simDR_pitot_heat_stby = 0
-				simDR_AOA_heat_pilot = 0
-				simDR_AOA_heat_copilot = 0
-				simDR_static_heat_pilot = 0
-				simDR_static_heat_copilot = 0
-				simDR_static_heat_standby = 0
-				simDR_ice_detect = 0
-			end
-		elseif simDR_gear_on_ground == 0 then
-			simDR_window_heat1 = 1
-			simDR_window_heat2 = 1
-			simDR_window_heat3 = 1
-			simDR_window_heat4 = 1
-			simDR_pitot_heat_pilot = 1
-			simDR_pitot_heat_copilot = 1
-			simDR_pitot_heat_stby = 1
-			simDR_AOA_heat_pilot = 1
-			simDR_AOA_heat_copilot = 1
-			simDR_static_heat_pilot = 1
-			simDR_static_heat_copilot = 1
-			simDR_static_heat_standby = 1
-			simDR_ice_detect = 1
-		end
-	elseif A333_probe_window_heat_monitor == 1 then
-		simDR_window_heat1 = 1
-		simDR_window_heat2 = 1
-		simDR_window_heat3 = 1
-		simDR_window_heat4 = 1
-		simDR_pitot_heat_pilot = 1
-		simDR_pitot_heat_copilot = 1
-		simDR_pitot_heat_stby = 1
-		simDR_AOA_heat_pilot = 1
-		simDR_AOA_heat_copilot = 1
-		simDR_static_heat_pilot = 1
-		simDR_static_heat_copilot = 1
-		simDR_static_heat_standby = 1
-		simDR_ice_detect = 1
-	end
+-- PROBE / WINDOW HEAT (AUTO / ON): A333.antiice
 
 end
 
@@ -4941,6 +5133,64 @@ function A333_window_heat_ramp()
 	A333_window3_temp = A333_set_animation_position(A333_window3_temp, window_heat3_target, 0, 8, 0.06)
 	A333_window4_temp = A333_set_animation_position(A333_window4_temp, window_heat4_target, 0, 8, 0.06)
 
+end
+
+-- ENG MASTER levers: pull out (0.12 s), move (0.25 s), let into the detent (0.12 s). In the detent the
+-- start position is set and the sentinel below switches X-Plane's master. A master switched by
+-- X-Plane (keyboard, autostart, start-up state) is followed by the lever without a second command.
+local A320_EM_LIFT, A320_EM_T_LIFT, A320_EM_T_MOVE = 0.006, 0.12, 0.25
+A320_eng_master = {tar = {}, pos = {}, lift = {0, 0}, phase = {0, 0}, last = {}, ext = {false, false}}
+
+local function A320_eng_master_commit(e, v)
+	if e == 1 then
+		A333_switches_engine1_start_pos = v
+		if A320_eng_master.ext[e] then engine1_starter_cutoff_sentinel = v end
+	else
+		A333_switches_engine2_start_pos = v
+		if A320_eng_master.ext[e] then engine2_starter_cutoff_sentinel = v end
+	end
+end
+
+function A320_eng_master_levers()
+	local m = A320_eng_master
+	for e = 1, 2 do
+		local xp = simDR_eng_master_sw[e - 1] >= 0.5 and 1 or 0
+		if m.pos[e] == nil then m.pos[e], m.tar[e], m.last[e] = xp, xp, xp end
+		-- X-Plane's master changed (also by the command at the detent): the lever goes there
+		if xp ~= m.last[e] then
+			m.last[e] = xp
+			if m.phase[e] == 0 and xp ~= m.tar[e] then
+				m.tar[e] = xp
+				m.ext[e] = true
+			end
+		end
+		if m.phase[e] == 0 and m.pos[e] ~= m.tar[e] then m.phase[e] = 1 end
+		if m.phase[e] == 1 then
+			m.lift[e] = math.min(A320_EM_LIFT, m.lift[e] + A320_EM_LIFT * SIM_PERIOD / A320_EM_T_LIFT)
+			if m.lift[e] >= A320_EM_LIFT then m.phase[e] = 2 end
+		elseif m.phase[e] == 2 then
+			local step = SIM_PERIOD / A320_EM_T_MOVE
+			if m.tar[e] > m.pos[e] then m.pos[e] = math.min(m.tar[e], m.pos[e] + step)
+			else m.pos[e] = math.max(m.tar[e], m.pos[e] - step) end
+			if m.pos[e] == m.tar[e] then m.phase[e] = 3 end
+		elseif m.phase[e] == 3 then
+			if m.pos[e] ~= m.tar[e] then
+				m.phase[e] = 1
+			else
+				m.lift[e] = math.max(0, m.lift[e] - A320_EM_LIFT * SIM_PERIOD / A320_EM_T_LIFT)
+				if m.lift[e] <= 0 then
+					m.phase[e] = 0
+					if xp == m.tar[e] then m.ext[e] = true end
+					A320_eng_master_commit(e, m.tar[e])
+					m.ext[e] = false
+				end
+			end
+		end
+	end
+	A320_eng1_master_anim = m.pos[1]
+	A320_eng2_master_anim = m.pos[2]
+	A320_eng1_master_lift = m.lift[1]
+	A320_eng2_master_lift = m.lift[2]
 end
 
 function A333_engine_starter_cutoff_sentinel()
@@ -5106,6 +5356,11 @@ function A333_bus_tie_manager()
 			and ((simDR_generator1 == 0 or (simDR_generator1 == 1 and simDR_IDG1_disconnect == 6))
 			and (simDR_generator2 == 0 or (simDR_generator2 == 1 and simDR_IDG2_disconnect == 6)))
 
+			or
+
+			-- A320: APU GEN on line (A333.apu) with one engine generator: the APU feeds the other side
+			(simDR_APU_generator == 1 and ((simDR_generator1 == 1 and simDR_IDG1_disconnect < 6) ~= (simDR_generator2 == 1 and simDR_IDG2_disconnect < 6)))
+
 		then
 			simDR_bus_tie = 1
 		else
@@ -5119,13 +5374,19 @@ function A333_bus_tie_manager()
 
 end
 
+-- A320: DITCHING closes the pack valves without switching the PACK pushbuttons OFF; when it is
+-- released the valves follow the pushbuttons again
+A333_ditching_prev = 0
 function A333_ditching_mode()
 
-	if A333_ditching_status == 0 then
-	elseif A333_ditching_status == 1 then
+	if A333_ditching_status == 1 then
 		simDR_pack1 = 0
 		simDR_pack2 = 0
+	elseif A333_ditching_prev == 1 then
+		simDR_pack1 = A333_switches_pack1_pos >= 0.5 and 1 or 0
+		simDR_pack2 = A333_switches_pack2_pos >= 0.5 and 1 or 0
 	end
+	A333_ditching_prev = A333_ditching_status
 
 end
 
@@ -5224,6 +5485,9 @@ BASIC GPWS MODE 1 TO MODE 5 ARE STILL OPERATIVE IF THE SYS PUSH BUTTON SWITCH LI
 
 
 function A333_EFIS_mode()
+
+	if A333_EFIS_mode_knob_captain > 4 then A333_EFIS_mode_knob_captain = 4 end		-- no ENG position on the A320
+	if A333_EFIS_mode_knob_fo > 4 then A333_EFIS_mode_knob_fo = 4 end
 
 	if A333_EFIS_mode_knob_captain == 0 then					-- ROSE LS
 		simDR_EFIS_map_mode = 0
@@ -5357,28 +5621,46 @@ end
 
 -- FLIGHT RECORDERS GROUND ON
 
+-- A320: with GND CTL in AUTO the CVR and DFDR run in flight, with an engine running, for the first
+-- 5 minutes after the aircraft is powered and for 5 minutes after the last engine shutdown.
+-- active_mode: 1 GND CTL ON, 2 running in AUTO, 0 off.
+-- RAM AIR: the ram air inlet opens with the pushbutton ON unless DITCHING is on; with less than
+-- 1 psi differential pressure the outflow valve opens too (X-Plane dump to altitude while it lasts)
+simDR_ram_dp				= find_dataref("sim/cockpit2/pressurization/indicators/pressure_diffential_psi")
+simDR_ram_dump				= find_dataref("sim/cockpit2/pressurization/actuators/dump_to_altitude_on")
+A333_ram_outflow_open = nil	-- nil: the first frame sets the dump (also after a script reload)
+A333_ram_air_pb = false
+function A333_ram_air()
+	local valve = A333_switches_ram_air_pos >= 1 and A333_ditching_status == 0
+	A333_status_ram_air_valve = valve and 1 or 0
+	local outflow = valve and simDR_ram_dp < 1
+	if outflow ~= A333_ram_outflow_open then
+		simDR_ram_dump = outflow and 1 or 0
+		A333_ram_outflow_open = outflow
+	end
+end
+
+-- OXYGEN: MASK MAN ON in AUTO (guard closed) drops the passenger masks by itself above 14000 ft
+-- cabin altitude; PASSENGER SYS ON follows the passenger oxygen (sim/operation/failures/rel_pass_o2_on)
+function A333_pax_oxy_auto()
+	if simDR_oxy_cabin_alt > 14000 and simDR_pax_oxy_fail ~= 6 then
+		simCMD_pax_oxy_drop:once()
+	end
+end
+
 function A333_flight_recorders()
 
-	if simDR_gear_on_ground == 0 then
-		A333_flight_recorder_mode_on = 2
-	elseif simDR_gear_on_ground == 1 then
-		if simDR_engine1_running == 1 or simDR_engine2_running == 1 then
-			A333_flight_recorder_mode_on = 2
-		elseif simDR_engine1_running == 0 and simDR_engine2_running == 0 then
-			if flight_rcdr_mode_timer < 300 then
-				if flight_rcdr_mode_store == 0 then
-					A333_flight_recorder_mode_on = 0
-				elseif flight_rcdr_mode_store == 1 then
-					A333_flight_recorder_mode_on = 1
-					flight_rcdr_mode_timer = flight_rcdr_mode_timer + SIM_PERIOD
-				end
-			elseif flight_rcdr_mode_timer >= 300 then
-				A333_flight_recorder_mode_on = 0
-				flight_rcdr_mode_store = 0
-				flight_rcdr_mode_timer = 0
-			end
-		end
-	end
+	local r = A333_rcdr
+	local powered = simDR_rcdr_bus_volts[0] > 20 or simDR_rcdr_bus_volts[1] > 20 or simDR_rcdr_bus_volts[2] > 20 or simDR_rcdr_bus_volts[3] > 20
+	r.power_time = powered and r.power_time + SIM_PERIOD or 0
+	local engines = simDR_engine1_running == 1 or simDR_engine2_running == 1
+	r.shutdown_time = engines and 0 or r.shutdown_time + SIM_PERIOD
+	local auto = simDR_gear_on_ground == 0 or engines or r.power_time < 300 or r.shutdown_time < 300
+	local energized = powered and (r.gnd_ctl or auto)
+	A333DR_rcdr_energized = energized and 1 or 0
+	A333_flight_recorder_mode_on = r.gnd_ctl and 1 or ((powered and auto) and 2 or 0)
+	if simDR_gear_on_ground == 0 then A333DR_rcdr_cvr_erased = 0 end	-- recording again in flight
+	A333DR_rcdr_cvr_test_tone = (r.test_held and A333_rcdr_ground_test_ok()) and 1 or 0
 
 end
 
@@ -5393,9 +5675,69 @@ function A333_hyd_elec_pumps()
 	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and engine_running, 1, 0)
 	simDR_elec_hyd_yellow = ternary(A333_elec_pump_yellow_tog_pos >= 1 and ac_power, 1, 0)
 
-	-- PTU P/B is not in the model: always AUTO (armed; X-Plane sets 2 while it runs)
-	if simDR_hyd_PTU == 0 then
-		simDR_hyd_PTU = 1
+	-- PTU P/B (the A330 green electric pump pushbutton): AUTO arms the PTU (X-Plane sets 2 while
+	-- it runs), OFF switches it off. As on the A320 it is inhibited during the first engine
+	-- start: on the ground with the parking brake set and one engine running.
+	local one_engine = (simDR_eng1_burning_fuel == 1) ~= (simDR_eng2_burning_fuel == 1)
+	local ptu_inhibit = simDR_hyd_on_ground == 1 and simDR_parking_brake > 0.5 and one_engine
+	if A333_elec_pump_green_tog_pos >= 1 and not ptu_inhibit then
+		if simDR_hyd_PTU == 0 then
+			simDR_hyd_PTU = 1
+		end
+	else
+		simDR_hyd_PTU = 0
+	end
+
+	-- RAT: the guard moves, and the RAT deploys by itself with AC BUS 1 and 2 lost in flight
+	-- above 100 kt
+	local g = A333DR_rat_guard_pos
+	local step = 4 * SIM_PERIOD
+	if A333DR_rat_guard > g then g = math.min(1, g + step) elseif A333DR_rat_guard < g then g = math.max(0, g - step) end
+	A333DR_rat_guard_pos = g
+	g = A333DR_blue_pump_guard_pos
+	if A333DR_blue_pump_guard > g then g = math.min(1, g + step) elseif A333DR_blue_pump_guard < g then g = math.max(0, g - step) end
+	A333DR_blue_pump_guard_pos = g
+	g = A333DR_idg1_guard_pos
+	if A333DR_idg1_guard > g then g = math.min(1, g + step) elseif A333DR_idg1_guard < g then g = math.max(0, g - step) end
+	A333DR_idg1_guard_pos = g
+	g = A333DR_idg2_guard_pos
+	if A333DR_idg2_guard > g then g = math.min(1, g + step) elseif A333DR_idg2_guard < g then g = math.max(0, g - step) end
+	A333DR_idg2_guard_pos = g
+	if A333_emer_page_pulse == 2 then
+		A333_ecam_button_elec_CMDhandler(0, 0)
+	elseif A333_emer_page_pulse == 1 then
+		A333_ecam_button_elec_CMDhandler(2, 0)
+	end
+	A333_emer_page_pulse = math.max(0, A333_emer_page_pulse - 1)
+	g = A333DR_ram_air_guard_pos
+	if A333DR_ram_air_guard > g then g = math.min(1, g + step) elseif A333DR_ram_air_guard < g then g = math.max(0, g - step) end
+	A333DR_ram_air_guard_pos = g
+	g = A333DR_call_emer_guard_pos
+	if A333DR_call_emer_guard > g then g = math.min(1, g + step) elseif A333DR_call_emer_guard < g then g = math.max(0, g - step) end
+	A333DR_call_emer_guard_pos = g
+	g = A333DR_oxy_mask_guard_pos
+	if A333DR_oxy_mask_guard > g then g = math.min(1, g + step) elseif A333DR_oxy_mask_guard < g then g = math.max(0, g - step) end
+	A333DR_oxy_mask_guard_pos = g
+	g = A333DR_evac_guard_pos
+	if A333DR_evac_guard > g then g = math.min(1, g + step) elseif A333DR_evac_guard < g then g = math.max(0, g - step) end
+	A333DR_evac_guard_pos = g
+	g = A333_evac_capt_purs_anim											-- the lever snaps over in 0.1 s
+	if A333_evac_capt_purs_pos > g then g = math.min(1, g + 10 * SIM_PERIOD) elseif A333_evac_capt_purs_pos < g then g = math.max(0, g - 10 * SIM_PERIOD) end
+	A333_evac_capt_purs_anim = g
+	g = A333DR_emer_gen_test_guard_pos
+	if A333DR_emer_gen_test_guard > g then g = math.min(1, g + step) elseif A333DR_emer_gen_test_guard < g then g = math.max(0, g - step) end
+	A333DR_emer_gen_test_guard_pos = g
+	g = A333DR_emer_man_on_guard_pos
+	if A333DR_emer_man_on_guard > g then g = math.min(1, g + step) elseif A333DR_emer_man_on_guard < g then g = math.max(0, g - step) end
+	A333DR_emer_man_on_guard_pos = g
+	if simDR_hyd_on_ground == 0 and simDR_hyd_ias > 100 and simDR_bus1_volts < 20 and simDR_bus2_volts < 20 then
+		A333_rat_commanded = true
+		simDR_ram_air_turbine = 1
+	end
+	if not A333_rat_commanded and (simDR_ram_air_turbine == 1 or simDR_rat_switch == 1 or simDR_rat_fail_on == 1) then
+		simDR_ram_air_turbine = 0
+		simDR_rat_switch = 0
+		simDR_rat_fail_on = 0
 	end
 end
 
@@ -5563,19 +5905,34 @@ function A333_GPU_avail()
 
 end
 
+A320_CDLS_DENY_TIME = 300
+A320_CDLS_EMER_DELAY = 30
+A320_CDLS_EMER_OPEN = 5
+A320_cdls = {now = 0, deny = 0, emergency = 0, emer_open = 0, chime = 0, chime_t = 0, last_key = -10}
+
+-- CDLS: door latches locked in NORM; unlocked with UNLOCK held, after an emergency request that was not
+-- rejected, or without power (DC 1; the latches fail unlocked, FAULT). OPEN: door open or unlocked.
+-- laminar/A333/status/cockpit_door_locked 0 unlocked, 1 locked, 2 locked with access denied.
 function A333_cockpit_door_lock()
-
-
-	if simDR_cockpit_door > 0 then
-		A333_manipulator_show_hide_sts = 0
-	elseif simDR_cockpit_door == 0 then
-		if A333_door_locked_status == 0 then
-			A333_manipulator_show_hide_sts = 0
-		elseif A333_door_locked_status >= 1 then
-			A333_manipulator_show_hide_sts = 1
-		end
+	local st = A320_cdls
+	local dt = SIM_PERIOD
+	st.now = st.now + dt
+	local powered = A320DR_cdss_dc > 0.5
+	st.deny = math.max(0, st.deny - dt)
+	if st.emergency > 0 then
+		st.emergency = math.max(0, st.emergency - dt)
+		st.chime_t = st.chime_t - dt
+		if st.chime_t <= 0 then st.chime = 1; st.chime_t = 2 end
+		if st.emergency == 0 then st.emer_open = A320_CDLS_EMER_OPEN end
 	end
-
+	st.emer_open = math.max(0, st.emer_open - dt)
+	local unlocked = not powered or A333_cockpit_door_lock_pos == 1 or st.emer_open > 0
+	if unlocked then A333_door_locked_status = 0 elseif st.deny > 0 then A333_door_locked_status = 2 else A333_door_locked_status = 1 end
+	A320_cdls_fault = powered and 0 or 1
+	A320_cdls_open = (unlocked or simDR_cockpit_door > 0) and 1 or 0
+	A320_cdls_chime = st.chime
+	st.chime = 0
+	A333_manipulator_show_hide_sts = (unlocked or simDR_cockpit_door > 0) and 0 or 1
 end
 
 function A333_audio_sel_volume()
@@ -5628,6 +5985,16 @@ function A333_audio_sel_volume()
 
 	end
 
+	-- the radios are heard on the loudspeakers: each pilot's LOUD SPEAKER knob (OFF .. MAX) sets his side's volumes
+	-- (the aural alerts and voice messages are not on these)
+	local lc, lf = A320DR_ilcp_capt_loud, A320DR_ilcp_fo_loud
+	simDR_capt_com1_volume, simDR_capt_com2_volume = simDR_capt_com1_volume * lc, simDR_capt_com2_volume * lc
+	simDR_capt_LS_volume, simDR_capt_nav1_volume, simDR_capt_nav2_volume = simDR_capt_LS_volume * lc, simDR_capt_nav1_volume * lc, simDR_capt_nav2_volume * lc
+	simDR_capt_adf1_volume, simDR_capt_adf2_volume, simDR_capt_marker_volume = simDR_capt_adf1_volume * lc, simDR_capt_adf2_volume * lc, simDR_capt_marker_volume * lc
+	simDR_fo_com1_volume, simDR_fo_com2_volume = simDR_fo_com1_volume * lf, simDR_fo_com2_volume * lf
+	simDR_fo_LS_volume, simDR_fo_nav1_volume, simDR_fo_nav2_volume = simDR_fo_LS_volume * lf, simDR_fo_nav1_volume * lf, simDR_fo_nav2_volume * lf
+	simDR_fo_adf1_volume, simDR_fo_adf2_volume, simDR_fo_marker_volume = simDR_fo_adf1_volume * lf, simDR_fo_adf2_volume * lf, simDR_fo_marker_volume * lf
+
 end
 
 -- AUTO BLEED MANAGEMENT
@@ -5637,9 +6004,6 @@ local eng2_bleed_target = 0
 
 function A333_bleed_switching_mgmt()
 
-	if apu_bleed_sentinel == 1 then
-		A333_apu_bleed()
-	end
 
 A333_test = apu_bleed_sentinel
 
@@ -5797,9 +6161,12 @@ function A333_set_switches_all_modes()
 
 	flight_rcdr_mode_store = 0
 	flight_rcdr_mode_timer = 0
+	A333_rcdr.gnd_ctl = false
+	A333_flight_recorder_ground_pos = 0
 
 	A333_IDG1_status = 1
 	A333_IDG2_status = 1
+	A333DR_gen1_line = 1
 
 	A333DR_audio_panel_capt_volume_0 = 0.5 + (0.25 * audio_panel_capt_volume_0_init)
 	A333DR_audio_panel_capt_volume_1 = 0.5 + (0.25 * audio_panel_capt_volume_1_init)
@@ -5888,16 +6255,12 @@ function A333_set_switches_CD()
 	A333_flight_recorder_mode_on = 0
 
 	A333_adirs_adr1_pos = 0
-	simDR_adc1_fail_state = 6
 	A333_adirs_adr3_pos = 0
 	A333_adirs_adr2_pos = 0
-	simDR_adc2_fail_state = 6
 
 	A333_adirs_ir1_pos = 0
-	simDR_ahars1_fail_state = 6
 	A333_adirs_ir3_pos = 0
 	A333_adirs_ir2_pos = 0
-	simDR_ahars2_fail_state = 6
 
 	A333_adirs_ir1_mode = 0
 	A333_adirs_adr1_mode = 0
@@ -5987,6 +6350,8 @@ function A333_set_switches_CD()
 	simDR_cabin_fan_mode = 0
 	A333_ventilation_extract_ovrd_pos = 0
 	A333_ventilation_extract_status = 0
+	A333_ventilation_blower_ovrd_pos = 0
+	A333_vent_blower_auto = false
 
 	A333DR_emer_exit_lt_switch_pos = 0
 	A333DR_strobe_switch_pos = 0
@@ -6055,16 +6420,12 @@ function A333_set_switches_ER()
 	A333_flight_recorder_mode_on = 2
 
 	A333_adirs_adr1_pos = 1
-	simDR_adc1_fail_state = 0
 	A333_adirs_adr3_pos = 1
 	A333_adirs_adr2_pos = 1
-	simDR_adc2_fail_state = 0
 
 	A333_adirs_ir1_pos = 1
-	simDR_ahars1_fail_state = 0
 	A333_adirs_ir3_pos = 1
 	A333_adirs_ir2_pos = 1
-	simDR_ahars2_fail_state = 0
 
 	A333_adirs_ir1_mode = 1
 	A333_adirs_adr1_mode = 1
@@ -6148,6 +6509,8 @@ function A333_set_switches_ER()
 	simDR_cabin_fan_mode = 2
 	A333_ventilation_extract_ovrd_pos = 1
 	A333_ventilation_extract_status = 1
+	A333_ventilation_blower_ovrd_pos = 1
+	A333_vent_blower_auto = true
 
 	A333DR_emer_exit_lt_switch_pos = 1
 	A333DR_strobe_switch_pos = 1
@@ -6198,6 +6561,8 @@ function A333_ALL_switches()
 	A333_guard_cover_animation()
 	A333_knobs_switches()
 	A333_rudder_trim_dial_animation()
+	A320_gear_gravity_crank()
+	A320_eng_master_levers()
 	A333_engine_starter_cutoff_sentinel()
 	A333_window_heat_ramp()
 	A333_switches_monitor_AI()
@@ -6209,6 +6574,12 @@ function A333_ALL_switches()
 	A333_terr_on_nd()
 	A333_EFIS_wxr_radar()
 	A333_flight_recorders()
+	A333_pax_oxy_auto()
+	A333_ram_air()
+	A320_aft_ovhd_lights()
+	local gstep = SIM_PERIOD / 0.4
+	A333DR_ditching_guard_pos = math.max(math.min(A333DR_ditching_guard, A333DR_ditching_guard_pos + gstep), A333DR_ditching_guard_pos - gstep)
+	A333_rain_rplnt()
 	A333_GPU_avail()
 	A333_gear_lever_lock()
 	A333_no_roll_trim()

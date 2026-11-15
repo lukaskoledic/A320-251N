@@ -157,8 +157,8 @@ A333DR_init_autopilot_CD           	= create_dataref("laminar/A333/init_CD/autop
 
 function A333_trkfpa_toggle_beforeCMDhandler(phase, duration) end
 function A333_spd_mach_toggle_beforeCMDhandler(phase, duration) end
-function A333_ap1_toggle_beforeCMDhandler(phase, duration) end
-function A333_ap2_toggle_beforeCMDhandler(phase, duration) end
+function A333_ap1_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(1) end end
+function A333_ap2_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(2) end end
 function A333_loc_toggle_beforeCMDhandler(phase, duration) end
 function A333_appr_toggle_beforeCMDhandler(phase, duration) end
 function A333_alt_toggle_beforeCMDhandler(phase, duration) end
@@ -184,6 +184,7 @@ end
 
 function A333_ap1_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
+		A320_ap_after(1)
 		A333_ap1_pos = 1
 	elseif phase == 2 then
 		A333_ap1_pos = 0
@@ -192,6 +193,7 @@ end
 
 function A333_ap2_toggle_afterCMDhandler(phase, duration)
 	if phase == 0 then
+		A320_ap_after(2)
 		A333_ap2_pos = 1
 	elseif phase == 2 then
 		A333_ap2_pos = 0
@@ -391,6 +393,9 @@ end
 --*************************************************************************************--
 
 simCMD_autothrottle_arm				= find_command("sim/autopilot/autothrottle_arm")
+-- ENG N1 MODE (A333.engpanel): no A/THR with an engine in N1 mode
+A333DR_ap_n1_mode1					= find_dataref("laminar/A333/eng/n1_mode1")
+A333DR_ap_n1_mode2					= find_dataref("laminar/A333/eng/n1_mode2")
 simCMD_autothrottle_hard_off		= find_command("sim/autopilot/autothrottle_hard_off")
 
 simCMD_selected_speed_on			= find_command("sim/autopilot/autothrottle_on")
@@ -478,8 +483,9 @@ end
 function A333_auto_throttle_toggleCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_athrottle_pos = 1
+		local n1_mode = A333DR_ap_n1_mode1 == 1 or A333DR_ap_n1_mode2 == 1
 		if simDR_autothrottle_mode < 0 then
-			simCMD_autothrottle_arm:once()
+			if not n1_mode then simCMD_autothrottle_arm:once() end
 		elseif simDR_autothrottle_mode >= 0 then
 			simCMD_autothrottle_hard_off:once()
 		end
@@ -534,7 +540,10 @@ end
 function A333_heading_knob_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_heading_push_pos = -1
-		if simDR_gpss_status == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: on the ground the push arms NAV (with a flight plan); it engages after lift-off, at 30 ft
+			if simDR_nav_route_index >= 0 then A320_nav_armed = 1 end
+		elseif simDR_gpss_status == 0 then
 			simCMD_gpss_on:once()
 		end
 	elseif phase == 2 then
@@ -545,6 +554,7 @@ end
 function A333_heading_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_heading_push_pos = 1
+		A320_nav_armed = 0							-- a selected heading instead of the armed NAV
 		if simDR_heading_mode ~= 1 and simDR_heading_mode ~= 18 then
 			simCMD_heading:once()
 		elseif simDR_heading_mode == 1 or simDR_heading_mode == 18 then
@@ -574,7 +584,9 @@ end
 function A333_altitude_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_altitude_push_pos = 1
-		simCMD_level_change:once()
+		if simDR_gear_on_ground == 0 then				-- A320: no OP CLB / OP DES on the ground
+			simCMD_level_change:once()
+		end
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
 	elseif phase == 2 then
 		A333_altitude_push_pos = 0
@@ -585,7 +597,9 @@ function A333_vertical_knob_pushCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_vertical_push_pos = -1
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
-		if simDR_trk_fpa_mode == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: no level-off V/S 0 on the ground either
+		elseif simDR_trk_fpa_mode == 0 then
 			if simDR_vvi_status == 0 then
 				simCMD_alt_vs:once()
 				simDR_vvi_setting = 0
@@ -615,7 +629,9 @@ function A333_vertical_knob_pullCMDhandler(phase, duration)
 	if phase == 0 then
 		A333_vertical_push_pos = 1
 		--A333_alt_star_flag = 0 -- SEE NEW LOGIC IN A333.systems
-		if simDR_trk_fpa_mode == 0 then
+		if simDR_gear_on_ground == 1 then
+			-- A320: no V/S or FPA on the ground (the knob moves, no mode)
+		elseif simDR_trk_fpa_mode == 0 then
 			if simDR_vvi_status == 0 then
 				simCMD_alt_vs:once()
 			end
@@ -886,7 +902,7 @@ function A333_autopilot()
 		hdg_timer_count = hdg_timer_count + SIM_PERIOD
 	end
 
-	if hdg_timer_count >= 15 then
+	if hdg_timer_count >= 45 then					-- A320: a HDG turned in NAV shows for 45 s
 		hdg_timer_running = 0
 		hdg_timer_count = 0
 	end
@@ -909,6 +925,193 @@ function A333_autopilot()
 end
 
 
+-- NAV armed on the ground (A320): with a flight plan (an active FMS waypoint) the FD on arms it, so does a HDG push;
+-- a HDG pull disarms it. It engages (X-Plane's GPSS) after lift-off, at 30 ft radio height. The HDG window shows
+-- dashes and the managed dot while NAV is armed or on (hdg_nav_dot, the FCU display in the acf panel).
+simDR_nav_route_index		= find_dataref("sim/cockpit/gps/destination_index")
+simDR_nav_radio_alt			= find_dataref("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot")
+simDR_nav_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+A320_nav_armed				= create_dataref("laminar/A333/autopilot/nav_armed", "number")
+A320_hdg_nav_dot			= create_dataref("laminar/A333/autopilot/hdg_nav_dot", "number")
+local nav_prev_ready = false
+
+function A320_nav_arm()
+	local ready = simDR_nav_route_index >= 0 and simDR_nav_fd1 > 0
+	if simDR_gear_on_ground == 1 then
+		if ready and not nav_prev_ready and simDR_gpss_status == 0 then A320_nav_armed = 1 end
+		if simDR_nav_route_index < 0 then A320_nav_armed = 0 end
+	elseif A320_nav_armed == 1 and simDR_nav_radio_alt > 30 then
+		if simDR_gpss_status == 0 then simCMD_gpss_on:once() end
+		A320_nav_armed = 0
+	end
+	nav_prev_ready = ready
+	if A320_nav_armed == 1 and hdg_timer_running == 0 then A333_hdg_window_open = 0 end
+	A320_hdg_nav_dot = (A320_nav_armed == 1 or simDR_gpss_status >= 1) and 1 or 0
+end
+
+-- managed speed on the ground (A320): the SPD window shows dashes and the dot from the start; the V2 from the MCDU
+-- (X-Plane's airspeed bug 2) is the target
+simDR_spd_bugs				= find_dataref("sim/cockpit2/gauges/actuators/airspeed_bugs")
+simDR_spd_dial				= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
+local spd_prev_v2 = -1
+
+function A320_ground_managed_speed()
+	if simDR_gear_on_ground ~= 1 then spd_prev_v2 = -1 return end
+	local v2 = simDR_spd_bugs[2]
+	if v2 > 0 and v2 ~= spd_prev_v2 then
+		if simDR_speed_window_open == 1 then simCMD_spd_intervention:once() end
+		simDR_spd_dial = v2
+	end
+	spd_prev_v2 = v2
+end
+
+-- EXPED (A320): from the FCU altitude against the aircraft's, EXP CLB = open climb at green dot speed (followed as the
+-- aircraft climbs) or EXP DES = open descent at 340 kt / M .80; only airborne with an FD or AP on. Off by a second
+-- push, by any other vertical mode (ALT knob, V/S knob, altitude capture), on the ground. The EXPED light shows it.
+simDR_exped_spd_dial		= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
+simDR_exped_is_mach			= find_dataref("sim/cockpit/autopilot/airspeed_is_mach")
+simDR_exped_alt_dial		= find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
+simDR_exped_press_alt		= find_dataref("sim/flightmodel2/position/pressure_altitude")
+simDR_exped_mass			= find_dataref("sim/flightmodel/weight/m_total")
+simDR_exped_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+simDR_exped_fd2				= find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
+simDR_exped_servos			= find_dataref("sim/cockpit2/autopilot/servos_on")
+simDR_exped_alts_captured	= find_dataref("sim/cockpit2/autopilot/alts_captured")
+A333_exped_on				= create_dataref("laminar/A333/autopilot/exped_on", "number")
+
+local exped_dir = 0			-- 1 climb, -1 descent
+
+local function A333_exped_speed()
+	if exped_dir == 1 then
+		local gd = 2 * simDR_exped_mass / 1000 + 85 + math.max(0, (simDR_exped_press_alt - 20000) / 1000)
+		simDR_exped_is_mach = 0
+		simDR_exped_spd_dial = math.floor(gd + 0.5)
+	elseif exped_dir == -1 then
+		if simDR_exped_press_alt > 29300 then			-- above the 340 kt / M .80 crossover
+			simDR_exped_is_mach = 1
+			simDR_exped_spd_dial = 0.80
+		else
+			simDR_exped_is_mach = 0
+			simDR_exped_spd_dial = 340
+		end
+	end
+end
+
+local function A333_exped_off()
+	A333_exped_on = 0
+	exped_dir = 0
+end
+
+function A333_exped_CMDhandler(phase, duration)
+	if phase == 0 then
+		A333_alt_pos = 1
+		if A333_exped_on == 1 then
+			A333_exped_off()
+			return
+		end
+		local guided = simDR_exped_fd1 > 0 or simDR_exped_fd2 > 0 or simDR_exped_servos > 0
+		local dalt = simDR_exped_alt_dial - simDR_exped_press_alt
+		if simDR_gear_on_ground == 1 or not guided or math.abs(dalt) < 250 then
+			return
+		end
+		exped_dir = dalt > 0 and 1 or -1
+		if simDR_vertical_mode ~= 5 then
+			simCMD_level_change:once()					-- OP CLB / OP DES
+		end
+		if simDR_speed_window_open == 0 then
+			simCMD_spd_intervention:once()				-- the EXPED speed is a selected one
+		end
+		A333_exped_on = 1
+		A333_exped_speed()
+	elseif phase == 2 then
+		A333_alt_pos = 0
+	end
+end
+
+function A333_exped()
+	if A333_exped_on == 0 then return end
+	if simDR_gear_on_ground == 1 or simDR_exped_alts_captured == 1 or simDR_vertical_mode ~= 5 then
+		A333_exped_off()
+		return
+	end
+	if exped_dir == 1 then A333_exped_speed() end	-- green dot rises with altitude
+end
+
+A333CMD_exped_push			= create_command("laminar/A333/autopilot/exped_push", "EXPED: expedite climb / descent", A333_exped_CMDhandler)
+
+
+-- AP 1 / AP 2 engagement (A320): X-Plane's AP n is its flight director n in mode 2 (servos).
+--  - Not on the ground with an engine running, nor in the first 5 s after lift-off: the AP pushbutton does nothing.
+--  - Both APs together only with APPR armed or engaged (LOC + G/S, or FINAL), in LAND / FLARE / ROLL OUT, or in a
+--    go-around flown with both. Otherwise engaging one disengages the other; when the dual condition ends (e.g. the
+--    APPR key pressed again), the AP engaged last disengages.
+-- The pushbuttons are X-Plane's servos_toggle / servos2_toggle (wrapped above), so the logic works from hardware too.
+simDR_ap_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
+simDR_ap_fd2				= find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
+simDR_ap_appr				= find_dataref("sim/cockpit2/autopilot/approach_status")
+simDR_ap_gs					= find_dataref("sim/cockpit2/autopilot/glideslope_status")
+simDR_ap_flare				= find_dataref("sim/cockpit2/autopilot/flare_status")
+simDR_ap_rollout			= find_dataref("sim/cockpit2/autopilot/rollout_status")
+simDR_ap_eng_running		= find_dataref("sim/flightmodel/engine/ENGN_running")
+A320_ap_inhibit				= create_dataref("laminar/A333/autopilot/ap_engage_inhibit", "number")
+local ap_fd_before = {0, 0}
+local ap_airborne_sec = 0
+local ap_order = {0, 0}		-- when each AP engaged (a counter), 0 = off
+local ap_count = 0
+local ap_dual_seen = false
+
+-- (XLua reads and writes a dataref only through its global)
+local function ap_fd(n) if n == 1 then return simDR_ap_fd1 end return simDR_ap_fd2 end
+local function ap_set(n, v) if n == 1 then simDR_ap_fd1 = v else simDR_ap_fd2 = v end end
+
+local function A320_ap_dual_ok()
+	return simDR_ap_appr >= 1 or simDR_ap_gs >= 1 or simDR_ap_flare >= 1 or simDR_ap_rollout >= 1
+		or (simDR_vertical_mode == 10 and simDR_gear_on_ground == 0 and ap_dual_seen)
+end
+
+local function A320_ap_inhibited()
+	if simDR_gear_on_ground == 1 then
+		return simDR_ap_eng_running[0] == 1 or simDR_ap_eng_running[1] == 1
+	end
+	return ap_airborne_sec < 5
+end
+
+function A320_ap_before(n)
+	ap_fd_before[n] = ap_fd(n)
+end
+
+function A320_ap_after(n)
+	if ap_fd_before[n] == 2 or ap_fd(n) ~= 2 then return end	-- not an engagement
+	if A320_ap_inhibited() then
+		ap_set(n, ap_fd_before[n])								-- refused: the AP does not engage
+		return
+	end
+	ap_count = ap_count + 1
+	ap_order[n] = ap_count
+	local o = 3 - n
+	if ap_fd(o) == 2 and not A320_ap_dual_ok() then
+		ap_set(o, 1)												-- the other AP disengages (its FD stays)
+		ap_order[o] = 0
+	end
+end
+
+function A320_ap_monitor()
+	if simDR_gear_on_ground == 1 then ap_airborne_sec = 0 else ap_airborne_sec = ap_airborne_sec + SIM_PERIOD end
+	A320_ap_inhibit = A320_ap_inhibited() and 1 or 0
+	for n = 1, 2 do
+		if ap_fd(n) ~= 2 then ap_order[n] = 0 elseif ap_order[n] == 0 then ap_count = ap_count + 1 ap_order[n] = ap_count end
+	end
+	local both = ap_fd(1) == 2 and ap_fd(2) == 2
+	if both and not A320_ap_dual_ok() then
+		local last = ap_order[2] > ap_order[1] and 2 or 1
+		ap_set(last, 1)
+		ap_order[last] = 0
+		both = false
+	end
+	if both and simDR_vertical_mode ~= 10 then ap_dual_seen = true end
+	if not both then ap_dual_seen = false end
+end
+
 function A333_autothrust()
 
 	if simDR_eng1_N2 >= 5 then
@@ -929,7 +1132,7 @@ function A333_autothrust()
 	if simDR_gear_on_ground == 1 then
 		if single_engine_status == 0 then
 			if simDR_fadec_mode_eng1 >= 2 and simDR_fadec_mode_eng2 >= 2 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end
@@ -938,13 +1141,13 @@ function A333_autothrust()
 	elseif simDR_gear_on_ground == 0 then
 		if single_engine_status == 0 then
 			if simDR_fadec_mode_eng1 >= 2 and simDR_fadec_mode_eng2 >= 2 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end
 		elseif single_engine_status == 1 then
 			if simDR_fadec_mode_eng1 == 3 or simDR_fadec_mode_eng2 == 3 then
-				if simDR_autothrottle_mode ~= 0 then
+				if simDR_autothrottle_mode ~= 0 and A333DR_ap_n1_mode1 ~= 1 and A333DR_ap_n1_mode2 ~= 1 then	-- not with an engine in N1 mode
 					simDR_autothrottle_mode	= 0
 				end
 			end
@@ -1016,6 +1219,9 @@ end
 function flight_start()
 
 	A333_flight_start_autopilot()
+	if simDR_gear_on_ground == 1 and simDR_speed_window_open == 1 then
+		simCMD_spd_intervention:once()					-- A320: managed speed (dashes, dot) on the ground
+	end
 
 end
 
@@ -1027,6 +1233,10 @@ function after_physics()
 
 	A333_autopilot_monitor_AI()
 	A333_autopilot()
+	A320_nav_arm()
+	A320_ground_managed_speed()
+	A333_exped()
+	A320_ap_monitor()
 	A333_autothrust()
 
 end

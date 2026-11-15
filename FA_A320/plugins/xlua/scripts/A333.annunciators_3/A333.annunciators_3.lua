@@ -123,6 +123,8 @@ A333_apu_agent_psi					= find_dataref("laminar/A333/fire/status/apu_agent_psi")
 
 A333_cargo_fire_test_timer			= find_dataref("laminar/A333/fire/timer/cargo_test")
 A333_cargo_fire_test_pos			= find_dataref("laminar/A333/fire/buttons/cargo_test_pos")
+A333_cargo_fwd_disch_st			= find_dataref("laminar/A333/fire/status/cargo_fwd_disch")
+A333_cargo_aft_disch_st			= find_dataref("laminar/A333/fire/status/cargo_aft_disch")
 
 -- RADIOS
 
@@ -158,6 +160,16 @@ A333DR_rtp_C_hf_2_status            = find_dataref("laminar/A333/comm/rtp_C/hf_2
 --*************************************************************************************--
 
 A333_annun_fuel_ctr_tank_L_fault		= create_dataref("laminar/A333/annun/fuel/ctr_tank_L_fault","number")
+-- A320neo fuel lights (A333.systems A333_fuel_system)
+A320_fuel_annun_src = {
+	L1 = find_dataref("laminar/A333/ecam/fuel/pump_L1_enum"),
+	L2 = find_dataref("laminar/A333/ecam/fuel/pump_L2_enum"),
+	R1 = find_dataref("laminar/A333/ecam/fuel/pump_R1_enum"),
+	R2 = find_dataref("laminar/A333/ecam/fuel/pump_R2_enum"),
+	xfr_L = find_dataref("laminar/A333/fuel/ctr_xfr_L_fault"),
+	xfr_R = find_dataref("laminar/A333/fuel/ctr_xfr_R_fault"),
+	mode_sel = find_dataref("laminar/A333/fuel/mode_sel_fault"),
+}
 A333_annun_fuel_ctr_tank_L_off			= create_dataref("laminar/A333/annun/fuel/ctr_tank_L_off","number")
 A333_annun_fuel_ctr_tank_R_fault		= create_dataref("laminar/A333/annun/fuel/ctr_tank_R_fault","number")
 A333_annun_fuel_ctr_tank_R_off			= create_dataref("laminar/A333/annun/fuel/ctr_tank_R_off","number")
@@ -630,6 +642,20 @@ function A333_annunciators_FUEL()
 			annun_fuel_wing_x_feed_open_target = 0
 		end
 
+		-- A320neo: wing pump FAULT with no pressure (empty inner cell); CTR TK XFR FAULT and
+		-- MODE SEL FAULT (centre tank > 250 kg, wing tank < 5000 kg); MODE SEL shows MAN
+		do
+			local f = A320_fuel_annun_src
+			annun_fuel_L1_fault_target = f.L1 == 2 and 1 or 0
+			annun_fuel_L2_fault_target = f.L2 == 2 and 1 or 0
+			annun_fuel_R1_fault_target = f.R1 == 2 and 1 or 0
+			annun_fuel_R2_fault_target = f.R2 == 2 and 1 or 0
+			annun_fuel_ctr_tank_L_fault_target = f.xfr_L
+			annun_fuel_ctr_tank_R_fault_target = f.xfr_R
+			annun_fuel_ctr_tank_xfr_man_target = A333_fuel_trim_xfr_pos >= 1 and 1 or 0
+			annun_fuel_ctr_tank_xfr_fault_target = f.mode_sel
+		end
+
 
 	elseif A333_ann_light_switch_pos == 2 then
 
@@ -746,8 +772,9 @@ function A333_annunciators_FIRE()
 			annun_fire_apu_handle_target = 1
 		end
 
-		annun_cargo_disch_btl1_target = A333_cargo_fire_test_pos
-		annun_cargo_disch_btl2_target = A333_cargo_fire_test_pos
+		-- DISCH: the agent discharged into that compartment, or the TEST pushbutton (squib test)
+		annun_cargo_disch_btl1_target = math.max(A333_cargo_fire_test_pos, A333_cargo_fwd_disch_st)
+		annun_cargo_disch_btl2_target = math.max(A333_cargo_fire_test_pos, A333_cargo_aft_disch_st)
 
 		if A333_cargo_fire_test_timer == 0 then
 			annun_cargo_aft_agent_squib_target = 0

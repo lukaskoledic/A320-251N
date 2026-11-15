@@ -18,6 +18,7 @@
 *   ELAC 1 + 2 and SEC 1 + 2 off
 *                     mechanical backup: no pitch from the sidesticks (pitch trim
 *                     wheel and rudder only), direct law
+*   ADIRS in flight: 2 ADRs or 2 IRs lost ALTN, 3 ADRs ALTN 2, 3 IRs direct
 *   ALTN law + landing gear down: direct law
 *   Not in normal law: the autopilot disconnects and cannot be engaged
 *
@@ -62,6 +63,10 @@ A333DR_fctl_sec2_pos			= find_dataref("laminar/A333/buttons/fcc_sec2_pos")
 A333DR_fctl_sec3_pos			= find_dataref("laminar/A333/buttons/fcc_sec3_pos")
 A333DR_fctl_fac1_pos			= find_dataref("laminar/A333/buttons/fcc_prim1_pos")
 A333DR_fctl_fac2_pos			= find_dataref("laminar/A333/buttons/fcc_prim3_pos")
+-- ADIRS (A333.adirs): number of working ADRs / IRs
+A333DR_fctl_adr_count			= find_dataref("laminar/A333/adirs/adr_count")
+A333DR_fctl_ir_count			= find_dataref("laminar/A333/adirs/ir_count")
+simDR_fctl_on_ground			= find_dataref("sim/flightmodel/failures/onground_any")
 
 --*************************************************************************************--
 --** 				              CREATE CUSTOM DATAREFS              			     **--
@@ -103,6 +108,8 @@ A333_fctl_fail = {
 	spl1_R		= find_dataref(F .. "rel_fcon_sbrk_1_rgt_lock"),
 	elev_U		= find_dataref(F .. "rel_elv_U"),
 	elev_D		= find_dataref(F .. "rel_elv_D"),
+	elev_L		= find_dataref(F .. "rel_fcon_elev_1_lft_cntr"),
+	elev_R		= find_dataref(F .. "rel_fcon_elev_1_rgt_cntr"),
 	rud_trim	= find_dataref(F .. "rel_trim_rud"),
 }
 
@@ -184,6 +191,18 @@ function A333_fctl_computers()
 	elseif not spoilers or not fac then
 		law = 1
 	end
+	-- ADIRS, in flight: two ADRs or two IRs lost ALTN, all three ADRs ALTN 2, all three IRs
+	-- direct (on the ground the IRs are still aligning)
+	if simDR_fctl_on_ground == 0 then
+		local adr, ir = A333DR_fctl_adr_count, A333DR_fctl_ir_count
+		if ir == 0 then
+			law = 3
+		elseif adr == 0 then
+			law = math.max(law, 2)
+		elseif adr <= 1 or ir <= 1 then
+			law = math.max(law, 1)
+		end
+	end
 	if (law == 1 or law == 2) and simDR_fctl_gear_handle_down == 1 then
 		law = 3
 	end
@@ -205,9 +224,12 @@ function A333_fctl_computers()
 	set_failure("spl1_L", not sec3 and (spl1_in or ours.spl1_L))
 	set_failure("spl1_R", not sec3 and (spl1_in or ours.spl1_R))
 
-	-- mechanical backup: no pitch from the sidesticks, the THS is trimmed by hand
+	-- mechanical backup: no pitch from the sidesticks, the elevators held at neutral (X-Plane's
+	-- no-authority failures alone still move them), the THS is trimmed by hand
 	set_failure("elev_U", mech_backup)
 	set_failure("elev_D", mech_backup)
+	set_failure("elev_L", mech_backup)
+	set_failure("elev_R", mech_backup)
 
 	-- FACs: yaw damper and rudder trim
 	simDR_fctl_yaw_damper_on = fac and 1 or 0

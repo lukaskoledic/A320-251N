@@ -127,6 +127,19 @@ A333_cargo_fire_test				= create_dataref("laminar/A333/fire/cargo_test_on", "num
 A333_apu_fire_test_pos				= create_dataref("laminar/A333/fire/buttons/apu_test_pos", "number")
 A333_engine_fire_test_pos			= create_dataref("laminar/A333/fire/buttons/engine_test_pos", "number")
 A333_cargo_fire_test_pos			= create_dataref("laminar/A333/fire/buttons/cargo_test_pos", "number")
+-- A320 CARGO SMOKE: one bottle, FWD / AFT nozzles; guarded DISCH pushbuttons; DISCH lights the agent in that
+-- compartment. Fix all systems refills the bottle.
+A333DR_cargo_fwd_guard				= create_dataref("laminar/A333/fire/cargo_fwd_guard", "number")
+A333DR_cargo_fwd_guard_pos			= create_dataref("laminar/A333/fire/cargo_fwd_guard_pos", "number")
+A333DR_cargo_aft_guard				= create_dataref("laminar/A333/fire/cargo_aft_guard", "number")
+A333DR_cargo_aft_guard_pos			= create_dataref("laminar/A333/fire/cargo_aft_guard_pos", "number")
+A333DR_cargo_fwd_disch_pos			= create_dataref("laminar/A333/fire/buttons/cargo_fwd_disch_pos", "number")
+A333DR_cargo_aft_disch_pos			= create_dataref("laminar/A333/fire/buttons/cargo_aft_disch_pos", "number")
+function A333_cargo_bottle_written() end		-- writable: fix all systems refills it
+A333DR_cargo_bottle_full			= create_dataref("laminar/A333/fire/status/cargo_bottle_full", "number", A333_cargo_bottle_written)
+A333DR_cargo_fwd_disch				= create_dataref("laminar/A333/fire/status/cargo_fwd_disch", "number", A333_cargo_bottle_written)
+A333DR_cargo_aft_disch				= create_dataref("laminar/A333/fire/status/cargo_aft_disch", "number", A333_cargo_bottle_written)
+A333DR_cargo_bottle_full = 1
 
 A333_eng1_fire_handle_pos			= create_dataref("laminar/A333/fire/switches/eng1_handle", "number")
 A333_eng2_fire_handle_pos			= create_dataref("laminar/A333/fire/switches/eng2_handle", "number")
@@ -250,6 +263,40 @@ function A333_eng2_fire_test_pushCMDhandler(phase, duration)
 		A333_engine2_fire_test = 0
 		simCMD_fire_test_eng2:stop()
 	end
+end
+
+function A333_cargo_fwd_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_cargo_fwd_guard = 1 - A333DR_cargo_fwd_guard end
+end
+
+function A333_cargo_aft_guard_toggleCMDhandler(phase, duration)
+	if phase == 0 then A333DR_cargo_aft_guard = 1 - A333DR_cargo_aft_guard end
+end
+
+function A333_cargo_disch(fwd, phase)
+	local guard = fwd and A333DR_cargo_fwd_guard_pos or A333DR_cargo_aft_guard_pos
+	if phase == 0 and guard > 0.8 then
+		if fwd then A333DR_cargo_fwd_disch_pos = 1 else A333DR_cargo_aft_disch_pos = 1 end
+		if A333DR_cargo_bottle_full == 1 then
+			A333DR_cargo_bottle_full = 0
+			if fwd then A333DR_cargo_fwd_disch = 1 else A333DR_cargo_aft_disch = 1 end
+		end
+	elseif phase == 2 then
+		if fwd then A333DR_cargo_fwd_disch_pos = 0 else A333DR_cargo_aft_disch_pos = 0 end
+	end
+end
+
+function A333_cargo_fwd_dischCMDhandler(phase, duration) A333_cargo_disch(true, phase) end
+function A333_cargo_aft_dischCMDhandler(phase, duration) A333_cargo_disch(false, phase) end
+
+function A333_cargo_guards()
+	local step = 4 * SIM_PERIOD
+	local g = A333DR_cargo_fwd_guard_pos
+	if A333DR_cargo_fwd_guard > g then g = math.min(1, g + step) elseif A333DR_cargo_fwd_guard < g then g = math.max(0, g - step) end
+	A333DR_cargo_fwd_guard_pos = g
+	g = A333DR_cargo_aft_guard_pos
+	if A333DR_cargo_aft_guard > g then g = math.min(1, g + step) elseif A333DR_cargo_aft_guard < g then g = math.max(0, g - step) end
+	A333DR_cargo_aft_guard_pos = g
 end
 
 function A333_cargo_fire_test_pushCMDhandler(phase, duration)
@@ -391,6 +438,10 @@ A333CMD_apu_fire_test_push			= create_command("laminar/A333/fire/buttons/apu_fir
 A333CMD_eng_fire_test_push			= create_command("laminar/A333/fire/buttons/eng_fire_test_push", "ENGINES Fire Test", A333_eng_fire_test_pushCMDhandler)
 A333CMD_eng1_fire_test_push			= create_command("laminar/A333/fire/buttons/eng1_fire_test_push", "ENG 1 Fire Test", A333_eng1_fire_test_pushCMDhandler)
 A333CMD_eng2_fire_test_push			= create_command("laminar/A333/fire/buttons/eng2_fire_test_push", "ENG 2 Fire Test", A333_eng2_fire_test_pushCMDhandler)
+A333CMD_cargo_fwd_guard_toggle		= create_command("laminar/A333/fire/buttons/cargo_fwd_guard_toggle", "CARGO SMOKE FWD DISCH guard open/close", A333_cargo_fwd_guard_toggleCMDhandler)
+A333CMD_cargo_aft_guard_toggle		= create_command("laminar/A333/fire/buttons/cargo_aft_guard_toggle", "CARGO SMOKE AFT DISCH guard open/close", A333_cargo_aft_guard_toggleCMDhandler)
+A333CMD_cargo_fwd_disch			= create_command("laminar/A333/fire/buttons/cargo_fwd_disch", "CARGO SMOKE FWD DISCH (guard open)", A333_cargo_fwd_dischCMDhandler)
+A333CMD_cargo_aft_disch			= create_command("laminar/A333/fire/buttons/cargo_aft_disch", "CARGO SMOKE AFT DISCH (guard open)", A333_cargo_aft_dischCMDhandler)
 A333CMD_cargo_fire_test_push		= create_command("laminar/A333/fire/buttons/cargo_fire_test_push", "CARGO Fire Test", A333_cargo_fire_test_pushCMDhandler)
 
 A333CMD_engine1_fire_handle_push	= create_command("laminar/A333/fire/switches/engine1_fire_push", "ENGINE 1 FIRE Handle", A333_engine1_fire_handle_pushCMDhandler)
@@ -705,6 +756,7 @@ function A333_ALL_fire()
 	A333_fire_monitor_AI()
 	A333_fire_handle_animation()
 	A333_cargo_fire_test_seq()
+	A333_cargo_guards()
 	A333_extinguisher_agent_discharge()
 	A333_kill_systems()
 

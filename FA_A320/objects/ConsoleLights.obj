@@ -1,0 +1,41 @@
+I
+800
+OBJ
+
+POINT_COUNTS	0	0	0	0
+
+# CONSOLE/FLOOR lighting (A333.ilcp320)
+# captain: side console (from above it) and floor (from under the console edge, toward the seat)
+ANIM_begin
+ANIM_trans	-1.2000	0.7500	2.6200	-1.2000	0.7500	2.6200	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 10 0.90 0.35
+ANIM_end
+ANIM_begin
+ANIM_trans	-1.1000	0.7500	3.1000	-1.1000	0.7500	3.1000	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 10 0.90 0.35
+ANIM_end
+ANIM_begin
+ANIM_trans	-0.8200	0.0500	2.7500	-0.8200	0.0500	2.7500	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+ANIM_rotate	0	1	0	-14.04	-14.04	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 10 1.20 0.30
+ANIM_end
+# F/O: side console (from above it) and floor (from under the console edge, toward the seat)
+ANIM_begin
+ANIM_trans	1.2000	0.7500	2.6200	1.2000	0.7500	2.6200	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 13 0.90 0.35
+ANIM_end
+ANIM_begin
+ANIM_trans	1.1000	0.7500	3.1000	1.1000	0.7500	3.1000	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 13 0.90 0.35
+ANIM_end
+ANIM_begin
+ANIM_trans	0.8200	0.0500	2.7500	0.8200	0.0500	2.7500	0	0	none
+ANIM_rotate	1	0	0	-90.00	-90.00	0	0	none
+ANIM_rotate	0	1	0	14.04	14.04	0	0	none
+LIGHT_PARAM	airplane_generic_sp	0 0 0 1.00 0.88 0.72 13 1.20 0.30
+ANIM_end

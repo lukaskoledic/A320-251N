@@ -252,6 +252,10 @@ simDR_tank_pressure_center = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_
 simDR_tank_pressure_left_aux = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[3]")
 simDR_tank_pressure_right_aux = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[4]")
 simDR_tank_pressure_trim = find_dataref("sim/cockpit2/fuel/tank_pump_pressure_psi[5]")
+simDR_fuel320_m = find_dataref("sim/flightmodel/weight/m_fuel")
+A320DR_fuel_xfr_L_fault = create_dataref("laminar/A333/fuel/ctr_xfr_L_fault", "number")
+A320DR_fuel_xfr_R_fault = create_dataref("laminar/A333/fuel/ctr_xfr_R_fault", "number")
+A320DR_fuel_mode_sel_fault = create_dataref("laminar/A333/fuel/mode_sel_fault", "number")
 
 simDR_fuel_burned_eng1 = find_dataref("sim/cockpit2/fuel/fuel_totalizer_sum_engine_kg[0]")
 simDR_fuel_burned_eng2 = find_dataref("sim/cockpit2/fuel/fuel_totalizer_sum_engine_kg[1]")
@@ -327,12 +331,14 @@ simDR_engine2_starting = find_dataref("sim/flightmodel2/engines/starter_is_runni
 simDR_engine1_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[0]")
 simDR_engine2_reverse = find_dataref("sim/flightmodel2/engines/thrust_reverser_deploy_ratio[1]")
 simDR_reverse_lockout = find_dataref("sim/cockpit2/engine/actuators/reverse_lockout")
+simDR_rev_gear_on_ground = find_dataref("sim/flightmodel2/gear/on_ground")
+simDR_rev_radio_alt = find_dataref("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot")
 
 simDR_flap_deg = find_dataref("sim/flightmodel2/wing/flap1_deg[0]")
 simDR_slat_ratio = find_dataref("sim/flightmodel2/controls/slat2_deploy_ratio")
 simDR_flap_handle_request = find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
 simDR_flap_handle_ratio = find_dataref("sim/cockpit2/controls/flap_handle_deploy_ratio")
-simDR_flap_config = find_dataref("sim/cockpit2/controls/flap_config")
+simDR_flap_config = find_dataref("laminar/A333/levers320/flap_config")		-- X-Plane's, one-frame flips filtered (A333.levers320)
 
 simDR_APU_starter_switch = find_dataref("sim/cockpit2/electrical/APU_starter_switch")
 simDR_APU_N1 = find_dataref("sim/cockpit2/electrical/APU_N1_percent")
@@ -374,10 +380,10 @@ simDR_apu_running = find_dataref("sim/cockpit2/electrical/APU_running")
 
 -- FLIGHT CONTROLS
 
-simDR_outer_aileron_L = find_dataref("sim/flightmodel2/wing/aileron2_deg[6]")
+simDR_outer_aileron_L = find_dataref("sim/flightmodel2/wing/aileron1_deg[4]")	-- A320: one aileron per wing (the A330 outer one is on wings 6/7)
 simDR_inner_aileron_L = find_dataref("sim/flightmodel2/wing/aileron1_deg[4]")
 simDR_inner_aileron_R = find_dataref("sim/flightmodel2/wing/aileron1_deg[5]")
-simDR_outer_aileron_R = find_dataref("sim/flightmodel2/wing/aileron2_deg[7]")
+simDR_outer_aileron_R = find_dataref("sim/flightmodel2/wing/aileron1_deg[5]")
 simDR_elevator_L = find_dataref("sim/flightmodel2/wing/elevator1_deg[8]")
 simDR_elevator_R = find_dataref("sim/flightmodel2/wing/elevator1_deg[9]")
 
@@ -494,6 +500,7 @@ simDR_gps1_cdi_sense			= find_dataref("sim/cockpit/radios/gps_cdi_sensitivity")
 simDR_gps2_cdi_sense			= find_dataref("sim/cockpit/radios/gps2_cdi_sensitivity")
 
 simDR_airspeed_bugs				= find_dataref("sim/cockpit2/gauges/actuators/airspeed_bugs")
+A320DR_pfd_spd					= find_dataref("laminar/A333/PFD/a320/spd")		-- A320 green dot (A333.speeds320)
 
 simDR_alpha						= find_dataref("sim/flightmodel2/position/alpha")
 
@@ -571,6 +578,7 @@ simDR_flex_temp	= find_dataref("sim/flightmodel/engine/ENGN_assumed_temp[0]")
 simDR_OAT = find_dataref("sim/cockpit2/temperature/outside_air_temp_degc")
 simDR_vnav_speed_window_open = find_dataref("sim/cockpit2/autopilot/vnav_speed_window_open") -- 1 = open, 0 = closed
 simDR_vnav_speed_status = find_dataref("sim/cockpit2/autopilot/vnav_speed_status")
+A320_fmgc_lvr_clb = find_dataref("laminar/A333/fmgc/lvr_clb")		-- A333.fmgc320
 simDR_ian_mode = find_dataref("sim/cockpit2/radios/indicators/ian_mode")	-- 0 = none (MMR gets ILS or GLS), 1 = GP only, for LOC, 2 = FAC/GP for all RNAV, RNP and overlay approaches
 
 -- ELEV FAIL
@@ -654,16 +662,19 @@ A333_apu_fire_handle_pos = find_dataref("laminar/A333/fire/switches/apu_handle")
 
 -- ENGINE LIMITS MANAGEMENT
 
-A333DR_epr_limit_to = find_dataref("laminar/A333/engine/epr_limit_to[2]")
-A333DR_epr_limit_flex = find_dataref("laminar/A333/engine/epr_limit_flex[2]")
-A333DR_epr_limit_mc = find_dataref("laminar/A333/engine/epr_limit_mc[2]")
-A333DR_epr_limit_ga = find_dataref("laminar/A333/engine/epr_limit_ga[2]")
+-- A320neo (LEAP-1A, N1 rated): the FADEC limits are N1 % (A333.fadec320)
+A333DR_epr_limit_to = find_dataref("laminar/A333/engine/n1_limit_to")
+A333DR_epr_limit_flex = find_dataref("laminar/A333/engine/n1_limit_flex")
+A333DR_epr_limit_mc = find_dataref("laminar/A333/engine/n1_limit_mc")
+A333DR_epr_limit_ga = find_dataref("laminar/A333/engine/n1_limit_ga")
+A333DR_n1_limit_clb = find_dataref("laminar/A333/engine/n1_limit_clb")
 
 
 -- TEMPERATURE
 
 A333_cockpit_temp_knob_pos = find_dataref("laminar/A333/knob/cockpit_temp")
 A333_cabin_temp_knob_pos = find_dataref("laminar/A333/knob/cabin_temp")
+A333_aft_cabin_temp_knob_pos = find_dataref("laminar/A333/knob/aft_cabin_temp")
 A333_fwd_cargo_temp_knob_pos = find_dataref("laminar/A333/knob/fwd_cargo_temp")
 A333_bulk_cargo_temp_knob_pos = find_dataref("laminar/A333/knob/aft_cargo_temp")
 A333_cargo_cooling_mode_pos = find_dataref("laminar/A333/buttons/cargo_cond/cooling_knob_pos")
@@ -888,6 +899,33 @@ A333_ECAM_hyd_green2_line_fin = create_dataref("laminar/A333/ecam/hyd/green2_lin
 A333_ECAM_hyd_rat_arrow_enum = create_dataref("laminar/A333/ecam/hyd/rat_arrow_enum", "number")
 A333_ECAM_hyd_rat_rpm = create_dataref("laminar/A333/ecam/hyd/ram_air_turbine_RPM", "number")
 A333_ECAM_hyd_rat_status = create_dataref("laminar/A333/ecam/hyd/rat_status", "number")
+-- RAT on the fuselage (Fuselage.obj doors, StaticElements.obj RAT): 0 stowed .. 0.2 doors open .. 1 RAT down
+A320_rat_deploy = create_dataref("laminar/A333/hyd/rat_deploy", "number")
+A320_rat_prop_angle = create_dataref("laminar/A333/hyd/rat_prop_angle", "number")
+-- the RAT is out with X-Plane's hydraulic RAT or its electric one (EMER GEN, deployed with the AC lost)
+simDR_rat_gen_extended = find_dataref("sim/cockpit2/electrical/RAT_generator_extended")
+A320_rat_prop_rpm = 0
+-- A320 HYD page: the blue electric pump box (0 off, 1 on, 2 LO) and the PTU
+-- (0 standby, 1 green to yellow, 2 yellow to green, 3 amber: no pressure on either side)
+A333_ECAM_hyd_blue_elec_box = create_dataref("laminar/A333/ecam/hyd/blue_elec_pump_box", "number")
+A333_ECAM_hyd_ptu_enum = create_dataref("laminar/A333/ecam/hyd/ptu_enum", "number")
+-- reservoirs: X-Plane models neither their air pressure nor their temperature.
+-- Air: HP bleed air (engine 1, or the cross bleed duct) keeps them pressurised; without it
+-- the pressure leaks away over about two hours (LO AIR PRESS). Temperature: a pump running
+-- with little fluid (a leak) overheats it (OVHT).
+A333_hyd_rsvr_dr = {
+	green_lo_air = create_dataref("laminar/A333/ecam/hyd/green_rsvr_lo_air", "number"),
+	blue_lo_air = create_dataref("laminar/A333/ecam/hyd/blue_rsvr_lo_air", "number"),
+	yellow_lo_air = create_dataref("laminar/A333/ecam/hyd/yellow_rsvr_lo_air", "number"),
+	green_ovht = create_dataref("laminar/A333/ecam/hyd/green_rsvr_ovht", "number"),
+	blue_ovht = create_dataref("laminar/A333/ecam/hyd/blue_rsvr_ovht", "number"),
+	yellow_ovht = create_dataref("laminar/A333/ecam/hyd/yellow_rsvr_ovht", "number"),
+	bleed_L = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_left"),
+	bleed_C = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_center"),
+	bleed_R = find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_right"),
+	oat = find_dataref("sim/cockpit2/temperature/outside_air_temp_degc"),
+}
+A333_hyd_rsvr_state = {air = {1, 1, 1}, temp = {}}
 
 -- FUEL ECAM
 
@@ -1056,6 +1094,10 @@ A333_hot_air_loop1_status = create_dataref("laminar/A333/ecam/COND/hot_air_loop1
 A333_hot_air_loop2_status = create_dataref("laminar/A333/ecam/COND/hot_air_loop2", "number")
 A333_hot_air_1_valve = create_dataref("laminar/A333/ecam/COND/hot_air_valve1", "number")
 A333_hot_air_2_valve = create_dataref("laminar/A333/ecam/COND/hot_air_valve2", "number")
+-- A320 HOT AIR FAULT: duct overheat (X-Plane's air conditioning failure), latched until HOT AIR OFF with
+-- the overheat gone
+A320_hot_air_fault = create_dataref("laminar/A333/cond/hot_air_fault", "number")
+simDR_cond_hvac_fail = find_dataref("sim/operation/failures/rel_HVAC")
 
 A333_bulk_heater_line = create_dataref("laminar/A333/ecam/COND/bulk_heat_syn", "number")
 A333_cold_air_line1 = create_dataref("laminar/A333/ecam/COND/cold_air_syn1", "number")
@@ -1564,604 +1606,161 @@ local right_wing_tank_store = 0
 local center_left_transfer_enum = 0
 local center_right_transfer_enum = 0
 
+-- A320neo FUEL SYSTEM
+-- Tanks (acf): 0 left inner, 1 centre, 2 right inner, 3 left outer cell, 4 right outer cell.
+-- The engines feed from the inner cells through their two wing pumps (L TK / R TK PUMPS 1, 2)
+-- and the X FEED valve. The centre tank and the outer cells do not feed the engines: this
+-- script moves their fuel into the inner cells.
+--   Centre tank: the L / R XFR transfer valves (jet pumps driven by the wing pumps) move fuel
+--   into their wing tank. MODE SEL AUTO: only with the slats retracted, while the wing tank
+--   is underfull (from 250 kg below full until full). MODE SEL MAN: whenever XFR is on, until
+--   the wing tank is full.
+--   Outer cells: their transfer valves open when the inner cell gets down to 750 kg and stay
+--   open (they close when the outer cell is refuelled).
+-- FAULT lights: wing pump with no pressure (empty inner cell); XFR with more than 250 kg in
+-- the centre tank and less than 5000 kg in its wing tank; MODE SEL in AUTO with more than
+-- 250 kg in the centre tank and less than 5000 kg in a wing tank.
+A320_FUEL_INNER_MAX = 5389			-- A320neo: wing 15 490 l (inner 6 865 l + outer 880 l per side) at 0.785 kg/l
+A320_FUEL_CTR_XFR_RATE = 60 / 60			-- kg/s per side
+A320_FUEL_OUTER_XFR_RATE = 100 / 60
+A320_fuel = {xfr = {false, false}, outer_open = {false, false}, outer_xfr = {false, false}}
+
+-- Refuelling on the ground (X-Plane's fuel menu fills all tanks in proportion): the fuel is put
+-- where the A320's refuel sequence puts it, the wing tanks first (outer cells, then inner cells,
+-- both sides alike), the rest into the centre tank. Detected as a jump in the total.
+A320_FUEL_OUTER_MAX = 691
+A320_FUEL_CTR_MAX = 6476
+A320_fuel_total_last = nil
+function A320_fuel_refuel_distribution(m)
+	local total = 0
+	for i = 0, 8 do total = total + m[i] end
+	local last = A320_fuel_total_last
+	A320_fuel_total_last = total
+	if simDR_gear_on_ground ~= 1 then return end
+	if last ~= nil and math.abs(total - last) < 50 then return end
+	local wing = math.min(total / 2, A320_FUEL_OUTER_MAX + A320_FUEL_INNER_MAX)
+	local outer = math.min(wing, A320_FUEL_OUTER_MAX)
+	m[3], m[4] = outer, outer
+	m[0], m[2] = wing - outer, wing - outer
+	m[1] = math.min(total - 2 * wing, A320_FUEL_CTR_MAX)
+	for i = 5, 8 do m[i] = 0 end
+end
+
 function A333_fuel_system()
 
-	if A333DR_left_pump1_pos >= 1 or A333DR_left_pump2_pos >= 1 or A333DR_left_standby_pump_pos >= 1 then
-		simDR_fuel_tank_left = 1
-	elseif A333DR_left_pump1_pos == 0 and A333DR_left_pump2_pos == 0 and A333DR_left_standby_pump_pos == 0 then
-		simDR_fuel_tank_left = 0
-	end
+	local dt = SIM_PERIOD
+	local m = simDR_fuel320_m
+	local st = A320_fuel
+	A320_fuel_refuel_distribution(m)
 
-	if A333DR_right_pump1_pos >= 1 or A333DR_right_pump2_pos >= 1 or A333DR_right_standby_pump_pos >= 1 then
-		simDR_fuel_tank_right = 1
-	elseif A333DR_right_pump1_pos == 0 and A333DR_right_pump2_pos == 0 and A333DR_right_standby_pump_pos == 0 then
-		simDR_fuel_tank_right = 0
-	end
+	-- wing pumps: each tank's own two pumps
+	local wing_pumps = {A333DR_left_pump1_pos >= 1 or A333DR_left_pump2_pos >= 1,
+		A333DR_right_pump1_pos >= 1 or A333DR_right_pump2_pos >= 1}
+	simDR_fuel_tank_left = wing_pumps[1] and 1 or 0
+	simDR_fuel_tank_right = wing_pumps[2] and 1 or 0
 
-	if A333DR_center_left_pump_pos >= 1 or A333DR_center_right_pump_pos >= 1 then
-		simDR_fuel_tank_center = 1
-		simDR_tank_pressure_center = 40
-	elseif A333DR_center_left_pump_pos == 0 and A333DR_center_right_pump_pos == 0 then
-		simDR_fuel_tank_center = 0
-		simDR_tank_pressure_center = 0
-	end
+	-- centre and outer tanks do not feed the engines directly (no X-Plane transfer pumps)
+	simDR_fuel_tank_center = 0
+	simDR_tank_pressure_center = 0
+	simDR_tank_pressure_left_aux = 0
+	simDR_tank_pressure_right_aux = 0
+	simDR_tank_pressure_trim = 0
+	simDR_fuel_transfer_left_aux = 0
+	simDR_fuel_transfer_right_aux = 0
+	simDR_fuel_transfer_to_mode = 0
+	simDR_fuel_transfer_from_mode = 0
+	simDR_xfer_pump_activation_level = 0
+	simDR_xfer_pump_deactivation_level = 0
 
 	if A333DR_fuel_wing_crossfeed_pos == 1 then
 		simDR_fuel_tank_sel_left = 4
 		simDR_fuel_tank_sel_right = 4
-	elseif A333DR_fuel_wing_crossfeed_pos == 0 then
+	else
 		simDR_fuel_tank_sel_left = 1
 		simDR_fuel_tank_sel_right = 3
 	end
 
-	if simDR_tank_pressure_center == 40 then
-		-- CENTER TANK OPERATING
-
-		if simDR_tank_level_center >= 75 then
-			-- CENTER TANK HAS FUEL - allow continuous transfer
-			tank_transfer_left = 1
-			tank_transfer_right = 1
-			simDR_xfer_pump_activation_level = 2000
-			simDR_xfer_pump_deactivation_level = 0
-			if A333DR_trim_tank_feed_mode_pos == -1 then
-				-- TRIM FEED MODE OPEN
-				simDR_tank_pressure_trim = 50 -- FORCES TRIM TANK TO EMPTY TO WING TANKS VIA PSI HEIRARCHY
-
-				if simDR_tank_level_trim < 5 then
-					simDR_xfer_pump_activation_level = 2000
-				elseif simDR_tank_level_trim >= 5 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			elseif A333DR_trim_tank_feed_mode_pos >= 0 then
-				-- NO CHANGE TO NORMAL IN ISOL / NORMAL AS NO FUEL IS MOVING FROM TRIM TANK
-				simDR_tank_pressure_trim = 37
-			end
-
-		elseif simDR_tank_level_center < 75 then
-			-- CENTER TANK APPROACHING EMPTY
-
-			if A333DR_trim_tank_feed_mode_pos == 0 then
-				-- TRIM TANK FEED AUTO (NORMAL MODE)
-
-				if simDR_tank_level_trim > 75 then
-					-- TRIM TANK HAS FUEL
-					simDR_tank_pressure_trim = 37
-					if simDR_tank_level_left < 4000 or simDR_tank_level_right < 4000 then
-						-- IF LEVEL IS UNDER 4000kg - allow transfer
-						tank_transfer_left = 2
-						tank_transfer_right = 2
-						simDR_xfer_pump_activation_level = 31812
-					elseif simDR_tank_level_left >= 4500 and simDR_tank_level_right >= 4500 then
-						-- IF LEVEL EXCEEDS 4500kg - pause transfer
-						tank_transfer_left = 0
-						tank_transfer_right = 0
-						simDR_xfer_pump_activation_level = 0
-					end
-				elseif simDR_tank_level_trim < 75 then
-					-- TRIM TANK IS EMPTY
-					simDR_tank_pressure_trim = 0 -- TURN OFF PRESSURE SO THAT REMOVED FROM HEIRARCHY
-
-					if simDR_tank_level_left < 3500 then
-						tank_transfer_left = 2
-					elseif simDR_tank_level_left >= 4000 then
-						tank_transfer_left = 0
-					end
-
-					if simDR_tank_level_right < 3500 then
-						tank_transfer_right = 2
-					elseif simDR_tank_level_right >= 4000 then
-						tank_transfer_right = 0
-					end
-
-					if tank_transfer_left == 2 or tank_transfer_right == 2 then
-						simDR_xfer_pump_activation_level = 32312
-					elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-						simDR_xfer_pump_activation_level = 0
-					end
-
-				end
-
-			elseif A333DR_trim_tank_feed_mode_pos == 1 then
-				-- TRIM TANK FEED ISOL
-
-				simDR_tank_pressure_trim = 0
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-
-			elseif A333DR_trim_tank_feed_mode_pos == -1 then
-				-- TRIM TANK FEED OPEN
-
-				simDR_tank_pressure_trim = 50
-				if simDR_tank_level_trim < 5 then
-
-					if simDR_tank_level_left < 3500 then
-						tank_transfer_left = 2
-					elseif simDR_tank_level_left >= 4000 then
-						tank_transfer_left = 0
-					end
-
-					if simDR_tank_level_right < 3500 then
-						tank_transfer_right = 2
-					elseif simDR_tank_level_right >= 4000 then
-						tank_transfer_right = 0
-					end
-
-					if tank_transfer_left == 2 or tank_transfer_right == 2 then
-						simDR_xfer_pump_activation_level = 32312
-					elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-						simDR_xfer_pump_activation_level = 0
-					end
-
-				elseif simDR_tank_level_trim >= 5 then
-					tank_transfer_left = 2
-					tank_transfer_right = 2
-				end
-			end
+	-- centre tank transfer
+	local man = A333DR_fuel_trim_xfr_pos >= 1					-- MODE SEL (the A330 trim transfer pushbutton)
+	local slats_in = simDR_flap_handle_request < 0.01
+	local xfr_pb = {A333DR_center_left_pump_pos >= 1, A333DR_center_right_pump_pos >= 1}
+	local wing_idx = {0, 2}
+	for s = 1, 2 do
+		local w = m[wing_idx[s]]
+		if w >= A320_FUEL_INNER_MAX - 1 then
+			st.xfr[s] = false
+		elseif w < A320_FUEL_INNER_MAX - 250 then
+			st.xfr[s] = true
 		end
-
-	elseif simDR_tank_pressure_center == 0 then
-		-- CENTER TANK TURNED OFF (WITH OR WITHOUT FUEL)
-
-		if A333DR_trim_tank_feed_mode_pos == 0 then
-			-- TRIM TANK FEED AUTO
-
-			if simDR_tank_level_trim > 75 then
-				-- TRIM TANK HAS FUEL
-				simDR_tank_pressure_trim = 37
-				if simDR_tank_level_left < 4000 or simDR_tank_level_right < 4000 then
-					tank_transfer_left = 2
-					tank_transfer_right = 2
-					simDR_xfer_pump_activation_level = 31812
-				elseif simDR_tank_level_left >= 4500 and simDR_tank_level_right >= 4500 then
-					tank_transfer_left = 0
-					tank_transfer_right = 0
-					simDR_xfer_pump_activation_level = 0
-				end
-			elseif simDR_tank_level_trim < 75 then
-				-- TRIM TANK APPROACHING EMPTY
-				simDR_tank_pressure_trim = 0 -- REMOVE TRIM TANK FROM HEIRARCHY
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			end
-
-		elseif A333DR_trim_tank_feed_mode_pos == 1 then
-			-- TRIM TANK FEED ISOL
-
-			simDR_tank_pressure_trim = 0 -- REMOVE TRIM TANK FROM HEIRARCHY
-
-			if simDR_tank_level_left < 3500 then
-				tank_transfer_left = 2
-			elseif simDR_tank_level_left >= 4000 then
-				tank_transfer_left = 0
-			end
-
-			if simDR_tank_level_right < 3500 then
-				tank_transfer_right = 2
-			elseif simDR_tank_level_right >= 4000 then
-				tank_transfer_right = 0
-			end
-
-			if tank_transfer_left == 2 or tank_transfer_right == 2 then
-				simDR_xfer_pump_activation_level = 32312
-			elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-				simDR_xfer_pump_activation_level = 0
-			end
-
-		elseif A333DR_trim_tank_feed_mode_pos == -1 then
-			-- TRIM TANK FEED OPEN
-
-			simDR_tank_pressure_trim = 50
-			if simDR_tank_level_trim < 5 then
-
-				if simDR_tank_level_left < 3500 then
-					tank_transfer_left = 2
-				elseif simDR_tank_level_left >= 4000 then
-					tank_transfer_left = 0
-				end
-
-				if simDR_tank_level_right < 3500 then
-					tank_transfer_right = 2
-				elseif simDR_tank_level_right >= 4000 then
-					tank_transfer_right = 0
-				end
-
-				if tank_transfer_left == 2 or tank_transfer_right == 2 then
-					simDR_xfer_pump_activation_level = 32312
-				elseif tank_transfer_left == 0 and tank_transfer_right == 0 then
-					simDR_xfer_pump_activation_level = 0
-				end
-
-			elseif simDR_tank_level_trim >= 5 then
-				tank_transfer_left = 2
-				tank_transfer_right = 2
-			end
-
-		end
-
+		local wanted = man or (slats_in and st.xfr[s])
+		st[s] = xfr_pb[s] and wing_pumps[s] and wanted and m[1] > 0.5 and w < A320_FUEL_INNER_MAX - 1
 	end
-
-	if A333DR_fuel_center_xfr_pos == 0 then
-		-- OVERRIDE AUX TRANSFER
-
-		if A333DR_fuel_outer_tank_xfr_pos == 0 then
-			simDR_fuel_transfer_left_aux = tank_transfer_left
-			simDR_fuel_transfer_right_aux = tank_transfer_right
-			simDR_tank_pressure_left_aux = 33
-			simDR_tank_pressure_right_aux = 33
-		elseif A333DR_fuel_outer_tank_xfr_pos >= 1 then
-			if simDR_tank_level_aux_left >= 5 then
-				simDR_tank_pressure_left_aux = 50
-				simDR_fuel_transfer_left_aux = 2
-			elseif simDR_tank_level_aux_left < 5 then
-				simDR_fuel_transfer_left_aux = tank_transfer_left
-				simDR_tank_pressure_left_aux = 33
-			end
-			if simDR_tank_level_aux_right >= 5 then
-				simDR_tank_pressure_right_aux = 50
-				simDR_fuel_transfer_right_aux = 2
-			elseif simDR_tank_level_aux_right < 5 then
-				simDR_fuel_transfer_right_aux = tank_transfer_right
-				simDR_tank_pressure_right_aux = 33
-			end
-		end
-
-	elseif A333DR_fuel_center_xfr_pos >= 1 then
-
-		if A333DR_fuel_outer_tank_xfr_pos == 0 then
-
-			simDR_tank_pressure_left_aux = 33
-			simDR_tank_pressure_right_aux = 33
-
-			if simDR_tank_level_center >= 75 then
-				simDR_tank_pressure_center = 50
-				simDR_fuel_transfer_left_aux = 2
-				simDR_fuel_transfer_right_aux = 2
-			elseif simDR_tank_level_center < 75 then
-				simDR_tank_pressure_center = 0
-				simDR_fuel_transfer_left_aux = tank_transfer_left
-				simDR_fuel_transfer_right_aux = tank_transfer_right
-			end
-
-		elseif A333DR_fuel_outer_tank_xfr_pos >= 1 then
-
-			if simDR_tank_level_center >= 75 then
-				simDR_tank_pressure_center = 50
-				simDR_fuel_transfer_left_aux = 2
-				simDR_fuel_transfer_right_aux = 2
-				if simDR_tank_level_aux_left >= 5 then
-					simDR_tank_pressure_left_aux = 50
-				elseif simDR_tank_level_aux_left < 5 then
-					simDR_tank_pressure_left_aux = 33
-				end
-				if simDR_tank_level_aux_right >= 5 then
-					simDR_tank_pressure_right_aux = 50
-				elseif simDR_tank_level_aux_right < 5 then
-					simDR_tank_pressure_right_aux = 33
-				end
-			elseif simDR_tank_level_center < 75 then
-				simDR_tank_pressure_center = 0
-				if simDR_tank_level_aux_left >= 5 then
-					simDR_tank_pressure_left_aux = 50
-					simDR_fuel_transfer_left_aux = 2
-				elseif simDR_tank_level_aux_left < 5 then
-					simDR_fuel_transfer_left_aux = tank_transfer_left
-					simDR_tank_pressure_left_aux = 33
-				end
-				if simDR_tank_level_aux_right >= 5 then
-					simDR_tank_pressure_right_aux = 50
-					simDR_fuel_transfer_right_aux = 2
-				elseif simDR_tank_level_aux_right < 5 then
-					simDR_fuel_transfer_right_aux = tank_transfer_right
-					simDR_tank_pressure_right_aux = 33
-				end
-			end
-
-		end
-
-	end
-
-	if A333DR_fuel_trim_xfr_pos == 0 then
-		-- FWD FUEL TRANSFER
-		simDR_fuel_transfer_from_mode = 0
-	elseif A333DR_fuel_trim_xfr_pos >= 1 then
-		if A333DR_trim_tank_feed_mode_pos == -1 then
-			simDR_fuel_transfer_from_mode = 5
-		elseif A333DR_trim_tank_feed_mode_pos == 0 then
-			if simDR_tank_level_trim >= 75 then
-				simDR_fuel_transfer_from_mode = 5
-			elseif simDR_tank_level_trim < 75 then
-				simDR_fuel_transfer_from_mode = 0
-			end
-		elseif A333DR_trim_tank_feed_mode_pos == 1 then
-			simDR_fuel_transfer_from_mode = 0
+	local sides = (st[1] and 1 or 0) + (st[2] and 1 or 0)
+	for s = 1, 2 do
+		if st[s] then
+			local k = wing_idx[s]
+			local move = math.min(A320_FUEL_CTR_XFR_RATE * dt, m[1] / sides, A320_FUEL_INNER_MAX - m[k])
+			m[1] = m[1] - move
+			m[k] = m[k] + move
 		end
 	end
 
-
-	-- PUMP STATES
-
-	if A333_left_pump1_pos == 0 then
-		A333_ECAM_fuel_pump_L1_enum = 0
-	elseif A333_left_pump1_pos >= 1 then
-		if simDR_tank_level_left >= 150 then
-			A333_ECAM_fuel_pump_L1_enum = 1
-		elseif simDR_tank_level_left < 150 then
-			A333_ECAM_fuel_pump_L1_enum = 2
+	-- outer cells into the inner cells
+	local outer_idx = {3, 4}
+	for s = 1, 2 do
+		local o, k = outer_idx[s], wing_idx[s]
+		if m[o] > 600 then st.outer_open[s] = false end			-- refuelled
+		if m[k] < 750 then st.outer_open[s] = true end
+		st.outer_xfr[s] = st.outer_open[s] and m[o] > 0.5 and m[k] < A320_FUEL_INNER_MAX - 1
+		if st.outer_xfr[s] then
+			local move = math.min(A320_FUEL_OUTER_XFR_RATE * dt, m[o], A320_FUEL_INNER_MAX - m[k])
+			m[o] = m[o] - move
+			m[k] = m[k] + move
 		end
 	end
 
-	if A333_left_pump2_pos == 0 then
-		A333_ECAM_fuel_pump_L2_enum = 0
-	elseif A333_left_pump2_pos >= 1 then
-		if simDR_tank_level_left >= 140 then
-			A333_ECAM_fuel_pump_L2_enum = 1
-		elseif simDR_tank_level_left < 140 then
-			A333_ECAM_fuel_pump_L2_enum = 2
-		end
+	-- faults
+	local ctr = m[1]
+	A320DR_fuel_xfr_L_fault = (xfr_pb[1] and ctr > 250 and m[0] < 5000) and 1 or 0
+	A320DR_fuel_xfr_R_fault = (xfr_pb[2] and ctr > 250 and m[2] < 5000) and 1 or 0
+	A320DR_fuel_mode_sel_fault = (not man and ctr > 250 and (m[0] < 5000 or m[2] < 5000)) and 1 or 0
+
+	-- ECAM FUEL page: pumps 0 off, 1 on, 2 LO (empty inner cell)
+	local function pump(on, tank)
+		if not on then return 0 end
+		return m[tank] >= 30 and 1 or 2
 	end
+	A333_ECAM_fuel_pump_L1_enum = pump(A333_left_pump1_pos >= 1, 0)
+	A333_ECAM_fuel_pump_L2_enum = pump(A333_left_pump2_pos >= 1, 0)
+	A333_ECAM_fuel_pump_R1_enum = pump(A333_right_pump1_pos >= 1, 2)
+	A333_ECAM_fuel_pump_R2_enum = pump(A333_right_pump2_pos >= 1, 2)
+	A333_ECAM_fuel_pump_Lstby_enum = 0
+	A333_ECAM_fuel_pump_Rstby_enum = 0
+	A333_ECAM_fuel_left_pump_config = 0
+	A333_ECAM_fuel_right_pump_config = 0
+	A333_ECAM_fuel_trim_xfer_enum = 0
+	A333_ECAM_fuel_left_aux_xfer_enum = st.outer_xfr[1] and 1 or 0
+	A333_ECAM_fuel_right_aux_xfer_enum = st.outer_xfr[2] and 1 or 0
 
-	if A333_right_pump1_pos == 0 then
-		A333_ECAM_fuel_pump_R1_enum = 0
-	elseif A333_right_pump1_pos >= 1 then
-		if simDR_tank_level_right >= 150 then
-			A333_ECAM_fuel_pump_R1_enum = 1
-		elseif simDR_tank_level_right < 150 then
-			A333_ECAM_fuel_pump_R1_enum = 2
-		end
-	end
-
-	if A333_right_pump2_pos == 0 then
-		A333_ECAM_fuel_pump_R2_enum = 0
-	elseif A333_right_pump2_pos >= 1 then
-		if simDR_tank_level_right >= 140 then
-			A333_ECAM_fuel_pump_R2_enum = 1
-		elseif simDR_tank_level_right < 140 then
-			A333_ECAM_fuel_pump_R2_enum = 2
-		end
-	end
-
-	if A333_left_standby_pump_pos == 0 then
-		A333_ECAM_fuel_pump_Lstby_enum = 0
-	elseif A333_left_standby_pump_pos >= 1 then
-		if simDR_tank_level_left >= 125 then
-			if A333_ECAM_fuel_pump_L1_enum == 0 and A333_ECAM_fuel_pump_L2_enum == 0 then
-				A333_ECAM_fuel_pump_Lstby_enum = 1
-			elseif A333_ECAM_fuel_pump_L1_enum == 1 or A333_ECAM_fuel_pump_L2_enum == 1 then
-				A333_ECAM_fuel_pump_Lstby_enum = 0
-			elseif A333_ECAM_fuel_pump_L1_enum == 2 and A333_ECAM_fuel_pump_L2_enum == 2 then
-				A333_ECAM_fuel_pump_Lstby_enum = 1
-			end
-		elseif simDR_tank_level_left < 125 then
-			A333_ECAM_fuel_pump_Lstby_enum = 2
-		end
-	end
-
-	if A333_right_standby_pump_pos == 0 then
-		A333_ECAM_fuel_pump_Rstby_enum = 0
-	elseif A333_right_standby_pump_pos >= 1 then
-		if simDR_tank_level_right >= 125 then
-			if A333_ECAM_fuel_pump_R1_enum == 0 and A333_ECAM_fuel_pump_R2_enum == 0 then
-				A333_ECAM_fuel_pump_Rstby_enum = 1
-			elseif A333_ECAM_fuel_pump_R1_enum == 1 or A333_ECAM_fuel_pump_R2_enum == 1 then
-				A333_ECAM_fuel_pump_Rstby_enum = 0
-			elseif A333_ECAM_fuel_pump_R1_enum == 2 and A333_ECAM_fuel_pump_R2_enum == 2 then
-				A333_ECAM_fuel_pump_Rstby_enum = 1
-			end
-		elseif simDR_tank_level_right < 125 then
-			A333_ECAM_fuel_pump_Rstby_enum = 2
-		end
-	end
-
-	if A333_left_standby_pump_pos == 0 then
-		A333_ECAM_fuel_left_pump_config = 0
-	elseif A333_left_standby_pump_pos == 1 then
-		if A333_left_pump1_pos >= 1 or A333_left_pump2_pos >= 1 then
-			A333_ECAM_fuel_left_pump_config = 1
-		elseif A333_left_pump1_pos == 0 and A333_left_pump2_pos == 0 then
-			A333_ECAM_fuel_left_pump_config = 2
-		end
-	end
-
-	if A333_right_standby_pump_pos == 0 then
-		A333_ECAM_fuel_right_pump_config = 0
-	elseif A333_right_standby_pump_pos == 1 then
-		if A333_right_pump1_pos >= 1 or A333_right_pump2_pos >= 1 then
-			A333_ECAM_fuel_right_pump_config = 1
-		elseif A333_right_pump1_pos == 0 and A333_right_pump2_pos == 0 then
-			A333_ECAM_fuel_right_pump_config = 2
-		end
-	end
-
-	-- TRANSFER STATES
-
-	if simDR_tank_level_trim < trim_tank_level_store then
-		A333_ECAM_fuel_trim_xfer_enum = 1
-	elseif simDR_tank_level_trim == trim_tank_level_store then
-		A333_ECAM_fuel_trim_xfer_enum = 0
-	end
-
-	if simDR_tank_level_aux_left < left_aux_tank_level_store then
-		if A333_fuel_outer_tank_xfr_pos == 0 then
-			A333_ECAM_fuel_left_aux_xfer_enum = 1
-		elseif A333_fuel_outer_tank_xfr_pos >= 1 then
-			A333_ECAM_fuel_left_aux_xfer_enum = 2
-		end
-	elseif simDR_tank_level_aux_left == left_aux_tank_level_store then
-		A333_ECAM_fuel_left_aux_xfer_enum = 0
-	end
-
-	if simDR_tank_level_aux_right < right_aux_tank_level_store then
-		if A333_fuel_outer_tank_xfr_pos == 0 then
-			A333_ECAM_fuel_right_aux_xfer_enum = 1
-		elseif A333_fuel_outer_tank_xfr_pos >= 1 then
-			A333_ECAM_fuel_right_aux_xfer_enum = 2
-		end
-	elseif simDR_tank_level_aux_right == right_aux_tank_level_store then
-		A333_ECAM_fuel_right_aux_xfer_enum = 0
-	end
-
-	if A333_fuel_center_xfr_pos == 0 then
-
-		if simDR_tank_level_center < center_tank_level_store then
-			if simDR_tank_level_left > left_wing_tank_store then
-				center_left_transfer_enum = 1
-			elseif simDR_tank_level_left <= left_wing_tank_store then
-				center_left_transfer_enum = 0
-			end
-			if simDR_tank_level_right > right_wing_tank_store then
-				center_right_transfer_enum = 1
-			elseif simDR_tank_level_right <= right_wing_tank_store then
-				center_right_transfer_enum = 0
-			end
-		elseif simDR_tank_level_center == center_tank_level_store then
-			center_left_transfer_enum = 0
-			center_right_transfer_enum = 0
-		end
-
-	elseif A333_fuel_center_xfr_pos >= 1 then
-		if simDR_tank_level_center >= 75 then
-			center_left_transfer_enum = 1
-			center_right_transfer_enum = 1
-		elseif simDR_tank_level_center < 75 then
-			center_left_transfer_enum = 0
-			center_right_transfer_enum = 0
-		end
-	end
-
-	if center_left_transfer_enum == 1 or center_right_transfer_enum == 1 then
-		A333_ECAM_fuel_center_xfer_any = 1
-	elseif center_left_transfer_enum == 0 and center_right_transfer_enum == 0 then
-		A333_ECAM_fuel_center_xfer_any = 0
-	end
-
-	if center_left_transfer_enum == 0 then
-		A333_ECAM_fuel_ctr_L_xfer_enum = 0
-	elseif center_left_transfer_enum == 1 then
-		if A333_fuel_center_xfr_pos >= 1 then
-			A333_ECAM_fuel_ctr_L_xfer_enum = 2
-		elseif A333_fuel_center_xfr_pos == 0 then
-			A333_ECAM_fuel_ctr_L_xfer_enum = 1
-		end
-	end
-
-	if center_right_transfer_enum == 0 then
-		A333_ECAM_fuel_ctr_R_xfer_enum = 0
-	elseif center_right_transfer_enum == 1 then
-		if A333_fuel_center_xfr_pos >= 1 then
-			A333_ECAM_fuel_ctr_R_xfer_enum = 2
-		elseif A333_fuel_center_xfr_pos == 0 then
-			A333_ECAM_fuel_ctr_R_xfer_enum = 1
-		end
-	end
-
-	--
-
-	if A333_center_left_pump_pos == 0 then
-		A333_ECAM_fuel_pump_CL_enum = 0
-	elseif A333_center_left_pump_pos >= 1 then
-		if A333_ECAM_fuel_center_xfer_any == 1 then
-			if simDR_tank_level_center >= 250 then
-				A333_ECAM_fuel_pump_CL_enum = 1
-			elseif simDR_tank_level_center < 250 then
-				A333_ECAM_fuel_pump_CL_enum = 2
-			end
-		elseif A333_ECAM_fuel_center_xfer_any == 0 then
-			A333_ECAM_fuel_pump_CL_enum = 0
-		end
-	end
-
-	if A333_center_right_pump_pos == 0 then
-		A333_ECAM_fuel_pump_CR_enum = 0
-	elseif A333_center_right_pump_pos >= 1 then
-		if A333_ECAM_fuel_center_xfer_any == 1 then
-			if simDR_tank_level_center >= 250 then
-				A333_ECAM_fuel_pump_CR_enum = 1
-			elseif simDR_tank_level_center < 250 then
-				A333_ECAM_fuel_pump_CR_enum = 2
-			end
-		elseif A333_ECAM_fuel_center_xfer_any == 0 then
-			A333_ECAM_fuel_pump_CR_enum = 0
-		end
-	end
-
-	if A333_ECAM_fuel_center_xfer_any == 0 then
+	-- centre transfer (jet pumps driven by the wing pumps): green when on, LO when that wing's
+	-- pumps are off (no motive flow), arrows while transferring
+	A333_ECAM_fuel_pump_CL_enum = xfr_pb[1] and (wing_pumps[1] and 1 or 2) or 0
+	A333_ECAM_fuel_pump_CR_enum = xfr_pb[2] and (wing_pumps[2] and 1 or 2) or 0
+	A333_ECAM_fuel_ctr_L_xfer_enum = st[1] and 1 or 0
+	A333_ECAM_fuel_ctr_R_xfer_enum = st[2] and 1 or 0
+	A333_ECAM_fuel_center_xfer_any = (st[1] or st[2]) and 1 or 0
+	if st[1] and st[2] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 3
+	elseif st[1] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 1
+	elseif st[2] then
+		A333_ECAM_fuel_ctr_line_xfer_enum = 5
+	else
 		A333_ECAM_fuel_ctr_line_xfer_enum = 0
-	elseif A333_ECAM_fuel_center_xfer_any == 1 then
-		if A333_fuel_center_xfr_pos == 0 then
-			if center_left_transfer_enum == 1 and center_right_transfer_enum == 0 then
-
-				if A333_center_right_pump_pos >= 1 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 2
-				elseif A333_center_right_pump_pos == 0 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 1
-				end
-
-			elseif center_left_transfer_enum == 1 and center_right_transfer_enum == 1 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 3
-
-			elseif center_left_transfer_enum == 0 and center_right_transfer_enum == 1 then
-
-				if A333_center_left_pump_pos >= 1 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 4
-				elseif A333_center_left_pump_pos == 0 then
-					A333_ECAM_fuel_ctr_line_xfer_enum = 5
-				end
-
-			end
-
-		elseif A333_fuel_center_xfr_pos == 1 then
-			if A333_center_left_pump_pos == 0 and A333_center_right_pump_pos == 0 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 0
-			elseif A333_center_left_pump_pos == 1 or A333_center_right_pump_pos == 1 then
-				A333_ECAM_fuel_ctr_line_xfer_enum = 3
-			end
-		end
 	end
-
-	trim_tank_level_store = simDR_tank_level_trim
-	center_tank_level_store = simDR_tank_level_center
-	left_aux_tank_level_store = simDR_tank_level_aux_left
-	right_aux_tank_level_store = simDR_tank_level_aux_right
-	left_wing_tank_store = simDR_tank_level_left
-	right_wing_tank_store = simDR_tank_level_right
-
 
 end
+
 
 -- ELT
 
@@ -2202,12 +1801,10 @@ function A333_ADIRS()
 
 
 	A333_IR1_initialize = function()
-		simDR_ahars1_fail_state = 0
 		A333_ahars1_starting = 0
 	end
 
 	A333_IR2_initialize = function()
-		simDR_ahars2_fail_state = 0
 		A333_ahars2_starting = 0
 	end
 
@@ -2240,11 +1837,9 @@ function A333_ADIRS()
 			A333_ahars1_starting = 1
 			run_after_time(A333_IR1_initialize, 60.0)
 		elseif IR1_mode <= 1 then
-			simDR_ahars1_fail_state = 6
 		end
 		A333DR_ir1_trigger = 0
 	elseif A333DR_ir1_trigger == 2 then
-		simDR_ahars1_fail_state = 6
 		if is_timer_scheduled(A333_IR1_initialize) then
 			stop_timer(A333_IR1_initialize)
 		end
@@ -2257,11 +1852,9 @@ function A333_ADIRS()
 			A333_ahars2_starting = 1
 			run_after_time(A333_IR2_initialize, 60.0)
 		elseif IR2_mode <= 1 then
-			simDR_ahars2_fail_state = 6
 		end
 		A333DR_ir2_trigger = 0
 	elseif A333DR_ir2_trigger == 2 then
-		simDR_ahars2_fail_state = 6
 		if is_timer_scheduled(A333_IR2_initialize) then
 			stop_timer(A333_IR2_initialize)
 		end
@@ -2341,7 +1934,7 @@ function A333_FADEC_limits_set()
 		simDR_fadec_engine_limits_mct_flx = A333DR_epr_limit_flex
 	end
 
-	simDR_fadec_engine_limits_clb = A333DR_epr_limit_mc * 0.97
+	simDR_fadec_engine_limits_clb = A333DR_n1_limit_clb
 
 	local starter_temp_multiplier = A333_rescale(-40, 1.18, 15, 1, simDR_external_temp)
 	local starter_baro_multiplier = A333_rescale(29.92, 1, 32, 1.05, simDR_sealevel_baro)
@@ -2459,24 +2052,25 @@ function A333_ECAM()
 		end
 	end
 
+	-- LEAP-1A EGT limits (EASA TCDS E.110): ground start 750 C, take-off 1060 C
 	if simDR_gear_on_ground == 1 then
 		if simDR_engine1_starting == 1 then
-			A333_EGT1_limit = 700
+			A333_EGT1_limit = 750
 		elseif simDR_engine1_starting == 0 then
-			A333_EGT1_limit = 900
+			A333_EGT1_limit = 1060
 		end
 	elseif simDR_gear_on_ground == 0 then
-		A333_EGT1_limit = 900
+		A333_EGT1_limit = 1060
 	end
 
 	if simDR_gear_on_ground == 1 then
 		if simDR_engine2_starting == 1 then
-			A333_EGT2_limit = 700
+			A333_EGT2_limit = 750
 		elseif simDR_engine2_starting == 0 then
-			A333_EGT2_limit = 900
+			A333_EGT2_limit = 1060
 		end
 	elseif simDR_gear_on_ground == 0 then
-		A333_EGT2_limit = 900
+		A333_EGT2_limit = 1060
 	end
 
 	if A333_ECAM_engine1_display == 1 then
@@ -2517,13 +2111,14 @@ function A333_ECAM()
 		A333_ECAM_engine_display = 2
 	end
 
-	if simDR_eng1_N1 > 22.6 and simDR_eng2_N1 > 22.6 then
+	-- A320: IDLE (E/WD) in flight only, both engines running with both thrust levers at idle
+	if simDR_eng1_N1 > 15 and simDR_eng2_N1 > 15 and simDR_gear_on_ground == 0 then
 		if simDR_throttle1_used < 0.01 and simDR_throttle2_used < 0.01 then
 			A333_ECAM_idle_status = 1
 		elseif simDR_throttle1_used >= 0.01 or simDR_throttle2_used >= 0.01 then
 			A333_ECAM_idle_status = 0
 		end
-	elseif simDR_eng1_N1 <= 22.6 or simDR_eng2_N1 <= 22.6 then
+	else
 		A333_ECAM_idle_status = 0
 	end
 
@@ -2559,9 +2154,10 @@ end
 
 ---- ECAM HYDRAULICS PAGE
 
-local green_hyd_pressure_store = 0
-local yellow_hyd_pressure_store = 0
-local blue_hyd_pressure_store = 0
+local function A320_hyd_status(status, psi)
+	if psi >= 1500 then return 1 elseif psi <= 1450 then return 0 end
+	return status
+end
 local RAT_RPM_target = 0
 
 function A333_ecam_page_HYD()
@@ -2574,45 +2170,21 @@ function A333_ecam_page_HYD()
 		A333_ECAM_hyd_rat_rpm = A333_set_animation_position(A333_ECAM_hyd_rat_rpm, RAT_RPM_target, 0, 6500, 0.2)
 	end
 
-	if simDR_green_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_green_status = 1
-	elseif simDR_green_hydraulic_pressure < 1750 and simDR_green_hydraulic_pressure > 1450 then
-		if simDR_green_hydraulic_pressure >= green_hyd_pressure_store then
-			A333_ECAM_hyd_green_status = 1
-		elseif simDR_green_hydraulic_pressure < green_hyd_pressure_store then
-			A333_ECAM_hyd_green_status = 0
-		end
-	elseif simDR_green_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_green_status = 0
-	end
+	-- RAT extension: the doors open, then the RAT swings down by gravity, about 3 s (X-Plane's RAT is on or off);
+	-- the propeller turns at the RAT speed itself (rpm x 6 deg/s; at frame rate it strobes, as on a camera)
+	local rat_out = simDR_rat_on == 1 or simDR_rat_gen_extended == 1
+	if rat_out then A320_rat_deploy = math.min(1, A320_rat_deploy + SIM_PERIOD / 3)
+	else A320_rat_deploy = math.max(0, A320_rat_deploy - SIM_PERIOD / 6) end
+	local prop_tgt = A320_rat_deploy >= 1 and RAT_RPM_target or 0
+	A320_rat_prop_rpm = A320_rat_prop_rpm + (prop_tgt - A320_rat_prop_rpm) * math.min(1, SIM_PERIOD / 3)
+	A320_rat_prop_angle = (A320_rat_prop_angle + A320_rat_prop_rpm * 6 * SIM_PERIOD) % 360
 
-	if simDR_yellow_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_yellow_status = 1
-	elseif simDR_yellow_hydraulic_pressure < 1750 and simDR_yellow_hydraulic_pressure > 1450 then
-		if simDR_yellow_hydraulic_pressure >= yellow_hyd_pressure_store then
-			A333_ECAM_hyd_yellow_status = 1
-		elseif simDR_yellow_hydraulic_pressure < yellow_hyd_pressure_store then
-			A333_ECAM_hyd_yellow_status = 0
-		end
-	elseif simDR_yellow_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_yellow_status = 0
-	end
-
-	if simDR_blue_hydraulic_pressure >= 1750 then
-		A333_ECAM_hyd_blue_status = 1
-	elseif simDR_blue_hydraulic_pressure < 1750 and simDR_blue_hydraulic_pressure > 1450 then
-		if simDR_blue_hydraulic_pressure >= blue_hyd_pressure_store then
-			A333_ECAM_hyd_blue_status = 1
-		elseif simDR_blue_hydraulic_pressure < blue_hyd_pressure_store then
-			A333_ECAM_hyd_blue_status = 0
-		end
-	elseif simDR_blue_hydraulic_pressure <= 1450 then
-		A333_ECAM_hyd_blue_status = 0
-	end
-
-	green_hyd_pressure_store = simDR_green_hydraulic_pressure
-	yellow_hyd_pressure_store = simDR_yellow_hydraulic_pressure
-	blue_hyd_pressure_store = simDR_blue_hydraulic_pressure
+	-- system label and triangle (HYD page): green above 1500 psi, amber below 1450 psi, unchanged between
+	-- (the pressure value turns amber below 1450 psi). The A330 logic followed the pressure trend between
+	-- 1450 and 1750 psi and flashed with a steady pressure there (the RAT gives about 1700 psi).
+	A333_ECAM_hyd_green_status = A320_hyd_status(A333_ECAM_hyd_green_status, simDR_green_hydraulic_pressure)
+	A333_ECAM_hyd_yellow_status = A320_hyd_status(A333_ECAM_hyd_yellow_status, simDR_yellow_hydraulic_pressure)
+	A333_ECAM_hyd_blue_status = A320_hyd_status(A333_ECAM_hyd_blue_status, simDR_blue_hydraulic_pressure)
 
 	--
 
@@ -2822,6 +2394,68 @@ function A333_ecam_page_HYD()
 		end
 	end
 
+	-- A320 layout: blue has the electric pump (in the pump box) and the RAT, no engine pump
+	-- and no fire valve; green and yellow are linked by the PTU
+	do
+		local PRESS_OK = 1450
+		if simDR_blue_elec_pump_on == 1 then
+			A333_ECAM_hyd_blue_elec_box = simDR_blue_hydraulic_pressure > PRESS_OK and 1 or 2
+		else
+			A333_ECAM_hyd_blue_elec_box = 0
+		end
+		A333_ECAM_hyd_blue_eng1_fire_valve = simDR_blue_fluid_ratio >= 0.05 and 2 or 1
+		A333_ECAM_hyd_blue_line_fin = (A333_ECAM_hyd_blue_elec_box == 1 or A333_ECAM_hyd_rat_arrow_enum == 1) and 1 or 0
+		-- yellow electric pump not running: white when selected OFF (its normal state), amber
+		-- when selected ON
+		if simDR_yellow_elec_pump_on == 0 then
+			A333_ECAM_hyd_elec_yellow_arrow = A333_elec_pump_yellow_tog_pos >= 1 and 0 or 1
+		end
+
+		local green_ok = simDR_green_hydraulic_pressure >= PRESS_OK
+		local yellow_ok = simDR_yellow_hydraulic_pressure >= PRESS_OK
+		local green_src = A333_ECAM_hyd_green_eng1_pump == 1
+		local yellow_src = A333_ECAM_hyd_yellow_eng2_pump == 1 or (simDR_yellow_elec_pump_on == 1 and yellow_ok)
+		if not green_ok and not yellow_ok then
+			A333_ECAM_hyd_ptu_enum = 3
+		elseif green_src and not yellow_src and yellow_ok then
+			A333_ECAM_hyd_ptu_enum = 1
+		elseif yellow_src and not green_src and green_ok then
+			A333_ECAM_hyd_ptu_enum = 2
+		else
+			A333_ECAM_hyd_ptu_enum = 0
+		end
+	end
+
+	-- reservoir air pressure and temperature (green, blue, yellow)
+	do
+		local r = A333_hyd_rsvr_dr
+		local st = A333_hyd_rsvr_state
+		local supply = r.bleed_L > 0.1 or r.bleed_C > 0.1 or r.bleed_R > 0.1
+		local names = {"green", "blue", "yellow"}
+		local fluid = {simDR_green_fluid_ratio, simDR_blue_fluid_ratio, simDR_yellow_fluid_ratio}
+		local press = {simDR_green_hydraulic_pressure, simDR_blue_hydraulic_pressure, simDR_yellow_hydraulic_pressure}
+		local pumping = {
+			A333_ECAM_hyd_green_eng1_pump >= 1,
+			simDR_blue_elec_pump_on == 1 or A333_ECAM_hyd_rat_arrow_enum >= 1,
+			A333_ECAM_hyd_yellow_eng2_pump >= 1 or simDR_yellow_elec_pump_on == 1,
+		}
+		for n = 1, 3 do
+			if supply then
+				st.air[n] = math.min(1, st.air[n] + SIM_PERIOD / 20)
+			else
+				st.air[n] = math.max(0, st.air[n] - SIM_PERIOD / 7200)
+			end
+			local t = st.temp[n] or r.oat
+			local target = r.oat + (press[n] > 1450 and 25 or 0)
+			if pumping[n] and fluid[n] < 0.25 then target = 130 end
+			t = t + (target - t) * math.min(1, SIM_PERIOD / 120)
+			st.temp[n] = t
+			r[names[n] .. "_lo_air"] = st.air[n] < 0.3 and 1 or 0
+			local ovht = r[names[n] .. "_ovht"] == 1
+			r[names[n] .. "_ovht"] = (t >= 95 or (ovht and t >= 85)) and 1 or 0
+		end
+	end
+
 end
 
 ---- ECAM FLIGHT CONTROLS
@@ -3009,6 +2643,9 @@ function A333_ecam_page_FCTL()
 		A333_spoiler3_R_enum = spl(B and sec1, simDR_spoiler2_R)
 		A333_spoiler4_R_enum = spl(Y and sec1, simDR_spoiler4_5_R)
 		A333_spoiler5_R_enum = spl(G and sec2, simDR_spoiler6_R)
+		-- one aileron per wing, on the green and blue systems
+		A333_outer_L_ail_amber_status = A333_inner_L_ail_amber_status
+		A333_outer_R_ail_amber_status = A333_inner_R_ail_amber_status
 		if A333DR_sys_fctl_elac1 == 0 and A333DR_sys_fctl_elac2 == 0 then
 			A333_outer_L_ail_amber_status = 0
 			A333_outer_R_ail_amber_status = 0
@@ -3210,7 +2847,7 @@ function A333_ecam_page_APU()
 		idg1_temp_target = simDR_TAT + ( 0.05 * (simDR_EGT[0] - simDR_TAT))
 	elseif simDR_gen_on[0] == 1 then
 		if simDR_gen1_fail ~=6 then
-			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT) + (simDR_generator1_amps / 333) * 150)
+			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT) + (simDR_generator1_amps / 575) * 100)
 		elseif simDR_gen1_fail == 6 then
 			idg1_temp_target = simDR_TAT + (0.05 * (simDR_EGT[0] - simDR_TAT))
 		end
@@ -3221,7 +2858,7 @@ function A333_ecam_page_APU()
 		idg2_temp_target = simDR_TAT + ( 0.05 * (simDR_EGT[1] - simDR_TAT))
 	elseif simDR_gen_on[1] == 1 then
 		if simDR_gen2_fail ~=6 then
-			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT) + (simDR_generator2_amps / 333) * 150)
+			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT) + (simDR_generator2_amps / 575) * 100)
 		elseif simDR_gen2_fail == 6 then
 			idg2_temp_target = simDR_TAT + (0.05 * (simDR_EGT[1] - simDR_TAT))
 		end
@@ -3669,6 +3306,13 @@ function A333_interior_temps()
 
 	local cockpit_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_cockpit_temp_knob_pos)
 	local cabin_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_cabin_temp_knob_pos)
+	-- A320: AFT CABIN has its own selector (MID between FWD and AFT). Without trim air (HOT AIR OFF or
+	-- FAULT) the packs deliver one temperature for all zones (the mean of the three selections)
+	local aft_cabin_temperature_setting = A333_rescale(-1, 18, 1, 30, A333_aft_cabin_temp_knob_pos)
+	if A333_hot_air_1_valve == 0 then
+		local mean = (cockpit_temperature_setting + cabin_temperature_setting + aft_cabin_temperature_setting) / 3
+		cockpit_temperature_setting, cabin_temperature_setting, aft_cabin_temperature_setting = mean, mean, mean
+	end
 	local cargo_temperature_setting = A333_rescale(-1, 5, 1, 25, A333_fwd_cargo_temp_knob_pos)
 	local bulk_cargo_temperature_setting = A333_rescale(-1, 5, 1, 25, A333_bulk_cargo_temp_knob_pos)
 
@@ -3689,8 +3333,8 @@ function A333_interior_temps()
 
 	if A333_pack_flow1_ratio > 0.5 or A333_pack_flow2_ratio > 0.5 then
 		cabin_temperature_fwd_target = cabin_temperature_setting + cabin_fwd_random_fac2
-		cabin_temperature_mid_target = cabin_temperature_setting + cabin_mid_random_fac2
-		cabin_temperature_aft_target = cabin_temperature_setting + cabin_aft_random_fac2
+		cabin_temperature_mid_target = (cabin_temperature_setting + aft_cabin_temperature_setting) / 2 + cabin_mid_random_fac2
+		cabin_temperature_aft_target = aft_cabin_temperature_setting + cabin_aft_random_fac2
 	elseif A333_pack_flow1_ratio <= 0.5 and A333_pack_flow2_ratio <= 0.5 then
 		cabin_temperature_fwd_target = cabin_temperature_fwd_init
 		cabin_temperature_mid_target = cabin_temperature_mid_init
@@ -4406,19 +4050,8 @@ function A333_ecam_page_BLEED()
 		anti_ice_timer = 0
 	end
 
-	if simDR_wing_heat_fault_left == 6 then
-		A333_left_wing_ai_valve_ind = 0
-	elseif simDR_wing_heat_fault_left ~= 6 then
-		if simDR_left_duct_avail > 7 or simDR_left_duct_avail < 0.5 then
-			A333_left_wing_ai_valve_ind = 0
-		elseif simDR_left_duct_avail <= 7 and simDR_left_duct_avail >= 0.5 then
-			if anti_ice_timer >= 35 then
-				A333_left_wing_ai_valve_ind = 0
-			elseif anti_ice_timer < 35 then
-				A333_left_wing_ai_valve_ind = 1
-			end
-		end
-	end
+	-- A320: the wing valves are A333.antiice
+	A333_left_wing_ai_valve_ind = A333_wing_heat_valve_pos_left >= 1 and 1 or 0
 
 	if A333_wing_heat_valve_pos_left == 0 then
 		A333_left_wing_ai_status = -1
@@ -4432,19 +4065,7 @@ function A333_ecam_page_BLEED()
 		end
 	end
 
-	if simDR_wing_heat_fault_right == 6 then
-		A333_right_wing_ai_valve_ind = 0
-	elseif simDR_wing_heat_fault_right ~= 6 then
-		if simDR_right_duct_avail > 7 or simDR_right_duct_avail < 0.5 then
-			A333_right_wing_ai_valve_ind = 0
-		elseif simDR_right_duct_avail <= 7 and simDR_right_duct_avail >= 0.5 then
-			if anti_ice_timer >= 35 then
-				A333_right_wing_ai_valve_ind = 0
-			elseif anti_ice_timer < 35 then
-				A333_right_wing_ai_valve_ind = 1
-			end
-		end
-	end
+	A333_right_wing_ai_valve_ind = A333_wing_heat_valve_pos_right >= 1 and 1 or 0
 
 	if A333_wing_heat_valve_pos_right == 0 then
 		A333_right_wing_ai_status = -1
@@ -4560,25 +4181,17 @@ function A333_ecam_page_COND()
 		A333_bulk_heater_line = 0
 	end
 
-	if A333_switches_hot_air1_pos == 0 then
-		A333_hot_air_1_valve = 0
-	elseif A333_switches_hot_air1_pos >= 1 then
-		if simDR_bus1_power >= 10 then
-			A333_hot_air_1_valve = 1
-		elseif simDR_bus1_power < 10 then
-			A333_hot_air_1_valve = 0
-		end
+	-- A320: one HOT AIR pressure regulating valve feeds the trim air valves (both A330 loops follow it).
+	-- A duct overheat closes it and lights HOT AIR FAULT until the pushbutton is set OFF with the
+	-- overheat gone.
+	local duct_overheat = simDR_cond_hvac_fail == 6
+	if duct_overheat and A333_switches_hot_air1_pos >= 1 then
+		A320_hot_air_fault = 1
+	elseif A320_hot_air_fault == 1 and A333_switches_hot_air1_pos < 0.5 and not duct_overheat then
+		A320_hot_air_fault = 0
 	end
-
-	if A333_switches_hot_air2_pos == 0 then
-		A333_hot_air_2_valve = 0
-	elseif A333_switches_hot_air2_pos >= 1 then
-		if simDR_bus2_power >= 10 then
-			A333_hot_air_2_valve = 1
-		elseif simDR_bus2_power < 10 then
-			A333_hot_air_2_valve = 0
-		end
-	end
+	A333_hot_air_1_valve = (A333_switches_hot_air1_pos >= 1 and simDR_bus1_power >= 10 and A320_hot_air_fault == 0) and 1 or 0
+	A333_hot_air_2_valve = A333_hot_air_1_valve
 
 	if A333_hot_air_1_valve == 1 then
 		if simDR_left_duct_avail > 0.25 then
@@ -4949,17 +4562,25 @@ end
 
 ---- THRUST REVERSER HYDRAULICS -----------------------------------------------------------
 
--- X-Plane deploys the reversers even without hydraulic pressure. Lock reverse out
--- while the reverser's system has no pressure (a deployed reverser then stays where
--- it is). REV 1 is on the green system, REV 2 on the yellow one, as in the acf
--- (_hyd_thrust_rev_L / _R).
+-- As on the A320, a reverser deploys only on the ground (a main gear compressed and the
+-- radio altimeter below 6 ft), with its engine running and pressure in its hydraulic
+-- system (REV 1 green, REV 2 yellow, as in the acf _hyd_thrust_rev_L / _R). Otherwise X-Plane
+-- locks reverse out: the lever in the reverse range gives idle and the reverser stays stowed.
+-- A reverser that is already out can always be stowed (there is no auto-stow), unless its
+-- hydraulic system has no pressure; then it stays where it is.
 function A333_reverser_hydraulics()
 
-	-- not a file-level local: this module is at Lua's 200 local variable limit
+	-- not file-level locals: this module is at Lua's 200 local variable limit
 	local REVERSER_MIN_HYD_PSI = 1500
+	local on_ground = (simDR_rev_gear_on_ground[1] == 1 or simDR_rev_gear_on_ground[2] == 1) and simDR_rev_radio_alt < 6
+	local hyd = {simDR_green_hydraulic_pressure >= REVERSER_MIN_HYD_PSI, simDR_yellow_hydraulic_pressure >= REVERSER_MIN_HYD_PSI}
+	local running = {simDR_eng1_N2 > 50, simDR_eng2_N2 > 50}
+	local deployed = {simDR_engine1_reverse > 0.01, simDR_engine2_reverse > 0.01}
 
-	simDR_reverse_lockout[0] = ternary(simDR_green_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
-	simDR_reverse_lockout[1] = ternary(simDR_yellow_hydraulic_pressure < REVERSER_MIN_HYD_PSI, 1, 0)
+	for eng = 1, 2 do
+		local allowed = hyd[eng] and (deployed[eng] or (on_ground and running[eng]))
+		simDR_reverse_lockout[eng - 1] = allowed and 0 or 1
+	end
 
 end
 
@@ -5291,19 +4912,19 @@ function A333_PFD_indicators()
 
 	-- GREEN DOT SPEED SHOW/HIDE
 
-	if simDR_airspeed_bugs[5] >= capt_airspeed_conversion - 41.9047619048 and simDR_airspeed_bugs[5] <= capt_airspeed_conversion + 41.9047619048 then
+	if A320DR_pfd_spd[5] >= capt_airspeed_conversion - 41.9047619048 and A320DR_pfd_spd[5] <= capt_airspeed_conversion + 41.9047619048 then
 		A333_capt_green_dot_mode = 0
-	elseif simDR_airspeed_bugs[5] > capt_airspeed_conversion + 41.9047619048 then
+	elseif A320DR_pfd_spd[5] > capt_airspeed_conversion + 41.9047619048 then
 		A333_capt_green_dot_mode = 1
-	elseif simDR_airspeed_bugs[5] < capt_airspeed_conversion - 41.9047619048 then
+	elseif A320DR_pfd_spd[5] < capt_airspeed_conversion - 41.9047619048 then
 		A333_capt_green_dot_mode = -1
 	end
 
-	if simDR_airspeed_bugs[5] >= fo_airspeed_conversion - 41.9047619048 and simDR_airspeed_bugs[5] <= fo_airspeed_conversion + 41.9047619048 then
+	if A320DR_pfd_spd[5] >= fo_airspeed_conversion - 41.9047619048 and A320DR_pfd_spd[5] <= fo_airspeed_conversion + 41.9047619048 then
 		A333_fo_green_dot_mode = 0
-	elseif simDR_airspeed_bugs[5] > fo_airspeed_conversion + 41.9047619048 then
+	elseif A320DR_pfd_spd[5] > fo_airspeed_conversion + 41.9047619048 then
 		A333_fo_green_dot_mode = 1
-	elseif simDR_airspeed_bugs[5] < fo_airspeed_conversion - 41.9047619048 then
+	elseif A320DR_pfd_spd[5] < fo_airspeed_conversion - 41.9047619048 then
 		A333_fo_green_dot_mode = -1
 	end
 
@@ -5884,15 +5505,15 @@ function A333_FMAs()
 	-- SET GREEN DOT SPEED FMA
 
 	if single_engine_status == 1 and simDR_vnav_speed_window_open == 1 then
-		if simDR_airspeed_bugs[5] - simDR_autopilot_speed_set >= 10 then
+		if A320DR_pfd_spd[5] - simDR_autopilot_speed_set >= 10 then
 			A333_set_green_dot_spd = 1
-		elseif simDR_airspeed_bugs[5] - simDR_autopilot_speed_set <= -10 then
+		elseif A320DR_pfd_spd[5] - simDR_autopilot_speed_set <= -10 then
 			if simDR_altitude_mode ~= 6 then
 				A333_set_green_dot_spd = 1
 			elseif simDR_altitude_mode == 6 then
 				A333_set_green_dot_spd = 0
 			end
-		elseif math.abs(simDR_airspeed_bugs[5] - simDR_autopilot_speed_set) < 10 then
+		elseif math.abs(A320DR_pfd_spd[5] - simDR_autopilot_speed_set) < 10 then
 			A333_set_green_dot_spd = 0
 		end
 	elseif single_engine_status == 0 or simDR_vnav_speed_window_open == 0 then
@@ -6041,7 +5662,11 @@ function A333_FMAs()
 
 	A333_lvr_clb_mct_flasher = A333_set_animation_position(A333_lvr_clb_mct_flasher, pfd_flasher, 0, 1, 10)
 
-	if (simDR_vnav_speed_status == 2 and simDR_autothrottle_mode > -1) or simDR_autothrottle_mode > 0 then
+	if A320_fmgc_lvr_clb == 1 then
+		-- A320: past the thrust reduction altitude with the A/THR armed and the levers beyond CL (A333.fmgc320)
+		A333_lvr_clb_status = 1
+		A333_lvr_mct_status = 0
+	elseif (simDR_vnav_speed_status == 2 and simDR_autothrottle_mode > -1) or simDR_autothrottle_mode > 0 then
 		if single_engine_status == 0 then
 			if (simDR_throttle_loc_eng1 >= 2 and simDR_throttle_loc_eng2 >= 2) or simDR_throttle_loc_eng1 == 0 or simDR_throttle_loc_eng2 == 0 then
 				A333_lvr_clb_status = 1
@@ -6352,7 +5977,7 @@ function A333_ALL_systems()
 	A333_pack_flow()
 	A333_fuel_system()
 	A333_elt()
-	A333_ADIRS()
+	-- A333_ADIRS(): replaced by A333.adirs (A320 ADIRS)
 	A333_anti_skid_auto_off()
 	A333_control_surface_depress_droop()
 	A333_FADEC_limits_set()

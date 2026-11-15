@@ -145,3 +145,14 @@
 {74d9dcee-6d38-4f13-893f-2dbef9185514} event:/a330/equipment/tcas/tcas_test_fail
 {519b0217-4836-40ba-9a89-518b18e96669} event:/a330/equipment/tcas/tcas_test_pass
 {19d8a158-3315-4f54-8781-12a23e9f4c06} event:/a330/equipment/tcas/traffic_traffic
+{12a5f69e-64eb-4274-9fe8-f2e71bb20c14} event:/a330/equipment/egpws/dont_sink
+{870fdd74-a42e-44cb-9dd4-7644c91be24b} event:/a330/equipment/egpws/glideslope
+{85e32e05-2897-4cd5-8033-03ce50d16a5a} event:/a330/equipment/egpws/glideslope_loud
+{c4c88c74-8a0d-4189-8768-c873aa5b5864} event:/a330/equipment/egpws/go_around_windshear_ahead
+{4942bc6d-618f-41f9-bb2c-ce1069aa3a36} event:/a330/equipment/egpws/monitor_radar_display
+{d49830a8-3982-47a5-8760-f3d208cfe19e} event:/a330/equipment/egpws/pull_up
+{3f8d437b-db81-4edc-b7e1-c53fa0752cc4} event:/a330/equipment/egpws/sinkrate
+{c5b6ed88-85ae-4f92-9faa-3faec86ab6d2} event:/a330/equipment/egpws/too_low_flaps
+{4504c7bc-2075-41ef-bdc5-82b7ac03620b} event:/a330/equipment/egpws/too_low_gear
+{8e5a5b93-97c5-4e30-a318-77088ce8426e} event:/a330/equipment/egpws/too_low_terrain
+{5b81cf04-2de7-47f6-b745-6634d9c3edde} event:/a330/equipment/egpws/windshear_ahead

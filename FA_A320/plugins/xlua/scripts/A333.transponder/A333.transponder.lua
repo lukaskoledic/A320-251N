@@ -82,15 +82,40 @@ A333_transponder7_pos				= create_dataref("laminar/A333/transponder/7_pos", "num
 A333_transponderCLR_pos				= create_dataref("laminar/A333/transponder/CLR_pos", "number")
 A333_transponder_ident_pos			= create_dataref("laminar/A333/transponder/ident_pos", "number")
 
-A333_transponder_auto_on_off_pos	= create_dataref("laminar/A333/transponder/auto_on_knob_pos", "number")
-A333_transponder_alt_rpt_pos		= create_dataref("laminar/A333/transponder/alt_rpt_knob_pos", "number")
-A333_transponder_atc12_pos			= create_dataref("laminar/A333/transponder/atc12_knob_pos", "number")
-A333_transponder_ta_ra_pos			= create_dataref("laminar/A333/transponder/ta_ra_knob_pos", "number")
-A333_transponder_thrt_all_abv_blw	= create_dataref("laminar/A333/transponder/thrt_all_abv_blw_pos", "number")
+-- the selectors are dragged / wheeled (Cockpit.obj drag-axis writes them): a write lands on the
+-- nearest position
+local function A320_xpdr_detent(v, lo, hi) return math.max(lo, math.min(hi, math.floor(v + 0.5))) end
+function A320_xpdr_auto_on_DRhandler() A333_transponder_auto_on_off_pos = A320_xpdr_detent(A333_transponder_auto_on_off_pos, -1, 1) end
+function A320_xpdr_alt_rpt_DRhandler() A333_transponder_alt_rpt_pos = A320_xpdr_detent(A333_transponder_alt_rpt_pos, 0, 1) end
+function A320_xpdr_atc12_DRhandler() A333_transponder_atc12_pos = A320_xpdr_detent(A333_transponder_atc12_pos, 0, 1) end
+A333_transponder_auto_on_off_pos	= create_dataref("laminar/A333/transponder/auto_on_knob_pos", "number", A320_xpdr_auto_on_DRhandler)
+A333_transponder_alt_rpt_pos		= create_dataref("laminar/A333/transponder/alt_rpt_knob_pos", "number", A320_xpdr_alt_rpt_DRhandler)
+A333_transponder_atc12_pos			= create_dataref("laminar/A333/transponder/atc12_knob_pos", "number", A320_xpdr_atc12_DRhandler)
+function A320_xpdr_ta_ra_DRhandler() A333_transponder_ta_ra_pos = A320_xpdr_detent(A333_transponder_ta_ra_pos, 0, 2) end
+function A320_xpdr_thrt_DRhandler() A333_transponder_thrt_all_abv_blw = A320_xpdr_detent(A333_transponder_thrt_all_abv_blw, 0, 3) end
+A333_transponder_ta_ra_pos			= create_dataref("laminar/A333/transponder/ta_ra_knob_pos", "number", A320_xpdr_ta_ra_DRhandler)
+A333_transponder_thrt_all_abv_blw	= create_dataref("laminar/A333/transponder/thrt_all_abv_blw_pos", "number", A320_xpdr_thrt_DRhandler)
 
 ----- AI --------------------------------------------------------------------------------
 
 A333DR_init_transponder_CD           	= create_dataref("laminar/A333/init_CD/transponder", "number")
+
+----- A320 ATC/TCAS panel ---------------------------------------------------------------
+-- Code entry on the keypad (laminar/A333/transponder/key_0 .. key_7, key_CLR): the digits typed are shown from
+-- the left, the code in use is kept until the 4th digit; CLR erases the last digit typed (with none typed it
+-- cancels the entry; with no entry it blanks the display for a new code); an entry not completed in 7 s is
+-- dropped. disp_mode: 0 the code in use, 1..3 the digits typed (entry_value), 4 blank.
+-- ATC FAIL (red): the transponder failed (X-Plane failure) with power, or the annunciator test.
+A320_xpdr_disp_mode					= create_dataref("laminar/A333/transponder/disp_mode", "number")
+A320_xpdr_entry_value				= create_dataref("laminar/A333/transponder/entry_value", "number")
+A320_xpdr_atc_fail					= create_dataref("laminar/A333/transponder/atc_fail", "number")
+simDR_xpdr_code						= find_dataref("sim/cockpit2/radios/actuators/transponder_code")
+simDR_xpdr_fail						= find_dataref("sim/operation/failures/rel_xpndr")
+simDR_xpdr_annun_brt				= find_dataref("sim/cockpit2/electrical/instrument_brightness_ratio_manual[15]")
+A333DR_xpdr_ann_lt					= find_dataref("laminar/a333/switches/ann_light_pos")
+A320_xpdr_entering = false
+A320_xpdr_buf = ""
+A320_xpdr_timer = 0
 
 --*************************************************************************************--
 --** 				       READ-WRITE CUSTOM DATAREF HANDLERS     	        	     **--
@@ -236,6 +261,68 @@ simCMD_transponder_ident	= wrap_command("sim/transponder/transponder_ident", sim
 --** 				              CUSTOM COMMAND HANDLERS            			     **--
 --*************************************************************************************--
 
+local function A320_xpdr_key_pos(key, v)
+	if key == "0" then A333_transponder0_pos = v elseif key == "1" then A333_transponder1_pos = v
+	elseif key == "2" then A333_transponder2_pos = v elseif key == "3" then A333_transponder3_pos = v
+	elseif key == "4" then A333_transponder4_pos = v elseif key == "5" then A333_transponder5_pos = v
+	elseif key == "6" then A333_transponder6_pos = v elseif key == "7" then A333_transponder7_pos = v
+	else A333_transponderCLR_pos = v end
+end
+
+local function A320_xpdr_key(key, phase)
+	if phase == 2 then A320_xpdr_key_pos(key, 0) return end
+	if phase ~= 0 then return end
+	A320_xpdr_key_pos(key, 1)
+	if key == "CLR" then
+		if A320_xpdr_entering then
+			if #A320_xpdr_buf > 0 then A320_xpdr_buf = string.sub(A320_xpdr_buf, 1, -2) else A320_xpdr_entering = false end
+		else
+			A320_xpdr_entering = true
+			A320_xpdr_buf = ""
+		end
+	else
+		if not A320_xpdr_entering then
+			A320_xpdr_entering = true
+			A320_xpdr_buf = ""
+		end
+		A320_xpdr_buf = A320_xpdr_buf .. key
+		if #A320_xpdr_buf == 4 then
+			simDR_xpdr_code = tonumber(A320_xpdr_buf)
+			A320_xpdr_entering = false
+			A320_xpdr_buf = ""
+		end
+	end
+	A320_xpdr_timer = 7
+end
+
+function A320_xpdr_key_0_CMDhandler(phase, duration) A320_xpdr_key("0", phase) end
+function A320_xpdr_key_1_CMDhandler(phase, duration) A320_xpdr_key("1", phase) end
+function A320_xpdr_key_2_CMDhandler(phase, duration) A320_xpdr_key("2", phase) end
+function A320_xpdr_key_3_CMDhandler(phase, duration) A320_xpdr_key("3", phase) end
+function A320_xpdr_key_4_CMDhandler(phase, duration) A320_xpdr_key("4", phase) end
+function A320_xpdr_key_5_CMDhandler(phase, duration) A320_xpdr_key("5", phase) end
+function A320_xpdr_key_6_CMDhandler(phase, duration) A320_xpdr_key("6", phase) end
+function A320_xpdr_key_7_CMDhandler(phase, duration) A320_xpdr_key("7", phase) end
+function A320_xpdr_key_CLR_CMDhandler(phase, duration) A320_xpdr_key("CLR", phase) end
+
+function A320_xpdr_panel()
+	if A320_xpdr_entering then
+		A320_xpdr_timer = A320_xpdr_timer - SIM_PERIOD
+		if A320_xpdr_timer <= 0 then
+			A320_xpdr_entering = false
+			A320_xpdr_buf = ""
+		end
+	end
+	local n = #A320_xpdr_buf
+	if not A320_xpdr_entering then A320_xpdr_disp_mode = 0
+	elseif n == 0 then A320_xpdr_disp_mode = 4
+	else A320_xpdr_disp_mode = n end
+	A320_xpdr_entry_value = n > 0 and tonumber(A320_xpdr_buf) or 0
+	local powered = simDR_bus1_volts >= 5 or simDR_bus2_volts >= 5
+	local lit = (powered and simDR_xpdr_fail == 6) or A333DR_xpdr_ann_lt == 2
+	A320_xpdr_atc_fail = lit and math.max(0.3, simDR_xpdr_annun_brt) or 0
+end
+
 function A333_trans_auto_on_off_left_CMDhandler(phase, duration)
 	if phase == 0 then
 		if A333_transponder_auto_on_off_pos == 1 then
@@ -346,6 +433,15 @@ end
 --** 				                 CUSTOM COMMANDS                			     **--
 --*************************************************************************************--
 
+A320CMD_xpdr_key_0 = create_command("laminar/A333/transponder/key_0", "ATC code key 0", A320_xpdr_key_0_CMDhandler)
+A320CMD_xpdr_key_1 = create_command("laminar/A333/transponder/key_1", "ATC code key 1", A320_xpdr_key_1_CMDhandler)
+A320CMD_xpdr_key_2 = create_command("laminar/A333/transponder/key_2", "ATC code key 2", A320_xpdr_key_2_CMDhandler)
+A320CMD_xpdr_key_3 = create_command("laminar/A333/transponder/key_3", "ATC code key 3", A320_xpdr_key_3_CMDhandler)
+A320CMD_xpdr_key_4 = create_command("laminar/A333/transponder/key_4", "ATC code key 4", A320_xpdr_key_4_CMDhandler)
+A320CMD_xpdr_key_5 = create_command("laminar/A333/transponder/key_5", "ATC code key 5", A320_xpdr_key_5_CMDhandler)
+A320CMD_xpdr_key_6 = create_command("laminar/A333/transponder/key_6", "ATC code key 6", A320_xpdr_key_6_CMDhandler)
+A320CMD_xpdr_key_7 = create_command("laminar/A333/transponder/key_7", "ATC code key 7", A320_xpdr_key_7_CMDhandler)
+A320CMD_xpdr_key_CLR = create_command("laminar/A333/transponder/key_CLR", "ATC code key CLR", A320_xpdr_key_CLR_CMDhandler)
 A333CMD_trans_auto_on_off_left		= create_command("laminar/A333/transponder/auto_on_off_left", "Transponder AUTO ON OFF knob Left", A333_trans_auto_on_off_left_CMDhandler)
 A333CMD_trans_auto_on_off_right		= create_command("laminar/A333/transponder/auto_on_off_right", "Transponder AUTO ON OFF knob Right", A333_trans_auto_on_off_right_CMDhandler)
 
@@ -525,6 +621,7 @@ function A333_ALL_transponder()
 
 	A333_transponder_monitor_AI()
 	A333_transponder_mode_switching()
+	A320_xpdr_panel()
 
 end
 

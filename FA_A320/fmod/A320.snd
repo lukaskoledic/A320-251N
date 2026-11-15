@@ -105,15 +105,147 @@ END_SOUND_ATTACHMENT
 # Levers ##################################################
 
 BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 0.6 -15.5
+	EVENT_START_COND laminar/A333/acp320/key1[0] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[1] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[2] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[3] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[4] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[5] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[6] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[7] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[8] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key1[9] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[0] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[1] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[2] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[3] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[4] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[5] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[6] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[7] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[8] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key2[9] > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpSA
+	VEH_XYZ 0 0.6 -15.5
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[0]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[1]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[2]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[3]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[4]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[5]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[6]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[7]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[8]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[9]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[10]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[11]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[12]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[13]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in1[14]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[0]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[1]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[2]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[3]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[4]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[5]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[6]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[7]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[8]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[9]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[10]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[11]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[12]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[13]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[14]
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 0.6 -15.5
+	EVENT_START_COND DELTA=laminar/A333/acp320/int_rad[0]
+	EVENT_START_COND DELTA=laminar/A333/acp320/int_rad[1]
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 0.65 -15.6
+	EVENT_START_COND laminar/A333/rmp320/key1[0] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[1] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[2] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[3] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[4] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[5] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[6] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[7] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[8] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[9] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[10] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[11] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key1[12] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[0] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[1] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[2] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[3] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[4] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[5] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[6] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[7] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[8] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[9] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[10] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[11] > 0.5
+	EVENT_START_COND laminar/A333/rmp320/key2[12] > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 0.65 -15.6
+	EVENT_START_COND DELTA=laminar/A333/rmp320/on_pos[0]
+	EVENT_START_COND DELTA=laminar/A333/rmp320/on_pos[1]
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0.18 0.6 -15.4
+	EVENT_START_COND laminar/A333/transponder/0_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/1_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/2_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/3_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/4_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/5_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/6_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/7_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/CLR_pos > 0.5
+	EVENT_START_COND laminar/A333/transponder/ident_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0.15 0.6 -15.4
+	EVENT_START_COND DELTA=laminar/A333/transponder/atc12_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/transponder/alt_rpt_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/transponder/auto_on_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/transponder/ta_ra_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/transponder/thrt_all_abv_blw_pos
+END_SOUND_ATTACHMENT
+
+# (ENG 1 / ENG 2 MASTER levers: no click sound, by request)
+
+BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Levers/PrBrLV
 	VEH_XYZ 0 0.6 -15.4
-	EVENT_START_COND DELTA=sim/cockpit2/controls/parking_brake_ratio
+	EVENT_START_COND DELTA=laminar/A333/switches/park_brake_pos_target
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Levers/FlapsLV
 	VEH_XYZ 0 0.6 -15.5
-	EVENT_START_COND DELTA=sim/flightmodel/controls/flaprqst
+	EVENT_START_COND DELTA=laminar/A333/levers320/flap_detent
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -127,16 +259,23 @@ END_SOUND_ATTACHMENT
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/OvhSw
 	VEH_XYZ -0.04 1.6 -15.67
-	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[0]
-	EVENT_START_COND DELTA=sim/cockpit2/switches/landing_lights_switch[2]
-	EVENT_START_COND DELTA=sim/cockpit2/switches/taxi_light_on
+	EVENT_START_COND DELTA=laminar/A333/switches/land_L_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/land_R_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/nose_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/wing_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/rwy_turnoff_pos
 	EVENT_START_COND DELTA=laminar/a333/switches/strobe_pos
 	EVENT_START_COND DELTA=laminar/a333/switches/nav_pos
 	EVENT_START_COND DELTA=sim/cockpit2/switches/beacon_on
 	EVENT_START_COND DELTA=laminar/A333/switches/fasten_seatbelts
 	EVENT_START_COND DELTA=laminar/A333/switches/no_smoking
 	EVENT_START_COND DELTA=laminar/a333/switches/emer_exit_lt_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/ice_ind_compass
 	EVENT_START_COND DELTA=laminar/a333/switches/dome_brightness
+	EVENT_START_COND DELTA=laminar/a333/switches/ann_light_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/press/man_vs_pos
+	EVENT_START_COND DELTA=laminar/A333/buttons/door_video_off
+	EVENT_START_COND laminar/A333/buttons/cockpit_door_video_pos > 0.5
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -154,20 +293,11 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit/electrical/battery_on
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/battery_on[1]
-	EVENT_START_COND DELTA=sim/cockpit2/ice/ice_surface_hot_bleed_air_on
-	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[0]
-	EVENT_START_COND DELTA=sim/cockpit2/ice/cowling_thermal_anti_ice_per_engine[1]
 	EVENT_START_COND DELTA=laminar/A333/buttons/APU_master
 	EVENT_START_COND DELTA=sim/cockpit2/bleedair/actuators/apu_bleed
 	EVENT_START_COND DELTA=sim/cockpit2/electrical/APU_generator_on
 	EVENT_START_COND DELTA=sim/cockpit/electrical/avionics_on
-	EVENT_START_COND DELTA=sim/cockpit2/autopilot/flight_director_mode
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_ndb_on
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_vor_on
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_fix_on
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_airport_on
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_tcas_on
-	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_weather_on
 	EVENT_START_COND DELTA=sim/cockpit2/switches/custom_slider_on[0]
 END_SOUND_ATTACHMENT
 
@@ -182,6 +312,8 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=sim/cockpit2/engine/actuators/eng_mode_selector
 	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[0]
 	EVENT_START_COND DELTA=sim/cockpit2/switches/wiper_speed_switch[1]
+	EVENT_START_COND DELTA=laminar/A333/pressurization/knobs/pack_flow_pos
+	EVENT_START_COND DELTA=laminar/A333/pressurization/knobs/pack_isol_valve_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir1_knob_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir2_knob_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/adirs/ir3_knob_pos
@@ -192,6 +324,8 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_1_selection_pilot
 	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_2_selection_pilot
+	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_1_selection_copilot
+	EVENT_START_COND DELTA=sim/cockpit2/EFIS/EFIS_2_selection_copilot
 END_SOUND_ATTACHMENT
 
 # APU START pushbutton: one click per press (button position set by A333.switches)
@@ -239,12 +373,45 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/buttons/gear/auto_brake_max_pos == 1
 END_SOUND_ATTACHMENT
 
+# ANTI ICE WING / ENG 1 / ENG 2 pushbuttons: one click per press (the valves follow later)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/wing_anti_ice > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/engine_anti_ice1 > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/engine_anti_ice2 > 1.1
+END_SOUND_ATTACHMENT
+
 # PROBE/WINDOW HEAT, CAB FANS, ENG BLEED, PACK and CREW SUPPLY pushbuttons: one click per press (latching, 1.2 while held)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/window_probe_ice > 1.1
 END_SOUND_ATTACHMENT
+
+# CABIN PRESS MODE SEL and DITCHING pushbuttons
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/press/mode_sel_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/ditching_pos > 1.1
+END_SOUND_ATTACHMENT
+
 
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
@@ -280,6 +447,167 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/oxy/crew_valve_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# ENG MAN START / N1 MODE
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng/man_start1_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng/man_start2_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng/n1_mode1_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/eng/n1_mode2_pos > 0.5
+END_SOUND_ATTACHMENT
+
+# VENTILATION BLOWER / EXTRACT
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/ventilation_blower_ovrd_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/ventilation_extract_ovrd_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# CARGO SMOKE TEST and DISCH
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/cargo_test_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/cargo_fwd_disch_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/fire/buttons/cargo_aft_disch_pos > 0.5
+END_SOUND_ATTACHMENT
+
+# RAIN RPLNT
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/misc/rain_repellent_capt_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/misc/rain_repellent_fo_pos > 0.5
+END_SOUND_ATTACHMENT
+
+# COCKPIT DOOR switch (pedestal) click
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 0.9 -15.2
+	EVENT_START_COND DELTA=laminar/A333/switches/cockpit_door_lock_pos
+END_SOUND_ATTACHMENT
+
+# COCKPIT DOOR: cabin access request (CDLS, A333.switches); the cockpit chime
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/alerts/chime
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/cockpit_door/chime == 1
+END_SOUND_ATTACHMENT
+
+# CALLS MECH / ALL / FWD / AFT / EMER
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/call/mech_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/call/all_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/call/fwd_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/call/aft_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/call/emergency_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# OXYGEN MASK MAN ON
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/oxy/pax_masks_pos > 0.5
+END_SOUND_ATTACHMENT
+
+# RCDR GND CTL, CVR ERASE, CVR TEST
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/rcdr/ground_control_pos > 1.1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/cvr_erase_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/cvr_test_pos > 0.5
+END_SOUND_ATTACHMENT
+
+# GPWS LDG FLAP 3
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/ldg_flap3_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# EVAC HORN SHUT OFF and CAPT & PURS / CAPT
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/evac_horn_off_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switches/evac_capt_purs_pos
 END_SOUND_ATTACHMENT
 
 # GPWS, EVAC COMMAND, SEC 1 / FAC 1 and ADIRS ADR / IR pushbuttons: one click per press (latching, 1.2 while held)
@@ -396,6 +724,32 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/fcc_elac1_pos > 1.1
+END_SOUND_ATTACHMENT
+
+# SWITCHING panel: EIS DMC and ECAM/ND XFR selectors
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/eis_dmc
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/ecam_nd
+END_SOUND_ATTACHMENT
+
+# SWITCHING panel: ATT HDG and AIR DATA selectors
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/att_hdg
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/switching/air_data
 END_SOUND_ATTACHMENT
 
 # RUD TRIM RESET pushbutton
@@ -574,7 +928,21 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/autopilot/a_thr_thr2_discon_pos == 1
 END_SOUND_ATTACHMENT
 
-# FCU AP 2 and A/THR pushbuttons: one click per press like AP 1 (button position set by A333.autopilot, 1 while held)
+# FCU AP 1 and captain FD pushbuttons: one click per press (they clicked on any flight_director_mode change, so
+# also when the A320 AP logic disengaged AP 1 for AP 2)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/ap1_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/capt_fd_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU AP 2 and A/THR pushbuttons: one click per press (button position set by A333.autopilot, 1 while held)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
@@ -588,11 +956,123 @@ BEGIN_SOUND_ATTACHMENT
 END_SOUND_ATTACHMENT
 
 # F/O FD, LS (both sides), LOC and APPR pushbuttons: one click per press (1 while held).
-# The captain FD already clicks through flight_director_mode in the McpBA list above.
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/fo_fd_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU EXPED, SPD/MACH, HDG-V/S / TRK-FPA and METRIC ALT pushbuttons: one click per press
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/alt_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/spd_mach_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/hdgtrk_vsfpa_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/autopilot/metric_alt_pos == 1
+END_SOUND_ATTACHMENT
+
+# FCU SPD / HDG / ALT / V/S knobs, the ALT 100 / 1000 ring and the baro knobs: a click per detent
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpSB
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=laminar/A333/autopilot/knobs/speed_pos
+	EVENT_START_COND DELTA=laminar/A333/autopilot/knobs/heading_pos
+	EVENT_START_COND DELTA=laminar/A333/autopilot/knobs/altitude_pos
+	EVENT_START_COND DELTA=laminar/A333/autopilot/knobs/vertical_pos
+	EVENT_START_COND DELTA=laminar/A333/autopilot/alt_step_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/barometer/capt_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/barometer/fo_knob_pos
+	EVENT_START_COND DELTA=laminar/A333/barometer/capt_inHg_hPa_pos
+	EVENT_START_COND DELTA=laminar/A333/barometer/fo_inHg_hPa_pos
+END_SOUND_ATTACHMENT
+
+# EFIS keys CSTR, WPT, VOR.D, NDB, ARPT (both sides) and the glareshield CHRONOs: one click per press
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_CSTR_captain_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_WPT_captain_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_VOR_captain_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_NDB_captain_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_ARPT_captain_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_CSTR_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_WPT_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_VOR_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_NDB_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/EFIS_ARPT_fo_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/chrono_capt_pos == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/chrono_fo_pos == 1
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -1152,55 +1632,6 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_END_COND laminar/A333/fws/overspeed == 0
 END_SOUND_ATTACHMENT
 
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/GSlop
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit/warnings/annunciators/glideslope == 1
-  EVENT_END_COND sim/cockpit/warnings/annunciators/glideslope == 0
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/Sink
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit2/gauges/indicators/vvi_fpm_pilot < -2500
-  EVENT_END_COND  sim/cockpit2/gauges/indicators/vvi_fpm_pilot > -1800
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/Pull
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit/warnings/annunciators/GPWS == 1
-  EVENT_END_COND   sim/cockpit/warnings/annunciators/GPWS == 0
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/DSink
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit2/gauges/indicators/vvi_fpm_pilot <= -100
-  EVENT_END_COND  sim/cockpit2/gauges/indicators/vvi_fpm_pilot > 0
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/TTFlap
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit2/gauges/indicators/vvi_fpm_pilot <= -5
-  EVENT_END_COND  sim/cockpit2/gauges/indicators/vvi_fpm_pilot > 50
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/TTGear
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit2/gauges/indicators/vvi_fpm_pilot <= -5
-  EVENT_END_COND  sim/cockpit2/gauges/indicators/vvi_fpm_pilot > 50
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Warning/TTerr
-	VEH_XYZ 0 1.1 -15.7
-  EVENT_START_COND sim/cockpit2/gauges/indicators/vvi_fpm_pilot <= -100
-  EVENT_END_COND  sim/cockpit2/gauges/indicators/vvi_fpm_pilot > 10
-END_SOUND_ATTACHMENT
-
 # Weather ################################################################
 
 BEGIN_SOUND_ATTACHMENT
@@ -1322,6 +1753,148 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_END_COND sim/atc/unread_cpdlc_msg != 1
 END_SOUND_ATTACHMENT
 
+# A320 EGPWS (A333.gpws): modes 1 to 5 and the predictive windshear, A330 bank events by laminar/gpws/message.
+# (They replace the generic /Warning/GSlop, Sink, Pull, DSink, TTFlap, TTGear and TTerr events, which played on
+# their own conditions, ignoring the GPWS panel. No BANK ANGLE: the A320 has no mode 6.)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/pull_up
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 1
+	EVENT_END_COND laminar/gpws/message != 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/too_low_terrain
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 9
+	EVENT_END_COND laminar/gpws/message != 9
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/monitor_radar_display
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 111
+	EVENT_END_COND laminar/gpws/message != 111
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/windshear_ahead
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 112
+	EVENT_END_COND laminar/gpws/message != 112
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/go_around_windshear_ahead
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 113
+	EVENT_END_COND laminar/gpws/message != 113
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/too_low_flaps
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 330
+	EVENT_END_COND laminar/gpws/message != 330
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/too_low_gear
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 340
+	EVENT_END_COND laminar/gpws/message != 340
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/sinkrate
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 350
+	EVENT_END_COND laminar/gpws/message != 350
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/dont_sink
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 360
+	EVENT_END_COND laminar/gpws/message != 360
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/glideslope
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 370
+	EVENT_END_COND laminar/gpws/message != 370
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /a330/equipment/egpws/glideslope_loud
+	VEH_PART cockpit 0
+	PARAM_DREF_IDX 0
+	EVENT_START_COND laminar/gpws/message == 375
+	EVENT_END_COND laminar/gpws/message != 375
+END_SOUND_ATTACHMENT
+
+# PULL UP / GPWS pushbuttons (CAPT, F/O)
+# weather radar panel: SYS, MULTISCAN, CCS, PWS levers and the MODE selector (GAIN / TILT: no detents, silent)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ -0.18 0.6 -15.3
+	EVENT_START_COND DELTA=laminar/A333/switches/weather_radar_pos
+	EVENT_START_COND DELTA=laminar/A333/wxr/multiscan
+	EVENT_START_COND DELTA=laminar/A333/wxr/ccs
+	EVENT_START_COND DELTA=laminar/A333/wxr/pws
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpSA
+	VEH_XYZ -0.18 0.6 -15.3
+	EVENT_START_COND DELTA=laminar/A333/wxr/mode
+END_SOUND_ATTACHMENT
+
+# instrument lighting control panels: CONSOLE/FLOOR and FOOT WARMER toggles, PFD/ND XFR pushbuttons
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND DELTA=sim/cockpit2/switches/generic_lights_switch[10]
+	EVENT_START_COND DELTA=sim/cockpit2/switches/generic_lights_switch[13]
+	EVENT_START_COND DELTA=laminar/A333/switches/misc/capt_foot_warmer_pos
+	EVENT_START_COND DELTA=laminar/A333/switches/misc/fo_foot_warmer_pos
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/ilcp/capt_xfr_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/ilcp/fo_xfr_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/capt_gs_pb_pos > 0.5
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/buttons/gpws/fo_gs_pb_pos > 0.5
+END_SOUND_ATTACHMENT
+
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /a330/equipment/egpws/windshear
 	VEH_PART cockpit 0
@@ -1344,14 +1917,6 @@ BEGIN_SOUND_ATTACHMENT
 	PARAM_DREF_IDX 0
 	EVENT_START_COND laminar/gpws/message == 140
 	EVENT_END_COND laminar/gpws/message != 140
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /a330/equipment/egpws/bank_angle
-	VEH_PART cockpit 0
-	PARAM_DREF_IDX 0
-	EVENT_START_COND laminar/gpws/message == 380
-	EVENT_END_COND laminar/gpws/message != 380
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT

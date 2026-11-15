@@ -2305,6 +2305,423 @@ end
 
 
 
+-- A320 ANTI ICE (A333.antiice)
+function A333_ewd_msg.AI_ENG1_VALVE_OPEN.WarningMonitor()
+
+	A333_ewd_msg.AI_ENG1_VALVE_OPEN.Monitor.audio.IN = bool2logic(AIFWS_eng1_vlv_open)
+	A333_ewd_msg.AI_ENG1_VALVE_OPEN.Monitor.video.IN = bool2logic(AIFWS_eng1_vlv_open)
+
+end
+
+function A333_ewd_msg.AI_ENG2_VALVE_OPEN.WarningMonitor()
+
+	A333_ewd_msg.AI_ENG2_VALVE_OPEN.Monitor.audio.IN = bool2logic(AIFWS_eng2_vlv_open)
+	A333_ewd_msg.AI_ENG2_VALVE_OPEN.Monitor.video.IN = bool2logic(AIFWS_eng2_vlv_open)
+
+end
+
+function A333_ewd_msg.AI_L_WING_LO_PR.WarningMonitor()
+
+	A333_ewd_msg.AI_L_WING_LO_PR.Monitor.audio.IN = bool2logic(AIFWS_wing_l_lo_pr)
+	A333_ewd_msg.AI_L_WING_LO_PR.Monitor.video.IN = bool2logic(AIFWS_wing_l_lo_pr)
+
+end
+
+function A333_ewd_msg.AI_R_WING_LO_PR.WarningMonitor()
+
+	A333_ewd_msg.AI_R_WING_LO_PR.Monitor.audio.IN = bool2logic(AIFWS_wing_r_lo_pr)
+	A333_ewd_msg.AI_R_WING_LO_PR.Monitor.video.IN = bool2logic(AIFWS_wing_r_lo_pr)
+
+end
+
+function A333_ewd_msg.AI_LR_WING_LO_PR.WarningMonitor()
+
+	A333_ewd_msg.AI_LR_WING_LO_PR.Monitor.audio.IN = bool2logic(AIFWS_wing_lr_lo_pr)
+	A333_ewd_msg.AI_LR_WING_LO_PR.Monitor.video.IN = bool2logic(AIFWS_wing_lr_lo_pr)
+
+end
+
+function A333_ewd_msg.AI_CAPT_PITOT.WarningMonitor()
+
+	A333_ewd_msg.AI_CAPT_PITOT.Monitor.audio.IN = bool2logic(AIFWS_pitot_capt)
+	A333_ewd_msg.AI_CAPT_PITOT.Monitor.video.IN = bool2logic(AIFWS_pitot_capt)
+
+end
+
+function A333_ewd_msg.AI_FO_PITOT.WarningMonitor()
+
+	A333_ewd_msg.AI_FO_PITOT.Monitor.audio.IN = bool2logic(AIFWS_pitot_fo)
+	A333_ewd_msg.AI_FO_PITOT.Monitor.video.IN = bool2logic(AIFWS_pitot_fo)
+
+end
+
+function A333_ewd_msg.AI_STBY_PITOT.WarningMonitor()
+
+	A333_ewd_msg.AI_STBY_PITOT.Monitor.audio.IN = bool2logic(AIFWS_pitot_stby)
+	A333_ewd_msg.AI_STBY_PITOT.Monitor.video.IN = bool2logic(AIFWS_pitot_stby)
+
+end
+
+function A333_ewd_msg.AI_CAPT_L_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_CAPT_L_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_capt)
+	A333_ewd_msg.AI_CAPT_L_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_capt)
+
+end
+
+function A333_ewd_msg.AI_CAPT_R_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_CAPT_R_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_capt)
+	A333_ewd_msg.AI_CAPT_R_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_capt)
+
+end
+
+function A333_ewd_msg.AI_FO_L_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_FO_L_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_fo)
+	A333_ewd_msg.AI_FO_L_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_fo)
+
+end
+
+function A333_ewd_msg.AI_FO_R_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_FO_R_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_fo)
+	A333_ewd_msg.AI_FO_R_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_fo)
+
+end
+
+function A333_ewd_msg.AI_STBY_L_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_STBY_L_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_stby)
+	A333_ewd_msg.AI_STBY_L_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_stby)
+
+end
+
+function A333_ewd_msg.AI_STBY_R_STAT.WarningMonitor()
+
+	A333_ewd_msg.AI_STBY_R_STAT.Monitor.audio.IN = bool2logic(AIFWS_stat_stby)
+	A333_ewd_msg.AI_STBY_R_STAT.Monitor.video.IN = bool2logic(AIFWS_stat_stby)
+
+end
+
+function A333_ewd_msg.AI_CAPT_AOA.WarningMonitor()
+
+	A333_ewd_msg.AI_CAPT_AOA.Monitor.audio.IN = bool2logic(AIFWS_aoa_capt)
+	A333_ewd_msg.AI_CAPT_AOA.Monitor.video.IN = bool2logic(AIFWS_aoa_capt)
+
+end
+
+function A333_ewd_msg.AI_FO_AOA.WarningMonitor()
+
+	A333_ewd_msg.AI_FO_AOA.Monitor.audio.IN = bool2logic(AIFWS_aoa_fo)
+	A333_ewd_msg.AI_FO_AOA.Monitor.video.IN = bool2logic(AIFWS_aoa_fo)
+
+end
+
+function A333_ewd_msg.AI_STBY_AOA.WarningMonitor()
+
+	A333_ewd_msg.AI_STBY_AOA.Monitor.audio.IN = bool2logic(AIFWS_aoa_stby)
+	A333_ewd_msg.AI_STBY_AOA.Monitor.video.IN = bool2logic(AIFWS_aoa_stby)
+
+end
+
+function A333_ewd_msg.AI_CAPT_TAT.WarningMonitor()
+
+	A333_ewd_msg.AI_CAPT_TAT.Monitor.audio.IN = bool2logic(AIFWS_tat_capt)
+	A333_ewd_msg.AI_CAPT_TAT.Monitor.video.IN = bool2logic(AIFWS_tat_capt)
+
+end
+
+function A333_ewd_msg.AI_FO_TAT.WarningMonitor()
+
+	A333_ewd_msg.AI_FO_TAT.Monitor.audio.IN = bool2logic(AIFWS_tat_fo)
+	A333_ewd_msg.AI_FO_TAT.Monitor.video.IN = bool2logic(AIFWS_tat_fo)
+
+end
+
+function A333_ewd_msg.AI_L_WINDSHIELD.WarningMonitor()
+
+	A333_ewd_msg.AI_L_WINDSHIELD.Monitor.audio.IN = bool2logic(AIFWS_windshield_l)
+	A333_ewd_msg.AI_L_WINDSHIELD.Monitor.video.IN = bool2logic(AIFWS_windshield_l)
+
+end
+
+function A333_ewd_msg.AI_R_WINDSHIELD.WarningMonitor()
+
+	A333_ewd_msg.AI_R_WINDSHIELD.Monitor.audio.IN = bool2logic(AIFWS_windshield_r)
+	A333_ewd_msg.AI_R_WINDSHIELD.Monitor.video.IN = bool2logic(AIFWS_windshield_r)
+
+end
+
+function A333_ewd_msg.AI_L_WINDOW.WarningMonitor()
+
+	A333_ewd_msg.AI_L_WINDOW.Monitor.audio.IN = bool2logic(AIFWS_window_l)
+	A333_ewd_msg.AI_L_WINDOW.Monitor.video.IN = bool2logic(AIFWS_window_l)
+
+end
+
+function A333_ewd_msg.AI_R_WINDOW.WarningMonitor()
+
+	A333_ewd_msg.AI_R_WINDOW.Monitor.audio.IN = bool2logic(AIFWS_window_r)
+	A333_ewd_msg.AI_R_WINDOW.Monitor.video.IN = bool2logic(AIFWS_window_r)
+
+end
+
+-- A320 CABIN PRESS (A333.ecam_fws200)
+function A333_ewd_msg.CAB_PR_SYS_12_FAULT.WarningMonitor()
+
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.Monitor.audio.IN = bool2logic(CABPRSYS12FAULT)
+	A333_ewd_msg.CAB_PR_SYS_12_FAULT.Monitor.video.IN = bool2logic(CABPRSYS12FAULT)
+
+end
+
+function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.WarningMonitor()
+
+	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Monitor.audio.IN = bool2logic(CABPRLDGELEVFAULT)
+	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Monitor.video.IN = bool2logic(CABPRLDGELEVFAULT)
+
+end
+
+-- A320 GPWS panel (A333.ecam_fws200)
+function A333_ewd_msg.NAV_GPWS_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_GPWS_FAULT.Monitor.audio.IN = bool2logic(NAVGPWSFAULT)
+	A333_ewd_msg.NAV_GPWS_FAULT.Monitor.video.IN = bool2logic(NAVGPWSFAULT)
+
+end
+
+function A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Monitor.audio.IN = bool2logic(NAVGPWSTERRFAULT)
+	A333_ewd_msg.NAV_GPWS_TERR_DET_FAULT.Monitor.video.IN = bool2logic(NAVGPWSTERRFAULT)
+
+end
+
+-- A320 ELEC (A333.ecam_fws200)
+function A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Monitor.audio.IN = bool2logic(ELECIDG1OVHT)
+	A333_ewd_msg.ELEC_IDG_1_OIL_OVHT.Monitor.video.IN = bool2logic(ELECIDG1OVHT)
+
+end
+
+function A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Monitor.audio.IN = bool2logic(ELECIDG2OVHT)
+	A333_ewd_msg.ELEC_IDG_2_OIL_OVHT.Monitor.video.IN = bool2logic(ELECIDG2OVHT)
+
+end
+
+function A333_ewd_msg.ELEC_GEN_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_GEN_1_FAULT.Monitor.audio.IN = bool2logic(ELECGEN1FAULT)
+	A333_ewd_msg.ELEC_GEN_1_FAULT.Monitor.video.IN = bool2logic(ELECGEN1FAULT)
+
+end
+
+function A333_ewd_msg.ELEC_APU_GEN_FAULT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.Monitor.audio.IN = bool2logic(ELECAPUGENFAULT)
+	A333_ewd_msg.ELEC_APU_GEN_FAULT.Monitor.video.IN = bool2logic(ELECAPUGENFAULT)
+
+end
+
+function A333_ewd_msg.ELEC_GEN_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.ELEC_GEN_2_FAULT.Monitor.audio.IN = bool2logic(ELECGEN2FAULT)
+	A333_ewd_msg.ELEC_GEN_2_FAULT.Monitor.video.IN = bool2logic(ELECGEN2FAULT)
+
+end
+
+-- A320 hydraulic reservoirs (A333.ecam_fws200)
+function A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.WarningMonitor()
+
+	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Monitor.audio.IN = bool2logic(HYDGRSVRLOAIR)
+	A333_ewd_msg.HYD_G_RSVR_LO_AIR_PR.Monitor.video.IN = bool2logic(HYDGRSVRLOAIR)
+
+end
+
+function A333_ewd_msg.HYD_G_RSVR_OVHT.WarningMonitor()
+
+	A333_ewd_msg.HYD_G_RSVR_OVHT.Monitor.audio.IN = bool2logic(HYDGRSVROVHT)
+	A333_ewd_msg.HYD_G_RSVR_OVHT.Monitor.video.IN = bool2logic(HYDGRSVROVHT)
+
+end
+
+function A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.WarningMonitor()
+
+	A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.Monitor.audio.IN = bool2logic(HYDBRSVRLOAIR)
+	A333_ewd_msg.HYD_B_RSVR_LO_AIR_PR.Monitor.video.IN = bool2logic(HYDBRSVRLOAIR)
+
+end
+
+function A333_ewd_msg.HYD_B_RSVR_OVHT.WarningMonitor()
+
+	A333_ewd_msg.HYD_B_RSVR_OVHT.Monitor.audio.IN = bool2logic(HYDBRSVROVHT)
+	A333_ewd_msg.HYD_B_RSVR_OVHT.Monitor.video.IN = bool2logic(HYDBRSVROVHT)
+
+end
+
+function A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.WarningMonitor()
+
+	A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.Monitor.audio.IN = bool2logic(HYDYRSVRLOAIR)
+	A333_ewd_msg.HYD_Y_RSVR_LO_AIR_PR.Monitor.video.IN = bool2logic(HYDYRSVRLOAIR)
+
+end
+
+function A333_ewd_msg.HYD_Y_RSVR_OVHT.WarningMonitor()
+
+	A333_ewd_msg.HYD_Y_RSVR_OVHT.Monitor.audio.IN = bool2logic(HYDYRSVROVHT)
+	A333_ewd_msg.HYD_Y_RSVR_OVHT.Monitor.video.IN = bool2logic(HYDYRSVROVHT)
+
+end
+
+-- A320 ADIRS (A333.ecam_fws200)
+function A333_ewd_msg.NAV_ADR_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_1_FAULT.Monitor.audio.IN = bool2logic(NAVADR1)
+	A333_ewd_msg.NAV_ADR_1_FAULT.Monitor.video.IN = bool2logic(NAVADR1)
+
+end
+
+function A333_ewd_msg.NAV_ADR_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_2_FAULT.Monitor.audio.IN = bool2logic(NAVADR2)
+	A333_ewd_msg.NAV_ADR_2_FAULT.Monitor.video.IN = bool2logic(NAVADR2)
+
+end
+
+function A333_ewd_msg.NAV_ADR_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_3_FAULT.Monitor.audio.IN = bool2logic(NAVADR3)
+	A333_ewd_msg.NAV_ADR_3_FAULT.Monitor.video.IN = bool2logic(NAVADR3)
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_1_2_FAULT.Monitor.audio.IN = bool2logic(NAVADR12)
+	A333_ewd_msg.NAV_ADR_1_2_FAULT.Monitor.video.IN = bool2logic(NAVADR12)
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_1_3_FAULT.Monitor.audio.IN = bool2logic(NAVADR13)
+	A333_ewd_msg.NAV_ADR_1_3_FAULT.Monitor.video.IN = bool2logic(NAVADR13)
+
+end
+
+function A333_ewd_msg.NAV_ADR_2_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_2_3_FAULT.Monitor.audio.IN = bool2logic(NAVADR23)
+	A333_ewd_msg.NAV_ADR_2_3_FAULT.Monitor.video.IN = bool2logic(NAVADR23)
+
+end
+
+function A333_ewd_msg.NAV_ADR_1_2_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.Monitor.audio.IN = bool2logic(NAVADR123)
+	A333_ewd_msg.NAV_ADR_1_2_3_FAULT.Monitor.video.IN = bool2logic(NAVADR123)
+
+end
+
+function A333_ewd_msg.NAV_IR_1_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_1_FAULT.Monitor.audio.IN = bool2logic(NAVIR1)
+	A333_ewd_msg.NAV_IR_1_FAULT.Monitor.video.IN = bool2logic(NAVIR1)
+
+end
+
+function A333_ewd_msg.NAV_IR_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_2_FAULT.Monitor.audio.IN = bool2logic(NAVIR2)
+	A333_ewd_msg.NAV_IR_2_FAULT.Monitor.video.IN = bool2logic(NAVIR2)
+
+end
+
+function A333_ewd_msg.NAV_IR_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_3_FAULT.Monitor.audio.IN = bool2logic(NAVIR3)
+	A333_ewd_msg.NAV_IR_3_FAULT.Monitor.video.IN = bool2logic(NAVIR3)
+
+end
+
+function A333_ewd_msg.NAV_IR_1_2_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_1_2_FAULT.Monitor.audio.IN = bool2logic(NAVIR12)
+	A333_ewd_msg.NAV_IR_1_2_FAULT.Monitor.video.IN = bool2logic(NAVIR12)
+
+end
+
+function A333_ewd_msg.NAV_IR_1_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_1_3_FAULT.Monitor.audio.IN = bool2logic(NAVIR13)
+	A333_ewd_msg.NAV_IR_1_3_FAULT.Monitor.video.IN = bool2logic(NAVIR13)
+
+end
+
+function A333_ewd_msg.NAV_IR_2_3_FAULT.WarningMonitor()
+
+	A333_ewd_msg.NAV_IR_2_3_FAULT.Monitor.audio.IN = bool2logic(NAVIR23)
+	A333_ewd_msg.NAV_IR_2_3_FAULT.Monitor.video.IN = bool2logic(NAVIR23)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_GT7.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_GT7.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_GT7)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_7.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_7.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_7)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_6.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_6.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_6)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_5.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_5.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_5)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_4.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_4.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_4)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_3.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_3.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_3)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_2.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_2.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_2)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_0.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_0.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_0)
+
+end
+
+function A333_ewd_msg.IRS_IN_ALIGN_1.WarningMonitor()
+
+	A333_ewd_msg.IRS_IN_ALIGN_1.Monitor.video.IN = bool2logic(IRS_IN_ALIGN_1)
+
+end
+
 -- A320 flight control computers and control laws (A333.ecam_fws200)
 function A333_ewd_msg.F_CTL_DIRECT_LAW.WarningMonitor()
 
@@ -2661,8 +3078,9 @@ function A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.WarningMonitor()
 
 	ILVCLSDF = logic.aiVlvClsdFltsrS01.Q
 
-	A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.audio.IN = bool2logic(j.S)
-	A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.video.IN = bool2logic(j.S)
+	-- A330 logic; the A320 has the L / R / L+R WING LO PR cautions instead
+	A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.audio.IN = bool2logic(false)
+	A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.video.IN = bool2logic(false)
 	A333_fws_trigger_reset(A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Name)
 	A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.video.INlast = A333_ewd_msg.WING_ANTI_ICE_SYS_FAULT.Monitor.video.IN
 
@@ -3668,6 +4086,12 @@ end
 
 
 
+
+function A333_ewd_msg.GALLEY_SHED.WarningMonitor()
+
+	A333_ewd_msg.GALLEY_SHED.Monitor.video.IN = bool2logic(ELECGALLEYSHED)
+
+end
 
 function A333_ewd_msg.RAM_AIR_ON.WarningMonitor()
 

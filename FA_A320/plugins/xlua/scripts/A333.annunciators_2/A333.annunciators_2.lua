@@ -109,6 +109,19 @@ simDR_yellow_pressure			= find_dataref("sim/cockpit2/hydraulics/indicators/hydra
 
 simDR_engine1_running			= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[0]")
 simDR_engine2_running			= find_dataref("sim/flightmodel2/engines/engine_is_burning_fuel[1]")
+-- A320 hydraulic FAULT lights: reservoirs (A333.systems) and the PTU
+A333_hyd_annun_src = {
+	g_lo_air = find_dataref("laminar/A333/ecam/hyd/green_rsvr_lo_air"),
+	b_lo_air = find_dataref("laminar/A333/ecam/hyd/blue_rsvr_lo_air"),
+	y_lo_air = find_dataref("laminar/A333/ecam/hyd/yellow_rsvr_lo_air"),
+	g_ovht = find_dataref("laminar/A333/ecam/hyd/green_rsvr_ovht"),
+	b_ovht = find_dataref("laminar/A333/ecam/hyd/blue_rsvr_ovht"),
+	y_ovht = find_dataref("laminar/A333/ecam/hyd/yellow_rsvr_ovht"),
+	g_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_1"),
+	y_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_2"),
+	b_fluid = find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_fluid_ratio_3"),
+	ptu_fail = find_dataref("sim/operation/failures/rel_hydptu"),
+}
 simDR_gear_on_ground			= find_dataref("sim/flightmodel2/gear/on_ground[1]")
 
 -- ELEC
@@ -130,6 +143,18 @@ simDR_bus_tie						= find_dataref("sim/cockpit2/electrical/cross_tie")
 simDR_ESS_bus_assign				= find_dataref("sim/aircraft/electrical/essential_ties")
 
 simDR_gen1_amps						= find_dataref("sim/cockpit2/electrical/generator_amps[0]")
+A333_elec_gen1_fault				= find_dataref("laminar/A333/elec/gen1_fault")
+A333_elec_gen2_fault				= find_dataref("laminar/A333/elec/gen2_fault")
+A333_elec_idg1_ovht					= find_dataref("laminar/A333/elec/idg1_ovht")
+A333_elec_galley_fault				= find_dataref("laminar/A333/elec/galley_fault")
+A333_elec_rat_emer_gen_fault		= find_dataref("laminar/A333/elec/rat_emer_gen_fault")
+A333_elec_gen1_line					= find_dataref("laminar/A333/buttons/elec/gen1_line")
+A333_elec_gen1_pb					= find_dataref("laminar/A333/buttons/gen1_pos")
+A333_elec_gen2_pb					= find_dataref("laminar/A333/buttons/gen2_pos")
+A333_annun_elec_galley_fault		= create_dataref("laminar/A333/annun/elec/galley_fault", "number")
+A333_annun_elec_gen1_line_off		= create_dataref("laminar/A333/annun/elec/gen1_line_off", "number")
+A333_annun_elec_rat_emer_gen_fault	= create_dataref("laminar/A333/annun/elec/rat_emer_gen_fault", "number")
+A333_elec_idg2_ovht					= find_dataref("laminar/A333/elec/idg2_ovht")
 simDR_gen2_amps						= find_dataref("sim/cockpit2/electrical/generator_amps[1]")
 simDR_apu_gen_amps					= find_dataref("sim/cockpit2/electrical/APU_generator_amps")
 simDR_apu_n1						= find_dataref("sim/cockpit2/electrical/APU_N1_percent")
@@ -151,6 +176,8 @@ simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspee
 -- AUTOPILOT
 
 simDR_autothrottle_on				= find_dataref("sim/cockpit2/autopilot/autothrottle_arm")
+A333_ann_n1_mode1					= find_dataref("laminar/A333/eng/n1_mode1")
+A333_ann_n1_mode2					= find_dataref("laminar/A333/eng/n1_mode2")
 simDR_autopilot1_on					= find_dataref("sim/cockpit2/autopilot/servos_on")
 simDR_autopilot2_on					= find_dataref("sim/cockpit2/autopilot/servos2_on")
 simDR_altitude_hold_status			= find_dataref("sim/cockpit2/autopilot/altitude_hold_status") -- 1 = armed, 2 = captured
@@ -159,6 +186,7 @@ simDR_loc_status					= find_dataref("sim/cockpit2/autopilot/nav_status") -- 1 = 
 
 simDR_alts_captured					= find_dataref("sim/cockpit2/autopilot/alts_captured")
 simDR_altv_captured					= find_dataref("sim/cockpit2/autopilot/altv_captured")
+A320_exped_on						= find_dataref("laminar/A333/autopilot/exped_on")		-- A333.autopilot
 
 -- AIR
 
@@ -169,8 +197,13 @@ simDR_apu_bleed_status				= find_dataref("sim/cockpit2/bleedair/actuators/apu_bl
 simDR_engine_bleed1_fail			= find_dataref("sim/operation/failures/rel_bleed_air_lft")
 simDR_engine_bleed2_fail			= find_dataref("sim/operation/failures/rel_bleed_air_rgt")
 simDR_apu_bleed_fail				= find_dataref("sim/operation/failures/rel_APU_press")
+A333_ann_apu_bleed_pb				= find_dataref("laminar/A333/buttons/apu_bleed_pos")
+A333_ann_apu_bleed_fault			= find_dataref("laminar/A333/apu/bleed_fault")
 
 simDR_pack_left_on					= find_dataref("sim/cockpit2/bleedair/actuators/pack_left")
+-- PACK OFF follows the pushbutton (DITCHING closes the valves without OFF)
+A333_ann_pack1_pb						= find_dataref("laminar/A333/buttons/pack_1_pos")
+A333_ann_pack2_pb						= find_dataref("laminar/A333/buttons/pack_2_pos")
 simDR_pack_right_on					= find_dataref("sim/cockpit2/bleedair/actuators/pack_right")
 simDR_bleed_air_avail_left			= find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_left")
 simDR_bleed_air_avail_right			= find_dataref("sim/cockpit2/bleedair/indicators/bleed_available_right")
@@ -209,8 +242,19 @@ A333_gpws_terr_status				= find_dataref("laminar/A333/buttons/gpws/terrain_statu
 A333_gpws_sys_status				= find_dataref("laminar/A333/buttons/gpws/system_status")
 A333_gpws_GS_status					= find_dataref("laminar/A333/buttons/gpws/glideslope_status")
 A333_gpws_flap_status				= find_dataref("laminar/A333/buttons/gpws/flap_status")
+A333_gpws_ldg3_status					= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
+A333_gpws_sys_fault					= find_dataref("laminar/A333/gpws/sys_fault")
+A333_gpws_terr_fault					= find_dataref("laminar/A333/gpws/terr_fault")
+A320_gpws_pull_up_lt					= find_dataref("laminar/A333/gpws/pull_up_lt")
+A320_gpws_gs_lt							= find_dataref("laminar/A333/gpws/gs_lt")
+A333_annun_gpws_ldg_flap3_on			= create_dataref("laminar/A333/annun/gpws/ldg_flap3_on", "number")
+A333_annun_gpws_terr_fault_lt			= create_dataref("laminar/A333/annun/gpws/terr_fault", "number")
+A333_annun_gpws_sys_fault_lt			= create_dataref("laminar/A333/annun/gpws/sys_fault", "number")
 
 A333_flight_recorder_mode_on		= find_dataref("laminar/A333/buttons/rcdr/active_mode")
+A333_cargo_bottle_full				= find_dataref("laminar/A333/fire/status/cargo_bottle_full")
+A333_cargo_fwd_disch_st				= find_dataref("laminar/A333/fire/status/cargo_fwd_disch")
+A333_cargo_aft_disch_st				= find_dataref("laminar/A333/fire/status/cargo_aft_disch")
 
 -- HYDRAULICS
 
@@ -361,6 +405,8 @@ A333_annun_elec_gen2_fault				= create_dataref("laminar/A333/annun/elec/gen2_fau
 A333_annun_elec_gen2_off_reset			= create_dataref("laminar/A333/annun/elec/gen2_off_reset","number")
 A333_annun_elec_apu_gen_fault			= create_dataref("laminar/A333/annun/elec/apu_gen_fault","number")
 A333_annun_elec_apu_gen_off_reset		= create_dataref("laminar/A333/annun/elec/apu_gen_off_reset","number")
+A333_ann_apu_gen_sel					= find_dataref("laminar/A333/apu/gen_sel")
+A333_ann_apu_gen_fault					= find_dataref("laminar/A333/apu/gen_fault")
 
 A333_annun_elec_idg1_fault				= create_dataref("laminar/A333/annun/elec/idg1_fault","number")
 A333_annun_elec_idg1_off				= create_dataref("laminar/A333/annun/elec/idg1_off","number")
@@ -393,6 +439,8 @@ A333_annun_pack2_fault					= create_dataref("laminar/A333/annun/pack2_fault","nu
 A333_annun_pack2_off					= create_dataref("laminar/A333/annun/pack2_off","number")
 A333_annun_ram_air_on					= create_dataref("laminar/A333/annun/ram_air_on","number")
 A333_annun_hot_air1_off					= create_dataref("laminar/A333/annun/hot_air1_off","number")
+A333_annun_hot_air_fault				= create_dataref("laminar/A333/annun/hot_air_fault","number")	-- duct overheat (A333.systems)
+A333_cond_hot_air_fault				= find_dataref("laminar/A333/cond/hot_air_fault")
 A333_annun_hot_air2_off					= create_dataref("laminar/A333/annun/hot_air2_off","number")
 
 -- TIMERS
@@ -430,6 +478,9 @@ function fix_all_systems_afterCMDhandler(phase, duration)
 		A333_eng2_agent1_psi = 300
 		A333_eng2_agent2_psi = 300
 		A333_apu_agent_psi = 300
+		A333_cargo_bottle_full = 1
+		A333_cargo_fwd_disch_st = 0
+		A333_cargo_aft_disch_st = 0
 
 		simDR_FADEC1_off = 1
 		simDR_FADEC2_off = 1
@@ -748,19 +799,13 @@ local sim_time_factor3 = math.fmod(simDR_flight_time, 0.50)
 		annun_atc_comm_target = 0
 	end
 
-	local below_gs = 0
-		if simDR_nav1_vert_signal == 1
-		and simDR_gs_flag == 0
-		and simDR_nav1_vdef_dots < -1
-		and simDR_aircraft_on_ground == 0 then
-			below_gs = 1
-		end
-
 	if A333_ann_light_switch_pos <= 1 then
 
 		annun_master_caution_target = simDR_master_caution_anunn
-		annun_GPWS_warn_target = simDR_gpws_warn_annun
-		annun_GS_warn_target = below_gs
+		-- the pilots' PULL UP / GPWS pushbutton (A333.gpws): GS_warn is its upper, red PULL UP legend (modes 1 to 4,
+		-- terrain), GPWS_warn the lower, amber GPWS legend (mode 5, below the glideslope)
+		annun_GS_warn_target = A320_gpws_pull_up_lt
+		annun_GPWS_warn_target = A320_gpws_gs_lt
 
 		annun_capt_flight_director_on_target = simDR_flight_director_capt
 		annun_fo_flight_director_on_target = simDR_flight_director_fo
@@ -852,7 +897,7 @@ local sim_time_factor3 = math.fmod(simDR_flight_time, 0.50)
 			annun_gpws_terr_off_target = 0
 		end
 
-		if A333_flight_recorder_mode_on == 1 then
+		if A333_flight_recorder_mode_on == 1 then		-- GND CTL ON
 			annun_rcdr_gnd_ctl_on_target = 1
 		elseif A333_flight_recorder_mode_on ~= 1 then
 			annun_rcdr_gnd_ctl_on_target = 0
@@ -1140,6 +1185,31 @@ function A333_annunciators_HYD()
 		annun_hyd_eng1_blue_fault_target = 0
 		annun_hyd_eng2_green_fault_target = 0
 
+		-- A320 FAULT lights: a pump's FAULT also comes on for its reservoir (low level, low air
+		-- pressure, overheat); with the pushbutton OFF only the overheat stays. The electric
+		-- pumps show low pressure while they run. The PTU pushbutton (the A330 green electric
+		-- pump lights) shows FAULT for a green or yellow reservoir fault or a PTU failure.
+		do
+			local s = A333_hyd_annun_src
+			local function rsvr(c)
+				return s[c .. "_lo_air"] == 1 or s[c .. "_ovht"] == 1 or s[c .. "_fluid"] < 0.2
+			end
+			local function light(on, fault, c)
+				if on then return (fault or rsvr(c)) and 1 or 0 end
+				return s[c .. "_ovht"] == 1 and 1 or 0
+			end
+			annun_hyd_eng1_green_fault_target = light(simDR_engine1_hyd_green >= 1, annun_hyd_eng1_green_fault_target == 1, "g")
+			annun_hyd_eng2_yellow_fault_target = light(simDR_engine2_hyd_yellow >= 1, annun_hyd_eng2_yellow_fault_target == 1, "y")
+			local blue_lo = simDR_elec_hydraulic_blue_on == 1 and simDR_blue_pressure < 1450
+			annun_hyd_elec_blue_fault_target = light(A333_elec_pump_blue_tog_pos >= 1, simDR_elec_hyd_blue_fault == 6 or blue_lo, "b")
+			local yellow_lo = simDR_elec_hydraulic_yellow_on == 1 and simDR_yellow_pressure < 1450
+			annun_hyd_elec_yellow_fault_target = light(A333_elec_pump_yellow_tog_pos >= 1, simDR_elec_hyd_yellow_fault == 6 or yellow_lo, "y")
+			annun_hyd_elec_green_fault_target = (s.ptu_fail == 6 or rsvr("g") or rsvr("y")) and 1 or 0
+			annun_hyd_elec_green_on_target = 0
+			-- the yellow pump pushbutton shows ON when selected ON
+			annun_hyd_elec_yellow_on_target = A333_elec_pump_yellow_tog_pos >= 1 and 1 or 0
+		end
+
 
 	elseif A333_ann_light_switch_pos == 2 then
 
@@ -1221,6 +1291,17 @@ end
 
 function A333_annunciators_ELEC()
 
+	-- GALY & CAB FAULT, GEN 1 LINE OFF, RAT & EMER GEN FAULT (A333.elec)
+	local test = A333_ann_light_switch_pos == 2
+	A333_annun_elec_galley_fault = (test and 1 or A333_elec_galley_fault) * simDR_annun_brightness
+	A333_annun_elec_gen1_line_off = (test and 1 or (A333_elec_gen1_line == 0 and 1 or 0)) * simDR_annun_brightness
+	A333_annun_elec_rat_emer_gen_fault = (test and 1 or A333_elec_rat_emer_gen_fault) * simDR_annun_brightness
+	A333_annun_hot_air_fault = (test and 1 or A333_cond_hot_air_fault) * simDR_annun_brightness
+	-- GPWS: LDG FLAP 3 ON, TERR / SYS FAULT (A333.gpws)
+	A333_annun_gpws_ldg_flap3_on = (test and 1 or A333_gpws_ldg3_status) * simDR_annun_brightness
+	A333_annun_gpws_terr_fault_lt = (test and 1 or A333_gpws_terr_fault) * simDR_annun_brightness
+	A333_annun_gpws_sys_fault_lt = (test and 1 or A333_gpws_sys_fault) * simDR_annun_brightness
+
 	if A333_ann_light_switch_pos <= 1 then
 
 		if simDR_battery1 == 0 then
@@ -1271,43 +1352,15 @@ function A333_annunciators_ELEC()
 			annun_elec_idg2_off_target = 0
 		end
 
-		if A333_IDG1_status == 1 then
-			if simDR_gen1_failure == 6 then
-				annun_elec_idg1_fault_target = 1
-			elseif simDR_gen1_failure ~= 6 then
-				annun_elec_idg1_fault_target = 0
-			end
-		elseif A333_IDG1_status == 0 then
-			annun_elec_idg1_fault_target = 0
-		end
+		annun_elec_idg1_fault_target = A333_elec_idg1_ovht			-- IDG oil overheat (A333.elec)
+		annun_elec_idg2_fault_target = A333_elec_idg2_ovht
 
-		if A333_IDG2_status == 1 then
-			if simDR_gen2_failure == 6 then
-				annun_elec_idg2_fault_target = 1
-			elseif simDR_gen2_failure ~= 6 then
-				annun_elec_idg2_fault_target = 0
-			end
-		elseif A333_IDG2_status == 0 then
-			annun_elec_idg2_fault_target = 0
-		end
+		annun_elec_gen1_off_reset_target = A333_elec_gen1_pb >= 0.5 and 0 or 1
 
-		if simDR_generator1 == 1 then
-			annun_elec_gen1_off_reset_target = 0
-		elseif simDR_generator1 == 0 then
-			annun_elec_gen1_off_reset_target = 1
-		end
+		annun_elec_gen2_off_reset_target = A333_elec_gen2_pb >= 0.5 and 0 or 1
 
-		if simDR_generator2 == 1 then
-			annun_elec_gen2_off_reset_target = 0
-		elseif simDR_generator2 == 0 then
-			annun_elec_gen2_off_reset_target = 1
-		end
-
-		if simDR_APU_generator == 1 then
-			annun_elec_apu_gen_off_reset_target = 0
-		elseif simDR_APU_generator == 0 then
-			annun_elec_apu_gen_off_reset_target = 1
-		end
+		-- APU GEN OFF: the pushbutton (A333.apu; the generator itself connects only with APU AVAIL)
+		annun_elec_apu_gen_off_reset_target = A333_ann_apu_gen_sel >= 0.5 and 0 or 1
 
 		--[[
 		if simDR_bus_tie == 1 then
@@ -1342,55 +1395,13 @@ function A333_annunciators_ELEC()
 			annun_elec_commercial_off_target = 0
 		end
 
-		if simDR_generator1 == 1 then
-			if simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6 then
-				annun_elec_gen1_fault_target = 1
-			elseif 	simDR_gen1_volt_lo ~= 6 and simDR_gen1_volt_hi ~= 6 then
-				if simDR_gen1_amps < 10 then
-					annun_elec_gen1_fault_target = 1
-				elseif simDR_gen1_amps >= 10 then
-					annun_elec_gen1_fault_target = 0
-				end
-			end
-		elseif simDR_generator1 == 0 then
-			if simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6 then
-				annun_elec_gen1_fault_target = 1
-			elseif simDR_gen1_volt_lo ~= 6 and simDR_gen1_volt_hi ~= 6 then
-				annun_elec_gen1_fault_target = 0
-			end
-		end
+		-- GEN FAULT (A333.elec), or a voltage protection trip
+		annun_elec_gen1_fault_target = (A333_elec_gen1_fault == 1 or simDR_gen1_volt_lo == 6 or simDR_gen1_volt_hi == 6) and 1 or 0
+		annun_elec_gen2_fault_target = (A333_elec_gen2_fault == 1 or simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6) and 1 or 0
 
-		if simDR_generator2 == 1 then
-			if simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6 then
-				annun_elec_gen2_fault_target = 1
-			elseif 	simDR_gen2_volt_lo ~= 6 and simDR_gen2_volt_hi ~= 6 then
-				if simDR_gen2_amps < 10 then
-					annun_elec_gen2_fault_target = 1
-				elseif simDR_gen2_amps >= 10 then
-					annun_elec_gen2_fault_target = 0
-				end
-			end
-		elseif simDR_generator2 == 0 then
-			if simDR_gen2_volt_lo == 6 or simDR_gen2_volt_hi == 6 then
-				annun_elec_gen2_fault_target = 1
-			elseif simDR_gen2_volt_lo ~= 6 and simDR_gen2_volt_hi ~= 6 then
-				annun_elec_gen2_fault_target = 0
-			end
-		end
-
-		if simDR_APU_generator == 0 then
-			annun_elec_apu_gen_fault_target = 0
-		elseif simDR_APU_generator == 1 then
-			if simDR_apu_n1 < 14 then
-				annun_elec_apu_gen_fault_target = 0
-			elseif simDR_apu_n1 >= 14 then
-				if simDR_apu_gen_amps < 5 then
-					annun_elec_apu_gen_fault_target = 1
-				elseif simDR_apu_gen_amps >= 5 then
-					annun_elec_apu_gen_fault_target = 0
-				end
-			end
-		end
+		-- APU GEN FAULT: protection trip (A333.apu), not at low APU speed or with EXT PWR / engine
+		-- generators supplying
+		annun_elec_apu_gen_fault_target = A333_ann_apu_gen_fault
 
 		annun_elec_ext_a_on_target = simDR_ext_a_status
 
@@ -1515,15 +1526,13 @@ function A333_annunciators_AP()
 
 	if A333_ann_light_switch_pos <= 1 then
 
-		annun_autopilot_a_thr_mode_target = simDR_autothrottle_on
+		-- no A/THR with an engine in N1 mode (A333.engpanel disconnects it): no flash either
+		annun_autopilot_a_thr_mode_target = (A333_ann_n1_mode1 == 1 or A333_ann_n1_mode2 == 1) and 0 or simDR_autothrottle_on
 		annun_autopilot_ap1_mode_target = simDR_autopilot1_on
 		annun_autopilot_ap2_mode_target = simDR_autopilot2_on
 
-		if simDR_altitude_hold_status == 2 and simDR_alts_captured == 0 and simDR_altv_captured == 0 then
-			annun_autopilot_alt_mode_target = 1
-		elseif simDR_altitude_hold_status == 0 or simDR_alts_captured == 1 or simDR_altv_captured == 1 then
-			annun_autopilot_alt_mode_target = 0
-		end
+		-- the EXPED key's light: EXP CLB / EXP DES on (A333.autopilot), not X-Plane's altitude hold
+		annun_autopilot_alt_mode_target = A320_exped_on
 
 		if simDR_approach_status >= 1 then
 			annun_autopilot_appr_mode_target = 1
@@ -1577,15 +1586,8 @@ function A333_annunciators_AIR()
 
 	if A333_ann_light_switch_pos <= 1 then
 
-		if simDR_apu_bleed_status == 0 then
-			annun_apu_bleed_on_target = 0
-		elseif simDR_apu_bleed_status == 1 then
-			if simDR_apu_n1 < 95 then
-				annun_apu_bleed_on_target = 0
-			elseif simDR_apu_n1 >= 95 then
-				annun_apu_bleed_on_target = 1
-			end
-		end
+		-- APU BLEED ON: the pushbutton (A320), FAULT: leak (A333.apu)
+		annun_apu_bleed_on_target = A333_ann_apu_bleed_pb >= 0.5 and 1 or 0
 
 		if A333_eng1_bleed_memory == 0 then
 			annun_eng1_bleed_off_target = 1
@@ -1599,55 +1601,18 @@ function A333_annunciators_AIR()
 			annun_eng2_bleed_off_target = 0
 		end
 
-		if simDR_apu_bleed_fail == 6 then
-			annun_apu_bleed_fault_target = 1
-		elseif simDR_apu_bleed_fail ~= 6 then
-			annun_apu_bleed_fault_target = 0
-		end
+		annun_apu_bleed_fault_target = A333_ann_apu_bleed_fault
 
-		if simDR_engine_bleed1_fail == 6 then
-			annun_eng1_bleed_fault_target = 1
-		elseif simDR_engine_bleed1_fail ~= 6 then
-			if A333_eng1_bleed_memory == simDR_engine_bleed1_status then
-				annun_eng1_bleed_fault_target = 0
-			elseif A333_eng1_bleed_memory ~= simDR_engine_bleed1_status then
-				annun_eng1_bleed_fault_target = 1
-			end
-		end
+		-- ENG BLEED FAULT: overpressure / overheat / leak (X-Plane's bleed failure). A bleed valve that
+		-- closes by itself (APU bleed on, engine start) is not a fault on the A320.
+		annun_eng1_bleed_fault_target = (simDR_engine_bleed1_fail == 6 and A333_eng1_bleed_memory == 1) and 1 or 0
+		annun_eng2_bleed_fault_target = (simDR_engine_bleed2_fail == 6 and A333_eng2_bleed_memory == 1) and 1 or 0
 
-		if simDR_engine_bleed2_fail == 6 then
-			annun_eng2_bleed_fault_target = 1
-		elseif simDR_engine_bleed2_fail ~= 6 then
-			if A333_eng2_bleed_memory == simDR_engine_bleed2_status then
-				annun_eng2_bleed_fault_target = 0
-			elseif A333_eng2_bleed_memory ~= simDR_engine_bleed2_status then
-				annun_eng2_bleed_fault_target = 1
-			end
-		end
-
-		if simDR_pack_left_on == 1 then
-			annun_pack1_off_target = 0
-			if simDR_bleed_air_avail_left <= 0.5 then
-				annun_pack1_fault_target = 1
-			elseif simDR_bleed_air_avail_left > 0.5 then
-				annun_pack1_fault_target = 0
-			end
-		elseif simDR_pack_left_on == 0 then
-			annun_pack1_off_target = 1
-			annun_pack1_fault_target = 0
-		end
-
-		if simDR_pack_right_on == 1 then
-			annun_pack2_off_target = 0
-			if simDR_bleed_air_avail_right <= 0.5 then
-				annun_pack2_fault_target = 1
-			elseif simDR_bleed_air_avail_right > 0.5 then
-				annun_pack2_fault_target = 0
-			end
-		elseif simDR_pack_right_on == 0 then
-			annun_pack2_off_target = 1
-			annun_pack2_fault_target = 0
-		end
+		-- OFF: pushbutton OFF. FAULT: valve commanded open without bleed pressure (valve disagree)
+		annun_pack1_off_target = A333_ann_pack1_pb < 0.5 and 1 or 0
+		annun_pack1_fault_target = (A333_ann_pack1_pb >= 0.5 and simDR_pack_left_on == 1 and simDR_bleed_air_avail_left <= 0.5) and 1 or 0
+		annun_pack2_off_target = A333_ann_pack2_pb < 0.5 and 1 or 0
+		annun_pack2_fault_target = (A333_ann_pack2_pb >= 0.5 and simDR_pack_right_on == 1 and simDR_bleed_air_avail_right <= 0.5) and 1 or 0
 
 		if A333_switches_ram_air_pos == 0 then
 			annun_ram_air_on_target = 0
