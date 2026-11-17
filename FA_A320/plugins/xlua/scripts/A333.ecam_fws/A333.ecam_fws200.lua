@@ -301,6 +301,10 @@ function A333_fws_global_variable_assignment()
     ELECGALLEYSHED = A333DR_fws_galley_shed == 1
     NAVGPWSFAULT = A333DR_fws_gpws_sys_fault == 1
     NAVGPWSTERRFAULT = A333DR_fws_gpws_terr_fault == 1
+    ENGTHRLOCKED = A333DR_fws_thr_lk == 1
+    HPTUOFF = simDR_fws_hyd_ptu == 0
+    ENGTHRLOCKEDCHIME = A333DR_fws_thr_lk_chime == 1
+    AUTOFLTATHROFF = A333DR_fws_athr_off_msg == 1
     CABPRSYS12FAULT = A333DR_fws_cabprsys12fault == 1
     CABPRLDGELEVFAULT = A333DR_fws_cabprldgelevfault == 1
     AIFWS_eng1_vlv_clsd = A333DR_fws_ai_eng1_vlv_clsd == 1

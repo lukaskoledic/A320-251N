@@ -3535,7 +3535,10 @@ function A320_gear_gravity_crank()
 	-- the gear is moved by the green system: X-Plane moved it without any pressure. With the gravity extension
 	-- selected (hydraulics isolated) or green below 1500 psi the gear cannot move hydraulically: X-Plane's gear
 	-- actuator failure, the lever stays free; only a failure set here is cleared
+	-- (and on the ground with the lever up, e.g. left up after a gravity extension and the crank turned back: the
+	-- LGCIU does not retract the gear with weight on the wheels)
 	local gear_hyd_off = g.extended or simDR_grav_green_press < 1500
+		or (simDR_gear_handle_down == 0 and A333_gear_lever_locked_down())
 	if gear_hyd_off and simDR_grav_gear_act_fail ~= 6 then
 		simDR_grav_gear_act_fail = 6
 		g.act_set = true
@@ -5857,11 +5860,14 @@ function A333_map_range_limit()
 end
 
 -- Catches a gear lever moved up on the ground by anything other than the
--- replaced commands (hardware lever, other plugins).
+-- replaced commands (hardware lever, other plugins): only a lever that was down. A lever already up at the
+-- touchdown (left up after a gravity extension) stays up, as on the A320, until the crew sets it down.
+A333_gear_lever_prev = 1
 function A333_gear_lever_lock()
-	if simDR_gear_handle_down == 0 and A333_gear_lever_locked_down() then
+	if simDR_gear_handle_down == 0 and A333_gear_lever_prev == 1 and A333_gear_lever_locked_down() then
 		simDR_gear_handle_down = 1
 	end
+	A333_gear_lever_prev = simDR_gear_handle_down
 end
 
 function A333_aircraft_is_parked()

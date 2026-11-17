@@ -4,7 +4,8 @@
 *
 * The A320's instrument lighting control panels (main panel, outboard of each PFD), one per pilot:
 *  - PFD knob (OFF / BRT): the PFD display unit's brightness; OFF switches the PFD DU off and the PFD image goes
-*    automatically to the ND DU (the ND image is then lost; PFD/ND XFR brings it back there);
+*    automatically to the ND DU (the ND image is then lost; PFD/ND XFR brings it back there). A failed PFD DU
+*    (X-Plane's PFD screen failures: rel_g_pfd captain, rel_g_pfd2 F/O) does the same: the PFD goes to the ND DU;
 *  - ND inner knob (OFF / BRT): the ND DU's brightness (the ND symbols); OFF switches the ND DU off;
 *  - ND outer knob: the brightness of the ND's weather radar / terrain image (the EFIS base map, X-Plane's
 *    rheostat [20] / [21]), as a part of the ND's;
@@ -45,6 +46,8 @@ ILCP_fo_pfd_du		= create_dataref(P .. "fo_pfd_du", "number")
 ILCP_fo_nd_du		= create_dataref(P .. "fo_nd_du", "number")
 
 local OFF = 0.02						-- a knob below this is at OFF
+simDR_ilcp_fail_pfd1		= find_dataref("sim/operation/failures/rel_g_pfd")		-- 6 = failed
+simDR_ilcp_fail_pfd2		= find_dataref("sim/operation/failures/rel_g_pfd2")
 
 -- (XLua writes a dataref only through its global: one handler each)
 function ILCP_capt_xfr_handler(phase, duration)
@@ -80,8 +83,8 @@ ILCP_capt_pfd_up_cmd	= create_command("laminar/A333/buttons/capt_pfd_brightness_
 ILCP_capt_pfd_dn_cmd	= create_command("laminar/A333/buttons/capt_pfd_brightness_dn", "Captain PFD Brightness Decrease", ILCP_capt_pfd_dn_handler)
 
 -- one side: what each DU shows and each image's brightness
-local function side(pk, nk, outer, xfr)
-	local pfd_on, nd_on = pk >= OFF, nk >= OFF
+local function side(pk, nk, outer, xfr, pfd_failed)
+	local pfd_on, nd_on = pk >= OFF and not pfd_failed, nk >= OFF
 	local pfd_du, nd_du
 	if not pfd_on then
 		pfd_du = 0
@@ -121,11 +124,11 @@ local function pfd_at(pfd_du, nd_du) return (pfd_du == 1 and 1) or (nd_du == 2 a
 local function nd_at(pfd_du, nd_du) return (nd_du == 1 and 2) or (pfd_du == 2 and 1) or 0 end
 
 function after_physics()
-	local a, b, c, d, e = side(ILCP_capt_pfd_knob, ILCP_capt_nd_knob, ILCP_capt_nd_outer, ILCP_capt_xfr)
+	local a, b, c, d, e = side(ILCP_capt_pfd_knob, ILCP_capt_nd_knob, ILCP_capt_nd_outer, ILCP_capt_xfr, simDR_ilcp_fail_pfd1 == 6)
 	ILCP_capt_pfd_du, ILCP_capt_nd_du = a, b
 	c, d = settle('capt', 1, pfd_at(a, b), c), settle('capt', 2, nd_at(a, b), d)
 	simDR_ilcp_rheo[0], simDR_ilcp_rheo[1], simDR_ilcp_rheo[20] = c, d, d > 0 and e or 0
-	a, b, c, d, e = side(ILCP_fo_pfd_knob, ILCP_fo_nd_knob, ILCP_fo_nd_outer, ILCP_fo_xfr)
+	a, b, c, d, e = side(ILCP_fo_pfd_knob, ILCP_fo_nd_knob, ILCP_fo_nd_outer, ILCP_fo_xfr, simDR_ilcp_fail_pfd2 == 6)
 	ILCP_fo_pfd_du, ILCP_fo_nd_du = a, b
 	c, d = settle('fo', 1, pfd_at(a, b), c), settle('fo', 2, nd_at(a, b), d)
 	simDR_ilcp_rheo[5], simDR_ilcp_rheo[4], simDR_ilcp_rheo[21] = c, d, d > 0 and e or 0
