@@ -908708,9 +908708,17 @@ IDX	824765
 	ANIM_trans	0	0	0	0	-0.00079	-0.000125	0	1	laminar/A333/buttons/mcdu2/ls_6l
 		TRIS	13578 234
 	ANIM_end
+	ANIM_begin
+	ANIM_trans	-0.19929	1.35318	3.03385	-0.19929	1.35318	3.03385
+	ANIM_rotate_begin	0.11166	-0.92986	0.35056	laminar/A333/lights/reading_capt
+	ANIM_rotate_key	0	137.3
+	ANIM_rotate_key	1	-129.7
+	ANIM_rotate_end
+	ANIM_trans	0.19929	-1.35318	-3.03385	0.19929	-1.35318	-3.03385
 	ATTR_light_level	0	1	laminar/A333/lights/ovhd_integ_level
-	TRIS	13812 33
+		TRIS	13812 33
 	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.01472	-0.027690001	2.5487599	0.01472	-0.027690001	2.5487599
 	ANIM_trans	0	0	0	0	0.01	0	0	0.01	laminar/A333/switches/park_brake_lift
@@ -908833,9 +908841,17 @@ ANIM_end
 	ANIM_trans	0	0	0	0	-0.00079	-0.000125	0	1	laminar/A333/buttons/mcdu2/ls_6r
 		TRIS	20145 234
 	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.27491	1.29318	2.90647	0.27491	1.29318	2.90647
+	ANIM_rotate_begin	-0.10805	-0.92433	0.36599	laminar/A333/lights/reading_fo
+	ANIM_rotate_key	0	136.5
+	ANIM_rotate_key	1	-130.5
+	ANIM_rotate_end
+	ANIM_trans	-0.27491	-1.29318	-2.90647	-0.27491	-1.29318	-2.90647
 	ATTR_light_level	0	1	laminar/A333/lights/ovhd_integ_level
-	TRIS	20379 33
+		TRIS	20379 33
 	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/cockpit2/controls/speedbrake_ratio
 	ANIM_trans_key	-0.5	0	0.008	0
@@ -908977,9 +908993,18 @@ ANIM_end
 	ANIM_trans	-0.14130	-0.01355	-2.21583	-0.14130	-0.01355	-2.21583
 		TRIS	823815 54
 	ANIM_end
+	ANIM_begin
+	ANIM_trans	0.19544	1.21500	2.69607	0.19544	1.21500	2.69607
+	ANIM_rotate_begin	0.99098	-0.12420	0.05026	laminar/A333/acp320/int_rad[2]
+	ANIM_rotate_key	-1	25
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-25
+	ANIM_rotate_end
+	ANIM_trans	-0.19544	-1.21500	-2.69607	-0.19544	-1.21500	-2.69607
 	ATTR_light_level	0	1	laminar/A333/lights/ovhd_integ_level
-	TRIS	38508 54
+		TRIS	38508 54
 	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[9]
 	ANIM_end

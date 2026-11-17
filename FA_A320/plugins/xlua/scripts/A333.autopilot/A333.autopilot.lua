@@ -549,8 +549,8 @@ function A333_heading_knob_pushCMDhandler(phase, duration)
 		if simDR_gear_on_ground == 1 then
 			-- A320: on the ground the push arms NAV (with a flight plan); it engages after lift-off, at 30 ft
 			if simDR_nav_route_index >= 0 then A320_nav_armed = 1 end
-		elseif simDR_gpss_status == 0 then
-			simCMD_gpss_on:once()
+		elseif simDR_gpss_status == 0 and simDR_nav_route_index >= 0 then
+			simCMD_gpss_on:once()				-- A320: NAV only with a flight plan
 		end
 	elseif phase == 2 then
 		A333_heading_push_pos = 0
@@ -913,9 +913,12 @@ function A333_autopilot()
 		hdg_timer_count = 0
 	end
 
-	if simDR_gpss_status == 0 then
+	-- A320: the window shuts (dashes) only with NAV engaged; NAV armed keeps the selected heading / track, which the
+	-- AP still flies (it was shut on NAV armed too and the selected value followed the aircraft's heading every frame:
+	-- in TRK with a crosswind the aircraft turned on and on)
+	if simDR_gpss_status < 2 then
 		A333_hdg_window_open = 1
-	elseif simDR_gpss_status >= 1 then
+	elseif simDR_gpss_status >= 2 then
 		if hdg_timer_running == 0 then
 			A333_hdg_window_open = 0
 		elseif hdg_timer_running == 1 then
@@ -974,6 +977,8 @@ end
 -- EXPED (A320): from the FCU altitude against the aircraft's, EXP CLB = open climb at green dot speed (followed as the
 -- aircraft climbs) or EXP DES = open descent at 340 kt / M .80; only airborne with an FD or AP on. Off by a second
 -- push, by any other vertical mode (ALT knob, V/S knob, altitude capture), on the ground. The EXPED light shows it.
+-- On exit the speed target goes back to the one before EXPED (selected value, kt / Mach, managed or selected): without
+-- it the EXP DES 340 kt stayed set and the aircraft kept accelerating level below FL100 after the capture.
 simDR_exped_spd_dial		= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
 simDR_exped_is_mach			= find_dataref("sim/cockpit/autopilot/airspeed_is_mach")
 simDR_exped_alt_dial		= find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
@@ -986,6 +991,7 @@ simDR_exped_alts_captured	= find_dataref("sim/cockpit2/autopilot/alts_captured")
 A333_exped_on				= create_dataref("laminar/A333/autopilot/exped_on", "number")
 
 local exped_dir = 0			-- 1 climb, -1 descent
+local exped_prev_spd, exped_prev_mach, exped_prev_window = 0, 0, 1	-- the speed target before EXPED
 
 local function A333_exped_speed()
 	if exped_dir == 1 then
@@ -1004,6 +1010,13 @@ local function A333_exped_speed()
 end
 
 local function A333_exped_off()
+	if A333_exped_on == 1 then
+		simDR_exped_is_mach = exped_prev_mach
+		simDR_exped_spd_dial = exped_prev_spd
+		if exped_prev_window == 0 and simDR_speed_window_open == 1 then
+			simCMD_spd_intervention:once()				-- managed speed again
+		end
+	end
 	A333_exped_on = 0
 	exped_dir = 0
 end
@@ -1021,6 +1034,7 @@ function A333_exped_CMDhandler(phase, duration)
 			return
 		end
 		exped_dir = dalt > 0 and 1 or -1
+		exped_prev_spd, exped_prev_mach, exped_prev_window = simDR_exped_spd_dial, simDR_exped_is_mach, simDR_speed_window_open
 		if simDR_vertical_mode ~= 5 then
 			simCMD_level_change:once()					-- OP CLB / OP DES
 		end
@@ -1254,6 +1268,42 @@ local function A320_mode_reversion_monitor()
 	A320_mode_reversion = rev_click > 0 and 1 or 0
 end
 
+-- Speed protection (A320): in V/S or FPA with the speed down to VLS (2 kt below) or up to VMAX (4 kt above), the
+-- V/S target can no longer be held: the AP / FD reverts to OP CLB / OP DES towards the FCU altitude (ALT if it is
+-- within 250 ft), which holds the speed, with a triple click; a selected speed is kept between VLS + 5 and VMAX - 5.
+-- (X-Plane's own protection engaged TO/GA and pitched up.) VLS: A333.speeds320; VMAX: the PFD's red band (A333.systems).
+simDR_sp_spd				= find_dataref("laminar/A333/PFD/a320/spd")
+simDR_sp_vmax				= find_dataref("laminar/A333/PFD/airspeed_ind/vmo_mmo")
+simDR_sp_ias				= find_dataref("sim/cockpit2/gauges/indicators/airspeed_kts_pilot")
+simCMD_sp_alt_hold			= find_command("sim/autopilot/altitude_hold")
+A320_speed_prot				= create_dataref("laminar/A333/autopilot/speed_protection", "number")	-- counts the reversions
+local sp_last = -100
+local sp_time = 0
+
+local function A320_speed_protection()
+	sp_time = sp_time + SIM_PERIOD
+	local m = simDR_vertical_mode
+	if m ~= 4 and m ~= 19 then return end
+	local guided = simDR_exped_fd1 > 0 or simDR_exped_fd2 > 0 or simDR_exped_servos > 0
+	if not guided or simDR_gear_on_ground == 1 or sp_time - sp_last < 5 then return end
+	local vls, vmax, ias = simDR_sp_spd[7], simDR_sp_vmax, simDR_sp_ias
+	if vls <= 0 or vmax <= 0 then return end
+	if ias < vls - 2 or ias > vmax + 4 then
+		sp_last = sp_time
+		A320_speed_prot = A320_speed_prot + 1
+		if simDR_speed_window_open == 1 and simDR_exped_is_mach == 0 then
+			simDR_exped_spd_dial = math.max(vls + 5, math.min(vmax - 5, simDR_exped_spd_dial))
+		end
+		if math.abs(simDR_exped_alt_dial - simDR_exped_press_alt) < 250 then
+			simCMD_sp_alt_hold:once()
+		else
+			simCMD_level_change:once()					-- OP CLB / OP DES
+		end
+		rev_click = 1.2									-- triple click (mode reversion, below)
+	end
+end
+
+
 function A333_autothrust()
 
 	if simDR_eng1_N2 >= 5 then
@@ -1379,6 +1429,7 @@ function after_physics()
 	A320_ground_managed_speed()
 	A333_exped()
 	A320_mode_reversion_monitor()
+	A320_speed_protection()
 	A320_ap_monitor()
 	A333_autothrust()
 	A320_thr_lock()

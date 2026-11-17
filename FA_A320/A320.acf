@@ -10159,7 +10159,59 @@ P _obja/39/_v10_att_y_acf_prt_ref 0.000000000
 P _obja/39/_v10_att_z_acf_prt_ref 0.000000000
 P _obja/39/_v10_is_internal 0
 P _obja/39/_v10_steers_with_gear 0
-P _obja/count 40
+P _obja/40/_obj_flags 9
+P _obja/40/_v10_att_body -1
+P _obja/40/_v10_att_file_stl DLSPanel.obj
+P _obja/40/_v10_att_gear -1
+P _obja/40/_v10_att_phi_ref 0.000000000
+P _obja/40/_v10_att_psi_ref 0.000000000
+P _obja/40/_v10_att_the_ref 0.000000000
+P _obja/40/_v10_att_wing -1
+P _obja/40/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/40/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/40/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/40/_v10_is_internal 0
+P _obja/40/_v10_steers_with_gear 0
+P _obja/41/_obj_flags 9
+P _obja/41/_v10_att_body -1
+P _obja/41/_v10_att_file_stl ReadingPanel.obj
+P _obja/41/_v10_att_gear -1
+P _obja/41/_v10_att_phi_ref 0.000000000
+P _obja/41/_v10_att_psi_ref 0.000000000
+P _obja/41/_v10_att_the_ref 0.000000000
+P _obja/41/_v10_att_wing -1
+P _obja/41/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/41/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/41/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/41/_v10_is_internal 0
+P _obja/41/_v10_steers_with_gear 0
+P _obja/42/_obj_flags 9
+P _obja/42/_v10_att_body -1
+P _obja/42/_v10_att_file_stl CBLetters.obj
+P _obja/42/_v10_att_gear -1
+P _obja/42/_v10_att_phi_ref 0.000000000
+P _obja/42/_v10_att_psi_ref 0.000000000
+P _obja/42/_v10_att_the_ref 0.000000000
+P _obja/42/_v10_att_wing -1
+P _obja/42/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/42/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/42/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/42/_v10_is_internal 0
+P _obja/42/_v10_steers_with_gear 0
+P _obja/43/_obj_flags 9
+P _obja/43/_v10_att_body -1
+P _obja/43/_v10_att_file_stl BtnFrames.obj
+P _obja/43/_v10_att_gear -1
+P _obja/43/_v10_att_phi_ref 0.000000000
+P _obja/43/_v10_att_psi_ref 0.000000000
+P _obja/43/_v10_att_the_ref 0.000000000
+P _obja/43/_v10_att_wing -1
+P _obja/43/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/43/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/43/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/43/_v10_is_internal 0
+P _obja/43/_v10_steers_with_gear 0
+P _obja/count 44
 P _prop/0/_des_AOA_pwr 1.000000000
 P _prop/0/_des_AOA_root 0.000000000
 P _prop/0/_des_AOA_tip 0.000000000
@@ -36977,11 +37029,11 @@ P acf/_ott_psi_sec_into_future 0.800000012
 P acf/_ott_psi_sec_to_tune 15.000000000
 P acf/_ott_roll_rate 8.000000000
 P acf/_ott_roll_response 6.407495499
-P acf/_ott_the_deg_off_for_full_def 5.500000000
-P acf/_ott_the_deg_per_kt 0.150000000
-P acf/_ott_the_sec_into_future 2.500000000
+P acf/_ott_the_deg_off_for_full_def 3.000000000
+P acf/_ott_the_deg_per_kt 0.250000000
+P acf/_ott_the_sec_into_future 2.000000000
 P acf/_ott_the_sec_to_trim 0.500000000
-P acf/_ott_the_sec_to_tune 3.500000000
+P acf/_ott_the_sec_to_tune 1.500000000
 P acf/_otto_ah_source_type 10
 P acf/_otto_dg_source_type 10
 P acf/_paraf_dur 0.000000000
@@ -143620,6 +143672,75 @@ GROUP FMAs Captain
   GROUP Capt multi
     LOCKED
     HIDE
+    gen_rotary FMA MODE BOX 1
+      POS 56.000000 750.000000
+      IMAGE PFD/FMA/multi/mode_box_1
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col1
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary FMA MODE BOX 2
+      POS 161.000000 750.000000
+      IMAGE PFD/FMA/multi/mode_box_2
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col2
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary FMA MODE BOX 3
+      POS 274.000000 750.000000
+      IMAGE PFD/FMA/multi/mode_box_3
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col3
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
     gen_rotary FMA line tall
       POS 109.000000 728.000000
       IMAGE PFD/FMA/multi/FMA_divider
@@ -146157,6 +146278,75 @@ GROUP FMAs FO
   GROUP FO multi
     LOCKED
     HIDE
+    gen_rotary FMA MODE BOX 1
+      POS 56.000000 238.000000
+      IMAGE PFD/FMA/multi/mode_box_1
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col1
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary FMA MODE BOX 2
+      POS 161.000000 238.000000
+      IMAGE PFD/FMA/multi/mode_box_2
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col2
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+    gen_rotary FMA MODE BOX 3
+      POS 274.000000 238.000000
+      IMAGE PFD/FMA/multi/mode_box_3
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/fma/box_col3
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 1.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
     gen_rotary FMA line tall
       POS 109.000000 216.000000
       IMAGE PFD/FMA/multi/FMA_divider

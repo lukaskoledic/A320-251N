@@ -194,6 +194,102 @@ function A320_srs()
 	simDR_f_fd_pitch = srs_cmd
 end
 
+-- OP CLB / OP DES / EXPED (X-Plane's level change, altitude_mode 5) flown as on the A320 (op_enable 1, on by default): X-Plane's own
+-- level change pitched up past the climb attitude and let it down again (FL262: 3.1 -> 7.4 -> 5.3 deg, 2 700 then
+-- 1 500 ft/min). Like SRS this writes the FD pitch, which the AP flies; X-Plane keeps the thrust (THR CLB / IDLE) and
+-- the altitude capture.
+--  - the pitch target from the energy: the acceleration the thrust gives at the engagement pitch (the smoothed
+--    acceleration + op_ka kt/s per deg of the pitch since) less the acceleration wanted (op_kv kt/s per kt of speed
+--    error, op_amax kt/s at most), over op_ka: the pitch that holds the speed, -12 .. 20 deg;
+--  - the pitch command goes there smoothly, as the A320's soft mode changes: its rate from the load factor limit
+--    (op_g, 0.1 g at the true airspeed: about 0.4 deg/s), sped up and slowed down at op_jmax deg/s2, braking in time
+--    so it never passes the target; an OP CLB never descends, an OP DES never climbs.
+-- Designed on a model fitted to recorded climbs (the AP follows the FD pitch overdamped, about 5 s; 1 deg of pitch =
+-- 0.28 kt/s), checked over its uncertainty: about 0.5 deg over the final pitch at most (1 deg worst), the speed some
+-- kt fast while the thrust comes before the pitch, then back on target. Gains writable (laminar/A333/fmgc/op_*).
+simDR_f_vvi				= find_dataref("sim/cockpit2/gauges/indicators/vvi_fpm_pilot")
+simDR_f_mach			= find_dataref("sim/flightmodel/misc/machno")
+simDR_f_tas				= find_dataref("sim/flightmodel/position/true_airspeed")
+simDR_f_alt_dial		= find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
+simDR_f_press_alt		= find_dataref("sim/flightmodel2/position/pressure_altitude")
+simDR_f_servos			= find_dataref("sim/cockpit2/autopilot/servos_on")
+function A320_op_gain_written() end
+A320_op_enable			= create_dataref("laminar/A333/fmgc/op_enable", "number", A320_op_gain_written)	-- 0: X-Plane's own pitch
+A320_op_ka				= create_dataref("laminar/A333/fmgc/op_ka", "number", A320_op_gain_written)
+A320_op_kv				= create_dataref("laminar/A333/fmgc/op_kv", "number", A320_op_gain_written)
+A320_op_amax			= create_dataref("laminar/A333/fmgc/op_amax", "number", A320_op_gain_written)
+A320_op_g				= create_dataref("laminar/A333/fmgc/op_g", "number", A320_op_gain_written)
+A320_op_jmax			= create_dataref("laminar/A333/fmgc/op_jmax", "number", A320_op_gain_written)
+A320_op_alag			= create_dataref("laminar/A333/fmgc/op_alag", "number", A320_op_gain_written)
+A320_op_cmd				= create_dataref("laminar/A333/fmgc/op_pitch_cmd", "number")		-- 0 when not flying it
+A320_op_tgt				= create_dataref("laminar/A333/fmgc/op_pitch_target", "number")
+-- The airspeed trend lags the pitch by about 1.8 s (fitted, r2 0.99) and 1 deg of pitch is 0.21 .. 0.24 kt/s: the
+-- pitch in the thrust estimate is taken op_alag s late and smoothed as the trend is (with the present pitch against a
+-- late trend the target ran ahead whenever the pitch moved, and the aircraft pitched to and fro). Flown (FL190 -> 210,
+-- with the faster AP pitch loop of the acf): 2.8 -> 7.0 -> 5.4 deg, 2 570 then a steady 1 600 ft/min, 1.10 g; X-Plane's
+-- own level change in the same case: 3.4 -> 10.2 -> 4.0 -> 7.2 deg, 3 550 / 490 / 2 017 ft/min, 1.20 / 0.80 g.
+A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.3, 0.10, 0.5, 1.8
+-- EXP DES accelerates harder toward its 340 kt / M .80 (op_amax_exp kt/s, about 1 kt/s as on the A320): with 0.3 kt/s
+-- a 2 000 ft EXP DES gained only 10 kt (225 -> 235 kt).
+A320_op_amax_exp		= create_dataref("laminar/A333/fmgc/op_amax_exp", "number", A320_op_gain_written)
+A320_op_amax_exp		= 1.0
+simDR_f_exped			= find_dataref("laminar/A333/autopilot/exped_on")
+local op_active = false
+local op_cmd, op_rate, op_ref, op_acc = 0, 0, 0, 0
+local op_hist = {}				-- {time, pitch}: the pitch some seconds back
+local op_time = 0
+local op_thf = 0				-- the late pitch, smoothed as the trend
+local op_climb = true
+
+local function A320_op_pitch()
+	local on = A320_op_enable == 1 and srs == 0 and simDR_f_alt_mode == 5 and simDR_f_on_ground == 0 and (fd_on() or simDR_f_servos > 0)
+	if not on then
+		if op_active then
+			op_active = false
+			A320_op_cmd, A320_op_tgt = 0, 0
+			if srs == 0 then simDR_f_ovr_fd_pitch = 0 end		-- the FD pitch back to X-Plane
+		end
+		return
+	end
+	if not op_active then
+		op_active = true
+		op_cmd, op_rate, op_ref, op_acc = simDR_f_pitch, 0, simDR_f_pitch, simDR_f_accel
+		op_hist, op_time, op_thf = {}, 0, simDR_f_pitch
+		op_climb = simDR_f_alt_dial > simDR_f_press_alt
+	end
+	local dt = SIM_PERIOD
+	if dt <= 0 then return end
+	local spd = simDR_f_spd_dial
+	if simDR_f_is_mach == 1 and simDR_f_mach > 0.1 then spd = simDR_f_ias * simDR_f_spd_dial / simDR_f_mach end
+	op_acc = op_acc + (simDR_f_accel - op_acc) * math.min(1, dt / 1.0)
+	op_time = op_time + dt
+	op_hist[#op_hist + 1] = {op_time, simDR_f_pitch}
+	local th_late = op_hist[1][2]
+	while #op_hist > 1 and op_hist[2][1] <= op_time - A320_op_alag do table.remove(op_hist, 1) end
+	if op_hist[1][1] <= op_time - A320_op_alag then th_late = op_hist[1][2] else th_late = op_ref end
+	op_thf = op_thf + (th_late - op_thf) * math.min(1, dt / 1.0)
+	local ka = math.max(0.05, A320_op_ka)
+	local a_thrust = op_acc + ka * (op_thf - op_ref)				-- what the thrust gives at the engagement pitch
+	local amax = A320_op_amax
+	if simDR_f_exped == 1 and not op_climb then amax = math.max(amax, A320_op_amax_exp) end
+	local a_want = math.max(-amax, math.min(amax, A320_op_kv * (spd - simDR_f_ias)))
+	local tgt = op_ref + (a_thrust - a_want) / ka
+	if op_climb then tgt = math.max(tgt, simDR_f_pitch + (simDR_f_vvi < 200 and 0.5 or -99)) end		-- OP CLB: no descent
+	if not op_climb then tgt = math.min(tgt, simDR_f_pitch - (simDR_f_vvi > -200 and 0.5 or -99)) end	-- OP DES: no climb
+	tgt = math.max(-12, math.min(20, tgt))
+	-- soft: the rate from the load factor limit, sped up / slowed down at jmax, braking so it does not pass the target
+	local tas = math.max(50, simDR_f_tas)
+	local rmax = A320_op_g * 9.81 / tas * 57.3
+	local jmax = math.max(0.05, A320_op_jmax)
+	local e = tgt - op_cmd
+	local rdes = (e >= 0 and 1 or -1) * math.min(rmax, math.sqrt(2 * jmax * math.abs(e)))
+	op_rate = op_rate + math.max(-jmax * dt, math.min(jmax * dt, rdes - op_rate))
+	op_cmd = op_cmd + op_rate * dt
+	A320_op_cmd, A320_op_tgt = op_cmd, tgt
+	simDR_f_ovr_fd_pitch = 1
+	simDR_f_fd_pitch = op_cmd
+end
+
 -- THR RED / LVR CLB and A/THR (A320): above the thrust reduction altitude (= the acceleration altitude) with the
 -- A/THR armed and the levers still beyond CL, the FMA flashes LVR CLB (A333.systems shows it on lvr_clb); levers back
 -- to CL in flight with the A/THR armed make it active (THR CLB).
@@ -294,6 +390,7 @@ end
 
 function after_physics()
 	A320_srs()
+	A320_op_pitch()
 	A320_ths_reset()
 	A320_thr_red()
 	A320_managed_speed()

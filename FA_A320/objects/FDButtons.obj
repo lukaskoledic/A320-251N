@@ -231037,10 +231037,31 @@ IDX	204017
 	TRIS	12231 6
 	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ANIM_end
-	TRIS	12237 138
-	TRIS	12375 138
-	TRIS	12513 138
-	TRIS	12651 570
+	# DLS SYS NEXT
+	ANIM_begin
+	ANIM_trans	0	0	0	0.00019	0.00139	-0.00054	0	1	laminar/A333/dls/key_pos[2]
+		TRIS	12237 138
+	ANIM_end
+	# DLS SYS PREV
+	ANIM_begin
+	ANIM_trans	0	0	0	0.00019	0.00139	-0.00054	0	1	laminar/A333/dls/key_pos[1]
+		TRIS	12375 138
+	ANIM_end
+	# DLS SEL CTL
+	ANIM_begin
+	ANIM_trans	0	0	0	0.00019	0.00139	-0.00054	0	1	laminar/A333/dls/key_pos[0]
+		TRIS	12513 138
+	ANIM_end
+	# DLS ON / OFF
+	ANIM_begin
+	ANIM_trans	0.29194	1.27975	2.84693	0.29194	1.27975	2.84693
+	ANIM_rotate_begin	0.99261	-0.11298	0.04429	laminar/A333/dls/on
+	ANIM_rotate_key	0	20
+	ANIM_rotate_key	1	-20
+	ANIM_rotate_end
+	ANIM_trans	-0.29194	-1.27975	-2.84693	-0.29194	-1.27975	-2.84693
+		TRIS	12651 570
+	ANIM_end
 	ATTR_shiny_rat	0.2
 	ANIM_begin
 	ANIM_trans_begin	laminar/A333/buttons/ditching_pos
@@ -232102,7 +232123,15 @@ IDX	204017
 	TRIS	37947 6
 	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ANIM_end
-	TRIS	37953 1374
+	ANIM_begin
+	ANIM_trans	-0.19929	1.35318	3.03385	-0.19929	1.35318	3.03385
+	ANIM_rotate_begin	0.11166	-0.92986	0.35056	laminar/A333/lights/reading_capt
+	ANIM_rotate_key	0	137.3
+	ANIM_rotate_key	1	-129.7
+	ANIM_rotate_end
+	ANIM_trans	0.19929	-1.35318	-3.03385	0.19929	-1.35318	-3.03385
+		TRIS	37953 1374
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.21349999	1.0174299	2.18273	-0.21349999	1.0174299	2.18273
 	ANIM_rotate_begin	0	1	-0	sim/cockpit2/switches/wiper_speed_switch[0]
@@ -232472,7 +232501,15 @@ IDX	204017
 	TRIS	54372 6
 	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ANIM_end
-	TRIS	54378 1374
+	ANIM_begin
+	ANIM_trans	0.27491	1.29318	2.90647	0.27491	1.29318	2.90647
+	ANIM_rotate_begin	-0.10805	-0.92433	0.36599	laminar/A333/lights/reading_fo
+	ANIM_rotate_key	0	136.5
+	ANIM_rotate_key	1	-130.5
+	ANIM_rotate_end
+	ANIM_trans	-0.27491	-1.29318	-2.90647	-0.27491	-1.29318	-2.90647
+		TRIS	54378 1374
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.21427999	1.0174299	2.18273	0.21427999	1.0174299	2.18273
 	ANIM_rotate_begin	0	1	-0	sim/cockpit2/switches/wiper_speed_switch[1]
@@ -233480,7 +233517,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[13]
 		TRIS	69594 930
 	ANIM_end
-	TRIS	70524 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[13]
+		TRIS	70524 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[13]
 		TRIS	71454 210
@@ -233489,7 +233529,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[13]
 		TRIS	71664 210
 	ANIM_end
-	TRIS	71874 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[13]
+		TRIS	71874 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[14]
 		TRIS	72084 930
@@ -233498,7 +233541,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[14]
 		TRIS	73014 930
 	ANIM_end
-	TRIS	73944 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[14]
+		TRIS	73944 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[14]
 		TRIS	74874 210
@@ -233507,7 +233553,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[14]
 		TRIS	75084 210
 	ANIM_end
-	TRIS	75294 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[14]
+		TRIS	75294 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[6]
 		TRIS	75504 54
@@ -233516,7 +233565,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[6]
 		TRIS	75558 54
 	ANIM_end
-	TRIS	75612 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[6]
+		TRIS	75612 54
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[6]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[6]
@@ -233531,14 +233583,22 @@ ANIM_end
 	TRIS	75672 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[6]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[6]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[6]
 	TRIS	75678 6
+	ATTR_light_level_reset
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[6]
 	TRIS	75684 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[6]
 	TRIS	75690 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[6]
 	TRIS	75696 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[6]
 		TRIS	75702 930
@@ -233547,7 +233607,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[6]
 		TRIS	76632 930
 	ANIM_end
-	TRIS	77562 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[6]
+		TRIS	77562 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[6]
 		TRIS	78492 210
@@ -233556,7 +233619,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[6]
 		TRIS	78702 210
 	ANIM_end
-	TRIS	78912 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[6]
+		TRIS	78912 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[3]
 		TRIS	79122 84
@@ -233565,14 +233631,19 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[3]
 		TRIS	79206 54
 	ANIM_end
-	TRIS	79260 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[3]
+		TRIS	79260 54
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[3]
 	TRIS	79314 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[3]
 	TRIS	79320 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[3]
 	TRIS	79326 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[4]
 		TRIS	79332 54
@@ -233581,14 +233652,19 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[4]
 		TRIS	79386 54
 	ANIM_end
-	TRIS	79440 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[4]
+		TRIS	79440 54
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[4]
 	TRIS	79494 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[4]
 	TRIS	79500 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[4]
 	TRIS	79506 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[0]
 		TRIS	79512 54
@@ -233597,14 +233673,19 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[0]
 		TRIS	79566 54
 	ANIM_end
-	TRIS	79620 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[0]
+		TRIS	79620 54
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[0]
 	TRIS	79674 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[0]
 	TRIS	79680 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[0]
 	TRIS	79686 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[1]
 		TRIS	79692 54
@@ -233613,14 +233694,19 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[1]
 		TRIS	79746 54
 	ANIM_end
-	TRIS	79800 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[1]
+		TRIS	79800 54
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[1]
 	TRIS	79854 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[1]
 	TRIS	79860 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[1]
 	TRIS	79866 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[2]
 		TRIS	79872 84
@@ -233629,14 +233715,19 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[2]
 		TRIS	79956 54
 	ANIM_end
-	TRIS	80010 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[2]
+		TRIS	80010 54
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[2]
 	TRIS	80064 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[2]
 	TRIS	80070 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[2]
 	TRIS	80076 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[3]
 		TRIS	80082 930
@@ -233645,7 +233736,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[3]
 		TRIS	81012 930
 	ANIM_end
-	TRIS	81942 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[3]
+		TRIS	81942 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[3]
 		TRIS	82872 210
@@ -233654,7 +233748,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[3]
 		TRIS	83082 210
 	ANIM_end
-	TRIS	83292 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[3]
+		TRIS	83292 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[3]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[3]
@@ -233669,7 +233766,13 @@ ANIM_end
 	TRIS	83508 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[3]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[3]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[3]
 	TRIS	83514 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[4]
 		TRIS	83520 930
@@ -233678,7 +233781,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[4]
 		TRIS	84450 930
 	ANIM_end
-	TRIS	85380 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[4]
+		TRIS	85380 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[4]
 		TRIS	86310 210
@@ -233687,7 +233793,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[4]
 		TRIS	86520 210
 	ANIM_end
-	TRIS	86730 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[4]
+		TRIS	86730 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[4]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[4]
@@ -233702,7 +233811,13 @@ ANIM_end
 	TRIS	86946 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[4]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[4]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[4]
 	TRIS	86952 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[11]
 		TRIS	86958 930
@@ -233711,7 +233826,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[11]
 		TRIS	87888 930
 	ANIM_end
-	TRIS	88818 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[11]
+		TRIS	88818 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[11]
 		TRIS	89748 210
@@ -233720,7 +233838,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[11]
 		TRIS	89958 210
 	ANIM_end
-	TRIS	90168 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[11]
+		TRIS	90168 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[5]
 		TRIS	90378 930
@@ -233729,7 +233850,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[5]
 		TRIS	91308 930
 	ANIM_end
-	TRIS	92238 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[5]
+		TRIS	92238 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[5]
 		TRIS	93168 210
@@ -233738,7 +233862,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[5]
 		TRIS	93378 210
 	ANIM_end
-	TRIS	93588 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[5]
+		TRIS	93588 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.22360	0.01355	2.21583	-0.22360	0.01355	2.21583
 	ANIM_rotate_begin	1	0	0	laminar/A333/acp320/int_rad[0]
@@ -233759,7 +233886,16 @@ ANIM_end
 	ANIM_trans	-0.14130	-0.01355	-2.21583	-0.14130	-0.01355	-2.21583
 		TRIS	199230 294
 	ANIM_end
-	TRIS	94092 294
+	ANIM_begin
+	ANIM_trans	0.19544	1.21500	2.69607	0.19544	1.21500	2.69607
+	ANIM_rotate_begin	0.99098	-0.12420	0.05026	laminar/A333/acp320/int_rad[2]
+	ANIM_rotate_key	-1	25
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-25
+	ANIM_rotate_end
+	ANIM_trans	-0.19544	-1.21500	-2.69607	-0.19544	-1.21500	-2.69607
+		TRIS	94092 294
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[5]
 		TRIS	94386 54
@@ -233768,7 +233904,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[5]
 		TRIS	94440 54
 	ANIM_end
-	TRIS	94494 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[5]
+		TRIS	94494 54
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[5]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[5]
@@ -233783,14 +233922,22 @@ ANIM_end
 	TRIS	94554 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[5]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[5]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[5]
 	TRIS	94560 6
+	ATTR_light_level_reset
+	ANIM_end
 	ATTR_light_level	0	1	laminar/A333/acp320/call1[5]
 	TRIS	94566 6
 	ATTR_light_level_reset
 	ATTR_light_level	0	1	laminar/A333/acp320/call2[5]
 	TRIS	94572 6
 	ATTR_light_level_reset
+	ATTR_light_level	0	1	laminar/A333/acp320/call3[5]
 	TRIS	94578 6
+	ATTR_light_level_reset
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[10]
 		TRIS	94584 930
@@ -233799,7 +233946,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[10]
 		TRIS	95514 930
 	ANIM_end
-	TRIS	96444 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[10]
+		TRIS	96444 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[10]
 		TRIS	97374 210
@@ -233808,7 +233958,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[10]
 		TRIS	97584 210
 	ANIM_end
-	TRIS	97794 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[10]
+		TRIS	97794 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[12]
 		TRIS	98004 930
@@ -233817,7 +233970,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[12]
 		TRIS	98934 930
 	ANIM_end
-	TRIS	99864 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[12]
+		TRIS	99864 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[12]
 		TRIS	100794 210
@@ -233826,7 +233982,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[12]
 		TRIS	101004 210
 	ANIM_end
-	TRIS	101214 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[12]
+		TRIS	101214 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[7]
 		TRIS	101424 54
@@ -233835,7 +233994,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[7]
 		TRIS	101478 54
 	ANIM_end
-	TRIS	101532 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[7]
+		TRIS	101532 54
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[7]
 		TRIS	101586 210
@@ -233844,7 +234006,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[7]
 		TRIS	101796 210
 	ANIM_end
-	TRIS	102006 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[7]
+		TRIS	102006 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[7]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[7]
@@ -233859,7 +234024,13 @@ ANIM_end
 	TRIS	102222 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[7]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[7]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[7]
 	TRIS	102228 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[7]
 		TRIS	102234 930
@@ -233868,7 +234039,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[7]
 		TRIS	103164 930
 	ANIM_end
-	TRIS	104094 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[7]
+		TRIS	104094 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[9]
 		TRIS	105024 54
@@ -233877,8 +234051,21 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[9]
 		TRIS	105078 54
 	ANIM_end
-	TRIS	105132 54
-	TRIS	105186 1227
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[9]
+		TRIS	105132 54
+	ANIM_end
+	# AUDIO SWITCHING
+	ANIM_begin
+	ANIM_trans	0.10874	1.26986	2.83048	0.10874	1.26986	2.83048
+	ANIM_rotate_begin	-0.00010	-0.93273	0.36052	laminar/A333/switching/audio
+	ANIM_rotate_key	-1	45
+	ANIM_rotate_key	0	0
+	ANIM_rotate_key	1	-45
+	ANIM_rotate_end
+	ANIM_trans	-0.10874	-1.26986	-2.83048	-0.10874	-1.26986	-2.83048
+		TRIS	105186 1227
+	ANIM_end
 	TRIS	106413 24
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[0]
@@ -233888,7 +234075,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[0]
 		TRIS	107367 930
 	ANIM_end
-	TRIS	108297 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[0]
+		TRIS	108297 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[0]
 		TRIS	109227 210
@@ -233897,7 +234087,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[0]
 		TRIS	109437 210
 	ANIM_end
-	TRIS	109647 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[0]
+		TRIS	109647 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[0]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[0]
@@ -233912,7 +234105,13 @@ ANIM_end
 	TRIS	109863 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[0]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[0]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[0]
 	TRIS	109869 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[1]
 		TRIS	109875 930
@@ -233921,7 +234120,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[1]
 		TRIS	110805 930
 	ANIM_end
-	TRIS	111735 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[1]
+		TRIS	111735 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[1]
 		TRIS	112665 210
@@ -233930,7 +234132,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[1]
 		TRIS	112875 210
 	ANIM_end
-	TRIS	113085 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[1]
+		TRIS	113085 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[1]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[1]
@@ -233945,7 +234150,13 @@ ANIM_end
 	TRIS	113301 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[1]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[1]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[1]
 	TRIS	113307 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[2]
 		TRIS	113313 930
@@ -233954,7 +234165,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[2]
 		TRIS	114243 930
 	ANIM_end
-	TRIS	115173 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[2]
+		TRIS	115173 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[2]
 		TRIS	116103 210
@@ -233963,7 +234177,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[2]
 		TRIS	116313 210
 	ANIM_end
-	TRIS	116523 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[2]
+		TRIS	116523 210
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[2]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[2]
@@ -233978,7 +234195,13 @@ ANIM_end
 	TRIS	116739 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[2]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[2]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[2]
 	TRIS	116745 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key1[8]
 		TRIS	116751 54
@@ -233987,7 +234210,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00099	-0.00016	0	1	laminar/A333/acp320/key2[8]
 		TRIS	116805 54
 	ANIM_end
-	TRIS	116859 54
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00013	0.00092	-0.00038	0	1	laminar/A333/acp320/key3[8]
+		TRIS	116859 54
+	ANIM_end
 	ANIM_begin
 	ANIM_show	0.01	1	laminar/A333/acp320/bars1[8]
 	ANIM_hide	0	0.01	laminar/A333/acp320/bars1[8]
@@ -234002,7 +234228,13 @@ ANIM_end
 	TRIS	116919 6
 	ATTR_light_level_reset
 	ANIM_end
+	ANIM_begin
+	ANIM_show	0.01	1	laminar/A333/acp320/bars3[8]
+	ANIM_hide	0	0.01	laminar/A333/acp320/bars3[8]
+	ATTR_light_level	0	1	laminar/A333/acp320/bars3[8]
 	TRIS	116925 6
+	ATTR_light_level_reset
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[8]
 		TRIS	116931 930
@@ -234011,7 +234243,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[8]
 		TRIS	117861 930
 	ANIM_end
-	TRIS	118791 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[8]
+		TRIS	118791 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[8]
 		TRIS	119721 210
@@ -234020,7 +234255,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[8]
 		TRIS	119931 210
 	ANIM_end
-	TRIS	120141 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[8]
+		TRIS	120141 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[9]
 		TRIS	120351 930
@@ -234029,7 +234267,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[9]
 		TRIS	121281 930
 	ANIM_end
-	TRIS	122211 930
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[9]
+		TRIS	122211 930
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in1[9]
 		TRIS	123141 210
@@ -234038,7 +234279,10 @@ ANIM_end
 	ANIM_trans	0	0	0	-0.00000	-0.00296	-0.00049	0	1	laminar/A333/acp320/knob_in2[9]
 		TRIS	123351 210
 	ANIM_end
-	TRIS	123561 210
+	ANIM_begin
+	ANIM_trans	0.00000	0.00000	0.00000	0.00040	0.00276	-0.00111	0	1	laminar/A333/acp320/knob_in3[9]
+		TRIS	123561 210
+	ANIM_end
 	TRIS	123771 72
 	ANIM_begin
 	ANIM_show	1	0	laminar/A333/annun/auto_land

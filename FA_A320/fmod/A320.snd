@@ -127,6 +127,16 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND laminar/A333/acp320/key2[7] > 0.5
 	EVENT_START_COND laminar/A333/acp320/key2[8] > 0.5
 	EVENT_START_COND laminar/A333/acp320/key2[9] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[0] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[1] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[2] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[3] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[4] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[5] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[6] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[7] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[8] > 0.5
+	EVENT_START_COND laminar/A333/acp320/key3[9] > 0.5
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -162,6 +172,21 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[12]
 	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[13]
 	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in2[14]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[0]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[1]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[2]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[3]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[4]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[5]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[6]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[7]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[8]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[9]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[10]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[11]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[12]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[13]
+	EVENT_START_COND DELTA=laminar/A333/acp320/knob_in3[14]
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -169,6 +194,7 @@ BEGIN_SOUND_ATTACHMENT
 	VEH_XYZ 0 0.6 -15.5
 	EVENT_START_COND DELTA=laminar/A333/acp320/int_rad[0]
 	EVENT_START_COND DELTA=laminar/A333/acp320/int_rad[1]
+	EVENT_START_COND DELTA=laminar/A333/acp320/int_rad[2]
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -273,6 +299,7 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=laminar/A333/switches/ice_ind_compass
 	EVENT_START_COND DELTA=laminar/a333/switches/dome_brightness
 	EVENT_START_COND DELTA=laminar/a333/switches/ann_light_pos
+	EVENT_START_COND DELTA=laminar/A333/dls/on
 	EVENT_START_COND DELTA=laminar/A333/switches/press/man_vs_pos
 	EVENT_START_COND DELTA=laminar/A333/buttons/door_video_off
 	EVENT_START_COND laminar/A333/buttons/cockpit_door_video_pos > 0.5
@@ -744,6 +771,7 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND DELTA=laminar/A333/switching/att_hdg
+	EVENT_START_COND DELTA=laminar/A333/switching/audio
 END_SOUND_ATTACHMENT
 
 BEGIN_SOUND_ATTACHMENT
@@ -940,6 +968,25 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/McpBA
 	VEH_XYZ 0 1.2 -15.7
 	EVENT_START_COND laminar/A333/buttons/capt_fd_pos == 1
+END_SOUND_ATTACHMENT
+
+# DATA LOADING SELECTOR pushbuttons (A333.dls320): one click per press
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/dls/key_pos[0] == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/dls/key_pos[1] == 1
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/McpBA
+	VEH_XYZ 0 1.2 -15.7
+	EVENT_START_COND laminar/A333/dls/key_pos[2] == 1
 END_SOUND_ATTACHMENT
 
 # FCU AP 2 and A/THR pushbuttons: one click per press (button position set by A333.autopilot, 1 while held)
