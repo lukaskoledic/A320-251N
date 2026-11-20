@@ -11,7 +11,8 @@
 *   advisory levels 6.0 / 4.3.
 *   Without engine data (FADEC not powered) every value is an amber XX. The FADEC is powered
 *   with the aircraft electrics for 5 min, then with the ENG MASTER ON, the ENG MODE at
-*   IGN/START or CRANK, or the engine running (and 5 min after these).
+*   IGN/START or CRANK, or the engine running (and 5 min after these), or on the ground with the
+*   maintenance panel's FADEC GND PWR ON and the ENG FIRE pushbutton not released.
 *   Start section (ENG MODE IGN/START or CRANK): the igniters in use (A / B alternately for an
 *   automatic start on the ground, A B for a manual start, in flight or continuous ignition),
 *   the start valve (open while the starter runs) and the start air pressure (amber below
@@ -34,6 +35,10 @@ simDR_e320_on_ground	= find_dataref("sim/flightmodel/failures/onground_any")
 simDR_e320_bus_volts	= find_dataref("sim/cockpit2/electrical/bus_volts")
 A333DR_e320_master1		= find_dataref("laminar/A333/switches/engine1_start_pos")
 A333DR_e320_master2		= find_dataref("laminar/A333/switches/engine2_start_pos")
+A333DR_e320_gnd_pwr1	= find_dataref("laminar/A333/maint/fadec_gnd_pwr1")		-- A333.maint320
+A333DR_e320_gnd_pwr2	= find_dataref("laminar/A333/maint/fadec_gnd_pwr2")
+A333DR_e320_fire_pb1	= find_dataref("laminar/A333/fire/switches/eng1_handle")
+A333DR_e320_fire_pb2	= find_dataref("laminar/A333/fire/switches/eng2_handle")
 A333DR_e320_man_start1	= find_dataref("laminar/A333/eng/man_start1")
 A333DR_e320_man_start2	= find_dataref("laminar/A333/eng/man_start2")
 A333DR_e320_precooler1	= find_dataref("laminar/A333/ecam/bleed/precooler1_psi")
@@ -107,7 +112,9 @@ function A320_eng320_run()
 		local man_start = (e == 1 and A333DR_e320_man_start1 or A333DR_e320_man_start2) == 1
 		local running = simDR_e320_burning[i] == 1
 		-- FADEC power
-		if master == 1 or mode_start or n2 > 5 then st.fadec[e] = FADEC_GND_TIME
+		local gnd_pwr = ground and (e == 1 and A333DR_e320_gnd_pwr1 or A333DR_e320_gnd_pwr2) == 1
+			and (e == 1 and A333DR_e320_fire_pb1 or A333DR_e320_fire_pb2) < 0.5
+		if master == 1 or mode_start or n2 > 5 or gnd_pwr then st.fadec[e] = FADEC_GND_TIME
 		else st.fadec[e] = math.max(0, st.fadec[e] - SIM_PERIOD) end
 		local valid = powered and st.fadec[e] > 0
 		E320_valid[i] = valid and 1 or 0

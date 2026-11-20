@@ -560,7 +560,6 @@ local annun_oxygen_tmr_reset_fault = 0
 local annun_oxygen_tmr_reset_on_target = 0
 local annun_oxygen_tmr_reset_fault_target = 0
 
-local oxy_reset_timer
 
 local annun_atc_comm = 0
 local annun_atc_comm_target = 0
@@ -847,16 +846,9 @@ local sim_time_factor3 = math.fmod(simDR_flight_time, 0.50)
 			annun_oxygen_tmr_reset_on_target = 0
 		end
 
-		if A333_pax_oxy_reset_pos >= 1 then
-			oxy_reset_timer = oxy_reset_timer + SIM_PERIOD
-		elseif A333_pax_oxy_reset_pos == 0 then
-			oxy_reset_timer = 0
-		end
-
-		if oxy_reset_timer > 30 then
-			A333_tmr_reset_fault = 1
-		end
-
+		-- TMR RESET FAULT (A320): the mask door latch solenoids energized for more than 30 s, a
+		-- timer failure that is not modelled; it lights only with the ANN LT test
+		A333_tmr_reset_fault = 0
 		annun_oxygen_tmr_reset_fault_target = A333_tmr_reset_fault
 
 		if simDR_com1_incoming == 1 or simDR_com2_incoming == 1 then

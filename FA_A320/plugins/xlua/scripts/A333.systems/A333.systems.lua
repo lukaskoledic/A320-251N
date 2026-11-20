@@ -404,6 +404,9 @@ A333DR_sys_fctl_sec1 = find_dataref("laminar/A333/fctl/sec1")
 A333DR_sys_fctl_sec2 = find_dataref("laminar/A333/fctl/sec2")
 A333DR_sys_fctl_sec3 = find_dataref("laminar/A333/fctl/sec3")
 A333DR_sys_fctl_mech_backup = find_dataref("laminar/A333/fctl/mech_backup")
+A333DR_sys_leak_g = find_dataref("laminar/A333/maint/leak_g")		-- A333.maint320 LEAK MEASUREMENT VALVES, 1 open
+A333DR_sys_leak_b = find_dataref("laminar/A333/maint/leak_b")
+A333DR_sys_leak_y = find_dataref("laminar/A333/maint/leak_y")
 
 simDR_rudder_trim_ratio = find_dataref("sim/flightmodel2/controls/rudder_trim")
 
@@ -2643,6 +2646,18 @@ function A333_ecam_page_FCTL()
 		A333_spoiler3_R_enum = spl(B and sec1, simDR_spoiler2_R)
 		A333_spoiler4_R_enum = spl(Y and sec1, simDR_spoiler4_5_R)
 		A333_spoiler5_R_enum = spl(G and sec2, simDR_spoiler6_R)
+		-- primary flight controls (A320): each aileron G + B, left elevator B + G, right elevator
+		-- Y + G, rudder G + B + Y, THS motors G + Y; a system whose LEAK MEASUREMENT VALVE
+		-- (maintenance panel) is OFF does not supply them
+		local pg = A333DR_sys_leak_g == 1 and simDR_green_hydraulic_pressure or 0
+		local pb = A333DR_sys_leak_b == 1 and simDR_blue_hydraulic_pressure or 0
+		local py = A333DR_sys_leak_y == 1 and simDR_yellow_hydraulic_pressure or 0
+		local ail = (pg >= 100 or pb >= 100) and 1 or 0
+		A333_inner_L_ail_amber_status, A333_inner_R_ail_amber_status = ail, ail
+		A333_L_elev_amber_status = (pb >= 200 or pg >= 200) and 1 or 0
+		A333_R_elev_amber_status = (py >= 200 or pg >= 200) and 1 or 0
+		A333_rud_amber_status = (pg >= 250 or pb >= 250 or py >= 250) and 1 or 0
+		A333_pitch_amber_status = (pg >= 225 or py >= 225) and 1 or 0
 		-- one aileron per wing, on the green and blue systems
 		A333_outer_L_ail_amber_status = A333_inner_L_ail_amber_status
 		A333_outer_R_ail_amber_status = A333_inner_R_ail_amber_status

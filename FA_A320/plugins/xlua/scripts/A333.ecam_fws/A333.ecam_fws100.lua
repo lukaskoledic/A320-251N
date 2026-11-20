@@ -311,6 +311,10 @@ ELECGALLEYSHED		= false
 NAVGPWSFAULT		= false
 NAVGPWSTERRFAULT	= false
 ENGTHRLOCKED		= false			-- A320 THR LK (A333.autopilot)
+TOSPDNOTINS			= false			-- A320 take-off securing: T.O SPEEDS NOT INSERTED (MCDU V1 / VR / V2)
+TOSPDDISAG			= false			-- T.O V1/VR/V2 DISAGREE (not V1 <= VR <= V2)
+TOSPDLOW			= false			-- T.O SPEEDS TOO LOW (V2 below the take-off VLS)
+FLAPMCDUDIS			= false			-- F/CTL FLAP/MCDU DISAGREE (flaps lever against the MCDU T.O FLAPS)
 HPTUOFF				= false			-- A320 PTU pushbutton OFF
 ENGTHRLOCKEDCHIME	= false			-- its single chime, again every 5 s
 AUTOFLTATHROFF		= false			-- A320 voluntary A/THR disconnection (9 s)

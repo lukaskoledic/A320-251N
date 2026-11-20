@@ -160,6 +160,11 @@ logic.slatsCfgSRS01 = newSRlatchSetPriority('slatsCfgSRS01')
 
 logic.flapsCfgSRS01 = newSRlatchSetPriority('flapsCfgSRS01')
 
+logic.toSpdNotInsSRS01 = newSRlatchSetPriority('toSpdNotInsSRS01')
+logic.toSpdDisagSRS01 = newSRlatchSetPriority('toSpdDisagSRS01')
+logic.toSpdLowSRS01 = newSRlatchSetPriority('toSpdLowSRS01')
+logic.flapMcduDisSRS01 = newSRlatchSetPriority('flapMcduDisSRS01')
+
 logic.pitchCfgSRS01 = newSRlatchSetPriority('pitchCfgSRS01')
 
 logic.spdBrkCfgSRS01 = newSRlatchSetPriority('spdBrkCfgSRS01')
@@ -2481,6 +2486,41 @@ function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.WarningMonitor()
 	A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Monitor.video.IN = bool2logic(CABPRLDGELEVFAULT)
 
 end
+
+
+-- A320 take-off securing (A333.ecam_fws200): as the CONFIG warnings, with the T.O CONFIG pushbutton in phases 1, 2, 9
+-- and latched from take-off power (phases 3, 4) until the condition is gone or phase 5
+local function A320_tos_monitor(msg, cond, latch)
+	local a = bOR3(ZPH1, ZPH2, ZPH9)
+	local b = bOR(ZPH4, ZPH3)
+	local e = bAND3(WTOCT_2, a, cond)
+	local f = bAND(b, cond)
+	latch:update(f, bOR(bNOT(cond), ZPH5))
+	msg.Monitor.audio.IN = bool2logic(bOR(e, f))
+	msg.Monitor.video.IN = bool2logic(bOR(e, latch.Q))
+	A333_fws_trigger_reset(msg.Name)
+	msg.Monitor.video.INlast = msg.Monitor.video.IN
+end
+
+function A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.WarningMonitor()
+	A320_tos_monitor(A333_ewd_msg.TO_SPEEDS_NOT_INSERTED, TOSPDNOTINS, logic.toSpdNotInsSRS01)
+end
+function A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.Reset() logic.toSpdNotInsSRS01:reset() end
+
+function A333_ewd_msg.TO_V1_VR_V2_DISAGREE.WarningMonitor()
+	A320_tos_monitor(A333_ewd_msg.TO_V1_VR_V2_DISAGREE, TOSPDDISAG, logic.toSpdDisagSRS01)
+end
+function A333_ewd_msg.TO_V1_VR_V2_DISAGREE.Reset() logic.toSpdDisagSRS01:reset() end
+
+function A333_ewd_msg.TO_SPEEDS_TOO_LOW.WarningMonitor()
+	A320_tos_monitor(A333_ewd_msg.TO_SPEEDS_TOO_LOW, TOSPDLOW, logic.toSpdLowSRS01)
+end
+function A333_ewd_msg.TO_SPEEDS_TOO_LOW.Reset() logic.toSpdLowSRS01:reset() end
+
+function A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.WarningMonitor()
+	A320_tos_monitor(A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE, FLAPMCDUDIS, logic.flapMcduDisSRS01)
+end
+function A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.Reset() logic.flapMcduDisSRS01:reset() end
 
 -- A320 THR LK (A333.ecam_fws200)
 function A333_ewd_msg.ENG_THRUST_LOCKED.WarningMonitor()

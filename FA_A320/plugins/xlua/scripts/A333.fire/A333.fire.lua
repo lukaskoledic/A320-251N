@@ -125,6 +125,7 @@ A333_engine2_fire_test				= create_dataref("laminar/A333/fire/engine2_test_on", 
 A333_cargo_fire_test				= create_dataref("laminar/A333/fire/cargo_test_on", "number")
 
 A333_apu_fire_test_pos				= create_dataref("laminar/A333/fire/buttons/apu_test_pos", "number")
+A333DR_maint_apu_exting_test		= find_dataref("laminar/A333/maint/apu_test")		-- A333.maint320 AUTO EXTING TEST
 A333_engine_fire_test_pos			= create_dataref("laminar/A333/fire/buttons/engine_test_pos", "number")
 A333_cargo_fire_test_pos			= create_dataref("laminar/A333/fire/buttons/cargo_test_pos", "number")
 -- A320 CARGO SMOKE: one bottle, FWD / AFT nozzles; guarded DISCH pushbuttons; DISCH lights the agent in that
@@ -778,6 +779,8 @@ end
 
 function after_physics()
 
+	-- the fire panel's APU TEST or the maintenance panel's AUTO EXTING TEST
+	A333_apu_fire_test = (A333_apu_fire_test_pos == 1 or A333DR_maint_apu_exting_test == 1) and 1 or 0
 	A333_ALL_fire()
 
 end

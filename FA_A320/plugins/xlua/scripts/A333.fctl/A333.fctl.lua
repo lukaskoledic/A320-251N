@@ -7,6 +7,10 @@
 * computer that is switched off is modelled with X-Plane's control law and surface
 * failures:
 *
+*   Hydraulics (A320 actuators): each aileron green + blue, left elevator blue + green, right
+*   elevator yellow + green; a surface with none of its systems above 1450 psi, or their
+*   maintenance panel LEAK MEASUREMENT VALVES OFF, is held like a lost computer's (the
+*   rudder only on the ECAM: X-Plane has no rudder actuator failure).
 *   ELAC 1 + 2 off    ailerons in damping mode (held at neutral), pitch by the SECs,
 *                     roll by the spoilers: ALTN law, roll direct (ALTN 2)
 *   SEC 1 off         spoilers 3 + 4 retracted (X-Plane roll spoiler group 1)
@@ -67,6 +71,12 @@ A333DR_fctl_fac2_pos			= find_dataref("laminar/A333/buttons/fcc_prim3_pos")
 A333DR_fctl_adr_count			= find_dataref("laminar/A333/adirs/adr_count")
 A333DR_fctl_ir_count			= find_dataref("laminar/A333/adirs/ir_count")
 simDR_fctl_on_ground			= find_dataref("sim/flightmodel/failures/onground_any")
+simDR_fctl_hyd_g				= find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_pressure_1")
+simDR_fctl_hyd_y				= find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_pressure_2")
+simDR_fctl_hyd_b				= find_dataref("sim/cockpit2/hydraulics/indicators/hydraulic_pressure_3")
+A333DR_fctl_leak_g				= find_dataref("laminar/A333/maint/leak_g")		-- A333.maint320, 1 valve open
+A333DR_fctl_leak_b				= find_dataref("laminar/A333/maint/leak_b")
+A333DR_fctl_leak_y				= find_dataref("laminar/A333/maint/leak_y")
 
 --*************************************************************************************--
 --** 				              CREATE CUSTOM DATAREFS              			     **--
@@ -211,8 +221,13 @@ function A333_fctl_computers()
 	set_failure("direct", law == 3)
 
 	-- ailerons: damping mode without an ELAC
-	set_failure("ail_L", not elac)
-	set_failure("ail_R", not elac)
+	-- hydraulic supply to the primary flight controls (through the LEAK MEASUREMENT VALVES)
+	local G = A333DR_fctl_leak_g == 1 and simDR_fctl_hyd_g > 1450
+	local B = A333DR_fctl_leak_b == 1 and simDR_fctl_hyd_b > 1450
+	local Y = A333DR_fctl_leak_y == 1 and simDR_fctl_hyd_y > 1450
+	local ail_hyd = G or B
+	set_failure("ail_L", not elac or not ail_hyd)
+	set_failure("ail_R", not elac or not ail_hyd)
 
 	-- spoilers
 	set_failure("spl34_L", not sec1)
@@ -228,8 +243,8 @@ function A333_fctl_computers()
 	-- no-authority failures alone still move them), the THS is trimmed by hand
 	set_failure("elev_U", mech_backup)
 	set_failure("elev_D", mech_backup)
-	set_failure("elev_L", mech_backup)
-	set_failure("elev_R", mech_backup)
+	set_failure("elev_L", mech_backup or not (B or G))
+	set_failure("elev_R", mech_backup or not (Y or G))
 
 	-- FACs: yaw damper and rudder trim
 	simDR_fctl_yaw_damper_on = fac and 1 or 0

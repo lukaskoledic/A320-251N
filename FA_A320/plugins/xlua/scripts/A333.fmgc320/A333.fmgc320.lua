@@ -92,8 +92,10 @@ end
 -- TO/GA in flight (X-Plane engages it with the levers in TOGA, and itself as a speed protection):
 --  - with the slats / flaps in (FLAPS 0) there is no go-around on the A320: the vertical and lateral modes go back to
 --    the ones before (ALT, CLB / DES; V/S, FPA and the rest as OP CLB / OP DES, which hold the speed), the thrust
---    stays the levers' (TOGA). If X-Plane engages TO/GA again within 5 s (its speed protection), that is accepted and
---    flown as SRS: the speed held on pitch.
+--    stays the levers' (TOGA). X-Plane engages TO/GA again and again with the levers in TOGA: every time it is put
+--    back (before, one within 5 s was taken for X-Plane's speed protection and flown as SRS, so a clean TOGA ended in
+--    SRS after a few reverts). Only near VLS (2 kt above at most, the A320's own protections act there) it is
+--    accepted and flown as SRS: the speed held on pitch.
 --  - with them out: the go-around, SRS (the speed it had, 130 kt at least), with or without a V2 in the MCDU (without
 --    one X-Plane's TO/GA held a fixed pitch with no speed control: the speed fell to the stall).
 simCMD_f_alt_hold		= find_command("sim/autopilot/altitude_hold")
@@ -103,15 +105,14 @@ simDR_f_hdg_mode		= find_dataref("sim/cockpit2/autopilot/heading_mode")
 simDR_f_gpss_status		= find_dataref("sim/cockpit2/autopilot/gpss_status")
 simDR_f_ga_flap_req		= find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
 A320_toga_reverted		= create_dataref("laminar/A333/fmgc/toga_clean_reverted", "number")	-- counts the reverts
+simDR_f_pfd_spd			= find_dataref("laminar/A333/PFD/a320/spd")				-- [7] VLS
 local prev_alt_mode = 0
 local prev_hdg_mode = 0
 local prev_gpss = 0
-local revert_time = -100
 local sim_time = 0
 
 local function toga_clean_revert()
 	A320_toga_reverted = A320_toga_reverted + 1
-	revert_time = sim_time
 	local m = prev_alt_mode
 	if m == 6 then
 		simCMD_f_alt_hold:once()
@@ -143,7 +144,8 @@ function A320_srs()
 			if simDR_f_bugs[2] > 0 and simDR_f_radio_alt < 1500 and simDR_f_ias < simDR_f_bugs[2] + 40 then
 				srs_engage_takeoff(simDR_f_elev * 3.28084 - simDR_f_radio_alt)	-- a take-off going on (script reloaded)
 				srs_cmd = math.max(5, math.min(18, simDR_f_pitch))
-			elseif simDR_f_ga_flap_req < 0.05 and sim_time - revert_time > 5 and prev_alt_mode ~= 10 then
+			elseif simDR_f_ga_flap_req < 0.05 and prev_alt_mode ~= 10
+				and not (simDR_f_pfd_spd[7] > 0 and simDR_f_ias < simDR_f_pfd_spd[7] + 2) then
 				toga_clean_revert()						-- FLAPS 0: no go-around
 			else
 				srs = 2									-- go-around (or X-Plane's speed protection): the speed it had
@@ -290,12 +292,15 @@ local function A320_op_pitch()
 	simDR_f_fd_pitch = op_cmd
 end
 
--- THR RED / LVR CLB and A/THR (A320): above the thrust reduction altitude (= the acceleration altitude) with the
+-- THR RED / LVR CLB and A/THR (A320): above the thrust reduction altitude (the MCDU PERF TAKE OFF THR RED, its own
+-- value apart from ACC; without one the acceleration altitude) with the
 -- A/THR armed and the levers still beyond CL, the FMA flashes LVR CLB (A333.systems shows it on lvr_clb); levers back
 -- to CL in flight with the A/THR armed make it active (THR CLB).
 simDR_f_at				= find_dataref("sim/cockpit2/autopilot/autothrottle_enabled")	-- -1 off, 0 armed, >= 1 active
 simDR_f_pow_req			= find_dataref("sim/flightmodel/engine/ENGN_fadec_pow_req")		-- detent: 1 CL, 2 FLX/MCT, 3 TOGA
 A320_lvr_clb			= create_dataref("laminar/A333/fmgc/lvr_clb", "number")
+simDR_f_thr_red_alt		= find_dataref("sim/cockpit2/radios/indicators/fms_thrust_reduction_alt")
+A320_thr_red_alt		= create_dataref("laminar/A333/fmgc/thr_red_alt_ft", "number")
 local thr_red_passed = false
 
 local function A320_thr_red()
@@ -304,7 +309,8 @@ local function A320_thr_red()
 		A320_lvr_clb = 0
 		return
 	end
-	if A320_accel_alt > 0 and simDR_f_elev * 3.28084 >= A320_accel_alt then thr_red_passed = true end
+	A320_thr_red_alt = simDR_f_thr_red_alt > 0 and simDR_f_thr_red_alt or A320_accel_alt
+	if A320_thr_red_alt > 0 and simDR_f_elev * 3.28084 >= A320_thr_red_alt then thr_red_passed = true end
 	local beyond_cl = simDR_f_pow_req[0] >= 2 and simDR_f_pow_req[1] >= 2
 	A320_lvr_clb = (thr_red_passed and beyond_cl and simDR_f_at == 0) and 1 or 0
 	-- A/THR active with both levers in its active range (above idle, up to CL; below CL the lever caps the thrust),
@@ -319,9 +325,53 @@ end
 -- Managed speed under the flap limit (A320): with the speed managed (the SPD window shut) in flight, the target is
 -- at most VFE - 5 kt of the slats / flaps out (1 230, 1+F 215, 2 200, 3 185, FULL 177); with them in, the managed
 -- climb speed (250 kt, the climb after the acceleration altitude) again.
+-- Approach phase (ended by TO/GA and on the ground): the managed target follows the configuration as on the A320:
+-- CONF 0 green dot, 1 S, 2 and 3 F, FULL VAPP (CONF 3 too with the LDG FLAP 3 pushbutton ON);
+-- laminar/A333/fmgc/appr_phase. Activated as on the A320 by ACTIVATE / CONFIRM APPR PHASE on either MCDU's PERF page
+-- (its left key 6 pressed with CONFIRM ... APPR PHASE on that line), and when either MCDU's PROG page shows the
+-- APPROACH phase (X-Plane's FMS sequenced it itself at the DECEL point); X-Plane gives no phase dataref, so as a
+-- fallback the G/S capture activates it too (the DECEL point is before it on an ILS).
 simDR_f_spd_window		= find_dataref("sim/cockpit2/autopilot/vnav_speed_window_open")
 simDR_f_flap_req		= find_dataref("sim/cockpit2/controls/flap_handle_request_ratio")
 simDR_f_flap_deg		= find_dataref("sim/flightmodel2/wing/flap1_deg")
+A333DR_f_spd320			= find_dataref("laminar/A333/PFD/a320/spd")			-- 3 F, 4 S, 5 green dot (A333.speeds320)
+A333DR_f_vapp			= find_dataref("laminar/A333/fmgc/vapp")
+A333DR_f_ldg3			= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
+A320_appr_phase			= create_dataref("laminar/A333/fmgc/appr_phase", "number")
+local appr = {confirm = false}
+A320_cdu_txt = {}
+for c = 1, 2 do
+	for l = 0, 12, 1 do
+		A320_cdu_txt["c" .. c .. "l" .. l] = find_dataref("sim/cockpit2/radios/indicators/fms_cdu" .. c .. "_text_line" .. l)
+	end
+end
+local function cdu_line(c, l) return A320_cdu_txt["c" .. c .. "l" .. l] or "" end
+
+-- left key 6 (A333.lighting wraps the MCDU keys: their press datarefs): pressed with CONFIRM ... APPR PHASE on that
+-- line in the frame before (X-Plane has already changed the page when the press is seen) activates the approach phase
+A333DR_f_lsk6 = {c1 = find_dataref("laminar/A333/buttons/mcdu1/ls_6l"), c2 = find_dataref("laminar/A333/buttons/mcdu2/ls_6l")}
+local lsk6_prev = {0, 0}
+local lsk6_txt = {"", ""}
+local function appr_lsk6()
+	for c = 1, 2 do
+		local pos = A333DR_f_lsk6["c" .. c]
+		if pos >= 1 and lsk6_prev[c] < 1 and string.find(lsk6_txt[c], "CONFIRM", 1, true)
+			and string.find(lsk6_txt[c], "APPR PHASE", 1, true) then
+			appr.confirm = true
+		end
+		lsk6_prev[c] = pos
+		lsk6_txt[c] = cdu_line(c, 11) .. "|" .. cdu_line(c, 12)
+	end
+end
+simDR_f_gs_status		= find_dataref("sim/cockpit2/autopilot/glideslope_status")
+
+local function appr_target()
+	local h = simDR_f_flap_req
+	if h < 0.05 then return A333DR_f_spd320[5] end
+	if h < 0.375 then return A333DR_f_spd320[4] end
+	if h < 0.625 or (h < 0.875 and A333DR_f_ldg3 ~= 1) then return A333DR_f_spd320[3] end
+	return A333DR_f_vapp
+end
 
 local function vfe()
 	local h = simDR_f_flap_req
@@ -333,13 +383,30 @@ local function vfe()
 end
 
 local function A320_managed_speed()
+	-- approach phase
+	appr_lsk6()
+	if simDR_f_on_ground == 1 or srs ~= 0 then
+		A320_appr_phase, appr.confirm = 0, false
+	else
+		local prog = false
+		for c = 1, 2 do
+			if string.find(cdu_line(c, 0), "APPROACH", 1, true) then prog = true end
+		end
+		if appr.confirm or prog or simDR_f_gs_status >= 2 then A320_appr_phase = 1 end
+		appr.confirm = false
+	end
 	if simDR_f_spd_window == 0 and spd_window_prev == 1 then
 		managed_base = math.max(250, simDR_f_spd_dial)		-- the speed just made managed: the climb speed at least
 	end
 	spd_window_prev = simDR_f_spd_window
 	if simDR_f_on_ground == 1 or simDR_f_spd_window == 1 or srs ~= 0 or simDR_f_is_mach == 1 then return end
 	local cap = vfe()
-	local want = cap and math.min(managed_base, cap - 5) or managed_base
+	local base = managed_base
+	if A320_appr_phase == 1 then
+		local t = appr_target()
+		if t and t > 0 then base = t end
+	end
+	local want = cap and math.min(base, cap - 5) or base
 	if math.abs(simDR_f_spd_dial - want) > 0.5 then simDR_f_spd_dial = want end
 end
 
@@ -371,6 +438,42 @@ local function A320_ths_reset()
 	end
 end
 
+-- Transition altitude / level (the MCDU's TRANS ALT on PERF TAKE OFF / CLB, TRANS LVL on PERF APPR): climbing through
+-- the transition altitude with QNH still set, the PFD's QNH setting flashes until STD is selected; descending through
+-- the transition level with STD still set, STD flashes until QNH is selected. Per side (each PFD its own baro
+-- setting); laminar/A333/barometer/capt_baro_vis / fo_baro_vis 0 in the flash's off half (A320.acf).
+simDR_f_trans_alt		= find_dataref("sim/cockpit2/radios/indicators/fms_transition_alt")
+simDR_f_trans_lvl		= find_dataref("sim/cockpit2/radios/indicators/fms_transition_level")
+simDR_f_baro_alt		= find_dataref("sim/cockpit2/gauges/indicators/altitude_ft_pilot")
+A333DR_f_capt_baro_mode	= find_dataref("laminar/A333/barometer/capt_mode")		-- 0 QNH, 1 STD
+A333DR_f_fo_baro_mode	= find_dataref("laminar/A333/barometer/fo_mode")
+A320_capt_baro_vis		= create_dataref("laminar/A333/barometer/capt_baro_vis", "number")
+A320_fo_baro_vis		= create_dataref("laminar/A333/barometer/fo_baro_vis", "number")
+local baro = {prev_alt = nil, climbed = false, descended = false, time = 0}
+
+local function A320_baro_reminder()
+	local alt = simDR_f_baro_alt
+	local ta = simDR_f_trans_alt > 0 and simDR_f_trans_alt or 18000
+	local tl = simDR_f_trans_lvl > 0 and simDR_f_trans_lvl or ta
+	baro.time = baro.time + SIM_PERIOD
+	if simDR_f_on_ground == 1 then
+		baro.climbed, baro.descended = false, false
+	elseif baro.prev_alt then
+		if baro.prev_alt < ta and alt >= ta then baro.climbed, baro.descended = true, false end
+		if baro.prev_alt > tl and alt <= tl then baro.descended, baro.climbed = true, false end
+	end
+	if alt < ta - 300 then baro.climbed = false end			-- back below: no reminder
+	if alt > tl + 300 then baro.descended = false end
+	baro.prev_alt = alt
+	local on = (baro.time % 1.0) < 0.5
+	local function vis(mode)
+		local flash = (baro.climbed and mode == 0) or (baro.descended and mode == 1)
+		return (not flash or on) and 1 or 0
+	end
+	A320_capt_baro_vis = vis(A333DR_f_capt_baro_mode)
+	A320_fo_baro_vis = vis(A333DR_f_fo_baro_mode)
+end
+
 local toga_pitch_orig = simDR_f_toga_pitch
 
 function aircraft_unload()
@@ -394,4 +497,5 @@ function after_physics()
 	A320_ths_reset()
 	A320_thr_red()
 	A320_managed_speed()
+	A320_baro_reminder()
 end

@@ -1098,12 +1098,19 @@ end
 
 function A320_ap_before(n)
 	ap_fd_before[n] = ap_fd(n)
+	-- X-Plane engages AP n only from its flight director n (mode 1 -> 2); on the A320 an AP engages with that side's
+	-- FD pushbutton off too, so a flight director that is off is switched on for the engagement
+	if ap_fd(n) == 0 then ap_set(n, 1) end
 end
 
 function A320_ap_after(n)
-	if ap_fd_before[n] == 2 or ap_fd(n) ~= 2 then return end	-- not an engagement
+	if ap_fd_before[n] == 2 then return end					-- not an engagement
+	if ap_fd(n) ~= 2 then
+		if ap_fd_before[n] == 0 and ap_fd(n) == 1 then ap_set(n, 0) end	-- not engaged: the FD back off
+		return
+	end
 	if A320_ap_inhibited() then
-		ap_set(n, ap_fd_before[n])								-- refused: the AP does not engage
+		ap_set(n, ap_fd_before[n])								-- refused: the AP does not engage (its FD as it was)
 		return
 	end
 	ap_count = ap_count + 1
@@ -1421,8 +1428,15 @@ end
 
 --function before_physics()
 
+-- FCU altitude window (A320): 100 .. 49 000 ft; the ALT knob stops there (X-Plane let it go far higher)
+local function A320_fcu_alt_limits()
+	if simDR_exped_alt_dial > 49000 then simDR_exped_alt_dial = 49000
+	elseif simDR_exped_alt_dial < 100 then simDR_exped_alt_dial = 100 end
+end
+
 function after_physics()
 
+	A320_fcu_alt_limits()
 	A333_autopilot_monitor_AI()
 	A333_autopilot()
 	A320_nav_arm()

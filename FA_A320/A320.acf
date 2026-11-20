@@ -10211,7 +10211,20 @@ P _obja/43/_v10_att_y_acf_prt_ref 0.000000000
 P _obja/43/_v10_att_z_acf_prt_ref 0.000000000
 P _obja/43/_v10_is_internal 0
 P _obja/43/_v10_steers_with_gear 0
-P _obja/count 44
+P _obja/44/_obj_flags 9
+P _obja/44/_v10_att_body -1
+P _obja/44/_v10_att_file_stl MaintLegends.obj
+P _obja/44/_v10_att_gear -1
+P _obja/44/_v10_att_phi_ref 0.000000000
+P _obja/44/_v10_att_psi_ref 0.000000000
+P _obja/44/_v10_att_the_ref 0.000000000
+P _obja/44/_v10_att_wing -1
+P _obja/44/_v10_att_x_acf_prt_ref 0.000000000
+P _obja/44/_v10_att_y_acf_prt_ref 0.000000000
+P _obja/44/_v10_att_z_acf_prt_ref 0.000000000
+P _obja/44/_v10_is_internal 0
+P _obja/44/_v10_steers_with_gear 0
+P _obja/count 45
 P _prop/0/_des_AOA_pwr 1.000000000
 P _prop/0/_des_AOA_root 0.000000000
 P _prop/0/_des_AOA_tip 0.000000000
@@ -132977,7 +132990,7 @@ GROUP ECAM Secondary
     gen_LED Gross Weight
       POS 1958.000000 313.000000
       IMAGE LED/airbus_display_LED_20_rnd_tens_green
-      DATAREF sim/flightmodel/weight/m_total[1]
+      DATAREF laminar/A333/fmgc/gw_kg
       LOCKED
       HIDE
       LIGHT_MODE GLASS_AUTO
@@ -138895,28 +138908,34 @@ GROUP PFD captain
     IS_VERTICAL 1
     OFFSET 0.000000
 
-  gen_rotary Baro STD
-    POS 422.000000 338.000000
-    IMAGE PFD/standard_baro_ind
-    DATAREF 
-    SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_mode
+  GROUP Baro STD flash capt
+    SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_baro_vis
     LOCKED
     HIDE
-    LIGHT_MODE GLASS_AUTO
-    LIGHT_RHEOSTAT 0
-    BUS_SRC 8
-    KEY_FRAME 0.000000 0.000000 1.000000
-    KEY_FRAME 1.000000 6.000000
-    DIGITS 1
-    ROTARY_TYPE NO_CLICK
-    CLICK_RADIUS 10.000000
-    CLICK_RADIUS_DY 0.000000
-    OFFSET 0.000000
-    STEP1 1.000000
-    STEP2 1.000000
-    CURSOR DEFAULT
-    CLICK_DX 0
-    CLICK_DY 0
+    gen_rotary Baro STD
+      POS 422.000000 338.000000
+      IMAGE PFD/standard_baro_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_mode
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 0
+      BUS_SRC 8
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 6.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+  END_GROUP
 
   gen_rotary ILS flasher
     POS 328.000000 353.000000
@@ -139073,63 +139092,69 @@ GROUP PFD captain
     SHOW_EQUAL 0.000000 laminar/A333/barometer/capt_mode
     LOCKED
     HIDE
-    gen_LED Baro inHg
-      POS 441.000000 337.000000
-      IMAGE LED/airbus_display_LED_18_cyan_nozeros
-      DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot
-      SHOW_EQUAL 0.000000 laminar/A333/barometer/capt_inHg_hPa_pos
+    GROUP Baro QNH flash capt
+      SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_baro_vis
       LOCKED
       HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 0
-      BUS_SRC 8
-      KEY_FRAME 28.000000 28.000000 1.000000
-      KEY_FRAME 31.000000 31.000000
-      DIGITS 4
-      DECIMALS 2
-      PERIOD_WIDTH 8
-      LED_ROWS 2
-      ROUNDING ROUND_ROUND
+      gen_LED Baro inHg
+        POS 441.000000 337.000000
+        IMAGE LED/airbus_display_LED_18_cyan_nozeros
+        DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot
+        SHOW_EQUAL 0.000000 laminar/A333/barometer/capt_inHg_hPa_pos
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 0
+        BUS_SRC 8
+        KEY_FRAME 28.000000 28.000000 1.000000
+        KEY_FRAME 31.000000 31.000000
+        DIGITS 4
+        DECIMALS 2
+        PERIOD_WIDTH 8
+        LED_ROWS 2
+        ROUNDING ROUND_ROUND
 
-    gen_LED Baro MB
-      POS 449.000000 337.000000
-      IMAGE LED/airbus_display_LED_18_cyan_nozeros
-      DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot
-      SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_inHg_hPa_pos
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 0
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 29.920000 1013.207520
-      DIGITS 4
-      DECIMALS 0
-      PERIOD_WIDTH 0
-      LED_ROWS 2
-      ROUNDING ROUND_ROUND
+      gen_LED Baro MB
+        POS 449.000000 337.000000
+        IMAGE LED/airbus_display_LED_18_cyan_nozeros
+        DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot
+        SHOW_EQUAL 1.000000 laminar/A333/barometer/capt_inHg_hPa_pos
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 0
+        BUS_SRC 8
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 29.920000 1013.207520
+        DIGITS 4
+        DECIMALS 0
+        PERIOD_WIDTH 0
+        LED_ROWS 2
+        ROUNDING ROUND_ROUND
 
-    gen_rotary Baro QNH
-      POS 398.000000 337.000000
-      IMAGE PFD/QNH
-      DATAREF 
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 0
-      BUS_SRC 8
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 6.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
+      gen_rotary Baro QNH
+        POS 398.000000 337.000000
+        IMAGE PFD/QNH
+        DATAREF 
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 0
+        BUS_SRC 8
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 1.000000 6.000000
+        DIGITS 1
+        ROTARY_TYPE NO_CLICK
+        CLICK_RADIUS 10.000000
+        CLICK_RADIUS_DY 0.000000
+        OFFSET 0.000000
+        STEP1 1.000000
+        STEP2 1.000000
+        CURSOR DEFAULT
+        CLICK_DX 0
+        CLICK_DY 0
+
+    END_GROUP
 
   END_GROUP
   GROUP Marker Beacons
@@ -143335,28 +143360,34 @@ GROUP PFD FO
     IS_VERTICAL 1
     OFFSET 0.000000
 
-  gen_rotary Baro STD 2
-    POS 422.000000 -174.000000
-    IMAGE PFD/standard_baro_ind
-    DATAREF 
-    SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_mode
+  GROUP Baro STD flash fo
+    SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_baro_vis
     LOCKED
     HIDE
-    LIGHT_MODE GLASS_AUTO
-    LIGHT_RHEOSTAT 5
-    BUS_SRC 2
-    KEY_FRAME 0.000000 0.000000 1.000000
-    KEY_FRAME 1.000000 6.000000
-    DIGITS 1
-    ROTARY_TYPE NO_CLICK
-    CLICK_RADIUS 10.000000
-    CLICK_RADIUS_DY 0.000000
-    OFFSET 0.000000
-    STEP1 1.000000
-    STEP2 1.000000
-    CURSOR DEFAULT
-    CLICK_DX 0
-    CLICK_DY 0
+    gen_rotary Baro STD 2
+      POS 422.000000 -174.000000
+      IMAGE PFD/standard_baro_ind
+      DATAREF 
+      SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_mode
+      LOCKED
+      HIDE
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 5
+      BUS_SRC 2
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 1.000000 6.000000
+      DIGITS 1
+      ROTARY_TYPE NO_CLICK
+      CLICK_RADIUS 10.000000
+      CLICK_RADIUS_DY 0.000000
+      OFFSET 0.000000
+      STEP1 1.000000
+      STEP2 1.000000
+      CURSOR DEFAULT
+      CLICK_DX 0
+      CLICK_DY 0
+
+  END_GROUP
 
   gen_rotary ILS flasher 2
     POS 328.000000 -159.000000
@@ -143513,63 +143544,69 @@ GROUP PFD FO
     SHOW_EQUAL 0.000000 laminar/A333/barometer/fo_mode
     LOCKED
     HIDE
-    gen_LED Baro inHg 2
-      POS 441.000000 -175.000000
-      IMAGE LED/airbus_display_LED_18_cyan_nozeros
-      DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot
-      SHOW_EQUAL 0.000000 laminar/A333/barometer/fo_inHg_hPa_pos
+    GROUP Baro QNH flash fo
+      SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_baro_vis
       LOCKED
       HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 5
-      BUS_SRC 2
-      KEY_FRAME 28.000000 28.000000 1.000000
-      KEY_FRAME 31.000000 31.000000
-      DIGITS 4
-      DECIMALS 2
-      PERIOD_WIDTH 8
-      LED_ROWS 2
-      ROUNDING ROUND_ROUND
+      gen_LED Baro inHg 2
+        POS 441.000000 -175.000000
+        IMAGE LED/airbus_display_LED_18_cyan_nozeros
+        DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot
+        SHOW_EQUAL 0.000000 laminar/A333/barometer/fo_inHg_hPa_pos
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 5
+        BUS_SRC 2
+        KEY_FRAME 28.000000 28.000000 1.000000
+        KEY_FRAME 31.000000 31.000000
+        DIGITS 4
+        DECIMALS 2
+        PERIOD_WIDTH 8
+        LED_ROWS 2
+        ROUNDING ROUND_ROUND
 
-    gen_LED Baro MB 2
-      POS 449.000000 -175.000000
-      IMAGE LED/airbus_display_LED_18_cyan_nozeros
-      DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot
-      SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_inHg_hPa_pos
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 5
-      BUS_SRC 2
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 29.920000 1013.207520
-      DIGITS 4
-      DECIMALS 0
-      PERIOD_WIDTH 0
-      LED_ROWS 2
-      ROUNDING ROUND_ROUND
+      gen_LED Baro MB 2
+        POS 449.000000 -175.000000
+        IMAGE LED/airbus_display_LED_18_cyan_nozeros
+        DATAREF sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot
+        SHOW_EQUAL 1.000000 laminar/A333/barometer/fo_inHg_hPa_pos
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 5
+        BUS_SRC 2
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 29.920000 1013.207520
+        DIGITS 4
+        DECIMALS 0
+        PERIOD_WIDTH 0
+        LED_ROWS 2
+        ROUNDING ROUND_ROUND
 
-    gen_rotary Baro QNH 2
-      POS 398.000000 -175.000000
-      IMAGE PFD/QNH
-      DATAREF 
-      LOCKED
-      HIDE
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 5
-      BUS_SRC 2
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 6.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 10.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
+      gen_rotary Baro QNH 2
+        POS 398.000000 -175.000000
+        IMAGE PFD/QNH
+        DATAREF 
+        LOCKED
+        HIDE
+        LIGHT_MODE GLASS_AUTO
+        LIGHT_RHEOSTAT 5
+        BUS_SRC 2
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 1.000000 6.000000
+        DIGITS 1
+        ROTARY_TYPE NO_CLICK
+        CLICK_RADIUS 10.000000
+        CLICK_RADIUS_DY 0.000000
+        OFFSET 0.000000
+        STEP1 1.000000
+        STEP2 1.000000
+        CURSOR DEFAULT
+        CLICK_DX 0
+        CLICK_DY 0
+
+    END_GROUP
 
   END_GROUP
   GROUP Marker Beacons 2

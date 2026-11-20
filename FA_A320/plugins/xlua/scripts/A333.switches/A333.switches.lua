@@ -329,6 +329,7 @@ simDR_engine2_hyd_blue				= find_dataref("sim/cockpit2/hydraulics/actuators/engi
 simDR_elec_hyd_green				= find_dataref("sim/cockpit2/hydraulics/actuators/electric_hydraulic_pump_on")
 simDR_elec_hyd_yellow				= find_dataref("sim/cockpit2/hydraulics/actuators/electric_hydraulic_pump3_on")
 simDR_elec_hyd_blue					= find_dataref("sim/cockpit2/hydraulics/actuators/electric_hydraulic_pump2_on")
+A333DR_maint_blue_ovrd				= find_dataref("laminar/A333/maint/blue_pump_ovrd")	-- A333.maint320
 
 simDR_ram_air_turbine				= find_dataref("sim/cockpit2/hydraulics/actuators/ram_air_turbine_on")
 simDR_hyd_PTU						= find_dataref("sim/cockpit2/hydraulics/actuators/PTU")
@@ -3242,22 +3243,16 @@ function A333_oxy_mask_man_onCMDhandler(phase, duration)
 	end
 end
 
+-- OXYGEN TMR RESET (maintenance panel, A320): momentary pushbutton; pushed, it resets the passenger oxygen
+-- control circuit after the system has operated: the PASSENGER SYS ON light goes off
 function A333_oxy_reset_togCMDhandler(phase, duration)
 	if phase == 0 then
-		if A333_pax_oxy_reset_pos == 0 then
-			A333_pax_oxy_reset_pos = 1.2
-			pax_oxy_reset_pos = 1
-			simDR_pax_oxy_fail = 0
-		elseif A333_pax_oxy_reset_pos == 1 then
-			A333_pax_oxy_reset_pos = 1.2
-			pax_oxy_reset_pos = 0
-		end
+		A333_pax_oxy_reset_pos = 1
+		pax_oxy_reset_pos = 1
+		simDR_pax_oxy_fail = 0
 	elseif phase == 2 then
-		if pax_oxy_reset_pos == 1 then
-			A333_pax_oxy_reset_pos = 1
-		elseif pax_oxy_reset_pos == 0 then
-			A333_pax_oxy_reset_pos = 0
-		end
+		A333_pax_oxy_reset_pos = 0
+		pax_oxy_reset_pos = 0
 	end
 end
 
@@ -5669,13 +5664,14 @@ end
 
 -- A320 HYDRAULIC PUMPS (acf: ENG 1 pump green, ENG 2 pump yellow, PTU green <-> yellow)
 -- There is no green elec pump. The BLUE elec pump runs in AUTO when an engine
--- runs and AC power is available; the YELLOW elec pump runs when its P/B is ON.
+-- runs and AC power is available, or with the maintenance panel's BLUE PUMP OVRD ON (on the
+-- ground with no engine running); the YELLOW elec pump runs when its P/B is ON.
 function A333_hyd_elec_pumps()
 	local ac_power = simDR_bus1_volts > 20 or simDR_bus2_volts > 20
 	local engine_running = simDR_eng1_burning_fuel == 1 or simDR_eng2_burning_fuel == 1
 
 	simDR_elec_hyd_green = 0
-	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and engine_running, 1, 0)
+	simDR_elec_hyd_blue = ternary(A333_elec_pump_blue_tog_pos >= 1 and ac_power and (engine_running or A333DR_maint_blue_ovrd == 1), 1, 0)
 	simDR_elec_hyd_yellow = ternary(A333_elec_pump_yellow_tog_pos >= 1 and ac_power, 1, 0)
 
 	-- PTU P/B (the A330 green electric pump pushbutton): AUTO arms the PTU (X-Plane sets 2 while

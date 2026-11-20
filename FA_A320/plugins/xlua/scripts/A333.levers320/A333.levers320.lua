@@ -10,7 +10,18 @@
 * (with hysteresis: the axis must be 0.04 past the half-way point to change detent).
 * flap_lever_anim swings the lever to the new detent (0.1 s per detent) and flap_detent
 * (0..4) clicks it (A320.snd), only when a detent is reached.
-* (The speedbrake and thrust levers drag X-Plane's own datarefs directly.)
+* Thrust levers (A320): the lever angle (laminar/A333/levers320/thr_lever1_deg / thr_lever2_deg, deg forward of IDLE;
+* writable: the mouse drag / wheel in Cockpit.obj) runs from MAX REV (22.7 deg aft) through REV
+* IDLE (5.7 deg aft) and IDLE (0) to CL (24.7), FLX/MCT (34.5) and TOGA (44.8). Aft of IDLE is the
+* reverse range: X-Plane's reverse (prop_mode 3) with the thrust from REV IDLE to MAX REV; back
+* forward of it, forward thrust again (the reverser stows; A333.systems locks it out in flight).
+* X-Plane's reverse commands / a hardware throttle work as before: the lever follows them
+* (thr_lever_anim, the OBJ's keys: 0..1 forward = the throttle, -1 = MAX REV; it swings at
+* 60 deg/s, so selecting reverse moves it back to REV IDLE). The reverse latching lever on the
+* front of each thrust lever (rev_latch, 0 down .. 1 lifted 65 deg about its hub) is lifted while
+* the lever is aft of IDLE, as the pilot's fingers hold it to pull the lever into reverse, and
+* drops at IDLE (0.15 s).
+* (The speedbrake lever drags X-Plane's own dataref directly.)
 *****************************************************************************************
 --]]
 
@@ -83,16 +94,88 @@ end
 -- included) within 0.05 of a notch rests in it, so CL / FLX / TOGA can be found on a throttle without a detent
 -- (with the lever a little short of CL the A/THR stayed armed, the thrust low: near the stall, alpha floor).
 simDR_lev_throttle		= find_dataref("sim/cockpit2/engine/actuators/throttle_ratio")
+simDR_lev_prop_mode		= find_dataref("sim/cockpit2/engine/actuators/prop_mode")	-- 3 reverse
 local LEV_THR_NOTCH = {0.53, 0.76, 1.0}
 
 local function A320_lev_thrust_snap()
 	for e = 0, 1 do
 		local v = simDR_lev_throttle[e]
-		for _, n in ipairs(LEV_THR_NOTCH) do
+		local notches = simDR_lev_prop_mode[e] == 3 and {} or LEV_THR_NOTCH		-- no CL / MCT / TOGA notch in reverse
+		for _, n in ipairs(notches) do
 			if math.abs(v - n) < 0.05 and v ~= n then
 				simDR_lev_throttle[e] = n
 			end
 		end
+	end
+end
+
+-- thrust lever angle (deg forward of IDLE) against the throttle: CL / FLX-MCT / TOGA notches as the OBJ's keys
+local THR_KEYS = {{0, 0}, {0.53, 24.700211}, {0.76, 34.541906}, {1, 44.772641}}
+local REV_IDLE_DEG, MAX_REV_DEG = 5.7, 22.686263
+
+local function thr_to_deg(t)
+	for k = 2, #THR_KEYS do
+		local a, b = THR_KEYS[k - 1], THR_KEYS[k]
+		if t <= b[1] then return a[2] + (b[2] - a[2]) * (t - a[1]) / (b[1] - a[1]) end
+	end
+	return THR_KEYS[#THR_KEYS][2]
+end
+
+local function deg_to_thr(d)
+	for k = 2, #THR_KEYS do
+		local a, b = THR_KEYS[k - 1], THR_KEYS[k]
+		if d <= b[2] then return a[1] + (b[1] - a[1]) * (d - a[2]) / (b[2] - a[2]) end
+	end
+	return 1
+end
+
+-- the lever's angle from X-Plane's state (forward: the throttle; reverse: REV IDLE .. MAX REV)
+local function sim_lever_deg(e)
+	local t = math.max(0, math.min(1, simDR_lev_throttle[e]))
+	if simDR_lev_prop_mode[e] == 3 then return -(REV_IDLE_DEG + t * (MAX_REV_DEG - REV_IDLE_DEG)) end
+	return thr_to_deg(t)
+end
+
+-- the mouse moved a lever: forward of half-way to REV IDLE forward thrust, aft of it reverse
+local function lev_deg_get(e) if e == 0 then return LEV_thr_lever1_deg end return LEV_thr_lever2_deg end
+local function lev_deg_set(e, v) if e == 0 then LEV_thr_lever1_deg = v else LEV_thr_lever2_deg = v end end
+
+function A320_lev_thr_DRhandler()
+	for e = 0, 1 do
+		local d = math.max(-MAX_REV_DEG, math.min(THR_KEYS[#THR_KEYS][2], lev_deg_get(e)))
+		if math.abs(d - sim_lever_deg(e)) > 0.01 then
+			if d < -REV_IDLE_DEG / 2 then
+				simDR_lev_prop_mode[e] = 3
+				simDR_lev_throttle[e] = math.max(0, math.min(1, (-d - REV_IDLE_DEG) / (MAX_REV_DEG - REV_IDLE_DEG)))
+			else
+				if simDR_lev_prop_mode[e] == 3 then simDR_lev_prop_mode[e] = 1 end
+				simDR_lev_throttle[e] = deg_to_thr(math.max(0, d))
+			end
+		end
+	end
+end
+
+LEV_thr_lever1_deg		= create_dataref("laminar/A333/levers320/thr_lever1_deg", "number", A320_lev_thr_DRhandler)
+LEV_thr_lever2_deg		= create_dataref("laminar/A333/levers320/thr_lever2_deg", "number", A320_lev_thr_DRhandler)
+LEV_thr_lever_anim		= create_dataref("laminar/A333/levers320/thr_lever_anim", "array[2]")
+LEV_rev_latch			= create_dataref("laminar/A333/levers320/rev_latch", "array[2]")
+
+local function A320_lev_thr_lever()
+	local step = 60 * simDR_lev_frame_time
+	for e = 0, 1 do
+		local d = sim_lever_deg(e)
+		lev_deg_set(e, d)
+		-- the drawn lever swings to it (OBJ keys: forward the throttle ratio, aft -deg / MAX REV)
+		local cur = LEV_thr_lever_anim[e]
+		local cur_deg = cur >= 0 and thr_to_deg(cur) or cur * MAX_REV_DEG
+		if math.abs(d - cur_deg) <= step then cur_deg = d elseif d > cur_deg then cur_deg = cur_deg + step else cur_deg = cur_deg - step end
+		LEV_thr_lever_anim[e] = cur_deg >= 0 and deg_to_thr(cur_deg) or cur_deg / MAX_REV_DEG
+		-- reverse latching lever: lifted while the lever is in the reverse range
+		local lt = cur_deg < -0.3 and 1 or 0
+		local l = LEV_rev_latch[e]
+		local ls = simDR_lev_frame_time / 0.15
+		if math.abs(lt - l) <= ls then l = lt elseif lt > l then l = l + ls else l = l - ls end
+		LEV_rev_latch[e] = l
 	end
 end
 
@@ -111,6 +194,7 @@ function after_physics()
 	local dt = simDR_lev_frame_time
 	LEV_flap_disagree = lev_debounce(lev_deb.dis, simDR_lev_flap_disagree, dt)
 	LEV_flap_config = lev_debounce(lev_deb.cfg, simDR_lev_flap_config, dt)
+	A320_lev_thr_lever()
 end
 
 function flight_start()

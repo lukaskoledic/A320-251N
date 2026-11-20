@@ -14,10 +14,19 @@
 *   CONF 1+F, green dot = 2 x weight (t) + 85 kt, +1 kt per 1 000 ft above FL200.
 * The configuration follows the flap / slat surfaces (the lever request selects S / F as
 * before on the PFD).
+* Weight: VLS, F, S and green dot from the FMGC gross weight (the MCDU's ZFW + fuel on board,
+* X-Plane's fms_gross_weight; the real mass without one), as on the A320, so a wrong ZFW gives
+* wrong speeds; alpha prot / max from the real mass. laminar/A333/fmgc/gw_kg: that GW (the SD).
+* VAPP (laminar/A333/fmgc/vapp): VLS of the landing configuration + 5 kt (FULL; CONF 3 with the GPWS
+* LDG FLAP 3 pushbutton ON), the MCDU PERF APPR default without a wind correction.
 *****************************************************************************************
 --]]
 
 simDR_s320_mass			= find_dataref("sim/flightmodel/weight/m_total")
+simDR_s320_fms_gw		= find_dataref("sim/cockpit2/radios/indicators/fms_gross_weight")
+S320_gw					= create_dataref("laminar/A333/fmgc/gw_kg", "number")
+S320_vapp				= create_dataref("laminar/A333/fmgc/vapp", "number")
+A333DR_s320_ldg3		= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
 simDR_s320_handle		= find_dataref("sim/flightmodel2/controls/flap_handle_deploy_ratio")
 simDR_s320_flap			= find_dataref("sim/flightmodel2/controls/flap1_deploy_ratio")
 simDR_s320_ground		= find_dataref("sim/flightmodel/failures/onground_any")
@@ -42,8 +51,11 @@ local function vs1g(handle, flaps_out)
 end
 
 function A320_speeds320_run()
-	local w = math.max(35000, simDR_s320_mass)
+	local w_real = math.max(35000, simDR_s320_mass)
+	local w = simDR_s320_fms_gw > 0 and math.max(35000, simDR_s320_fms_gw) or w_real		-- the FMGC GW
+	S320_gw = w
 	local k = math.sqrt(w / 60000)
+	local k_real = math.sqrt(w_real / 60000)
 	local handle = simDR_s320_handle
 	local flaps_out = simDR_s320_flap > 0.01
 	local vs = vs1g(handle, flaps_out) * k
@@ -58,11 +70,13 @@ function A320_speeds320_run()
 
 	for i = 0, 9 do S320_spd[i] = -1 end
 	S320_spd[7] = vs * (st.to_conf and 1.13 or 1.23)
-	S320_spd[8] = vs * 1.10
-	S320_spd[9] = vs * 1.03
+	local vs_real = vs1g(handle, flaps_out) * k_real
+	S320_spd[8] = vs_real * 1.10
+	S320_spd[9] = vs_real * 1.03
 	S320_spd[4] = 1.23 * VS60[0] * k
 	S320_spd[3] = 1.18 * VS60_CONF1F * k
 	S320_spd[5] = 2 * w / 1000 + 85 + math.max(0, (simDR_s320_alt - 20000) / 1000)
+	S320_vapp = 1.23 * (A333DR_s320_ldg3 == 1 and VS60[2] or VS60[3]) * k + 5
 end
 
 function after_physics()

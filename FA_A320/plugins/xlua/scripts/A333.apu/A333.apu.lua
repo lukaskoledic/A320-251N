@@ -14,7 +14,8 @@
 *   then it stops (the flap closes as it runs down). MASTER SW ON again during the cooling
 *   period keeps it running.
 *   Automatic shutdown (MASTER SW FAULT until it is set OFF): APU failure, DC BAT bus lost,
-*   no fuel (no flame), fire on the ground. APU FIRE pushbutton out: shutdown, no FAULT.
+*   no fuel (no flame), fire on the ground, the maintenance panel's AUTO EXTING TEST. APU FIRE
+*   pushbutton out: shutdown, no FAULT. After an AUTO EXTING TEST no start until its RESET.
 *   APU BLEED FAULT: X-Plane's APU bleed failure (taken as a leak), the valve closes.
 *   Fuel flow (from the left inner tank): about 85 kg/h unloaded, up to 130 kg/h with the
 *   bleed in use and the generator loaded.
@@ -41,6 +42,8 @@ A333DR_apu_start_req	= find_dataref("laminar/A333/apu/start_request")
 A333DR_apu_gen_pb		= find_dataref("laminar/A333/buttons/gen_apu_pos")
 A333DR_apu_bleed_pb		= find_dataref("laminar/A333/buttons/apu_bleed_pos")
 A333DR_apu_fire_pb		= find_dataref("laminar/A333/fire/switches/apu_handle")
+A333DR_apu_exting_test	= find_dataref("laminar/A333/maint/apu_test")			-- A333.maint320
+A333DR_apu_exting_reset	= find_dataref("laminar/A333/maint/apu_reset_needed")
 A333DR_apu_dc_bat		= find_dataref("laminar/A333/ecam/elec320/dc_bat")
 
 APU_avail				= create_dataref("laminar/A333/apu/avail", "number")
@@ -72,7 +75,8 @@ function A320_apu_run()
 	-- automatic shutdown: FAULT until MASTER SW OFF
 	if master and (st.running or st.start) then
 		local no_flame = simDR_apu_tank[0] < 1
-		if simDR_apu_fail == 6 or not power or no_flame or (simDR_apu_fire == 6 and simDR_apu_on_ground == 1) then
+		if simDR_apu_fail == 6 or not power or no_flame or (simDR_apu_fire == 6 and simDR_apu_on_ground == 1)
+			or A333DR_apu_exting_test == 1 then
 			st.fault = true
 		end
 	end
@@ -94,7 +98,7 @@ function A320_apu_run()
 	-- START: latched, the starter engages once the flap is fully open, cut out at N 55 %
 	if A333DR_apu_start_req == 1 then
 		A333DR_apu_start_req = 0
-		if keep and n < 95 then st.start = true end
+		if keep and n < 95 and A333DR_apu_exting_reset == 0 then st.start = true end
 	end
 	local starter = st.start and simDR_apu_door >= 1 and n < 55
 	if keep or cool then
