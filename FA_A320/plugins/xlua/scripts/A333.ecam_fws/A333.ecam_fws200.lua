@@ -302,6 +302,13 @@ function A333_fws_global_variable_assignment()
     NAVGPWSFAULT = A333DR_fws_gpws_sys_fault == 1
     NAVGPWSTERRFAULT = A333DR_fws_gpws_terr_fault == 1
     ENGTHRLOCKED = A333DR_fws_thr_lk == 1
+    -- A320 take-off securing (checked with T.O CONFIG and at take-off power, A333.ecam_fws300)
+    local v1, vr, v2 = simDR_fws_spd_bugs[0], simDR_fws_spd_bugs[1], simDR_fws_spd_bugs[2]
+    local inserted = v1 > 0 and vr > 0 and v2 > 0
+    TOSPDNOTINS = not inserted
+    TOSPDDISAG = inserted and not (v1 <= vr and vr <= v2)
+    TOSPDLOW = inserted and not TOSPDDISAG and A333DR_fws_a320_spd[7] > 0 and v2 < A333DR_fws_a320_spd[7] - 0.5
+    FLAPMCDUDIS = simDR_fws_to_flaps > 0 and math.floor(simDR_fws_flap_handle * 4 + 0.5) ~= simDR_fws_to_flaps
     HPTUOFF = simDR_fws_hyd_ptu == 0
     ENGTHRLOCKEDCHIME = A333DR_fws_thr_lk_chime == 1
     AUTOFLTATHROFF = A333DR_fws_athr_off_msg == 1

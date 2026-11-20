@@ -15,10 +15,27 @@ An Airbus A320neo for X-Plane 12: the airframe and 3D model are a fork of the fr
 ## Credits
 
 - **Airframe and 3D model**: the [FlightGear A320](https://github.com/legoboyvdlp/A320-family) project, by Josh Davidson, Jonathan Redpath and contributors (GPL v2; see `FA_A320/README.copyright.md` and `THANKS.md`).
-- **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them, as this section does.
+- **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them, as this section does (see [`docs/laminar-permission.md`](docs/laminar-permission.md) for the permission itself). Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
 - **Aural alerts**: played at runtime from the stock A330's own FMOD sound bank (`A320.snd` references `Laminar Research/Airbus A330-300/fmod/Master Bank.bank`; this requires that default aircraft to be installed). Nothing from it is copied into this repository.
+- **Fonts and sounds**:
+  - The ECAM font `ECAMFontRegular.ttf` by FlyByWire Simulations, https://github.com/flybywiresim/aircraft (GPL).
+  - The overhead panel click "botaodepressao" by Amanda Santos, https://freesound.org/people/amandasantos/sounds/392148/ (CC0).
+  - The redrawn panel legends use Roboto, https://github.com/googlefonts/roboto (Apache License 2.0).
+- **Trademarks**: Airbus, A320 and the airline names and liveries belong to their owners. This is a free simulator add-on, not affiliated with or endorsed by them.
+- This project is free and open source under the GNU GPL v2 and may not be sold.
 
 See also [`docs/licenc-es-szerzoi-jog.md`](docs/licenc-es-szerzoi-jog.md) (Hungarian) for the fuller licensing background.
+
+### References
+
+The systems were matched to the real A320 from public documentation, mainly:
+
+- FlyByWire Simulations A32NX documentation (flight deck panels, flight guidance, autoland): https://docs.flybywiresim.com/pilots-corner/a32nx/
+- Airbus Safety First, "The Take-Off Securing Function" (T.O CONFIG / take-off data checks): https://safetyfirst.airbus.com/app/themes/mh_newsdesk/documents/archives/the-take-off-securing-function.pdf
+- Airbus Safety First, "A Focus on the Landing Flare": https://safetyfirst.airbus.com
+- A320 maintenance panel (50VU) descriptions: https://www.aviationhunt.com/a320-maintenance-panel/
+
+These are not Airbus operational documents; the aircraft is for simulation only.
 
 ## Original version (Flightgear)
 

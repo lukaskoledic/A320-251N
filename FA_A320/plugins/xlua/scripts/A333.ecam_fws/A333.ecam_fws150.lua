@@ -761,6 +761,29 @@ A333_ewd_msg.ENG_THRUST_LOCKED.MsgLine = {
 	{MsgColor = 4, MsgText = ' -THR LEVERS.........MOVE', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
 }
 
+-- A320 take-off securing (MCDU take-off data)
+A333_ewd_msg.TO_SPEEDS_NOT_INSERTED = newEWDwarningMessage('TO_SPEEDS_NOT_INSERTED', 'T.O$1', 'T.O', 'SPEEDS NOT INSERTED', 1, 0, 1, 0, 1, 2, 2, 0, 2, 1360)
+A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.Inhibit = {0,0,0,0,1,1,1,1,0,0}
+A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.CmdInputs = ':CLR:RCL:EC:'
+A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.MsgLine = {}
+
+A333_ewd_msg.TO_V1_VR_V2_DISAGREE = newEWDwarningMessage('TO_V1_VR_V2_DISAGREE', 'T.O$2', 'T.O', 'V1/VR/V2 DISAGREE', 1, 0, 1, 0, 1, 2, 2, 0, 2, 1361)
+A333_ewd_msg.TO_V1_VR_V2_DISAGREE.Inhibit = {0,0,0,0,1,1,1,1,0,0}
+A333_ewd_msg.TO_V1_VR_V2_DISAGREE.CmdInputs = ':CLR:RCL:EC:'
+A333_ewd_msg.TO_V1_VR_V2_DISAGREE.MsgLine = {}
+
+A333_ewd_msg.TO_SPEEDS_TOO_LOW = newEWDwarningMessage('TO_SPEEDS_TOO_LOW', 'T.O$3', 'T.O', 'SPEEDS TOO LOW', 1, 0, 1, 0, 1, 2, 2, 0, 2, 1362)
+A333_ewd_msg.TO_SPEEDS_TOO_LOW.Inhibit = {0,0,0,0,1,1,1,1,0,0}
+A333_ewd_msg.TO_SPEEDS_TOO_LOW.CmdInputs = ':CLR:RCL:EC:'
+A333_ewd_msg.TO_SPEEDS_TOO_LOW.MsgLine = {
+	{MsgColor = 4, MsgText = ' -TOW AND T.O DATA..CHECK', MsgVisible = 0, MsgCleared = 0, MsgStatus = 0}
+}
+
+A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE = newEWDwarningMessage('FCTL_FLAP_MCDU_DISAGREE', 'F/CTL$9', 'F/CTL', 'FLAP/MCDU DISAGREE', 1, 0, 1, 0, 1, 2, 2, 12, 2, 1363)
+A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.Inhibit = {0,0,0,0,1,1,1,1,0,0}
+A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.CmdInputs = ':CLR:RCL:EC:'
+A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.MsgLine = {}
+
 A333_ewd_msg.AUTO_FLT_ATHR_OFF = newEWDwarningMessage('AUTO_FLT_ATHR_OFF', 'AUTO FLT$1', 'AUTO FLT', 'A/THR OFF', 1, 0, 1, 0, 1, 2, 2, 0, 2, 4496)
 A333_ewd_msg.AUTO_FLT_ATHR_OFF.Inhibit = {0,0,0,0,0,0,0,0,0,0}
 A333_ewd_msg.AUTO_FLT_ATHR_OFF.CmdInputs = ':CLR:RCL:C:EC:'

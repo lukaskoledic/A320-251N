@@ -1804,6 +1804,13 @@ function A333_ewd_msg.CAB_PR_LDG_ELEV_FAULT.Action()
 
 end
 
+function A333_ewd_msg.TO_SPEEDS_NOT_INSERTED.Action() end
+function A333_ewd_msg.TO_V1_VR_V2_DISAGREE.Action() end
+function A333_ewd_msg.TO_SPEEDS_TOO_LOW.Action()
+	A333_ewd_msg.TO_SPEEDS_TOO_LOW.MsgLine[1].MsgStatus = 1
+end
+function A333_ewd_msg.FCTL_FLAP_MCDU_DISAGREE.Action() end
+
 function A333_ewd_msg.ENG_THRUST_LOCKED.Action()
 
 	A333_ewd_msg.ENG_THRUST_LOCKED.MsgLine[1].MsgStatus = 1
