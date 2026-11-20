@@ -1,6 +1,6 @@
 # A320
 
-This is the repository for the A320 for X-Plane 12.
+This is a repository for the A320 for X-Plane 12.
 
 *Magyar verzió: [`README.hu.md`](README.hu.md).*
 
