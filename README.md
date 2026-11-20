@@ -27,3 +27,7 @@ It's a fork of the A320 from Flightgear. You can find the Flightgear A320 at: ht
 ## Development
 
 For the detailed change log, known caveats, build/development instructions and the in-simulator testing checklist, see [`docs/development-notes.md`](docs/development-notes.md).
+
+## Contributors wanted
+
+We're also looking for collaborators! If you're into X-Plane 12, Lua/XLua scripting, Airbus systems or 3D modelling and want to help improve this free, open-source A320, feel free to reach out or open an issue/MR on the GitLab repo.
