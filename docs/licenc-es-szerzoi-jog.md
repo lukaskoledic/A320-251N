@@ -9,7 +9,7 @@ A repó gyökerében és a `FA_A320` mappában is van `LICENSE`, mindkettő GPL 
 A GPL v2 megengedi, hogy módosítsd és újra közzétedd. A feltételek:
 
 - a licencet és a szerzői jogi megjegyzéseket benne kell hagyni (`LICENSE`, `README.copyright.md`, `THANKS.md`);
-- jelezni kell, mit változtattál (ezt a README „2. Changes” része már megteszi);
+- jelezni kell, mit változtattál (ezt a `docs/development-notes.md` „1. Changes” része már megteszi);
 - a forrásnak elérhetőnek kell lennie (ez egy nyílt repóval megoldott);
 - a saját hozzáadásaid is GPL v2 alá kerülnek, tehát mások is szabadon felhasználhatják.
 
@@ -17,10 +17,10 @@ A `THANKS.md` még két külső elemet sorol fel: egy CC0 licencű hangot és a 
 
 ## A Laminar Research scriptjei – engedély megvan (2026. november)
 
-- A 84 Lua scriptből 52 fejlécében ez áll: `COPYRIGHT © 2021, 2022 Alex Unruh / LAMINAR RESEARCH - ALL RIGHTS RESERVED`. Ezek az X-Plane 12 gyári A330-asából jönnek (az `A333.*` modulok).
-- A Laminar Research **engedélyt adott** arra, hogy ezeket a scripteket használjuk, módosítsuk, és a gépet az x-plane.org-on közzétegyük. Az engedély szövege: `docs/laminar-permission.md`.
+- A 84 Lua scriptből mindegyik fejlécében ez áll: `COPYRIGHT © 2021, 2022 Alex Unruh / LAMINAR RESEARCH - ALL RIGHTS RESERVED` (32 fájlban a "LAMINAR" szó szóközökkel van tördelve a fejlécben, ezért egy egyszerű keresés csak 52-t talál meg belőle). Ezek az X-Plane 12 gyári A330-asából jönnek (az `A333.*` modulok).
+- A Laminar Research **engedélyt adott** arra, hogy ezeket a scripteket használjuk, módosítsuk, és a gépet az x-plane.org-on közzétegyük. Az engedély szövege: [`docs/laminar-permission.md`](laminar-permission.md).
 - **Feltételek:**
-  - **Hivatkozás:** a README-ben és a letöltési oldalon egyértelműen ki kell írni, hogy ezek a scriptek a Laminar Research X-Plane 12 A330-ából származnak. A README-ben ez az 1.4-es szakasz; a letöltési oldalra is fel kell tenni.
+  - **Hivatkozás:** a README-ben és a letöltési oldalon egyértelműen ki kell írni, hogy ezek a scriptek a Laminar Research X-Plane 12 A330-ából származnak. Ez megtörtént: lásd a gyökér [`README.md`](../README.md) Credits szakaszát és a GitLab release leírását.
   - **Ingyenes:** a gép nem adható el.
   - **Nyílt forrás:** a projektnek nyílt forrásúnak kell maradnia (bármilyen nyílt licenc jó; nálunk GPL v2, a GitLab-repó).
 - A scriptek fejlécében a copyright-sor maradjon benne.
@@ -33,4 +33,4 @@ A `THANKS.md` még két külső elemet sorol fel: egy CC0 licencű hangot és a 
 
 ## Kisebb kockázat – védjegyek
 
-Az Airbus név és a légitársasági festések (Lufthansa, British Airways, Delta, Qatar stb.) védjegyek. Ingyenes szimulátoros kiegészítőknél ezt általában eltűrik; a README 1.4-es szakasza tartalmazza a nyilatkozatot, hogy nincs kapcsolat a cégekkel, és nem hivatalos termék.
+Az Airbus név és a légitársasági festések (Lufthansa, British Airways, Delta, Qatar stb.) védjegyek. Ingyenes szimulátoros kiegészítőknél ezt általában eltűrik; a README Credits szakasza tartalmazza a nyilatkozatot, hogy nincs kapcsolat a cégekkel, és nem hivatalos termék.
