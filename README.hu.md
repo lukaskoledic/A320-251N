@@ -1,0 +1,29 @@
+# A320
+
+Ez az X-Plane 12-höz készült A320 repója.
+
+*English version: [`README.md`](README.md).*
+
+## Telepítés
+
+A telepítéshez töltsd le az `A320-<verzió>.zip` fájlt a projekt **Releases** oldaláról, csomagold ki az X-Plane `Aircraft` mappájába (a `FA_A320` gép mappát tartalmazza), majd indítsd el az X-Plane-t.
+
+## A gépről
+
+Airbus A320neo X-Plane 12-höz: a sárkányszerkezet és a 3D modell az ingyenes FlightGear A320 egy forkja, a pilótafülke rendszerlogikáját pedig az X-Plane 12 saját, gyári Airbus-logikájából kiindulva alakítottuk át, hogy A320-asként viselkedjen, ne A330-asként, amiből átemelték. Ingyenes és nyílt forráskódú (GPL v2).
+
+## Köszönet / szerzői jogok
+
+- **Sárkányszerkezet és 3D modell**: a [FlightGear A320](https://github.com/legoboyvdlp/A320-family) projektből, Josh Davidson, Jonathan Redpath és közreműködőik munkája (GPL v2; lásd `FA_A320/README.copyright.md` és `THANKS.md`).
+- **Rendszerlogika (XLua scriptek) és műszergrafikák**: az X-Plane 12 gyári Airbus A330-asából származnak, a **Laminar Research** munkája. Ezeket a Laminar Research engedélyével használjuk és módosítjuk itt, azzal a feltétellel, hogy a gép ingyenes és nyílt forráskódú marad, és a Laminar Research nevét feltüntetjük forrásukként, ahogy ez a szakasz is teszi.
+- **Hangjelzések**: futásidőben az X-Plane 12 gyári A330-asának saját FMOD hangbankjából szólalnak meg (az `A320.snd` a `Laminar Research/Airbus A330-300/fmod/Master Bank.bank` fájlra hivatkozik; ehhez a gyári gépnek telepítve kell lennie). Semmi nincs belőle átmásolva ebbe a repóba.
+
+Lásd még: [`docs/licenc-es-szerzoi-jog.md`](docs/licenc-es-szerzoi-jog.md) a licencelés részletesebb hátteréhez.
+
+## Eredeti verzió (Flightgear)
+
+A gép a Flightgear A320 egy forkja. A Flightgear A320 itt található: https://github.com/legoboyvdlp/A320-family
+
+## Fejlesztés
+
+A részletes changelogért, az ismert hiányosságokért, a build/fejlesztési útmutatóért és a szimulátorban elvégzendő teszt-ellenőrzőlistáért lásd: [`docs/development-notes.md`](docs/development-notes.md) (angol nyelven).
