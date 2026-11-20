@@ -1428,8 +1428,15 @@ end
 
 --function before_physics()
 
+-- FCU altitude window (A320): 100 .. 49 000 ft; the ALT knob stops there (X-Plane let it go far higher)
+local function A320_fcu_alt_limits()
+	if simDR_exped_alt_dial > 49000 then simDR_exped_alt_dial = 49000
+	elseif simDR_exped_alt_dial < 100 then simDR_exped_alt_dial = 100 end
+end
+
 function after_physics()
 
+	A320_fcu_alt_limits()
 	A333_autopilot_monitor_AI()
 	A333_autopilot()
 	A320_nav_arm()
