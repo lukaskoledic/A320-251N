@@ -19,6 +19,28 @@ You can find more liveries at: https://github.com/legoboyvdlp/A320-family-liveri
 I encourage everyone to also try the Flightgear A320, they have a very good system simulation and sounds.
 The aouthors of the Flightgear version are in the Thanks.md file. Please show them some respect.
 
+## 1.4 Credits and licences
+
+- **Aircraft systems scripts: from the X-Plane 12 Airbus A330 by Laminar Research** (https://www.x-plane.com). The XLua scripts `A333.*` in `FA_A320/plugins/xlua/scripts` come from the default X-Plane 12 A330-300 (© Alex Unruh / Laminar Research), modified and extended for the A320. They are used and published with Laminar Research's permission, on the condition that the aircraft stays free and open source and this credit is given (`docs/laminar-permission.md`). Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
+- **3D model:** the FlightGear A320 family, https://github.com/legoboyvdlp/A320-family (GPL v2, `FA_A320/LICENSE`, authors in `FA_A320/README.copyright.md` and `FA_A320/THANKS.md`).
+- **Fonts and sounds:**
+  - The ECAM font `ECAMFontRegular.ttf` by FlyByWire Simulations, https://github.com/flybywiresim/aircraft (GPL).
+  - The overhead panel click "botaodepressao" by Amanda Santos, https://freesound.org/people/amandasantos/sounds/392148/ (CC0).
+  - The redrawn panel legends use Roboto, https://github.com/googlefonts/roboto (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0).
+- **This project** is free and open source under the GNU GPL v2 (`LICENSE`, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html); it may not be sold.
+- **Trademarks:** Airbus, A320 and the airline names and liveries belong to their owners. This is a free simulator add-on, not affiliated with or endorsed by them.
+
+### References
+
+The systems were matched to the real A320 from public documentation, mainly:
+
+- FlyByWire Simulations A32NX documentation (flight deck panels, flight guidance, autoland): https://docs.flybywiresim.com/pilots-corner/a32nx/
+- Airbus Safety First, "The Take-Off Securing Function" (T.O CONFIG / take-off data checks): https://safetyfirst.airbus.com/app/themes/mh_newsdesk/documents/archives/the-take-off-securing-function.pdf
+- Airbus Safety First, "A Focus on the Landing Flare": https://safetyfirst.airbus.com
+- A320 maintenance panel (50VU) descriptions: https://www.aviationhunt.com/a320-maintenance-panel/
+
+These are not Airbus operational documents; the aircraft is for simulation only.
+
 # 2. Changes
 
 Changes made in this repository on top of the original MAD-Simulations upload (2024-05-30):
@@ -416,6 +438,7 @@ Found by `luacheck` and by reviewing the scripts:
   - HYD LEAK MEASUREMENT VALVES G / B / Y: guarded, pushed in = valve open; released: white OFF (the legends now read OFF), the system no longer supplies the primary flight controls: the F/CTL page's ailerons (G + B), elevators (L B + G, R Y + G), rudder (G B Y) and THS (G + Y; it used the A330's B + Y) go amber without it, and an aileron or elevator with none of its systems (above 1450 psi through an open valve) is held as with its computers lost (`A333.fctl`; with G and B OFF both ailerons and the left elevator, the right one still on yellow). The rudder only on the ECAM: X-Plane has no rudder actuator failure.
   - APU AUTO EXTING TEST: held on the ground with the APU MASTER SW ON: the APU fire warning (as the fire panel's TEST), the APU shuts down (MASTER SW FAULT), the green OK light comes on after 1 s. Afterwards the APU cannot be started until RESET is pushed (`apu_reset_needed`); RESET goes in 1.5 mm while held, as the other pushbuttons.
   - ENG FADEC GND PWR 1 / 2: guarded, blue ON light (new): on the ground the FADEC is supplied with the engine shut down (engine data instead of amber XX) unless the ENG FIRE pushbutton is released.
+- **Thrust levers into the reverse range** (`A333.levers320.lua`, `objects/FDMain.obj`, `Cockpit.obj`): the levers had keys for reverse but followed X-Plane's `throttle_jet_rev_ratio`, which is 0 at reverse idle, so selecting reverse left them at IDLE, and the mouse could not move them aft of IDLE. Now they follow the lever angle `laminar/A333/levers320/thr_lever1_deg` / `thr_lever2_deg` (deg forward of IDLE; `thr_lever_anim` draws it, swinging at 60 deg/s): forward IDLE 0, CL 24.7, FLX/MCT 34.5, TOGA 44.8; aft REV IDLE 5.7 and MAX REV 22.7 deg, the reverse thrust between them. Dragging a lever aft of IDLE (or the mouse wheel, 1 deg per step) selects reverse (X-Plane's `prop_mode` 3) for that engine, forward again stows it; X-Plane's reverse commands and a hardware throttle move the levers the same way (reverse selected: the lever goes back to REV IDLE). No CL / MCT / TOGA notch snapping in the reverse range. The reversers still deploy only on the ground (A333.systems). The reverse latching lever on the front of each thrust lever (`laminar/A333/levers320/rev_latch`) lifts 65 deg about its hub while the lever is aft of IDLE, as held by the pilot's fingers, and drops at IDLE (0.15 s).
 - **MCDU data used as on the A320** (`A333.fmgc320.lua`, `A320.acf`): X-Plane's built-in Airbus MCDU (INIT, F-PLN, PERF, PROG, RAD NAV, FUEL PRED ...) stays; what is entered in it now acts as on the A320:
   - THR RED (PERF TAKE OFF): LVR CLB flashes from the thrust reduction altitude (`fms_thrust_reduction_alt`, `laminar/A333/fmgc/thr_red_alt_ft`); it used the acceleration altitude, which is separate on the A320 (ACC: the speed target). Without a THR RED the acceleration altitude as before.
   - TRANS ALT / TRANS LVL: climbing through the transition altitude with QNH still set, the PFD's QNH setting flashes until STD is selected; descending through the transition level with STD still set, STD flashes until QNH is selected; each PFD for its own setting (`laminar/A333/barometer/capt_baro_vis` / `fo_baro_vis`, groups round the baro elements). Without a flight plan the MCDU's default 18 000 ft.
@@ -715,6 +738,8 @@ Before testing: Lua changes need *Plugins → XLua → Reload Scripts*, `.obj` /
   Expected: EXP CLB, then EXP DES in green in the FMA's second column (same letters as OP CLB); a second press or the altitude capture goes back to OP CLB / OP DES or ALT*.
 - [ ] **MCDU take-off data and approach speeds (reload the aircraft):** on the ground, push T.O CONFIG with no V-speeds; then V1 > VR; then a V2 well below the PFD's VLS; then T.O FLAPS 2 on PERF TAKE OFF with the lever at 1; enter a ZFW 10 t too low and look at the SD's GW and the PFD's VLS. In flight in descent, managed speed: PERF, ACTIVATE APPR PHASE, CONFIRM; extend the flaps step by step.
   Expected: T.O SPEEDS NOT INSERTED, T.O V1/VR/V2 DISAGREE, T.O SPEEDS TOO LOW, F/CTL FLAP/MCDU DISAGREE in turn (amber, single chime); the GW and VLS follow the entered ZFW; after CONFIRM APPR PHASE the managed target goes green dot, S, F, F, VAPP as the flaps come out (without the approach phase it stays at the descent speed, capped by VFE - 5).
+- [ ] **Thrust lever reverse (reload the aircraft):** on the ground, engines running: drag a thrust lever aft of IDLE with the mouse, further to full aft, then forward to IDLE; then select reverse with X-Plane's reverse command (key) and move the throttle.
+  Expected: aft of IDLE the lever stops at REV IDLE (5.7 deg) with the reverser deploying and its latching lever lifted, full aft MAX REV; forward to IDLE the reverser stows and the latching lever drops; with the reverse command the levers go to REV IDLE and move aft with the throttle.
 - [ ] **MCDU THR RED / TRANS ALT (reload the aircraft):** enter THR RED and ACC on PERF TAKE OFF (e.g. 1500 / 3000 ft above the field) and a TRANS ALT; take off with the A/THR, climb through the transition altitude with QNH set; later descend through the transition level with STD set.
   Expected: LVR CLB flashes from THR RED (not ACC); the QNH setting flashes above TRANS ALT until STD is pulled; STD flashes below TRANS LVL until QNH is pushed; on each PFD by its own setting.
 - [ ] **Maintenance panel (reload the aircraft):** on the ground, aircraft powered, engines off: push SVCE INT OVRD and AVIONICS COMPT LT; open the BLUE PUMP OVRD guard and push it (HYD page); open a LEAK MEASUREMENT guard and release the valve (F/CTL page), the same for all three; open a FADEC GND PWR guard and push it (ENG page); APU MASTER SW ON, hold AUTO EXTING TEST, then try an APU start, push RESET and start; with the PASSENGER SYS ON light lit (MASK MAN ON) push TMR RESET; ANN LT TEST.

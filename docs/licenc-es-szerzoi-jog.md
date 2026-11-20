@@ -15,21 +15,22 @@ A GPL v2 megengedi, hogy módosítsd és újra közzétedd. A feltételek:
 
 A `THANKS.md` még két külső elemet sorol fel: egy CC0 licencű hangot és a FlyByWire ECAM betűtípusát (GPL). Ezek rendben vannak.
 
-## A probléma – a Laminar Research kódja
+## A Laminar Research scriptjei – engedély megvan (2026. november)
 
-- A 84 Lua scriptből 52 fejlécében ez áll: `COPYRIGHT © 2021, 2022 Alex Unruh / LAMINAR RESEARCH - ALL RIGHTS RESERVED`. Ezek az X-Plane gyári A330-asából jönnek (az `A333.*` modulok). Az „All rights reserved” azt jelenti, hogy **nem nyílt forrásúak**, és szigorúan véve az engedélyük nélkül nem terjeszthetők, módosítva sem.
-- A README szerint a műszerkijelzők is a Laminartól vannak. Valószínűleg ide tartoznak a `cockpit_3d` grafikái és talán az `fmod` hangfájlok egy része is. Az `A320.snd` például közvetlenül a gyári A330 hangbankjára hivatkozik.
-- Hogy az eredeti feltöltő (MAD-Simulations) már nyilvánosan közzétette, az nem ad jogot a terjesztésükre.
-- Ráadásul a GPL elvileg nem engedi, hogy egy GPL-es művet „minden jog fenntartva” részekkel együtt terjessz. Az, hogy a külön Lua fájlok „egyszerű egymás mellé rakásnak” számítanak-e, vitatható.
+- A 84 Lua scriptből 52 fejlécében ez áll: `COPYRIGHT © 2021, 2022 Alex Unruh / LAMINAR RESEARCH - ALL RIGHTS RESERVED`. Ezek az X-Plane 12 gyári A330-asából jönnek (az `A333.*` modulok).
+- A Laminar Research **engedélyt adott** arra, hogy ezeket a scripteket használjuk, módosítsuk, és a gépet az x-plane.org-on közzétegyük. Az engedély szövege: `docs/laminar-permission.md`.
+- **Feltételek:**
+  - **Hivatkozás:** a README-ben és a letöltési oldalon egyértelműen ki kell írni, hogy ezek a scriptek a Laminar Research X-Plane 12 A330-ából származnak. A README-ben ez az 1.4-es szakasz; a letöltési oldalra is fel kell tenni.
+  - **Ingyenes:** a gép nem adható el.
+  - **Nyílt forrás:** a projektnek nyílt forrásúnak kell maradnia (bármilyen nyílt licenc jó; nálunk GPL v2, a GitLab-repó).
+- A scriptek fejlécében a copyright-sor maradjon benne.
+- **Figyelmeztetés a Laminartól:** a gyári A330 scriptjeit gyakran frissítik, és egy szimulátorfrissítés megváltoztathatja azt a logikát, amire épülnek. Érdemes ezt szem előtt tartani.
+
+## Ami még nyitott
+
+- **Műszerkijelzők grafikája:** a README szerint a műszerkijelzők is a Laminartól vannak (valószínűleg a `cockpit_3d` grafikák). Az engedély csak a Lua scriptekről szól, ezekre külön rá kell kérdezni a Laminarnál, vagy le kell cserélni őket.
+- **Hangok:** az `A320.snd` a gyári A330 saját hangbankjára hivatkozik a felhasználó X-Plane-telepítésében (ezt nem csomagoljuk, rendben van). Az `fmod` mappában lévő négy bankfájl (`Master Bank`, `Dynamics`, `PWEngines`, `Weather`) nem egyezik a mostani gyári A330-éval; hogy honnan származnak, nem tudjuk biztosan, érdemes utánajárni.
 
 ## Kisebb kockázat – védjegyek
 
-Az Airbus név és a légitársasági festések (Lufthansa, British Airways, Delta, Qatar stb.) védjegyek. Ingyenes szimulátoros kiegészítőknél ezt általában eltűrik, de érdemes egy rövid nyilatkozatot írni a README-be, hogy nincs kapcsolat a cégekkel, és nem hivatalos termék.
-
-## Lehetőségek, a legbiztosabbal kezdve
-
-1. **Engedélyt kérsz a Laminar Researchtől** a módosított A330-as scriptek és grafikák terjesztésére. Ez a legegyszerűbb, ha igent mondanak.
-2. **Csak a saját és a GPL-es részeket teszed közzé**, a Laminar-fájlokat kihagyod vagy újraírod. Ez a legbiztosabb, de sok munka, mert a rendszerlogika nagy része ezekre épül.
-3. **Kiadod, ahogy most van.** Sok hasonló ingyenes mod így jelenik meg, és nem mindig van belőle baj, de jogilag ez a legbizonytalanabb.
-
-Ha nagyon fontos, kérdezz meg egy jogászt, vagy írj közvetlenül a Laminarnak. Ha szeretnéd, összegyűjthető, pontosan mely fájlok vannak Laminar-copyright alatt, és a README-be megírható a licenc- és védjegy-nyilatkozat.
+Az Airbus név és a légitársasági festések (Lufthansa, British Airways, Delta, Qatar stb.) védjegyek. Ingyenes szimulátoros kiegészítőknél ezt általában eltűrik; a README 1.4-es szakasza tartalmazza a nyilatkozatot, hogy nincs kapcsolat a cégekkel, és nem hivatalos termék.

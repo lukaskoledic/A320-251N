@@ -174849,7 +174849,7 @@ IDX	84945
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.01829	-0.00710	2.16930	-0.01829	-0.00710	2.16930	0	0	none
-	ANIM_rotate_begin	1	0	0	sim/cockpit2/engine/actuators/throttle_jet_rev_ratio[0]
+	ANIM_rotate_begin	1	0	0	laminar/A333/levers320/thr_lever_anim[0]
 	ANIM_rotate_key	-1	22.686263
 	ANIM_rotate_key	0	0.000000
 	ANIM_rotate_key	0.53	-24.700211
@@ -174865,7 +174865,7 @@ IDX	84945
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.01720	-0.00730	2.16700	0.01720	-0.00730	2.16700	0	0	none
-	ANIM_rotate_begin	1	0	0	sim/cockpit2/engine/actuators/throttle_jet_rev_ratio[1]
+	ANIM_rotate_begin	1	0	0	laminar/A333/levers320/thr_lever_anim[1]
 	ANIM_rotate_key	-1	22.686263
 	ANIM_rotate_key	0	0.000000
 	ANIM_rotate_key	0.53	-24.700211
@@ -174883,11 +174883,11 @@ IDX	84945
 	TRIS	83328 72
 	ATTR_manip_drag_xy	hand	300	300	-1	1	-1	1	laminar/A333/sidestick/mouse_roll	laminar/A333/sidestick/mouse_fwd	F/O Sidestick (mouse): drag left / right, up (push) / down (pull); back to the middle to let go
 	TRIS	83400 72
-	ATTR_manip_drag_rotate	hand	-0.01829	-0.00710	2.16930	-1	0	0	0	44.772641	0	0	1	0	0	sim/cockpit2/engine/actuators/throttle_ratio[0]	none	Thrust lever 1 (drag round): forward / aft, or the mouse wheel
-	ATTR_manip_wheel	0.05
+	ATTR_manip_drag_rotate	hand	-0.01829	-0.00710	2.16930	-1	0	0	-22.686263	44.772641	0	-22.686263	44.772641	0	0	laminar/A333/levers320/thr_lever1_deg	none	Thrust lever 1 (drag round): forward / aft, aft of IDLE reverse (REV IDLE, MAX REV), or the mouse wheel
+	ATTR_manip_wheel	1.0
 	TRIS	82056 624
-	ATTR_manip_drag_rotate	hand	0.01720	-0.00730	2.16700	-1	0	0	0	44.772641	0	0	1	0	0	sim/cockpit2/engine/actuators/throttle_ratio[1]	none	Thrust lever 2 (drag round): forward / aft, or the mouse wheel
-	ATTR_manip_wheel	0.05
+	ATTR_manip_drag_rotate	hand	0.01720	-0.00730	2.16700	-1	0	0	-22.686263	44.772641	0	-22.686263	44.772641	0	0	laminar/A333/levers320/thr_lever2_deg	none	Thrust lever 2 (drag round): forward / aft, aft of IDLE reverse (REV IDLE, MAX REV), or the mouse wheel
+	ATTR_manip_wheel	1.0
 	TRIS	82680 624
 	ATTR_manip_none
 	ATTR_shiny_rat	0.60000002
