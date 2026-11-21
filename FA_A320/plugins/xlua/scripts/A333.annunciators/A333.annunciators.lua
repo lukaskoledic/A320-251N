@@ -125,7 +125,7 @@ simDR_bus1_volts				= find_dataref("sim/cockpit2/electrical/bus_volts[0]")
 simDR_bus2_volts				= find_dataref("sim/cockpit2/electrical/bus_volts[1]")
 
 simDR_acceleration				= find_dataref("sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot")
-simDR_auto_brake				= find_dataref("sim/cockpit2/switches/auto_brake_level")
+simDR_auto_brake				= find_dataref("laminar/A333/autobrake/level")		-- A333.autobrk320 (X-Plane's autobrake is kept off)
 
 simDR_brake_temp_left			= find_dataref("sim/flightmodel2/gear/brake_absorbed_rat[1]")
 simDR_brake_temp_right			= find_dataref("sim/flightmodel2/gear/brake_absorbed_rat[2]")

@@ -210,6 +210,7 @@ simDR_sb_elev_fail_dn				= find_dataref("sim/operation/failures/rel_elv_D")
 simDR_override_wheel_steer			= find_dataref("sim/operation/override/override_wheel_steer")
 simDR_nose_tire_steer				= find_dataref("sim/flightmodel/parts/tire_steer_act[0]")
 simDR_rudder_pedals					= find_dataref("sim/cockpit2/controls/yoke_heading_ratio")
+simDR_joy_axis_value				= find_dataref("sim/joystick/joy_mapped_axis_value")	-- [37] nosewheel tiller axis
 
 simDR_EFIS_map_mode					= find_dataref("sim/cockpit2/EFIS/map_mode")
 simDR_EFIS_map_HSI_mode				= find_dataref("sim/cockpit2/EFIS/map_mode_is_HSI")
@@ -315,7 +316,7 @@ simDR_engine2_starter_running		= find_dataref("sim/flightmodel2/engines/starter_
 
 simDR_parking_brake					= find_dataref("sim/cockpit2/controls/parking_brake_ratio")
 
-simDR_auto_brake					= find_dataref("sim/cockpit2/switches/auto_brake_level")
+simDR_auto_brake					= find_dataref("laminar/A333/autobrake/level")		-- A333.autobrk320 (X-Plane's autobrake is kept off)
 simDR_brake_fan						= find_dataref("sim/cockpit2/controls/brake_fan_on")
 
 simDR_engine1_hyd_green				= find_dataref("sim/cockpit2/hydraulics/actuators/engine_pumpA[0]")
@@ -4733,6 +4734,11 @@ A333CMD_armrest_fo_in_toggle			= create_command("laminar/A333/seats/armrest_fo_i
 A333CMD_armrest_fo_out_toggle			= create_command("laminar/A333/seats/armrest_fo_out_toggle", "F/O outboard armrest up/down", A333_armrest_fo_out_toggle_CMDhandler)
 A333CMD_pedals_disc_capt				= create_command("laminar/A333/buttons/pedals_disc_capt", "Captain PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_capt_CMDhandler)
 A333CMD_pedals_disc_fo					= create_command("laminar/A333/buttons/pedals_disc_fo", "F/O PEDALS DISC (hold): pedals do not steer the nose wheel", A333_pedals_disc_fo_CMDhandler)
+-- not on the A320: the rudder / yaw axis also works the tiller (for a joystick without a spare tiller axis)
+function A333_rudder_tiller_toggle_CMDhandler(phase, duration)
+	if phase == 0 then A333_rudder_tiller = 1 - A333_rudder_tiller end
+end
+A333CMD_rudder_tiller_toggle			= create_command("laminar/A333/controls/rudder_tiller_toggle", "Rudder / yaw axis also steers as the tiller (not on the A320; for joysticks without a tiller axis)", A333_rudder_tiller_toggle_CMDhandler)
 A333CMD_cabin_fan_tog					= create_command("laminar/A333/buttons/cabin_fan_tog", "Cabin Fans ON/OFF", A333_cabin_fan_togCMDhandler)
 
 A320CMD_door_video_sd				= create_command("laminar/A333/buttons/cockpit_door_video_toggle", "COCKPIT DOOR VIDEO on the lower ECAM", A320_door_video_sd_CMDhandler)
@@ -5756,12 +5762,19 @@ end
 --   pedals: up to 6 deg up to 40 kt, fading out to 0 at 130 kt; disconnected while either
 --     PEDALS DISC pushbutton (one on each tiller) is held
 --   the nose wheel follows at up to 20 deg/s (hydraulic actuator)
+--   a hardware tiller: X-Plane's joystick axis "Nosewheel tiller" (mapped axis 37), -1 .. 1 = 75 deg left .. right,
+--     added to the cockpit tillers (it is not seen by X-Plane's own steering, which this script overrides)
+--   laminar/A333/controls/rudder_tiller (command rudder_tiller_toggle, off by default, not on the A320): the rudder /
+--     yaw axis also works the tiller, for a joystick without a spare tiller axis
 -- Otherwise X-Plane has the nose wheel (free castor with N/W STRG off; towing / pushback
 -- with the engines off; the autopilot during roll-out). The switch also switches the
 -- anti-skid (acf_has_abs); autobrake cannot be armed while it is off.
 A333_nws_overriding = 0
 A333_nws_angle = 0
 A333_nws_rate = 20		-- deg/s, hydraulic steering actuator
+A333_rudder_tiller = create_dataref("laminar/A333/controls/rudder_tiller", "number")
+A333_tiller_hw_deg = create_dataref("laminar/A333/controls/tiller_hw_deg", "number")	-- the hardware tiller axis (deg)
+A333_tiller_capt_anim = create_dataref("laminar/A333/controls/tiller_capt_anim", "number")	-- the captain's hand wheel drawn: mouse + hardware
 
 -- tiller = {deg, last (value written here), touched (time of the last turn)}
 A333_tiller_capt = {last = 0, touched = 0}
@@ -5786,7 +5799,17 @@ function A333_nose_wheel_steering()
 	end
 	A333_tiller_capt_deg = A333_tiller_spring(A333_tiller_capt_deg, A333_tiller_capt)
 	A333_tiller_fo_deg = A333_tiller_spring(A333_tiller_fo_deg, A333_tiller_fo)
-	A333_tiller_deg = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_fo_deg))
+	local hw = 0
+	-- the axis value is used whatever joy_mapped_axis_avail says: it dropped to 0 now and then with a tiller axis
+	-- assigned and moved (the nose wheel ran back to centre); without a tiller axis the value stays 0
+	hw = simDR_joy_axis_value[37] * 75
+	-- the rudder as a tiller is a pedal input: PEDALS DISC (either tiller) disconnects it too
+	if A333_rudder_tiller == 1 then
+		hw = hw + simDR_rudder_pedals * 75 * (1 - math.max(A333_pedals_disc_capt_pos, A333_pedals_disc_fo_pos))
+	end
+	A333_tiller_hw_deg = math.max(-75, math.min(75, hw))
+	A333_tiller_capt_anim = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_hw_deg))
+	A333_tiller_deg = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_fo_deg + A333_tiller_hw_deg))
 
 	local engine_running = simDR_eng1_burning_fuel == 1 or simDR_eng2_burning_fuel == 1
 	local available = simDR_nosewheel_steer_on == 1 and simDR_gear_on_ground == 1
