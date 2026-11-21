@@ -83,7 +83,9 @@ release:
     name: A320 $CI_COMMIT_TAG
     description: >-
       Unpack A320-$CI_COMMIT_TAG.zip into your X-Plane 12 `Aircraft` directory.
-      See README.md (Changes / Caveats) for what changed and known issues.
+      See docs/development-notes.md (Changes / Caveats) for what changed and known issues.
+      Systems logic (XLua scripts) and instrument graphics come from the default Airbus A330
+      that ships with X-Plane 12, by Laminar Research, used and modified with their permission.
     assets:
       links:
         - name: A320-$CI_COMMIT_TAG.zip
