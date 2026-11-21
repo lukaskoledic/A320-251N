@@ -176625,17 +176625,17 @@ IDX	84945
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-1.0209301	0.11048	2.1247699	-1.0209301	0.11048	2.1247699
-	ANIM_rotate_begin	0	1	-0	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	0	1	-0	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	81.707791
 	ANIM_rotate_key	0	1.6495455
 	ANIM_rotate_key	75	-76.202815
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	0	0	-1	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	0.36210934
 	ANIM_rotate_key	0	2.5061174
 	ANIM_rotate_key	75	0.59816796
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	1	0	-0	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	2.4809072
 	ANIM_rotate_key	0	0.072192685
 	ANIM_rotate_key	75	-2.4350707
@@ -176689,17 +176689,17 @@ IDX	84945
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-1.0209301	0.11048	2.1247699	-1.0209301	0.11048	2.1247699
-	ANIM_rotate_begin	0	1	-0	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	0	1	-0	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	81.707791
 	ANIM_rotate_key	0	1.6495455
 	ANIM_rotate_key	75	-76.202815
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	0	0	-1	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	0.36210934
 	ANIM_rotate_key	0	2.5061174
 	ANIM_rotate_key	75	0.59816796
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/controls/tiller_capt_deg
+	ANIM_rotate_begin	1	0	-0	laminar/A333/controls/tiller_capt_anim
 	ANIM_rotate_key	-75	2.4809072
 	ANIM_rotate_key	0	0.072192685
 	ANIM_rotate_key	75	-2.4350707

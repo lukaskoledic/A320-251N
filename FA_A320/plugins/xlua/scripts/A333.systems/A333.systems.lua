@@ -215,7 +215,7 @@ simDR_slats_disagree = find_dataref("sim/cockpit2/controls/slat_disagree") -- 0 
 
 -- GEAR
 
-simDR_auto_brake_level = find_dataref("sim/cockpit2/switches/auto_brake_level")
+simDR_auto_brake_level = find_dataref("laminar/A333/autobrake/level")		-- A333.autobrk320 (X-Plane's autobrake is kept off)
 simDR_nosewheel_steering = find_dataref("sim/cockpit2/controls/nosewheel_steer_on")
 
 simDR_nose_gear_deploy = find_dataref("sim/flightmodel2/gear/deploy_ratio[0]")

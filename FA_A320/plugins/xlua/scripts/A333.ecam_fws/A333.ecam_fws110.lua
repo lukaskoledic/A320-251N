@@ -279,7 +279,7 @@ A333_engine1_pump_blue_pos				= find_dataref("laminar/A330/buttons/hyd/eng1_pump
 A333_engine2_pump_yellow_pos			= find_dataref("laminar/A330/buttons/hyd/eng2_pump_yellow_pos")
 A333_engine2_pump_green_pos				= find_dataref("laminar/A330/buttons/hyd/eng2_pump_green_pos")
 
-simDR_auto_brake						= find_dataref("sim/cockpit2/switches/auto_brake_level")
+simDR_auto_brake						= find_dataref("laminar/A333/autobrake/level")		-- A333.autobrk320 (X-Plane's autobrake is kept off)
 
 simDR_switch_no_smoking					= find_dataref("sim/cockpit/switches/no_smoking")
 simDR_switch_seat_belt					= find_dataref("sim/cockpit2/switches/fasten_seat_belts")

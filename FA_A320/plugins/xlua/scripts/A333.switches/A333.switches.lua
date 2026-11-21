@@ -316,7 +316,7 @@ simDR_engine2_starter_running		= find_dataref("sim/flightmodel2/engines/starter_
 
 simDR_parking_brake					= find_dataref("sim/cockpit2/controls/parking_brake_ratio")
 
-simDR_auto_brake					= find_dataref("sim/cockpit2/switches/auto_brake_level")
+simDR_auto_brake					= find_dataref("laminar/A333/autobrake/level")		-- A333.autobrk320 (X-Plane's autobrake is kept off)
 simDR_brake_fan						= find_dataref("sim/cockpit2/controls/brake_fan_on")
 
 simDR_engine1_hyd_green				= find_dataref("sim/cockpit2/hydraulics/actuators/engine_pumpA[0]")
@@ -5803,7 +5803,10 @@ function A333_nose_wheel_steering()
 	-- the axis value is used whatever joy_mapped_axis_avail says: it dropped to 0 now and then with a tiller axis
 	-- assigned and moved (the nose wheel ran back to centre); without a tiller axis the value stays 0
 	hw = simDR_joy_axis_value[37] * 75
-	if A333_rudder_tiller == 1 then hw = hw + simDR_rudder_pedals * 75 end
+	-- the rudder as a tiller is a pedal input: PEDALS DISC (either tiller) disconnects it too
+	if A333_rudder_tiller == 1 then
+		hw = hw + simDR_rudder_pedals * 75 * (1 - math.max(A333_pedals_disc_capt_pos, A333_pedals_disc_fo_pos))
+	end
 	A333_tiller_hw_deg = math.max(-75, math.min(75, hw))
 	A333_tiller_capt_anim = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_hw_deg))
 	A333_tiller_deg = math.max(-75, math.min(75, A333_tiller_capt_deg + A333_tiller_fo_deg + A333_tiller_hw_deg))
