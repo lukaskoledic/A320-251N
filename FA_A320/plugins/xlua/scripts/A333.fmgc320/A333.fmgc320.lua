@@ -44,7 +44,6 @@ local srs_cmd = 15
 local srs_ga_target = 0
 local exit_pending = false	-- climb mode asked for: X-Plane leaves TO/GA a frame or two later (not a go-around)
 local levers_prev = false
-local managed_base = 250		-- the managed climb speed (A320_managed_speed, below)
 local spd_window_prev = 1
 
 simDR_f_ovr_fd_pitch	= find_dataref("sim/operation/override/override_flightdir_ptch")
@@ -85,7 +84,6 @@ local function srs_exit_to_climb()
 		simDR_f_is_mach = 0
 		simDR_f_spd_dial = 250
 		simCMD_f_level_change:once()
-		managed_base = 250				-- OP CLB
 	end
 end
 
@@ -230,7 +228,9 @@ A320_op_tgt				= create_dataref("laminar/A333/fmgc/op_pitch_target", "number")
 -- late trend the target ran ahead whenever the pitch moved, and the aircraft pitched to and fro). Flown (FL190 -> 210,
 -- with the faster AP pitch loop of the acf): 2.8 -> 7.0 -> 5.4 deg, 2 570 then a steady 1 600 ft/min, 1.10 g; X-Plane's
 -- own level change in the same case: 3.4 -> 10.2 -> 4.0 -> 7.2 deg, 3 550 / 490 / 2 017 ft/min, 1.20 / 0.80 g.
-A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.3, 0.10, 0.5, 1.8
+A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.6, 0.10, 0.5, 1.8
+-- op_amax 0.6 kt/s (it was 0.3: a 250 -> 300 kt change in OP CLB took about 3 min, the speed crept up; the A320
+-- trades more of the climb to accelerate)
 -- EXP DES accelerates harder toward its 340 kt / M .80 (op_amax_exp kt/s, about 1 kt/s as on the A320): with 0.3 kt/s
 -- a 2 000 ft EXP DES gained only 10 kt (225 -> 235 kt).
 A320_op_amax_exp		= create_dataref("laminar/A333/fmgc/op_amax_exp", "number", A320_op_gain_written)
@@ -324,7 +324,7 @@ end
 
 -- Managed speed under the flap limit (A320): with the speed managed (the SPD window shut) in flight, the target is
 -- at most VFE - 5 kt of the slats / flaps out (1 230, 1+F 215, 2 200, 3 185, FULL 177); with them in, the managed
--- climb speed (250 kt, the climb after the acceleration altitude) again.
+-- speed of the flight phase (below).
 -- Approach phase (ended by TO/GA and on the ground): the managed target follows the configuration as on the A320:
 -- CONF 0 green dot, 1 S, 2 and 3 F, FULL VAPP (CONF 3 too with the LDG FLAP 3 pushbutton ON);
 -- laminar/A333/fmgc/appr_phase. Activated as on the A320 by ACTIVATE / CONFIRM APPR PHASE on either MCDU's PERF page
@@ -395,13 +395,29 @@ local function A320_managed_speed()
 		if appr.confirm or prog or simDR_f_gs_status >= 2 then A320_appr_phase = 1 end
 		appr.confirm = false
 	end
-	if simDR_f_spd_window == 0 and spd_window_prev == 1 then
-		managed_base = math.max(250, simDR_f_spd_dial)		-- the speed just made managed: the climb speed at least
-	end
 	spd_window_prev = simDR_f_spd_window
 	if simDR_f_on_ground == 1 or simDR_f_spd_window == 1 or srs ~= 0 or simDR_f_is_mach == 1 then return end
 	local cap = vfe()
-	local base = managed_base
+	-- the managed target: X-Plane's FMS speed in VNAV (managed CLB / DES: its climb / descent speeds, the 250 kt
+	-- limit, constraints), otherwise the A320's profile (OP CLB / OP DES / V/S with the speed managed): 250 kt below
+	-- FL100 (and from 11 000 ft down in a descent), above it climb 290 kt / M .78, descent 300 kt / M .78, the lower
+	-- of the two (M .78 as an IAS from the present Mach). It used a fixed value (the speed when made managed, 250 kt
+	-- at least), so above FL100 a managed climb never went beyond 250 kt and X-Plane's FMS speeds were overwritten.
+	local base
+	if simDR_f_fms_vnav == 1 then
+		base = simDR_f_spd_dial
+	else
+		local alt = simDR_f_press_alt
+		local desc = simDR_f_alt_dial < alt - 300
+		local m78 = simDR_f_mach > 0.1 and simDR_f_ias * 0.78 / simDR_f_mach or 999
+		if alt < 10000 or (desc and alt < 11000) then
+			base = 250
+		elseif desc then
+			base = math.min(300, m78)
+		else
+			base = math.min(290, m78)
+		end
+	end
 	if A320_appr_phase == 1 then
 		local t = appr_target()
 		if t and t > 0 then base = t end
