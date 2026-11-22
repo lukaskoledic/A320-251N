@@ -131572,17 +131572,17 @@ IDX	119588
 	TRIS	108 54
 	ANIM_begin
 	ANIM_trans	-14.78671	0.35337001	20.77342	-14.78671	0.35337001	20.77342
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[4]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_aileron_L_deg
 	ANIM_rotate_key	25	19.694278
 	ANIM_rotate_key	0	19.694278
 	ANIM_rotate_key	-25	19.694278
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[4]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_aileron_L_deg
 	ANIM_rotate_key	25	5.3325182
 	ANIM_rotate_key	0	5.3325182
 	ANIM_rotate_key	-25	5.3325182
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[4]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_aileron_L_deg
 	ANIM_rotate_key	25	26.905526
 	ANIM_rotate_key	0	1.9050847
 	ANIM_rotate_key	-25	-23.094782
@@ -131591,17 +131591,17 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	14.7843	0.38154	20.771441	14.7843	0.38154	20.771441
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[5]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_aileron_R_deg
 	ANIM_rotate_key	25	-19.611199
 	ANIM_rotate_key	0	-19.611199
 	ANIM_rotate_key	-25	-19.611199
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[5]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_aileron_R_deg
 	ANIM_rotate_key	25	-5.2694927
 	ANIM_rotate_key	0	-5.2694927
 	ANIM_rotate_key	-25	-5.2694927
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[5]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_aileron_R_deg
 	ANIM_rotate_key	25	26.874585
 	ANIM_rotate_key	0	1.874145
 	ANIM_rotate_key	-25	-23.125723
@@ -132079,15 +132079,15 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler1_L_deg
 	ANIM_rotate_key	0	19.8003
 	ANIM_rotate_key	60	19.8003
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler1_L_deg
 	ANIM_rotate_key	0	5.05521
 	ANIM_rotate_key	60	5.05521
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler1_deg[2]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler1_L_deg
 	ANIM_rotate_key	0	1.81685
 	ANIM_rotate_key	60	-58.1832
 	ANIM_rotate_end
@@ -132097,15 +132097,15 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler2_L_deg
 	ANIM_rotate_key	0	19.8003
 	ANIM_rotate_key	60	19.8003
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler2_L_deg
 	ANIM_rotate_key	0	5.05521
 	ANIM_rotate_key	60	5.05521
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler2_deg[4]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler2_L_deg
 	ANIM_rotate_key	0	1.81685
 	ANIM_rotate_key	60	-58.1832
 	ANIM_rotate_end
@@ -132125,15 +132125,15 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler1_R_deg
 	ANIM_rotate_key	0	-20.0415
 	ANIM_rotate_key	60	-20.0415
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler1_R_deg
 	ANIM_rotate_key	0	-5.2122
 	ANIM_rotate_key	60	-5.2122
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler1_deg[3]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler1_R_deg
 	ANIM_rotate_key	0	1.89821
 	ANIM_rotate_key	60	-58.1018
 	ANIM_rotate_end
@@ -132143,15 +132143,15 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
-	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler2_R_deg
 	ANIM_rotate_key	0	-20.0415
 	ANIM_rotate_key	60	-20.0415
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler2_R_deg
 	ANIM_rotate_key	0	-5.2122
 	ANIM_rotate_key	60	-5.2122
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/spoiler2_deg[5]
+	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler2_R_deg
 	ANIM_rotate_key	0	1.89821
 	ANIM_rotate_key	60	-58.1018
 	ANIM_rotate_end

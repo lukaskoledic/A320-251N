@@ -96,6 +96,21 @@ A333DR_fctl_pitch_trim_msg		= create_dataref("laminar/A333/fctl/pitch_trim_msg",
 A333DR_fctl_rudder_limit		= create_dataref("laminar/A333/fctl/rudder_travel_limit_deg", "number")
 A333DR_fctl_pfd_alpha_prot		= create_dataref("laminar/A333/fctl/pfd_alpha_prot", "number")	-- PFD alpha prot band: normal law and a FAC
 
+-- Drawn ailerons and roll spoilers (objects/Fuselage.obj). X-Plane's Airbus FBW roll loop limit-cycles at frame
+-- rate: its roll command flips by about +-0.1 every 2 .. 3 frames (also with the AP off, stick neutral, no
+-- turbulence), so X-Plane's surface angles flicker by +-1 .. 2.7 deg. The flight model keeps them; the
+-- animation shows them through a median over the last 0.12 s and a 0.05 s low-pass: the frame-to-frame
+-- flips go, the FBW's 0.2 .. 0.3 s checks (opposite aileron when the stick is let go) stay (about 80 %).
+simDR_fctl_aileron1_deg			= find_dataref("sim/flightmodel2/wing/aileron1_deg")
+simDR_fctl_spoiler1_deg			= find_dataref("sim/flightmodel2/wing/spoiler1_deg")
+simDR_fctl_spoiler2_deg			= find_dataref("sim/flightmodel2/wing/spoiler2_deg")
+A333DR_fctl_vis_ail_L			= create_dataref("laminar/A333/fctl/vis_aileron_L_deg", "number")	-- aileron1_deg[4]
+A333DR_fctl_vis_ail_R			= create_dataref("laminar/A333/fctl/vis_aileron_R_deg", "number")	-- aileron1_deg[5]
+A333DR_fctl_vis_spo1_L			= create_dataref("laminar/A333/fctl/vis_spoiler1_L_deg", "number")	-- spoiler1_deg[2]
+A333DR_fctl_vis_spo1_R			= create_dataref("laminar/A333/fctl/vis_spoiler1_R_deg", "number")	-- spoiler1_deg[3]
+A333DR_fctl_vis_spo2_L			= create_dataref("laminar/A333/fctl/vis_spoiler2_L_deg", "number")	-- spoiler2_deg[4]
+A333DR_fctl_vis_spo2_R			= create_dataref("laminar/A333/fctl/vis_spoiler2_R_deg", "number")	-- spoiler2_deg[5]
+
 --*************************************************************************************--
 --** 				                  FAILURES                        			     **--
 --*************************************************************************************--
@@ -278,6 +293,38 @@ function A333_fctl_computers()
 end
 
 --*************************************************************************************--
+--** 				              DRAWN CONTROL SURFACES                 			     **--
+--*************************************************************************************--
+
+local VIS_WINDOW = 0.12								-- s, median window
+local VIS_TAU = 0.05								-- s, low-pass after the median
+local vis_hist = {}									-- newest first: {dt, six surface angles}
+local vis_out = {0, 0, 0, 0, 0, 0}
+
+function A320_fctl_visual_surfaces()
+	if SIM_PERIOD <= 0 then return end
+	table.insert(vis_hist, 1, {SIM_PERIOD, simDR_fctl_aileron1_deg[4], simDR_fctl_aileron1_deg[5],
+		simDR_fctl_spoiler1_deg[2], simDR_fctl_spoiler1_deg[3], simDR_fctl_spoiler2_deg[4], simDR_fctl_spoiler2_deg[5]})
+	local n, w = 0, 0.0
+	while n < #vis_hist and w < VIS_WINDOW do
+		n = n + 1
+		w = w + vis_hist[n][1]
+	end
+	for k = #vis_hist, n + 1, -1 do vis_hist[k] = nil end
+	local a = math.min(1.0, SIM_PERIOD / VIS_TAU)
+	local buf = {}
+	for i = 1, 6 do
+		for k = 1, n do buf[k] = vis_hist[k][i + 1] end
+		for k = n + 1, #buf do buf[k] = nil end
+		table.sort(buf)
+		vis_out[i] = vis_out[i] + (buf[math.floor(n / 2) + 1] - vis_out[i]) * a
+	end
+	A333DR_fctl_vis_ail_L, A333DR_fctl_vis_ail_R = vis_out[1], vis_out[2]
+	A333DR_fctl_vis_spo1_L, A333DR_fctl_vis_spo1_R = vis_out[3], vis_out[4]
+	A333DR_fctl_vis_spo2_L, A333DR_fctl_vis_spo2_R = vis_out[5], vis_out[6]
+end
+
+--*************************************************************************************--
 --** 				                 EVENT CALLBACKS                  			     **--
 --*************************************************************************************--
 
@@ -285,4 +332,9 @@ function after_physics()
 	if IN_REPLAY == 0 then
 		A333_fctl_computers()
 	end
+	A320_fctl_visual_surfaces()
+end
+
+function after_replay()
+	A320_fctl_visual_surfaces()
 end
