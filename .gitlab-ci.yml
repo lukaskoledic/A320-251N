@@ -78,14 +78,32 @@ release:
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script:
     - echo "Creating release $CI_COMMIT_TAG with asset from job $PACKAGE_JOB_ID"
+    # Per-release notes: if docs/releases/<tag>.md exists, its content becomes
+    # the "What's new" part of the release description; otherwise fall back
+    # to pointing at the full change log.
+    - |
+      NOTES_FILE="docs/releases/${CI_COMMIT_TAG}.md"
+      if [ -f "$NOTES_FILE" ]; then
+        WHATS_NEW="$(cat "$NOTES_FILE")"
+      else
+        WHATS_NEW="See docs/development-notes.md (Changes / Caveats) for what changed since the last release."
+      fi
+      {
+        echo "Unpack A320-$CI_COMMIT_TAG.zip into your X-Plane 12 \`Aircraft\` directory."
+        echo
+        echo "## What's new in this release"
+        echo
+        echo "$WHATS_NEW"
+        echo
+        echo "See docs/development-notes.md (Changes / Caveats) for the full change log and known issues."
+        echo
+        echo "Systems logic (XLua scripts) and instrument graphics come from the default Airbus A330"
+        echo "that ships with X-Plane 12, by Laminar Research, used and modified with their permission."
+      } > release_description.md
   release:
     tag_name: $CI_COMMIT_TAG
     name: A320 $CI_COMMIT_TAG
-    description: >-
-      Unpack A320-$CI_COMMIT_TAG.zip into your X-Plane 12 `Aircraft` directory.
-      See docs/development-notes.md (Changes / Caveats) for what changed and known issues.
-      Systems logic (XLua scripts) and instrument graphics come from the default Airbus A330
-      that ships with X-Plane 12, by Laminar Research, used and modified with their permission.
+    description: release_description.md
     assets:
       links:
         - name: A320-$CI_COMMIT_TAG.zip
