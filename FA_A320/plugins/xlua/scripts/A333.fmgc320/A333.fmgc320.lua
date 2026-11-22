@@ -44,7 +44,6 @@ local srs_cmd = 15
 local srs_ga_target = 0
 local exit_pending = false	-- climb mode asked for: X-Plane leaves TO/GA a frame or two later (not a go-around)
 local levers_prev = false
-local managed_base = 250		-- the managed climb speed (A320_managed_speed, below)
 local spd_window_prev = 1
 
 simDR_f_ovr_fd_pitch	= find_dataref("sim/operation/override/override_flightdir_ptch")
@@ -85,7 +84,6 @@ local function srs_exit_to_climb()
 		simDR_f_is_mach = 0
 		simDR_f_spd_dial = 250
 		simCMD_f_level_change:once()
-		managed_base = 250				-- OP CLB
 	end
 end
 
@@ -230,11 +228,19 @@ A320_op_tgt				= create_dataref("laminar/A333/fmgc/op_pitch_target", "number")
 -- late trend the target ran ahead whenever the pitch moved, and the aircraft pitched to and fro). Flown (FL190 -> 210,
 -- with the faster AP pitch loop of the acf): 2.8 -> 7.0 -> 5.4 deg, 2 570 then a steady 1 600 ft/min, 1.10 g; X-Plane's
 -- own level change in the same case: 3.4 -> 10.2 -> 4.0 -> 7.2 deg, 3 550 / 490 / 2 017 ft/min, 1.20 / 0.80 g.
-A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.3, 0.10, 0.5, 1.8
+A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.6, 0.10, 0.5, 1.8
+-- op_amax 0.6 kt/s (it was 0.3: a 250 -> 300 kt change in OP CLB took about 3 min, the speed crept up; the A320
+-- trades more of the climb to accelerate)
 -- EXP DES accelerates harder toward its 340 kt / M .80 (op_amax_exp kt/s, about 1 kt/s as on the A320): with 0.3 kt/s
 -- a 2 000 ft EXP DES gained only 10 kt (225 -> 235 kt).
 A320_op_amax_exp		= create_dataref("laminar/A333/fmgc/op_amax_exp", "number", A320_op_gain_written)
 A320_op_amax_exp		= 1.0
+-- Integral (op_ki per s): X-Plane's AP holds the pitch some tenths of a degree off the FD pitch, and the target is
+-- taken from the pitch flown, so the law settled short of its acceleration: an OP DES 300 -> 250 kt slowed at
+-- 0.45 kt/s instead of 0.6 and crossed FL100 at 280 kt. The acceleration error is integrated into the target
+-- (+-4 deg at most, only while the command is near its target, not while it is still turning there).
+A320_op_ki				= create_dataref("laminar/A333/fmgc/op_ki", "number", A320_op_gain_written)
+A320_op_ki				= 0.10
 simDR_f_exped			= find_dataref("laminar/A333/autopilot/exped_on")
 local op_active = false
 local op_cmd, op_rate, op_ref, op_acc = 0, 0, 0, 0
@@ -242,6 +248,8 @@ local op_hist = {}				-- {time, pitch}: the pitch some seconds back
 local op_time = 0
 local op_thf = 0				-- the late pitch, smoothed as the trend
 local op_climb = true
+local op_spd_prev, op_spd_rate = 0, 0	-- the speed target's own rate (M .78 as an IAS rises in a descent)
+local op_int = 0						-- deg, the integral term
 
 local function A320_op_pitch()
 	local on = A320_op_enable == 1 and srs == 0 and simDR_f_alt_mode == 5 and simDR_f_on_ground == 0 and (fd_on() or simDR_f_servos > 0)
@@ -258,11 +266,19 @@ local function A320_op_pitch()
 		op_cmd, op_rate, op_ref, op_acc = simDR_f_pitch, 0, simDR_f_pitch, simDR_f_accel
 		op_hist, op_time, op_thf = {}, 0, simDR_f_pitch
 		op_climb = simDR_f_alt_dial > simDR_f_press_alt
+		op_spd_prev, op_spd_rate = -1, 0
+		op_int = 0
 	end
 	local dt = SIM_PERIOD
 	if dt <= 0 then return end
 	local spd = simDR_f_spd_dial
 	if simDR_f_is_mach == 1 and simDR_f_mach > 0.1 then spd = simDR_f_ias * simDR_f_spd_dial / simDR_f_mach end
+	-- feed-forward: a Mach target as an IAS runs away in a descent (about 0.5 kt/s at 5 000 ft/min); on the error
+	-- alone the law lagged it by 5 .. 10 kt and pitched down further to catch up. Steps of the target are left out.
+	local r = 0
+	if op_spd_prev >= 0 and math.abs(spd - op_spd_prev) < 2 then r = (spd - op_spd_prev) / dt end
+	op_spd_prev = spd
+	op_spd_rate = op_spd_rate + (math.max(-1, math.min(1, r)) - op_spd_rate) * math.min(1, dt / 3.0)
 	op_acc = op_acc + (simDR_f_accel - op_acc) * math.min(1, dt / 1.0)
 	op_time = op_time + dt
 	op_hist[#op_hist + 1] = {op_time, simDR_f_pitch}
@@ -274,8 +290,12 @@ local function A320_op_pitch()
 	local a_thrust = op_acc + ka * (op_thf - op_ref)				-- what the thrust gives at the engagement pitch
 	local amax = A320_op_amax
 	if simDR_f_exped == 1 and not op_climb then amax = math.max(amax, A320_op_amax_exp) end
-	local a_want = math.max(-amax, math.min(amax, A320_op_kv * (spd - simDR_f_ias)))
+	local a_want = math.max(-amax, math.min(amax, A320_op_kv * (spd - simDR_f_ias) + op_spd_rate))
 	local tgt = op_ref + (a_thrust - a_want) / ka
+	if math.abs(tgt + op_int - op_cmd) < 1.0 then
+		op_int = math.max(-4, math.min(4, op_int + A320_op_ki * (op_acc - a_want) / ka * dt))
+	end
+	tgt = tgt + op_int
 	if op_climb then tgt = math.max(tgt, simDR_f_pitch + (simDR_f_vvi < 200 and 0.5 or -99)) end		-- OP CLB: no descent
 	if not op_climb then tgt = math.min(tgt, simDR_f_pitch - (simDR_f_vvi > -200 and 0.5 or -99)) end	-- OP DES: no climb
 	tgt = math.max(-12, math.min(20, tgt))
@@ -324,7 +344,7 @@ end
 
 -- Managed speed under the flap limit (A320): with the speed managed (the SPD window shut) in flight, the target is
 -- at most VFE - 5 kt of the slats / flaps out (1 230, 1+F 215, 2 200, 3 185, FULL 177); with them in, the managed
--- climb speed (250 kt, the climb after the acceleration altitude) again.
+-- speed of the flight phase (below).
 -- Approach phase (ended by TO/GA and on the ground): the managed target follows the configuration as on the A320:
 -- CONF 0 green dot, 1 S, 2 and 3 F, FULL VAPP (CONF 3 too with the LDG FLAP 3 pushbutton ON);
 -- laminar/A333/fmgc/appr_phase. Activated as on the A320 by ACTIVATE / CONFIRM APPR PHASE on either MCDU's PERF page
@@ -382,6 +402,16 @@ local function vfe()
 	return 177
 end
 
+-- SPD LIM: in a descent the 250 kt below FL100 is planned, as the FMGC does: the target becomes 250 kt at
+-- 10 000 ft + 500 ft + SPDLIM_FT_PER_KT ft per kt above it (the deceleration at about 0.5 kt/s in an idle descent
+-- of about 1 500 ft/min), and stays until the aircraft climbs again or is well above that altitude. It changed at
+-- 11 000 ft: at -4 800 ft/min the aircraft was still at 285 kt at 9 000 ft.
+local SPDLIM_FT_PER_KT = 55
+local spdlim_dec = false
+-- Mach: above the crossover the managed target is M .78 (the FCU in MACH, the A/THR and the OP laws hold the Mach);
+-- below it the IAS again. Only the managed target; a selected Mach is the crew's.
+local mgd_mach = false
+
 local function A320_managed_speed()
 	-- approach phase
 	appr_lsk6()
@@ -395,13 +425,45 @@ local function A320_managed_speed()
 		if appr.confirm or prog or simDR_f_gs_status >= 2 then A320_appr_phase = 1 end
 		appr.confirm = false
 	end
-	if simDR_f_spd_window == 0 and spd_window_prev == 1 then
-		managed_base = math.max(250, simDR_f_spd_dial)		-- the speed just made managed: the climb speed at least
-	end
 	spd_window_prev = simDR_f_spd_window
-	if simDR_f_on_ground == 1 or simDR_f_spd_window == 1 or srs ~= 0 or simDR_f_is_mach == 1 then return end
+	if simDR_f_on_ground == 1 or simDR_f_spd_window == 1 or srs ~= 0 then mgd_mach = false return end
 	local cap = vfe()
-	local base = managed_base
+	-- the managed target: X-Plane's FMS speed in VNAV (managed CLB / DES: its climb / descent speeds, the 250 kt
+	-- limit, constraints), otherwise the A320's profile (OP CLB / OP DES / V/S with the speed managed): 250 kt below
+	-- FL100 (in a descent from the planned SPD LIM deceleration), above it climb 290 kt / M .78, descent 300 kt / M .78, the lower
+	-- of the two (M .78 as an IAS from the present Mach). It used a fixed value (the speed when made managed, 250 kt
+	-- at least), so above FL100 a managed climb never went beyond 250 kt and X-Plane's FMS speeds were overwritten.
+	local base
+	local want_mach = false
+	if simDR_f_fms_vnav == 1 then
+		mgd_mach = false									-- VNAV: X-Plane's FMS chooses Mach / IAS
+		base = simDR_f_spd_dial
+		if simDR_f_is_mach == 1 then return end
+	else
+		if simDR_f_is_mach == 1 then mgd_mach = true end	-- managed: the Mach / IAS choice is the FMGC's (also after EXPED)
+		local alt = simDR_f_press_alt
+		local desc = simDR_f_alt_dial < alt - 300
+		local m78 = simDR_f_mach > 0.1 and simDR_f_ias * 0.78 / simDR_f_mach or 999
+		local dec_alt = 10500 + SPDLIM_FT_PER_KT * math.max(0, simDR_f_ias - 250)
+		if desc and alt < dec_alt then spdlim_dec = true end
+		if simDR_f_alt_dial > alt + 300 or alt > dec_alt + 1500 then spdlim_dec = false end
+		local vmo_ias = desc and 300 or 290
+		if alt < 10000 or spdlim_dec then
+			base = 250
+		else
+			base = math.min(vmo_ias, m78)
+			-- crossover with a little hysteresis: Mach once M .78 is the lower, IAS again 1 kt above it
+			want_mach = m78 < vmo_ias - (mgd_mach and -1 or 0.5)
+		end
+	end
+	if want_mach then
+		if not mgd_mach or simDR_f_is_mach == 0 then simDR_f_is_mach, mgd_mach = 1, true end
+		if math.abs(simDR_f_spd_dial - 0.78) > 0.001 then simDR_f_spd_dial = 0.78 end
+		return
+	elseif mgd_mach then
+		simDR_f_is_mach, mgd_mach = 0, false
+		simDR_f_spd_dial = base
+	end
 	if A320_appr_phase == 1 then
 		local t = appr_target()
 		if t and t > 0 then base = t end
