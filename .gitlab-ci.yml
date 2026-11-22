@@ -96,9 +96,6 @@ release:
         echo "$WHATS_NEW"
         echo
         echo "See docs/development-notes.md (Changes / Caveats) for the full change log and known issues."
-        echo
-        echo "Systems logic (XLua scripts) and instrument graphics come from the default Airbus A330"
-        echo "that ships with X-Plane 12, by Laminar Research, used and modified with their permission."
       } > release_description.md
   release:
     tag_name: $CI_COMMIT_TAG

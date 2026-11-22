@@ -20,7 +20,7 @@ A `THANKS.md` még két külső elemet sorol fel: egy CC0 licencű hangot és a 
 - A 84 Lua scriptből mindegyik fejlécében ez áll: `COPYRIGHT © 2021, 2022 Alex Unruh / LAMINAR RESEARCH - ALL RIGHTS RESERVED` (32 fájlban a "LAMINAR" szó szóközökkel van tördelve a fejlécben, ezért egy egyszerű keresés csak 52-t talál meg belőle). Ezek az X-Plane 12 gyári A330-asából jönnek (az `A333.*` modulok).
 - A Laminar Research **engedélyt adott** arra, hogy ezeket a scripteket használjuk, módosítsuk, és a gépet az x-plane.org-on közzétegyük. Az engedély szövege: [`docs/laminar-permission.md`](laminar-permission.md).
 - **Feltételek:**
-  - **Hivatkozás:** a README-ben és a letöltési oldalon egyértelműen ki kell írni, hogy ezek a scriptek a Laminar Research X-Plane 12 A330-ából származnak. Ez megtörtént: lásd a gyökér [`README.md`](../README.md) Credits szakaszát és a GitLab release leírását.
+  - **Hivatkozás:** a README-ben és a letöltési oldalon egyértelműen ki kell írni, hogy ezek a scriptek a Laminar Research X-Plane 12 A330-ából származnak. A README-ben ez megtörtént: lásd a gyökér [`README.md`](../README.md) Credits szakaszát. A letöltési oldal itt az x-plane.org-os közzétételi oldalt jelenti (lásd [`docs/laminar-permission.md`](laminar-permission.md)); a GitLab release leírása nem az, ott a hivatkozás elhagyható.
   - **Ingyenes:** a gép nem adható el.
   - **Nyílt forrás:** a projektnek nyílt forrásúnak kell maradnia (bármilyen nyílt licenc jó; nálunk GPL v2, a GitLab-repó).
 - A scriptek fejlécében a copyright-sor maradjon benne.
