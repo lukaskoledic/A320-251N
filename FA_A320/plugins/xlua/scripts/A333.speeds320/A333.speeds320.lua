@@ -24,6 +24,7 @@
 
 simDR_s320_mass			= find_dataref("sim/flightmodel/weight/m_total")
 simDR_s320_fms_gw		= find_dataref("sim/cockpit2/radios/indicators/fms_gross_weight")
+simDR_s320_m_max			= find_dataref("sim/aircraft/weight/acf_m_max")
 S320_gw					= create_dataref("laminar/A333/fmgc/gw_kg", "number")
 S320_vapp				= create_dataref("laminar/A333/fmgc/vapp", "number")
 A333DR_s320_ldg3		= find_dataref("laminar/A333/buttons/gpws/ldg_flap3_status")
@@ -52,7 +53,10 @@ end
 
 function A320_speeds320_run()
 	local w_real = math.max(35000, simDR_s320_mass)
-	local w = simDR_s320_fms_gw > 0 and math.max(35000, simDR_s320_fms_gw) or w_real		-- the FMGC GW
+	-- the FMGC GW; X-Plane's Airbus MCDU only takes an A330 ZFW (about 129 .. 242 t, built into X-Plane), so a GW
+	-- that is not an A320 one (above the maximum mass + 5 %) is ignored and the real mass used instead
+	local fms_ok = simDR_s320_fms_gw >= 35000 and simDR_s320_fms_gw <= math.max(79000, simDR_s320_m_max) * 1.05
+	local w = fms_ok and simDR_s320_fms_gw or w_real
 	S320_gw = w
 	local k = math.sqrt(w / 60000)
 	local k_real = math.sqrt(w_real / 60000)

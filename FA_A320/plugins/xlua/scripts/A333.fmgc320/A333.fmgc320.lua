@@ -408,6 +408,12 @@ end
 -- 11 000 ft: at -4 800 ft/min the aircraft was still at 285 kt at 9 000 ft.
 local SPDLIM_FT_PER_KT = 55
 local spdlim_dec = false
+-- Near the deceleration point the descent speed is held instead of accelerating to 300 kt (the FMGC would not
+-- accelerate just to slow down again): an OP DES from 13 000 ft at 290 kt pitched down to -8.5 deg / -4 500 ft/min
+-- towards 300 kt, met the 250 kt target while still accelerating (287 kt) and crossed FL100 at 263 kt. Within
+-- SPDLIM_HOLD_FT above the deceleration altitude the target is the speed it had when it got there (250 .. 300 kt).
+local SPDLIM_HOLD_FT = 2500
+local spdlim_hold = nil
 -- Mach: above the crossover the managed target is M .78 (the FCU in MACH, the A/THR and the OP laws hold the Mach);
 -- below it the IAS again. Only the managed target; a selected Mach is the crew's.
 local mgd_mach = false
@@ -448,8 +454,15 @@ local function A320_managed_speed()
 		if desc and alt < dec_alt then spdlim_dec = true end
 		if simDR_f_alt_dial > alt + 300 or alt > dec_alt + 1500 then spdlim_dec = false end
 		local vmo_ias = desc and 300 or 290
+		if desc and not spdlim_dec and alt >= 10000 and alt < dec_alt + SPDLIM_HOLD_FT then
+			if not spdlim_hold then spdlim_hold = math.max(250, math.min(vmo_ias, simDR_f_ias)) end
+		else
+			spdlim_hold = nil
+		end
 		if alt < 10000 or spdlim_dec then
 			base = 250
+		elseif spdlim_hold then
+			base = math.min(spdlim_hold, m78)
 		else
 			base = math.min(vmo_ias, m78)
 			-- crossover with a little hysteresis: Mach once M .78 is the lower, IAS again 1 kt above it

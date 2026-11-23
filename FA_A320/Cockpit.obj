@@ -175186,7 +175186,7 @@ IDX	84945
 	TRIS	1536 6
 	ATTR_manip_command	hand	sim/FMS/data	DATA
 	TRIS	1542 6
-	ATTR_manip_command	hand	sim/FMS/legs	FPLN
+	ATTR_manip_command	hand	sim/FMS/fpln	FPLN
 	TRIS	1548 6
 	ATTR_manip_command	hand	sim/FMS/navrad	RAD NAV
 	TRIS	1554 6
@@ -175214,7 +175214,7 @@ IDX	84945
 	TRIS	1620 6
 	ATTR_manip_command	hand	sim/FMS2/data	DATA
 	TRIS	1626 6
-	ATTR_manip_command	hand	sim/FMS2/legs	FPLN
+	ATTR_manip_command	hand	sim/FMS2/fpln	FPLN
 	TRIS	1632 6
 	ATTR_manip_command	hand	sim/FMS2/navrad	RAD NAV
 	TRIS	1638 6
