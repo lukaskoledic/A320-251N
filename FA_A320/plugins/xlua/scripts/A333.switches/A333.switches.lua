@@ -562,10 +562,12 @@ A333_armrest_fo_in_pos					= create_dataref("laminar/A333/seats/armrest_fo_in_po
 A333_armrest_fo_out_pos					= create_dataref("laminar/A333/seats/armrest_fo_out_pos", "number")
 A333_pedals_disc_capt_pos				= create_dataref("laminar/A333/buttons/pedals_disc_capt_pos", "number")	-- PEDALS DISC pushbuttons on the tillers, 1 while held
 A333_pedals_disc_fo_pos					= create_dataref("laminar/A333/buttons/pedals_disc_fo_pos", "number")
--- Tillers (steering hand wheels), one per side, turned with the mouse. The notifiers only make
--- the datarefs writable; A333_tiller_spring() sees a turn as a value it did not write itself.
-function A333_tiller_capt_written() end
-function A333_tiller_fo_written() end
+-- Tillers (steering hand wheels), one per side, turned with the mouse. A333_tiller_spring() sees a turn as a value
+-- it did not write itself, and the notifiers also count as a turn: X-Plane writes the dataref while the tiller is
+-- dragged even when the value stays the same, as at the 75 deg stop, where it went back to centre 0.3 s later
+-- although the drag went on.
+function A333_tiller_capt_written() if A333_tiller_capt then A333_tiller_capt.touched = simDR_running_time end end
+function A333_tiller_fo_written() if A333_tiller_fo then A333_tiller_fo.touched = simDR_running_time end end
 A333_tiller_capt_deg					= create_dataref("laminar/A333/controls/tiller_capt_deg", "number", A333_tiller_capt_written)	-- -75 (left) .. 75 (right)
 A333_tiller_fo_deg					= create_dataref("laminar/A333/controls/tiller_fo_deg", "number", A333_tiller_fo_written)
 A333_tiller_deg						= create_dataref("laminar/A333/controls/tiller_deg", "number")	-- sum of both tillers, -75 .. 75 (read only)
