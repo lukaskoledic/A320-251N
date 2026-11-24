@@ -53,6 +53,15 @@ local function fd_on()
 	return simDR_f_fd1 > 0 or simDR_f_fd2 > 0
 end
 
+-- X-Plane's AP 2 flies its flight director 2, whose pitch cannot be overridden, and while the FD pitch is overridden
+-- (override_flightdir_ptch) X-Plane stops computing FD 2: it froze at the pitch it had (OP CLB with AP 2 only, 250 kt
+-- selected: FD 2 1.96 deg, the aircraft at 1.6 .. 2 deg pitch, 300 .. 1 100 ft/min and 303 kt). With AP 2 engaged
+-- alone the SRS / OP laws leave the FD pitch to X-Plane, which then flies its own TO/GA and level change.
+simDR_f_servos2			= find_dataref("sim/cockpit2/autopilot/servos2_on")
+local function ap2_only()
+	return simDR_f_servos2 > 0 and simDR_f_servos == 0
+end
+
 local function levers_flx_toga()
 	return simDR_f_throttle[0] >= 0.74 and simDR_f_throttle[1] >= 0.74
 end
@@ -190,6 +199,10 @@ function A320_srs()
 		srs_cmd = srs_cmd + d
 	end
 	simDR_f_toga_pitch = srs_cmd
+	if ap2_only() then
+		simDR_f_ovr_fd_pitch = 0
+		return
+	end
 	simDR_f_ovr_fd_pitch = 1
 	simDR_f_fd_pitch = srs_cmd
 end
@@ -253,6 +266,7 @@ local op_int = 0						-- deg, the integral term
 
 local function A320_op_pitch()
 	local on = A320_op_enable == 1 and srs == 0 and simDR_f_alt_mode == 5 and simDR_f_on_ground == 0 and (fd_on() or simDR_f_servos > 0)
+		and not ap2_only()
 	if not on then
 		if op_active then
 			op_active = false

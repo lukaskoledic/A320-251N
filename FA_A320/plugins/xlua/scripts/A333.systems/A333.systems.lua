@@ -556,8 +556,8 @@ simDR_gps2_dme_speed		= find_dataref("sim/cockpit2/radios/indicators/gps2_dme_sp
 
 simDR_capt_fd_on = find_dataref("sim/cockpit2/autopilot/flight_director_command_bars_pilot")
 simDR_fo_fd_on = find_dataref("sim/cockpit2/autopilot/flight_director_command_bars_copilot")
-simDR_autopilot_1_on = find_dataref("sim/cockpit2/autopilot/servos_on")
-simDR_autopilot_2_on = find_dataref("sim/cockpit2/autopilot/servos2_on")
+simDR_autopilot_1_on = find_dataref("laminar/A333/autopilot/ap1_on")		-- the APs engaged (A333.autopilot: both fly through X-Plane's AP 1)
+simDR_autopilot_2_on = find_dataref("laminar/A333/autopilot/ap2_on")
 simDR_altitude_sel = find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
 simDR_altitude_hold = find_dataref("sim/cockpit2/autopilot/altitude_hold_ft")
 simDR_altitude_mode = find_dataref("sim/cockpit2/autopilot/altitude_mode")
@@ -5441,33 +5441,36 @@ function A333_FMAs()
 
 
 	-- LANDING CAT
+	-- AP n status 2 when that AP is engaged (laminar/A333/autopilot/apN_on: X-Plane's AP 2 is not used), else the FD
+	local ap1_st = simDR_autopilot_1_on == 1 and 2 or math.min(1, simDR_AP1_status)
+	local ap2_st = simDR_autopilot_2_on == 1 and 2 or math.min(1, simDR_AP2_status)
 
 	if simDR_approach_status == 2 and simDR_ian_mode == 0 then
-		if simDR_AP1_status == 0 and simDR_AP2_status == 0 then
+		if ap1_st == 0 and ap2_st == 0 then
 			A333_landing_category_enum = 0
 			A333_single_dual_mode = 0
-		elseif simDR_AP1_status == 1 and simDR_AP2_status == 0 then
+		elseif ap1_st == 1 and ap2_st == 0 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 0
-		elseif simDR_AP1_status == 0 and simDR_AP2_status == 1 then
+		elseif ap1_st == 0 and ap2_st == 1 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 0
-		elseif simDR_AP1_status == 1 and simDR_AP2_status == 1 then
+		elseif ap1_st == 1 and ap2_st == 1 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 0
-		elseif simDR_AP1_status == 2 and simDR_AP2_status == 1 then
+		elseif ap1_st == 2 and ap2_st == 1 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 1
-		elseif simDR_AP1_status == 1 and simDR_AP2_status == 2 then
+		elseif ap1_st == 1 and ap2_st == 2 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 1
-		elseif simDR_AP1_status == 2 and simDR_AP2_status == 2 then
+		elseif ap1_st == 2 and ap2_st == 2 then
 			A333_landing_category_enum = 3
 			A333_single_dual_mode = 2
-		elseif simDR_AP1_status == 2 and simDR_AP2_status == 0 then
+		elseif ap1_st == 2 and ap2_st == 0 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 1
-		elseif simDR_AP1_status == 0 and simDR_AP2_status == 2 then
+		elseif ap1_st == 0 and ap2_st == 2 then
 			A333_landing_category_enum = 1
 			A333_single_dual_mode = 1
 		end

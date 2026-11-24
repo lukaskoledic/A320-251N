@@ -1066,6 +1066,12 @@ A333CMD_exped_push			= create_command("laminar/A333/autopilot/exped_push", "EXPE
 --    go-around flown with both. Otherwise engaging one disengages the other; when the dual condition ends (e.g. the
 --    APPR key pressed again), the AP engaged last disengages.
 -- The pushbuttons are X-Plane's servos_toggle / servos2_toggle (wrapped above), so the logic works from hardware too.
+-- Both APs fly through X-Plane's AP 1 (its flight director 1 in mode 2). X-Plane's AP 2 flies its flight director 2,
+-- whose pitch cannot be overridden and which X-Plane stops computing while the FD pitch is overridden, so the SRS / OP
+-- laws (A333.fmgc320) could not fly it: OP CLB with AP 2, 250 kt selected, the pitch froze at 2 deg and the speed went
+-- to 303 kt; with the laws left to X-Plane it flew X-Plane's own level change (8 deg, 3 200 ft/min, then settled).
+-- The APs engaged are kept here (laminar/A333/autopilot/ap1_on, ap2_on) and shown on the pushbuttons, the FMA, the
+-- landing category and the ECAM; X-Plane's AP 2 is never left on (taken over if something engages it).
 simDR_ap_fd1				= find_dataref("sim/cockpit2/autopilot/flight_director_mode")
 simDR_ap_fd2				= find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
 simDR_ap_appr				= find_dataref("sim/cockpit2/autopilot/approach_status")
@@ -1074,15 +1080,19 @@ simDR_ap_flare				= find_dataref("sim/cockpit2/autopilot/flare_status")
 simDR_ap_rollout			= find_dataref("sim/cockpit2/autopilot/rollout_status")
 simDR_ap_eng_running		= find_dataref("sim/flightmodel/engine/ENGN_running")
 A320_ap_inhibit				= create_dataref("laminar/A333/autopilot/ap_engage_inhibit", "number")
-local ap_fd_before = {0, 0}
+-- X-Plane's AP 2 pushbutton also switches its AP source to the F/O's side (autopilot_source 1), and then even X-Plane's
+-- AP 1 flies flight director 2: the source is kept on the captain's side while an AP is engaged.
+simDR_ap_source				= find_dataref("sim/cockpit2/autopilot/autopilot_source")
+A320_ap1_on					= create_dataref("laminar/A333/autopilot/ap1_on", "number")	-- the APs engaged (1 on)
+A320_ap2_on					= create_dataref("laminar/A333/autopilot/ap2_on", "number")
+local lap = {false, false}		-- AP 1 / AP 2 engaged
+local lap_before = {false, false}
+local fd_before = {0, 0}
+local fd1_pref = 1				-- the captain's FD (X-Plane FD 1 mode 0 / 1) while X-Plane's AP 1 flies for the APs
 local ap_airborne_sec = 0
 local ap_order = {0, 0}		-- when each AP engaged (a counter), 0 = off
 local ap_count = 0
 local ap_dual_seen = false
-
--- (XLua reads and writes a dataref only through its global)
-local function ap_fd(n) if n == 1 then return simDR_ap_fd1 end return simDR_ap_fd2 end
-local function ap_set(n, v) if n == 1 then simDR_ap_fd1 = v else simDR_ap_fd2 = v end end
 
 local function A320_ap_dual_ok()
 	return simDR_ap_appr >= 1 or simDR_ap_gs >= 1 or simDR_ap_flare >= 1 or simDR_ap_rollout >= 1
@@ -1096,47 +1106,84 @@ local function A320_ap_inhibited()
 	return ap_airborne_sec < 5
 end
 
-function A320_ap_before(n)
-	ap_fd_before[n] = ap_fd(n)
-	-- X-Plane engages AP n only from its flight director n (mode 1 -> 2); on the A320 an AP engages with that side's
-	-- FD pushbutton off too, so a flight director that is off is switched on for the engagement
-	if ap_fd(n) == 0 then ap_set(n, 1) end
+-- X-Plane's flight directors / AP 1 from the APs engaged (XLua writes a dataref only through its global)
+local function ap_apply(fd2_value)
+	if simDR_ap_fd2 == 2 or fd2_value then simDR_ap_fd2 = fd2_value or 1 end
+	if lap[1] or lap[2] then
+		if simDR_ap_fd1 ~= 2 then simDR_ap_fd1 = 2 end
+		if simDR_ap_source ~= 0 then simDR_ap_source = 0 end
+	elseif simDR_ap_fd1 == 2 then
+		simDR_ap_fd1 = fd1_pref
+	end
 end
 
-function A320_ap_after(n)
-	if ap_fd_before[n] == 2 then return end					-- not an engagement
-	if ap_fd(n) ~= 2 then
-		if ap_fd_before[n] == 0 and ap_fd(n) == 1 then ap_set(n, 0) end	-- not engaged: the FD back off
-		return
+local function ap_engage(n)
+	if not lap[1] and not lap[2] then
+		local fd1 = (n == 1 and fd_before[1] == 2) and 1 or fd_before[1]
+		fd1_pref = math.min(1, fd1)
+		if n == 1 then fd1_pref = 1 end				-- AP 1 engaged with the captain's FD off: it comes on (as before)
 	end
-	if A320_ap_inhibited() then
-		ap_set(n, ap_fd_before[n])								-- refused: the AP does not engage (its FD as it was)
-		return
-	end
+	lap[n] = true
 	ap_count = ap_count + 1
 	ap_order[n] = ap_count
 	local o = 3 - n
-	if ap_fd(o) == 2 and not A320_ap_dual_ok() then
-		ap_set(o, 1)												-- the other AP disengages (its FD stays)
+	if lap[o] and not A320_ap_dual_ok() then			-- the other AP disengages
+		lap[o] = false
 		ap_order[o] = 0
 	end
+end
+
+function A320_ap_before(n)
+	lap_before[1], lap_before[2] = lap[1], lap[2]
+	fd_before[1], fd_before[2] = simDR_ap_fd1, simDR_ap_fd2
+end
+
+function A320_ap_after(n)
+	local fd2_restore = math.min(1, fd_before[2])
+	if not lap_before[n] then
+		if A320_ap_inhibited() then
+			ap_apply(fd2_restore)							-- refused: nothing engages, the FDs as they were
+			if not lap[1] and not lap[2] then simDR_ap_fd1 = fd_before[1] == 2 and fd1_pref or fd_before[1] end
+			return
+		end
+		ap_engage(n)
+		if n == 2 and fd_before[2] == 0 then fd2_restore = 1 end	-- AP 2 engaged with the F/O's FD off: it comes on
+	else
+		lap[n] = false
+		ap_order[n] = 0
+	end
+	ap_apply(fd2_restore)
 end
 
 function A320_ap_monitor()
 	if simDR_gear_on_ground == 1 then ap_airborne_sec = 0 else ap_airborne_sec = ap_airborne_sec + SIM_PERIOD end
 	A320_ap_inhibit = A320_ap_inhibited() and 1 or 0
-	for n = 1, 2 do
-		if ap_fd(n) ~= 2 then ap_order[n] = 0 elseif ap_order[n] == 0 then ap_count = ap_count + 1 ap_order[n] = ap_count end
+	-- X-Plane's AP 1 off (instinctive disconnect, X-Plane's own disconnects, A333.fctl): both APs are off
+	if (lap[1] or lap[2]) and simDR_ap_fd1 ~= 2 then
+		lap[1], lap[2] = false, false
+		ap_order[1], ap_order[2] = 0, 0
 	end
-	local both = ap_fd(1) == 2 and ap_fd(2) == 2
+	-- engaged some other way: X-Plane's AP 2 is taken over, X-Plane's AP 1 is AP 1
+	if simDR_ap_fd2 == 2 then
+		fd_before[1] = simDR_ap_fd1
+		if not lap[2] then ap_engage(2) end
+		ap_apply(1)
+	elseif simDR_ap_fd1 == 2 and not lap[1] and not lap[2] then
+		fd_before[1] = 1
+		ap_engage(1)
+	end
+	local both = lap[1] and lap[2]
 	if both and not A320_ap_dual_ok() then
 		local last = ap_order[2] > ap_order[1] and 2 or 1
-		ap_set(last, 1)
+		lap[last] = false
 		ap_order[last] = 0
 		both = false
 	end
 	if both and simDR_vertical_mode ~= 10 then ap_dual_seen = true end
 	if not both then ap_dual_seen = false end
+	if (lap[1] or lap[2]) and simDR_ap_source ~= 0 then simDR_ap_source = 0 end
+	A320_ap1_on = lap[1] and 1 or 0
+	A320_ap2_on = lap[2] and 1 or 0
 end
 
 -- THR LK (A320): the A/THR disconnected with its FCU pushbutton while active (in flight) with both thrust levers in

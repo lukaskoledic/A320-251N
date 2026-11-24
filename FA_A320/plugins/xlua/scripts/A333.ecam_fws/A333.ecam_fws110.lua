@@ -139,8 +139,8 @@ simDR_ap_flight_director_mode 			=  find_dataref("sim/cockpit2/autopilot/flight_
 simDR_ap_flight_director2_mode 			=  find_dataref("sim/cockpit2/autopilot/flight_director2_mode")
 simDR_ap_autothrottle_on				=  find_dataref("sim/cockpit2/autopilot/autothrottle_on")
 simDR_ap_approach_status				=  find_dataref("sim/cockpit2/autopilot/approach_status") -- 1 = armed, 2 = captured
-simDR_ap_servos_on 						=  find_dataref("sim/cockpit2/autopilot/servos_on")
-simDR_ap_servos2_on 					=  find_dataref("sim/cockpit2/autopilot/servos2_on")
+simDR_ap_servos_on 						=  find_dataref("laminar/A333/autopilot/ap1_on")		-- the APs engaged (A333.autopilot)
+simDR_ap_servos2_on 					=  find_dataref("laminar/A333/autopilot/ap2_on")
 
 simDR_windshear_warning					=  find_dataref("sim/cockpit2/annunciators/windshear_warning")
 simDR_airbus_speed_warn_thro_0 			= find_dataref('sim/flightmodel2/controls/airbus_speed_warn_thro_0')	-- ALPHA FLOOR ACTIVATION ENGINE 1
