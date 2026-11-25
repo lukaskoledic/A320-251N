@@ -234505,28 +234505,94 @@ ANIM_begin
 ANIM_trans	0	0	0	-0.00000000	-0.00043377	-0.00143591	0	1	laminar/A333/buttons/chrono_capt_pos
 TRIS	199524 234
 ANIM_end
-	TRIS	129780 138
-	TRIS	129918 138
-	TRIS	130056 138
-	TRIS	130194 138
-	TRIS	130332 114
-	TRIS	130446 114
-	TRIS	130560 138
-	TRIS	130698 138
-	TRIS	130836 138
-	TRIS	130974 138
-	TRIS	131112 210
-	TRIS	131322 138
-	TRIS	131460 138
-	TRIS	131598 138
-	TRIS	131736 138
-	TRIS	131874 114
-	TRIS	131988 114
-	TRIS	132102 138
-	TRIS	132240 138
-	TRIS	132378 138
-	TRIS	132516 138
-	TRIS	132654 210
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/lsk_1l_pos
+		TRIS	129780 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/lsk_2l_pos
+		TRIS	129918 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/lsk_1r_pos
+		TRIS	130056 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/lsk_2r_pos
+		TRIS	130194 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/brt_pos
+		TRIS	130332 114
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/dim_pos
+		TRIS	130446 114
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/msg_minus_pos
+		TRIS	130560 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/msg_plus_pos
+		TRIS	130698 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/pge_minus_pos
+		TRIS	130836 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/pge_plus_pos
+		TRIS	130974 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/1/print_pos
+		TRIS	131112 210
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/lsk_1l_pos
+		TRIS	131322 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/lsk_2l_pos
+		TRIS	131460 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/lsk_1r_pos
+		TRIS	131598 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/lsk_2r_pos
+		TRIS	131736 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/brt_pos
+		TRIS	131874 114
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/dim_pos
+		TRIS	131988 114
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/msg_minus_pos
+		TRIS	132102 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/msg_plus_pos
+		TRIS	132240 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/pge_minus_pos
+		TRIS	132378 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/pge_plus_pos
+		TRIS	132516 138
+	ANIM_end
+	ANIM_begin
+		ANIM_trans	0	0	0	-0.000000	-0.000415	-0.001126	0	1	laminar/A333/dcdu/2/print_pos
+		TRIS	132654 210
+	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.02255	0.06710	1.89742	-0.02255	0.06710	1.89742
 	ANIM_rotate_begin	-0.0001	0.9857	0.1684	laminar/A333/switching/air_data

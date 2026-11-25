@@ -5759,7 +5759,8 @@ end
 -- override_wheel_steer when it is available: A/SKID & N/W STRG on, on the ground, yellow
 -- hydraulics and at least one engine running (the towing lever is not modelled):
 --   tillers: the two are not linked; their inputs add up, up to 75 deg up to 20 kt,
---     fading out to 0 at 70 kt. Spring-loaded: a tiller left alone for 0.3 s returns to
+--     fading out to 0 at 150 kt (the A320's fade out ends at 70 kt; longer here at the user's request, so the
+--     tiller still helps, ever weaker, on a fast taxi / the take-off roll). Spring-loaded: a tiller left alone for 0.3 s returns to
 --     centre (so a turn needs a held drag or steady wheel steps, as on the real tiller)
 --   pedals: up to 6 deg up to 40 kt, fading out to 0 at 130 kt; disconnected while either
 --     PEDALS DISC pushbutton (one on each tiller) is held
@@ -5818,7 +5819,7 @@ function A333_nose_wheel_steering()
 		and simDR_yellow_hyd_press >= 1500 and engine_running and simDR_ap_servos_on == 0
 	if available then
 		local kts = simDR_aircraft_groundspeed * 1.94384
-		local tiller_authority = math.max(0, math.min(1, (70 - kts) / 50))
+		local tiller_authority = math.max(0, math.min(1, (150 - kts) / 130))
 		local pedals_disc = math.max(A333_pedals_disc_capt_pos, A333_pedals_disc_fo_pos)
 		local pedal_authority = math.max(0, math.min(1, (130 - kts) / 90)) * (1 - pedals_disc)
 		local target = math.max(-75, math.min(75, A333_tiller_deg * tiller_authority + simDR_rudder_pedals * 6 * pedal_authority))

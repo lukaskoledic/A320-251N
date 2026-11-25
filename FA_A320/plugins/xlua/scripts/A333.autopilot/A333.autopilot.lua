@@ -742,9 +742,9 @@ function A333_fo_sidestick_pb_CMDhandler(phase, duration)
 	end
 end
 
--- FCU knobs for the mouse (HDG, ALT, V/S): a wheel step sets the value, a click pulls the
--- knob. A wheel step is a press of about one frame; a mouse click is held longer. The
--- command's duration at release tells them apart.
+-- FCU knobs for the mouse (HDG, ALT, V/S): a wheel step sets the value. A wheel step is a press of about one
+-- frame; a mouse click is held longer and does nothing: the knobs are pulled / pushed only by dragging their
+-- centre down / up (Cockpit.obj, ATTR_manip_command_axis on the PULL / PUSH commands), not with a plain click.
 A333_fcu_knob_click_sec = 0.08
 A333_fcu_knob_last_sec = create_dataref("laminar/A333/autopilot/knobs/fcu_knob_last_press_sec", "number")
 A333_fcu_knob_last_frames = create_dataref("laminar/A333/autopilot/knobs/fcu_knob_last_press_frames", "number")
@@ -760,9 +760,6 @@ function A333_fcu_knob_turn(phase, duration, simCMD_turn, pull_CMDhandler)
 		A333_fcu_knob_last_frames = A333_fcu_knob_frames
 		if duration < A333_fcu_knob_click_sec then
 			simCMD_turn:once()
-		else
-			pull_CMDhandler(0, 0)
-			pull_CMDhandler(2, 0)
 		end
 	end
 end
