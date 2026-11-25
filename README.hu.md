@@ -8,6 +8,8 @@ Ez az X-Plane 12-höz készült A320 repója.
 
 A telepítéshez töltsd le az `A320-<verzió>.zip` fájlt a projekt **Releases** oldaláról, csomagold ki az X-Plane `Aircraft` mappájába (a `FA_A320` gép mappát tartalmazza), majd indítsd el az X-Plane-t.
 
+**Első repülés cold & dark állapotból:** lásd [`docs/startup-checklist.md`](docs/startup-checklist.md) (angolul). Röviden: az IRS-ek csak akkor fejezik be a beállást, ha az MCDU INIT oldalán beírod a FROM/TO-t (különben villog az ALIGN), az orrkerék-kormányzás pedig a sárga hidraulikáról megy, ezért a 2-es hajtóművet indítsd először.
+
 ## A gépről
 
 Airbus A320neo X-Plane 12-höz: a sárkányszerkezet és a 3D modell az ingyenes FlightGear A320 egy forkja, a pilótafülke rendszerlogikáját pedig az X-Plane 12 saját, gyári Airbus-logikájából kiindulva alakítottuk át, hogy A320-asként viselkedjen, ne A330-asként, amiből átemelték. Ingyenes és nyílt forráskódú (GPL v2).

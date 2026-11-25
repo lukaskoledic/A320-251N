@@ -178,8 +178,8 @@ simDR_aircraft_groundspeed			= find_dataref("sim/flightmodel/position/groundspee
 simDR_autothrottle_on				= find_dataref("sim/cockpit2/autopilot/autothrottle_arm")
 A333_ann_n1_mode1					= find_dataref("laminar/A333/eng/n1_mode1")
 A333_ann_n1_mode2					= find_dataref("laminar/A333/eng/n1_mode2")
-simDR_autopilot1_on					= find_dataref("sim/cockpit2/autopilot/servos_on")
-simDR_autopilot2_on					= find_dataref("sim/cockpit2/autopilot/servos2_on")
+simDR_autopilot1_on					= find_dataref("laminar/A333/autopilot/ap1_on")		-- the APs engaged (A333.autopilot: both fly through X-Plane's AP 1)
+simDR_autopilot2_on					= find_dataref("laminar/A333/autopilot/ap2_on")
 simDR_altitude_hold_status			= find_dataref("sim/cockpit2/autopilot/altitude_hold_status") -- 1 = armed, 2 = captured
 simDR_approach_status				= find_dataref("sim/cockpit2/autopilot/approach_status") -- 1 = armed, 2 = captured
 simDR_loc_status					= find_dataref("sim/cockpit2/autopilot/nav_status") -- 1 = armed, 2 = captured
