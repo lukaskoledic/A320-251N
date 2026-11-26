@@ -53,6 +53,15 @@ local function fd_on()
 	return simDR_f_fd1 > 0 or simDR_f_fd2 > 0
 end
 
+-- X-Plane's AP 2 flies its flight director 2, whose pitch cannot be overridden, and while the FD pitch is overridden
+-- (override_flightdir_ptch) X-Plane stops computing FD 2: it froze at the pitch it had (OP CLB with AP 2 only, 250 kt
+-- selected: FD 2 1.96 deg, the aircraft at 1.6 .. 2 deg pitch, 300 .. 1 100 ft/min and 303 kt). With AP 2 engaged
+-- alone the SRS / OP laws leave the FD pitch to X-Plane, which then flies its own TO/GA and level change.
+simDR_f_servos2			= find_dataref("sim/cockpit2/autopilot/servos2_on")
+local function ap2_only()
+	return simDR_f_servos2 > 0 and simDR_f_servos == 0
+end
+
 local function levers_flx_toga()
 	return simDR_f_throttle[0] >= 0.74 and simDR_f_throttle[1] >= 0.74
 end
@@ -190,6 +199,10 @@ function A320_srs()
 		srs_cmd = srs_cmd + d
 	end
 	simDR_f_toga_pitch = srs_cmd
+	if ap2_only() then
+		simDR_f_ovr_fd_pitch = 0
+		return
+	end
 	simDR_f_ovr_fd_pitch = 1
 	simDR_f_fd_pitch = srs_cmd
 end
@@ -253,6 +266,7 @@ local op_int = 0						-- deg, the integral term
 
 local function A320_op_pitch()
 	local on = A320_op_enable == 1 and srs == 0 and simDR_f_alt_mode == 5 and simDR_f_on_ground == 0 and (fd_on() or simDR_f_servos > 0)
+		and not ap2_only()
 	if not on then
 		if op_active then
 			op_active = false
@@ -408,6 +422,12 @@ end
 -- 11 000 ft: at -4 800 ft/min the aircraft was still at 285 kt at 9 000 ft.
 local SPDLIM_FT_PER_KT = 55
 local spdlim_dec = false
+-- Near the deceleration point the descent speed is held instead of accelerating to 300 kt (the FMGC would not
+-- accelerate just to slow down again): an OP DES from 13 000 ft at 290 kt pitched down to -8.5 deg / -4 500 ft/min
+-- towards 300 kt, met the 250 kt target while still accelerating (287 kt) and crossed FL100 at 263 kt. Within
+-- SPDLIM_HOLD_FT above the deceleration altitude the target is the speed it had when it got there (250 .. 300 kt).
+local SPDLIM_HOLD_FT = 2500
+local spdlim_hold = nil
 -- Mach: above the crossover the managed target is M .78 (the FCU in MACH, the A/THR and the OP laws hold the Mach);
 -- below it the IAS again. Only the managed target; a selected Mach is the crew's.
 local mgd_mach = false
@@ -448,8 +468,15 @@ local function A320_managed_speed()
 		if desc and alt < dec_alt then spdlim_dec = true end
 		if simDR_f_alt_dial > alt + 300 or alt > dec_alt + 1500 then spdlim_dec = false end
 		local vmo_ias = desc and 300 or 290
+		if desc and not spdlim_dec and alt >= 10000 and alt < dec_alt + SPDLIM_HOLD_FT then
+			if not spdlim_hold then spdlim_hold = math.max(250, math.min(vmo_ias, simDR_f_ias)) end
+		else
+			spdlim_hold = nil
+		end
 		if alt < 10000 or spdlim_dec then
 			base = 250
+		elseif spdlim_hold then
+			base = math.min(spdlim_hold, m78)
 		else
 			base = math.min(vmo_ias, m78)
 			-- crossover with a little hysteresis: Mach once M .78 is the lower, IAS again 1 kt above it

@@ -8,6 +8,8 @@ This is a repository for the A320 for X-Plane 12.
 
 To install, download `A320-<version>.zip` from the project's **Releases** page, unpack it into your X-Plane `Aircraft` directory (it contains the `FA_A320` aircraft folder) and start X-Plane to fly.
 
+**First flight from cold & dark:** see [`docs/startup-checklist.md`](docs/startup-checklist.md). In short: the IRS only finish aligning once FROM/TO is entered on the MCDU INIT page (ALIGN flashes otherwise), and the nose wheel steers on yellow hydraulics, so start engine 2 first.
+
 ## About the aircraft
 
 An Airbus A320neo for X-Plane 12: the airframe and 3D model are a fork of the free FlightGear A320, with the cockpit systems reworked around X-Plane 12's own default Airbus logic to behave like an A320 instead of the A330 it was adapted from. Free and open source (GPL v2).

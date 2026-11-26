@@ -562,10 +562,12 @@ A333_armrest_fo_in_pos					= create_dataref("laminar/A333/seats/armrest_fo_in_po
 A333_armrest_fo_out_pos					= create_dataref("laminar/A333/seats/armrest_fo_out_pos", "number")
 A333_pedals_disc_capt_pos				= create_dataref("laminar/A333/buttons/pedals_disc_capt_pos", "number")	-- PEDALS DISC pushbuttons on the tillers, 1 while held
 A333_pedals_disc_fo_pos					= create_dataref("laminar/A333/buttons/pedals_disc_fo_pos", "number")
--- Tillers (steering hand wheels), one per side, turned with the mouse. The notifiers only make
--- the datarefs writable; A333_tiller_spring() sees a turn as a value it did not write itself.
-function A333_tiller_capt_written() end
-function A333_tiller_fo_written() end
+-- Tillers (steering hand wheels), one per side, turned with the mouse. A333_tiller_spring() sees a turn as a value
+-- it did not write itself, and the notifiers also count as a turn: X-Plane writes the dataref while the tiller is
+-- dragged even when the value stays the same, as at the 75 deg stop, where it went back to centre 0.3 s later
+-- although the drag went on.
+function A333_tiller_capt_written() if A333_tiller_capt then A333_tiller_capt.touched = simDR_running_time end end
+function A333_tiller_fo_written() if A333_tiller_fo then A333_tiller_fo.touched = simDR_running_time end end
 A333_tiller_capt_deg					= create_dataref("laminar/A333/controls/tiller_capt_deg", "number", A333_tiller_capt_written)	-- -75 (left) .. 75 (right)
 A333_tiller_fo_deg					= create_dataref("laminar/A333/controls/tiller_fo_deg", "number", A333_tiller_fo_written)
 A333_tiller_deg						= create_dataref("laminar/A333/controls/tiller_deg", "number")	-- sum of both tillers, -75 .. 75 (read only)
@@ -5757,7 +5759,8 @@ end
 -- override_wheel_steer when it is available: A/SKID & N/W STRG on, on the ground, yellow
 -- hydraulics and at least one engine running (the towing lever is not modelled):
 --   tillers: the two are not linked; their inputs add up, up to 75 deg up to 20 kt,
---     fading out to 0 at 70 kt. Spring-loaded: a tiller left alone for 0.3 s returns to
+--     fading out to 0 at 150 kt (the A320's fade out ends at 70 kt; longer here at the user's request, so the
+--     tiller still helps, ever weaker, on a fast taxi / the take-off roll). Spring-loaded: a tiller left alone for 0.3 s returns to
 --     centre (so a turn needs a held drag or steady wheel steps, as on the real tiller)
 --   pedals: up to 6 deg up to 40 kt, fading out to 0 at 130 kt; disconnected while either
 --     PEDALS DISC pushbutton (one on each tiller) is held
@@ -5816,7 +5819,7 @@ function A333_nose_wheel_steering()
 		and simDR_yellow_hyd_press >= 1500 and engine_running and simDR_ap_servos_on == 0
 	if available then
 		local kts = simDR_aircraft_groundspeed * 1.94384
-		local tiller_authority = math.max(0, math.min(1, (70 - kts) / 50))
+		local tiller_authority = math.max(0, math.min(1, (150 - kts) / 130))
 		local pedals_disc = math.max(A333_pedals_disc_capt_pos, A333_pedals_disc_fo_pos)
 		local pedal_authority = math.max(0, math.min(1, (130 - kts) / 90)) * (1 - pedals_disc)
 		local target = math.max(-75, math.min(75, A333_tiller_deg * tiller_authority + simDR_rudder_pedals * 6 * pedal_authority))

@@ -468,17 +468,25 @@ local MCDU_KEYS = {"airport", "data", "dir_intc", "down", "fuel_pred", "index", 
 	"key_V", "key_W", "key_X", "key_Y", "key_Z", "key_clear", "key_minus", "key_overfly",
 	"key_period", "key_slash", "key_space", "legs", "ls_1l", "ls_1r", "ls_2l", "ls_2r", "ls_3l",
 	"ls_3r", "ls_4l", "ls_4r", "ls_5l", "ls_5r", "ls_6l", "ls_6r", "menu", "navrad", "next",
-	"perf", "prev", "prog", "up", "sec_fpln", "atc_comm"}
+	"perf", "prev", "prog", "up", "sec_fpln", "atc_comm", "fpln"}
+-- The F-PLN key sends sim/FMS/fpln (X-Plane's Airbus MCDU opens no page on sim/FMS/legs, the Boeing LEGS key);
+-- both move the key, on its old dataref name (laminar/A333/buttons/mcduN/legs).
+local MCDU_KEY_DR = {fpln = "legs"}
 A333_mcdu_key_pos = {}
 local mcdu_key_wraps = {}
+local mcdu_key_made = {}
 
 local function mcdu_key_noop() end
 
 for side = 1, 2 do
 	local prefix = side == 1 and "sim/FMS/" or "sim/FMS2/"
 	for _, key in ipairs(MCDU_KEYS) do
-		local id = side .. key
-		A333_mcdu_key_pos[id] = create_dataref("laminar/A333/buttons/mcdu" .. side .. "/" .. key, "number")
+		local drkey = MCDU_KEY_DR[key] or key
+		local id = side .. drkey
+		if not mcdu_key_made[id] then		-- not A333_mcdu_key_pos[id]: reading a missing key there overflows XLua's stack
+			mcdu_key_made[id] = true
+			A333_mcdu_key_pos[id] = create_dataref("laminar/A333/buttons/mcdu" .. side .. "/" .. drkey, "number")
+		end
 		mcdu_key_wraps[#mcdu_key_wraps + 1] = wrap_command(prefix .. key, function(phase)
 			if phase == 0 then
 				A333_mcdu_key_pos[id] = 1
@@ -486,6 +494,51 @@ for side = 1, 2 do
 				A333_mcdu_key_pos[id] = 0
 			end
 		end, mcdu_key_noop)
+	end
+end
+
+-- MCDU annunciators (objects/McduAnn.obj): FM1, IND, RDY, FM2 above the screen, FAIL and FM in the left strip,
+-- MCDU MENU in the right strip; dark unless lit, as on the A320 (the old FM1 / IND / RDY / FM2 were coloured all the
+-- time). laminar/A333/mcdu/<light><n>, 1 lit. With the MCDU powered (X-Plane's GPS 1 / 2 power, buses 4 / 2 as in
+-- the acf):
+--   RDY (green) for 4 s after the power-up test (1 s after the MCDU gets power);
+--   FAIL (amber) with X-Plane's GPS 1 / 2 failure (the MCDU's own failure);
+--   FM1 / FM2 / IND / FM / MCDU MENU: no FMGC failures, independent mode or peripherals here, so only in the test;
+--   ANN LT TEST: all of them, also the spare light (a dash) between RDY and FM2.
+simDR_mcdu_bus = {find_dataref("sim/cockpit2/electrical/bus_volts[3]"), find_dataref("sim/cockpit2/electrical/bus_volts[1]")}
+simDR_mcdu_power1 = find_dataref("sim/cockpit2/radios/actuators/gps_power")
+simDR_mcdu_power2 = find_dataref("sim/cockpit2/radios/actuators/gps2_power")
+simDR_mcdu_fail1 = find_dataref("sim/operation/failures/rel_gps")
+simDR_mcdu_fail2 = find_dataref("sim/operation/failures/rel_gps2")
+A320DR_mcdu_ann = {}
+local MCDU_ANN = {"fm1", "ind", "rdy", "dash", "fm2", "fail", "fm", "menu"}		-- dash: the spare light between RDY and FM2
+for n = 1, 2 do
+	for _, a in ipairs(MCDU_ANN) do
+		A320DR_mcdu_ann[a .. n] = create_dataref("laminar/A333/mcdu/" .. a .. n, "number")
+	end
+end
+local mcdu_on_time = {-1, -1}
+
+function A320_mcdu_annunciators()
+	local test = A333_ann_light_switch_pos == 2
+	for n = 1, 2 do
+		local bus = n == 1 and simDR_mcdu_bus[1] or simDR_mcdu_bus[2]
+		local sw = n == 1 and simDR_mcdu_power1 or simDR_mcdu_power2
+		local powered = bus > 20 and sw == 1
+		if powered then
+			if mcdu_on_time[n] < 0 then mcdu_on_time[n] = 0 end
+			mcdu_on_time[n] = mcdu_on_time[n] + SIM_PERIOD
+		else
+			mcdu_on_time[n] = -1
+		end
+		local failed = (n == 1 and simDR_mcdu_fail1 or simDR_mcdu_fail2) == 6
+		local rdy = mcdu_on_time[n] >= 1 and mcdu_on_time[n] < 5
+		for _, a in ipairs(MCDU_ANN) do
+			local lit = test
+			if a == "rdy" then lit = lit or (rdy and not failed) end
+			if a == "fail" then lit = lit or failed end
+			A320DR_mcdu_ann[a .. n] = (powered and lit) and 1 or 0
+		end
 	end
 end
 
@@ -827,6 +880,7 @@ function after_physics()
 
 	A333_ALL_lighting()
 	A320_ecam_display_units()
+	A320_mcdu_annunciators()
 
 end
 
