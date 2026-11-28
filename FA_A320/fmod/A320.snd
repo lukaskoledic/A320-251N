@@ -83,21 +83,7 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND DELTA=laminar/A333/cockpit_door/clunk
 END_SOUND_ATTACHMENT
 
-# Crew fans on the window pillars (A333.crewfan320): the fan heads while they turn, and the ON / OFF rockers
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Cockpit/Effects/AvionicsFan
-	VEH_XYZ -0.85 2.05 -13.57
-	EVENT_START_COND laminar/A333/fan/capt_running == 1
-	EVENT_END_COND laminar/A333/fan/capt_running == 0
-END_SOUND_ATTACHMENT
-
-BEGIN_SOUND_ATTACHMENT
-	EVENT_NAME /Cockpit/Effects/AvionicsFan
-	VEH_XYZ 0.85 2.05 -13.57
-	EVENT_START_COND laminar/A333/fan/fo_running == 1
-	EVENT_END_COND laminar/A333/fan/fo_running == 0
-END_SOUND_ATTACHMENT
-
+# Window pillar knob and rocker (A333.crewfan320): the rocker clicks; no function (on the A320 the reading light)
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Switch/OvhSw
 	VEH_XYZ -0.76 2.07 -13.58

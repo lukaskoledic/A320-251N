@@ -44,10 +44,6 @@ END_MANIP
 BEGIN_MANIP command_knob laminar/A333/autopilot/vs_knob_up laminar/A333/autopilot/vs_knob_dn
 END_MANIP
 
-BEGIN_MANIP command_switch_up_down laminar/A333/switches/cockpit_door_lock_up laminar/A333/switches/cockpit_door_lock_dn
-	HOLD_MANIP
-END_MANIP
-
 BEGIN_MANIP command_knob laminar/A333/switch/eng_mode_right laminar/A333/switch/eng_mode_left
 	DEG_PER_ACTION 60
 END_MANIP

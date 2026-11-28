@@ -543,10 +543,11 @@ function A320_mcdu_annunciators()
 end
 
 -- Tablet buttons, one set per tablet so each one moves (objects/FDOther.obj). There is only
--- one AviTab: power and brightness are shared by both tablets.
+-- one AviTab: power and brightness are shared by both tablets. USB 1 / USB 2 only go in (nothing is
+-- plugged in).
 A333_tablet_button_pos = {}
 for _, side in ipairs({"capt", "fo"}) do
-	for _, btn in ipairs({"power", "brt", "dim"}) do
+	for _, btn in ipairs({"power", "brt", "dim", "usb1", "usb2"}) do
 		A333_tablet_button_pos[side .. btn] = create_dataref("laminar/A333/buttons/tablet_" .. side .. "_" .. btn .. "_pos", "number")
 	end
 end
@@ -558,7 +559,7 @@ local function tablet_button(side, btn, phase)
 			simDR_avitab_powered = 1 - simDR_avitab_powered
 		elseif btn == "brt" then
 			A333_tablet_brightness_up_CMDhandler(0, 0)
-		else
+		elseif btn == "dim" then
 			A333_tablet_brightness_dn_CMDhandler(0, 0)
 		end
 	elseif phase == 2 then
@@ -572,6 +573,12 @@ function A333_tablet_capt_brt_CMDhandler(phase, duration) tablet_button("capt", 
 function A333_tablet_fo_brt_CMDhandler(phase, duration) tablet_button("fo", "brt", phase) end
 function A333_tablet_capt_dim_CMDhandler(phase, duration) tablet_button("capt", "dim", phase) end
 function A333_tablet_fo_dim_CMDhandler(phase, duration) tablet_button("fo", "dim", phase) end
+for _, side in ipairs({"capt", "fo"}) do
+	for n = 1, 2 do
+		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. " Tablet USB " .. n,
+			function(phase) tablet_button(side, "usb" .. n, phase) end)
+	end
+end
 
 function A333_standby_brightness_up_CMDhandler(phase, duration)
 	if phase == 0 then
