@@ -76,6 +76,26 @@ BEGIN_SOUND_ATTACHMENT
 	EVENT_START_COND sim/cockpit/electrical/avionics_on == 1
 END_SOUND_ATTACHMENT
 
+# Cockpit door (A333.ckptdoor320): a clunk when the handle releases the latches and when the door latches shut
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Levers/PrBrLV
+	VEH_XYZ -0.42 1.78 -11.98
+	EVENT_START_COND DELTA=laminar/A333/cockpit_door/clunk
+END_SOUND_ATTACHMENT
+
+# Window pillar knob and rocker (A333.crewfan320): the rocker clicks; no function (on the A320 the reading light)
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ -0.76 2.07 -13.58
+	EVENT_START_COND DELTA=laminar/A333/fan/capt_on
+END_SOUND_ATTACHMENT
+
+BEGIN_SOUND_ATTACHMENT
+	EVENT_NAME /Cockpit/Switch/OvhSw
+	VEH_XYZ 0.76 2.07 -13.58
+	EVENT_START_COND DELTA=laminar/A333/fan/fo_on
+END_SOUND_ATTACHMENT
+
 BEGIN_SOUND_ATTACHMENT
 	EVENT_NAME /Cockpit/Effects/AvionicsSBus
 	VEH_XYZ 0.4 1.1 -13.8
