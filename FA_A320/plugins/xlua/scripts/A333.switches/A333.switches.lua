@@ -352,6 +352,7 @@ simDR_cabin_fan_mode				= find_dataref("sim/cockpit2/pressurization/actuators/fa
 simDR_yaw_damper					= find_dataref("sim/cockpit2/switches/yaw_damper_on")
 
 simDR_cockpit_door					= find_dataref("sim/flightmodel2/misc/door_open_ratio[11]")
+A320DR_ckd_leaf_sw					= find_dataref("laminar/A333/cockpit_door/leaf")		-- the door leaf (A333.ckptdoor320)
 
 simDR_capt_wiper					= find_dataref("sim/cockpit2/switches/wiper_speed_switch[0]")
 simDR_fo_wiper						= find_dataref("sim/cockpit2/switches/wiper_speed_switch[1]")
@@ -1900,6 +1901,14 @@ simCMD_engine1_cutoff_wrap	= wrap_command("sim/starters/shut_down_1", A333_engin
 simCMD_engine2_cutoff_wrap	= wrap_command("sim/starters/shut_down_2", A333_engine2_cutoff_wrap_beforeCMDhandler, A333_engine2_cutoff_wrap_afterCMDhandler)
 
 simCMD_parking_brake		= wrap_command("sim/flight_controls/brakes_toggle_max", A333_parking_brake_beforeCMDhandler, A333_parking_brake_afterCMDhandler)
+-- X-Plane 12's own parking brake commands ("Toggle / Set / Release parking brake") move the handle too; replaced, so that
+-- X-Plane does not set the brake behind the handle's back (the handle logic sets it once the handle is in its detent)
+simCMD_park_brake_toggle	= replace_command("sim/flight_controls/park_brake_toggle", function(phase)
+	if phase == 0 then A333_switches_park_brake_pos_tar = 1 - A333_switches_park_brake_pos_tar end end)
+simCMD_park_brake_set		= replace_command("sim/flight_controls/park_brake_set", function(phase)
+	if phase == 0 then A333_switches_park_brake_pos_tar = 1 end end)
+simCMD_park_brake_release	= replace_command("sim/flight_controls/park_brake_release", function(phase)
+	if phase == 0 then A333_switches_park_brake_pos_tar = 0 end end)
 simCMD_brakes				= wrap_command("sim/flight_controls/brakes_toggle_regular", A333_brakes_beforeCMDhandler, A333_brakes_afterCMDhandler)
 
 -- RUDDER TRIM
@@ -5957,10 +5966,10 @@ function A333_cockpit_door_lock()
 	local unlocked = not powered or A333_cockpit_door_lock_pos == 1 or st.emer_open > 0
 	if unlocked then A333_door_locked_status = 0 elseif st.deny > 0 then A333_door_locked_status = 2 else A333_door_locked_status = 1 end
 	A320_cdls_fault = powered and 0 or 1
-	A320_cdls_open = (unlocked or simDR_cockpit_door > 0) and 1 or 0
+	A320_cdls_open = (unlocked or simDR_cockpit_door > 0 or A320DR_ckd_leaf_sw > 0) and 1 or 0
 	A320_cdls_chime = st.chime
 	st.chime = 0
-	A333_manipulator_show_hide_sts = (unlocked or simDR_cockpit_door > 0) and 0 or 1
+	A333_manipulator_show_hide_sts = (unlocked or simDR_cockpit_door > 0 or A320DR_ckd_leaf_sw > 0) and 0 or 1
 end
 
 function A333_audio_sel_volume()

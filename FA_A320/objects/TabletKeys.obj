@@ -214,7 +214,19 @@ ANIM_begin
 ANIM_trans	0	0	0	0.000965	-0.000232	-0.000674	0	1	laminar/A333/buttons/tablet_fo_dim_pos
 TRIS	60 12
 ANIM_end
+ANIM_begin
+ANIM_trans	0	0	0	-0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_capt_usb1_pos
 TRIS	72 12
+ANIM_end
+ANIM_begin
+ANIM_trans	0	0	0	-0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_capt_usb2_pos
 TRIS	84 12
+ANIM_end
+ANIM_begin
+ANIM_trans	0	0	0	0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_fo_usb1_pos
 TRIS	96 12
+ANIM_end
+ANIM_begin
+ANIM_trans	0	0	0	0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_fo_usb2_pos
 TRIS	108 12
+ANIM_end

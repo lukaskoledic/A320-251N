@@ -95,14 +95,70 @@ end
 -- (with the lever a little short of CL the A/THR stayed armed, the thrust low: near the stall, alpha floor).
 simDR_lev_throttle		= find_dataref("sim/cockpit2/engine/actuators/throttle_ratio")
 simDR_lev_prop_mode		= find_dataref("sim/cockpit2/engine/actuators/prop_mode")	-- 3 reverse
+simDR_lev_running		= find_dataref("sim/flightmodel/engine/ENGN_running")
 local LEV_THR_NOTCH = {0.53, 0.76, 1.0}
+
+-- "Throttle up / down a bit" (sim/engines/throttle_up / _down, both levers; _up_1 / _down_1, _up_2 / _down_2, one
+-- lever) held: X-Plane moves the lever(s); with an engine running a lever stops at the next detent (CL, FLX/MCT, TOGA)
+-- and is held there until the key is let go; pressed again (also a short tap) it leaves the detent and runs on to the
+-- next one. With no engine running the levers run straight from IDLE to TOGA and back, as on the Laminar A330. A lever
+-- the keys took out of a detent is not caught by that detent's snap (below) again until it is LEV_SNAP away from it.
+-- (Before, the snap caught a lever every frame as X-Plane's command moves it only a little per frame: stuck at CL.)
+local LEV_SNAP = 0.05
+local lev_cmd = {}
+for e = 0, 1 do lev_cmd[e] = {dir = 0, stopped = false, prev = 0, hold = 0, free = -1} end
+
+local function A320_lev_thr_cmd(engines, dir, phase)
+	for _, e in ipairs(engines) do
+		local c = lev_cmd[e]
+		if phase == 0 then
+			local v = simDR_lev_throttle[e]
+			c.dir, c.stopped, c.prev, c.free = dir, false, v, -1
+			for _, n in ipairs(LEV_THR_NOTCH) do
+				if math.abs(v - n) < LEV_SNAP then c.free = n end		-- leaving this detent
+			end
+		elseif phase == 2 and c.dir == dir then
+			c.dir = 0
+		end
+	end
+end
+local LEV_KEYS = {{"sim/engines/throttle_up", {0, 1}, 1}, {"sim/engines/throttle_down", {0, 1}, -1},
+	{"sim/engines/throttle_up_1", {0}, 1}, {"sim/engines/throttle_down_1", {0}, -1},
+	{"sim/engines/throttle_up_2", {1}, 1}, {"sim/engines/throttle_down_2", {1}, -1}}
+simCMD_lev_keys = {}
+for k, def in ipairs(LEV_KEYS) do
+	simCMD_lev_keys[k] = wrap_command(def[1], function(phase) A320_lev_thr_cmd(def[2], def[3], phase) end, function() end)
+end
+
+local function A320_lev_thr_cmd_run()
+	local stops = simDR_lev_running[0] == 1 or simDR_lev_running[1] == 1
+	for e = 0, 1 do
+		local c = lev_cmd[e]
+		local v = simDR_lev_throttle[e]
+		if c.free >= 0 and math.abs(v - c.free) >= LEV_SNAP then c.free = -1 end	-- clear of the detent it left
+		if c.dir ~= 0 and simDR_lev_prop_mode[e] ~= 3 then
+			if c.stopped then
+				simDR_lev_throttle[e] = c.hold
+			elseif stops then
+				for _, n in ipairs(LEV_THR_NOTCH) do
+					if (c.dir > 0 and c.prev < n - 1e-4 and v >= n) or (c.dir < 0 and c.prev > n + 1e-4 and v <= n) then
+						c.stopped, c.hold, c.free = true, n, -1
+						simDR_lev_throttle[e] = n
+					end
+				end
+			end
+			c.prev = simDR_lev_throttle[e]
+		end
+	end
+end
 
 local function A320_lev_thrust_snap()
 	for e = 0, 1 do
 		local v = simDR_lev_throttle[e]
-		local notches = simDR_lev_prop_mode[e] == 3 and {} or LEV_THR_NOTCH		-- no CL / MCT / TOGA notch in reverse
+		local c = lev_cmd[e]
+		local notches = (simDR_lev_prop_mode[e] == 3 or c.dir ~= 0) and {} or LEV_THR_NOTCH	-- not in reverse, not while a key moves it
 		for _, n in ipairs(notches) do
-			if math.abs(v - n) < 0.05 and v ~= n then
+			if math.abs(v - n) < LEV_SNAP and v ~= n and n ~= c.free then
 				simDR_lev_throttle[e] = n
 			end
 		end
@@ -181,6 +237,7 @@ end
 
 function before_physics()
 	A320_lev_flap_snap()
+	A320_lev_thr_cmd_run()
 	A320_lev_thrust_snap()
 end
 
