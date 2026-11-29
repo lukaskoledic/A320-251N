@@ -724,10 +724,15 @@ end
 -- SIDESTICK TAKEOVER PUSHBUTTONS (red, on each stick): a press disconnects the autopilot
 -- (instinctive disconnect); while held, that stick has priority (X-Plane's priority_pb,
 -- whose wrap above sets the button position for the animation).
+-- The FWS takes a disconnection as voluntary (cavalry charge for 1.5 s, MASTER WARNING for 3 s, a second press
+-- cancels them) only when it sees the pushbutton in with the AP still engaged; it saw both in the same frame and
+-- took it as an involuntary disconnection (continuous cavalry charge and MASTER WARNING). So the AP goes off two
+-- frames after the press (A320_sidestick_disc, after_physics).
+local sidestick_disc_frames = 0
 function A333_capt_sidestick_pb_CMDhandler(phase, duration)
 	if phase == 0 then
-		simCMD_ap_servos_off_any:once()
 		simCMD_capt_priority_push:start()
+		sidestick_disc_frames = 2
 	elseif phase == 2 then
 		simCMD_capt_priority_push:stop()
 	end
@@ -735,10 +740,17 @@ end
 
 function A333_fo_sidestick_pb_CMDhandler(phase, duration)
 	if phase == 0 then
-		simCMD_ap_servos_off_any:once()
 		simCMD_fo_priority_push:start()
+		sidestick_disc_frames = 2
 	elseif phase == 2 then
 		simCMD_fo_priority_push:stop()
+	end
+end
+
+function A320_sidestick_disc()
+	if sidestick_disc_frames > 0 then
+		sidestick_disc_frames = sidestick_disc_frames - 1
+		if sidestick_disc_frames == 0 then simCMD_ap_servos_off_any:once() end
 	end
 end
 
@@ -1480,6 +1492,7 @@ end
 
 function after_physics()
 
+	A320_sidestick_disc()
 	A320_fcu_alt_limits()
 	A333_autopilot_monitor_AI()
 	A333_autopilot()

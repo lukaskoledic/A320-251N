@@ -12,6 +12,8 @@
 *   AVIONICS: the A320 has no avionics switch; its avionics are powered whenever their buses are. X-Plane's own
 *     avionics switch (sim/cockpit2/switches/avionics_power_on) is kept on, so that a cold & dark start, a situation
 *     or a key bound to "avionics off" cannot leave the MCDU and the displays dark with the buses powered.
+*     The same for X-Plane's GPS 1 / 2 power (sim/cockpit2/radios/actuators/gps_power / gps2_power), which X-Plane's
+*     FMS needs: the MCDUs have no power switch either (MCDU 1 on AC ESS, MCDU 2 on AC 2).
 *****************************************************************************************
 --]]
 
@@ -30,6 +32,8 @@ simDR_elec_apu_N1		= find_dataref("sim/cockpit2/electrical/APU_N1_percent")
 simDR_elec_gpu_on		= find_dataref("sim/cockpit/electrical/gpu_on")
 simDR_elec_on_ground	= find_dataref("sim/flightmodel/failures/onground_all")
 simDR_elec_avionics		= find_dataref("sim/cockpit2/switches/avionics_power_on")
+simDR_elec_gps1_power	= find_dataref("sim/cockpit2/radios/actuators/gps_power")
+simDR_elec_gps2_power	= find_dataref("sim/cockpit2/radios/actuators/gps2_power")
 
 A333DR_elec_galley_pos		= find_dataref("laminar/A333/buttons/galley_pos")
 A333DR_elec_commercial_pos	= find_dataref("laminar/A333/buttons/commercial_pos")
@@ -444,6 +448,8 @@ end
 function after_physics()
 	if IN_REPLAY == 1 then return end
 	if simDR_elec_avionics ~= 1 then simDR_elec_avionics = 1 end		-- no avionics switch on the A320
+	if simDR_elec_gps1_power ~= 1 then simDR_elec_gps1_power = 1 end		-- nor an MCDU power switch
+	if simDR_elec_gps2_power ~= 1 then simDR_elec_gps2_power = 1 end
 	A320_elec_gen1_line()
 	A320_elec_loads()
 	A320_elec_faults()
