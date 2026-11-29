@@ -23,7 +23,7 @@ IDX10	0	1	2	3	4	5	6	7	8	9
 IDX	10
 IDX	11
 
-	ATTR_cockpit_device	MCDU_1 1 6 1
+	ATTR_cockpit_device	MCDU_1 3 6 1
 	TRIS	0 6
 	ATTR_cockpit_device	MCDU_2 1 7 1
 	TRIS	6 6

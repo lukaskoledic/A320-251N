@@ -1195,6 +1195,9 @@ function A320_eng_master1_on_CMDhandler(phase, duration) if phase == 0 then A320
 function A320_eng_master1_off_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[1] = 0 end end
 function A320_eng_master2_on_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[2] = 1 end end
 function A320_eng_master2_off_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[2] = 0 end end
+-- one key for each master: ON when off, OFF when on (the lever moves as with the mouse)
+function A320_eng_master1_toggle_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[1] = (A320_eng_master.tar[1] == 1) and 0 or 1 end end
+function A320_eng_master2_toggle_CMDhandler(phase, duration) if phase == 0 then A320_eng_master.tar[2] = (A320_eng_master.tar[2] == 1) and 0 or 1 end end
 
 -- PARKING BRAKE
 
@@ -4870,6 +4873,8 @@ A320CMD_eng_master1_on				= create_command("laminar/A333/switches/eng_master1_on
 A320CMD_eng_master1_off				= create_command("laminar/A333/switches/eng_master1_off", "ENG MASTER 1 OFF", A320_eng_master1_off_CMDhandler)
 A320CMD_eng_master2_on				= create_command("laminar/A333/switches/eng_master2_on", "ENG MASTER 2 ON", A320_eng_master2_on_CMDhandler)
 A320CMD_eng_master2_off				= create_command("laminar/A333/switches/eng_master2_off", "ENG MASTER 2 OFF", A320_eng_master2_off_CMDhandler)
+A320CMD_eng_master1_toggle			= create_command("laminar/A333/switches/eng_master1_toggle", "ENG MASTER 1 ON / OFF (one key)", A320_eng_master1_toggle_CMDhandler)
+A320CMD_eng_master2_toggle			= create_command("laminar/A333/switches/eng_master2_toggle", "ENG MASTER 2 ON / OFF (one key)", A320_eng_master2_toggle_CMDhandler)
 A333CMD_parking_brake_left				= create_command("laminar/A333/switch/parking_brake_left", "Parking Brake OFF", A333_parking_brake_left_CMDhandler)
 A333CMD_parking_brake_right				= create_command("laminar/A333/switch/parking_brake_right", "Parking Brake ON", A333_parking_brake_right_CMDhandler)
 

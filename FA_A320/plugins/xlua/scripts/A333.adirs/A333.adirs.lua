@@ -18,6 +18,10 @@
 *   IR    NAV: aligns for 5 minutes at the equator up to 10 minutes from 60 degrees
 *         latitude; ATT: attitude after 20 seconds. NAV -> ATT keeps the IR; ATT -> NAV
 *         realigns, on the ground only. An ADIRU switched OFF loses its alignment.
+*   FAST ALIGN (not on the A320; a simulator option, on request): the command laminar/A333/adirs/fast_align
+*         (also the lower USB key on the tablets, now labelled IRS) cuts what is left of every alignment in progress
+*         to FAST_ALIGN_TIME. A NAV alignment still needs the present position (FROM/TO) and an aircraft at rest;
+*         an IR not switched on yet is not affected.
 *
 * The captain's displays use ADR 1 / IR 1, the first officer's ADR 2 / IR 2; the AIR DATA
 * and ATT HDG switching selectors put ADR 3 / IR 3 on one side instead (CAPT 3 / F/O 3).
@@ -146,6 +150,7 @@ A333CMD_air_data_right	= create_command("laminar/A333/knobs/switching/air_data_r
 --*************************************************************************************--
 
 local ATT_ALIGN_TIME = 20
+local FAST_ALIGN_TIME = 3					-- s, what is left of an alignment after FAST ALIGN
 local NO_POSITION_TIME = 600
 local ALIGN_MAX_GS = 1.0						-- m/s, about 2 kt
 local BAT_TEST_TIME = 5
@@ -160,6 +165,16 @@ local unit = {}
 for n = 1, 3 do
 	unit[n] = {on = false, aligned = false, align_left = 0, mode = 0, bat_test = 0, bat_time = 0, elapsed = 0, moved = false}
 end
+
+-- FAST ALIGN: what is left of every alignment in progress becomes FAST_ALIGN_TIME
+function A320_adirs_fast_align_CMDhandler(phase, duration)
+	if phase ~= 0 then return end
+	for n = 1, 3 do
+		local u = unit[n]
+		if u.on and not u.aligned then u.align_left = math.min(u.align_left, FAST_ALIGN_TIME) end
+	end
+end
+A320CMD_adirs_fast_align = create_command("laminar/A333/adirs/fast_align", "IRS fast alignment (not on the A320): the aligning IRs finish in a few seconds", A320_adirs_fast_align_CMDhandler)
 
 local function nav_align_time()
 	local lat = math.min(60, math.abs(simDR_adirs_latitude))

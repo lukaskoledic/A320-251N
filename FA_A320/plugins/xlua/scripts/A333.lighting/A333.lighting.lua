@@ -543,8 +543,26 @@ function A320_mcdu_annunciators()
 end
 
 -- Tablet buttons, one set per tablet so each one moves (objects/FDOther.obj). There is only
--- one AviTab: power and brightness are shared by both tablets. USB 1 / USB 2 only go in (nothing is
--- plugged in).
+-- one AviTab: power and brightness are shared by both tablets. USB 1 plugs that tablet's charger in / out (the
+-- tablet battery, below); the lower key (usb2, labelled IRS) runs the IRS fast alignment (laminar/A333/adirs/
+-- fast_align, A333.adirs).
+-- Tablet battery (one, as there is one AviTab): full at load, it runs down in TAB_RUN_TIME while the tablet is on and
+-- charges in TAB_CHARGE_TIME while a charger is plugged in (USB 1) and the aircraft has power. Empty, the tablet
+-- switches off and cannot be switched on until it has some charge. The LEDs below each tablet's USB 1 key: amber
+-- while that charger charges, green when the battery is full; dark without the charger or aircraft power.
+--   laminar/A333/tablet/battery 0 .. 1, laminar/A333/tablet/<capt|fo>_charger 0 / 1, _led_amber / _led_green 0 / 1
+A333CMD_tablet_fast_align = find_command("laminar/A333/adirs/fast_align")
+local TAB_RUN_TIME = 8 * 3600			-- s, full to empty with the tablet on
+local TAB_CHARGE_TIME = 3 * 3600		-- s, empty to full on a charger
+A320DR_tab_battery = create_dataref("laminar/A333/tablet/battery", "number")
+A320DR_tab_charger, A320DR_tab_led_amber, A320DR_tab_led_green = {}, {}, {}
+for _, side in ipairs({"capt", "fo"}) do
+	A320DR_tab_charger[side] = create_dataref("laminar/A333/tablet/" .. side .. "_charger", "number")
+	A320DR_tab_led_amber[side] = create_dataref("laminar/A333/tablet/" .. side .. "_led_amber", "number")
+	A320DR_tab_led_green[side] = create_dataref("laminar/A333/tablet/" .. side .. "_led_green", "number")
+end
+A320DR_tab_battery = 1
+
 A333_tablet_button_pos = {}
 for _, side in ipairs({"capt", "fo"}) do
 	for _, btn in ipairs({"power", "brt", "dim", "usb1", "usb2"}) do
@@ -556,11 +574,16 @@ local function tablet_button(side, btn, phase)
 	if phase == 0 then
 		A333_tablet_button_pos[side .. btn] = 1
 		if btn == "power" then
-			simDR_avitab_powered = 1 - simDR_avitab_powered
+			if simDR_avitab_powered == 1 then simDR_avitab_powered = 0
+			elseif A320DR_tab_battery > 0.001 then simDR_avitab_powered = 1 end		-- empty: it does not come on
 		elseif btn == "brt" then
 			A333_tablet_brightness_up_CMDhandler(0, 0)
 		elseif btn == "dim" then
 			A333_tablet_brightness_dn_CMDhandler(0, 0)
+		elseif btn == "usb1" then
+			A320DR_tab_charger[side] = 1 - A320DR_tab_charger[side]
+		elseif btn == "usb2" then
+			A333CMD_tablet_fast_align:once()
 		end
 	elseif phase == 2 then
 		A333_tablet_button_pos[side .. btn] = 0
@@ -575,7 +598,7 @@ function A333_tablet_capt_dim_CMDhandler(phase, duration) tablet_button("capt", 
 function A333_tablet_fo_dim_CMDhandler(phase, duration) tablet_button("fo", "dim", phase) end
 for _, side in ipairs({"capt", "fo"}) do
 	for n = 1, 2 do
-		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. " Tablet USB " .. n,
+		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. (n == 2 and " Tablet IRS key (IRS fast alignment)" or " Tablet USB 1 (charger in / out)"),
 			function(phase) tablet_button(side, "usb" .. n, phase) end)
 	end
 end
@@ -883,9 +906,27 @@ function A320_ecam_display_units()
 	A320DR_ecam_ewd_on_lower = ewd_lower and 1 or 0
 end
 
+local function A320_tablet_battery()
+	local dt = SIM_PERIOD
+	local power = simDR_bus1_volts > 100 or simDR_bus2_volts > 100
+	local b = A320DR_tab_battery
+	if simDR_avitab_powered == 1 then b = b - dt / TAB_RUN_TIME end
+	local charging = power and (A320DR_tab_charger.capt == 1 or A320DR_tab_charger.fo == 1)
+	if charging then b = b + dt / TAB_CHARGE_TIME end
+	b = math.max(0, math.min(1, b))
+	A320DR_tab_battery = b
+	if b <= 0 and simDR_avitab_powered == 1 then simDR_avitab_powered = 0 end		-- empty: the tablet goes off
+	for _, side in ipairs({"capt", "fo"}) do
+		local on = power and A320DR_tab_charger[side] == 1
+		A320DR_tab_led_amber[side] = (on and b < 0.995) and 1 or 0
+		A320DR_tab_led_green[side] = (on and b >= 0.995) and 1 or 0
+	end
+end
+
 function after_physics()
 
 	A333_ALL_lighting()
+	A320_tablet_battery()
 	A320_ecam_display_units()
 	A320_mcdu_annunciators()
 
