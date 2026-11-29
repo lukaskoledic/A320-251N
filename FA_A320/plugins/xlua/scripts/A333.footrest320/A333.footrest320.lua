@@ -10,6 +10,14 @@
 *   laminar/A333/footrest/<side>_toggle, _out, _stow    both frames of a pilot (<side> capt, fo)
 *   laminar/A333/footrest/<frame>_pos                   0 stowed .. 1 folded out (about 0.6 s, eased)
 *   laminar/A333/footrest/<frame>_target                0 / 1
+*
+* The sliding tables, stowed in the slot under the main panel above the footrests: a click slides one out towards
+* the pilot along its own plane (0.25 m; the rail, the centre handle and the end hinges with it), the top then levels
+* on the end hinges (14 deg, its forward end rising), and last its upper leaf unfolds 180 deg over the hinges towards
+* the pilot, lying level beyond them (_pos 0 .. 0.45 slide, 0.45 .. 0.60 level, 0.60 .. 1 unfold; about 2.2 s, eased).
+* Another click folds and stows it the same way in reverse. No sound.
+*   laminar/A333/table/<side>_toggle, _out, _stow       commands (<side> capt or fo)
+*   laminar/A333/table/<side>_pos                       0 stowed .. 0.45 out .. 0.60 level .. 1 unfolded
 *****************************************************************************************
 --]]
 
@@ -45,8 +53,30 @@ end
 fr_commands("capt", PILOTS.capt, "Captain (both frames)")
 fr_commands("fo", PILOTS.fo, "F/O (both frames)")
 
+local TABLE_TIME = 2.2			-- s, stowed to out, level and unfolded
+A320DR_table_pos, A320DR_table_tar = {}, {}
+local table_x = {capt = 0, fo = 0}
+for _, s in ipairs({"capt", "fo"}) do
+	local name = s == "capt" and "Captain" or "F/O"
+	A320DR_table_pos[s] = create_dataref("laminar/A333/table/" .. s .. "_pos", "number")
+	A320DR_table_tar[s] = create_dataref("laminar/A333/table/" .. s .. "_target", "number")
+	create_command("laminar/A333/table/" .. s .. "_toggle", name .. " table slide out / stow",
+		function(phase) if phase == 0 then A320DR_table_tar[s] = 1 - A320DR_table_tar[s] end end)
+	create_command("laminar/A333/table/" .. s .. "_out", name .. " table slide out",
+		function(phase) if phase == 0 then A320DR_table_tar[s] = 1 end end)
+	create_command("laminar/A333/table/" .. s .. "_stow", name .. " table stow",
+		function(phase) if phase == 0 then A320DR_table_tar[s] = 0 end end)
+end
+
 function after_physics()
 	local step = SIM_PERIOD / FOLD_TIME
+	for s, _ in pairs(table_x) do
+		local t = A320DR_table_tar[s] > 0.5 and 1 or 0
+		local x, st = table_x[s], SIM_PERIOD / TABLE_TIME
+		if x < t then x = math.min(t, x + st) elseif x > t then x = math.max(t, x - st) end
+		table_x[s] = x
+		A320DR_table_pos[s] = 0.5 - 0.5 * math.cos(math.pi * x)
+	end
 	for _, f in ipairs(FRAMES) do
 		local t = A320DR_fr_tar[f] > 0.5 and 1 or 0
 		local x = fr_x[f]
@@ -57,6 +87,10 @@ function after_physics()
 end
 
 function flight_start()
+	for s, _ in pairs(table_x) do
+		table_x[s] = 0
+		A320DR_table_pos[s], A320DR_table_tar[s] = 0, 0
+	end
 	for _, f in ipairs(FRAMES) do
 		fr_x[f] = 0
 		A320DR_fr_pos[f], A320DR_fr_tar[f] = 0, 0
