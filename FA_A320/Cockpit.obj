@@ -194010,7 +194010,7 @@ IDX	94047
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	-0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_capt_usb2_pos
-	ATTR_manip_command	hand	laminar/A333/buttons/tablet_capt_usb2	Tablet USB 2
+	ATTR_manip_command	hand	laminar/A333/buttons/tablet_capt_usb2	Tablet IRS: fast alignment of the aligning IRs (not on the A320)
 		TRIS	97179 30
 	ATTR_manip_none
 	ANIM_end
@@ -194022,7 +194022,7 @@ IDX	94047
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0	0	0	0.000966	-0.000232	-0.000673	0	1	laminar/A333/buttons/tablet_fo_usb2_pos
-	ATTR_manip_command	hand	laminar/A333/buttons/tablet_fo_usb2	Tablet USB 2
+	ATTR_manip_command	hand	laminar/A333/buttons/tablet_fo_usb2	Tablet IRS: fast alignment of the aligning IRs (not on the A320)
 		TRIS	97239 30
 	ATTR_manip_none
 	ANIM_end

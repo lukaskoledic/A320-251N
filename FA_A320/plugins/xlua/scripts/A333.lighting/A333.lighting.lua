@@ -543,8 +543,9 @@ function A320_mcdu_annunciators()
 end
 
 -- Tablet buttons, one set per tablet so each one moves (objects/FDOther.obj). There is only
--- one AviTab: power and brightness are shared by both tablets. USB 1 / USB 2 only go in (nothing is
--- plugged in).
+-- one AviTab: power and brightness are shared by both tablets. USB 1 only goes in (nothing is plugged in); the
+-- lower key (usb2, labelled IRS) runs the IRS fast alignment (laminar/A333/adirs/fast_align, A333.adirs).
+A333CMD_tablet_fast_align = find_command("laminar/A333/adirs/fast_align")
 A333_tablet_button_pos = {}
 for _, side in ipairs({"capt", "fo"}) do
 	for _, btn in ipairs({"power", "brt", "dim", "usb1", "usb2"}) do
@@ -561,6 +562,8 @@ local function tablet_button(side, btn, phase)
 			A333_tablet_brightness_up_CMDhandler(0, 0)
 		elseif btn == "dim" then
 			A333_tablet_brightness_dn_CMDhandler(0, 0)
+		elseif btn == "usb2" then
+			A333CMD_tablet_fast_align:once()
 		end
 	elseif phase == 2 then
 		A333_tablet_button_pos[side .. btn] = 0
@@ -575,7 +578,7 @@ function A333_tablet_capt_dim_CMDhandler(phase, duration) tablet_button("capt", 
 function A333_tablet_fo_dim_CMDhandler(phase, duration) tablet_button("fo", "dim", phase) end
 for _, side in ipairs({"capt", "fo"}) do
 	for n = 1, 2 do
-		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. " Tablet USB " .. n,
+		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. (n == 2 and " Tablet IRS key (IRS fast alignment)" or " Tablet USB 1"),
 			function(phase) tablet_button(side, "usb" .. n, phase) end)
 	end
 end

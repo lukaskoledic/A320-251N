@@ -9,6 +9,9 @@
 *   GALY & CAB AUTO: the galleys are shed by themselves
 *     - in flight with only one generator operating,
 *     - on the ground with only one engine generator and neither the APU GEN nor EXT PWR.
+*   AVIONICS: the A320 has no avionics switch; its avionics are powered whenever their buses are. X-Plane's own
+*     avionics switch (sim/cockpit2/switches/avionics_power_on) is kept on, so that a cold & dark start, a situation
+*     or a key bound to "avionics off" cannot leave the MCDU and the displays dark with the buses powered.
 *****************************************************************************************
 --]]
 
@@ -26,6 +29,7 @@ simDR_elec_apu_gen_on	= find_dataref("sim/cockpit2/electrical/APU_generator_on")
 simDR_elec_apu_N1		= find_dataref("sim/cockpit2/electrical/APU_N1_percent")
 simDR_elec_gpu_on		= find_dataref("sim/cockpit/electrical/gpu_on")
 simDR_elec_on_ground	= find_dataref("sim/flightmodel/failures/onground_all")
+simDR_elec_avionics		= find_dataref("sim/cockpit2/switches/avionics_power_on")
 
 A333DR_elec_galley_pos		= find_dataref("laminar/A333/buttons/galley_pos")
 A333DR_elec_commercial_pos	= find_dataref("laminar/A333/buttons/commercial_pos")
@@ -439,6 +443,7 @@ end
 
 function after_physics()
 	if IN_REPLAY == 1 then return end
+	if simDR_elec_avionics ~= 1 then simDR_elec_avionics = 1 end		-- no avionics switch on the A320
 	A320_elec_gen1_line()
 	A320_elec_loads()
 	A320_elec_faults()
