@@ -17,3 +17,5 @@ Makefile text eol=lf
 # Vendored XLua files, kept as shipped (CRLF).
 FA_A320/plugins/xlua/init.lua -text
 FA_A320/plugins/xlua/StackTracePlus.lua -text
+# AviTab, vendored unmodified (AGPL-3.0): kept byte for byte as released.
+FA_A320/plugins/Avitab/** -text

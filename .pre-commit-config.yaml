@@ -1,4 +1,5 @@
-exclude: (\.lock|\.lock.hcl)$
+# FA_A320/plugins/Avitab: AviTab, vendored unmodified (AGPL-3.0), kept byte for byte as released
+exclude: (\.lock|\.lock.hcl)$|^FA_A320/plugins/Avitab/
 repos:
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
