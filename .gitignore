@@ -42,3 +42,15 @@ desktop.ini
 .claude/settings.local.json
 # temporary files
 tmp
+
+# --- AviTab (bundled in FA_A320/plugins/Avitab): files it writes while running --
+FA_A320/plugins/Avitab/config.json
+FA_A320/plugins/Avitab/*.log
+FA_A320/plugins/Avitab/ChartFox/
+FA_A320/plugins/Avitab/Navigraph/
+FA_A320/plugins/Avitab/online-maps/
+FA_A320/plugins/Avitab/MapTiles/**
+!FA_A320/plugins/Avitab/MapTiles/**/
+!FA_A320/plugins/Avitab/MapTiles/*/readme.txt
+FA_A320/plugins/Avitab/charts/**
+!FA_A320/plugins/Avitab/charts/readme.pdf

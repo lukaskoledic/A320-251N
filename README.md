@@ -8,6 +8,8 @@ This is a repository for the A320 for X-Plane 12.
 
 To install, download `A320-<version>.zip` from the project's **Releases** page, unpack it into your X-Plane `Aircraft` directory (it contains the `FA_A320` aircraft folder) and start X-Plane to fly.
 
+**Cockpit tablets:** they run AviTab, which comes with the aircraft (`FA_A320/plugins/Avitab`), so nothing else has to be installed. If you already have AviTab installed in `X-Plane 12/Resources/plugins`, X-Plane keeps using yours and skips the bundled copy (Log.txt notes that AviTab is already loaded); the tablets work either way.
+
 **First flight from cold & dark:** see [`docs/startup-checklist.md`](docs/startup-checklist.md). In short: the IRS only finish aligning once FROM/TO is entered on the MCDU INIT page (ALIGN flashes otherwise), and the nose wheel steers on yellow hydraulics, so start engine 2 first.
 
 ## About the aircraft
@@ -19,6 +21,7 @@ An Airbus A320neo for X-Plane 12: the airframe and 3D model are a fork of the fr
 - **Airframe and 3D model**: the [FlightGear A320](https://github.com/legoboyvdlp/A320-family) project, by Josh Davidson, Jonathan Redpath and contributors (GPL v2; see `FA_A320/README.copyright.md` and `THANKS.md`).
 - **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them, as this section does (see [`docs/laminar-permission.md`](docs/laminar-permission.md) for the permission itself). Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
 - **Aural alerts**: played at runtime from the stock A330's own FMOD sound bank (`A320.snd` references `Laminar Research/Airbus A330-300/fmod/Master Bank.bank`; this requires that default aircraft to be installed). Nothing from it is copied into this repository.
+- **Tablet app**: [AviTab](https://github.com/TeamAvitab/avitab) 1.2.0 by Folke Will and TeamAvitab, bundled unmodified in `FA_A320/plugins/Avitab` under the GNU Affero General Public License v3 (full text in `FA_A320/plugins/Avitab/LICENSE`, third-party libraries in `LICENSING.md`). Its source code: https://github.com/TeamAvitab/avitab/tree/v1.2.0 (see `FA_A320/plugins/Avitab/SOURCE.md`).
 - **Fonts and sounds**:
   - The ECAM font `ECAMFontRegular.ttf` by FlyByWire Simulations, https://github.com/flybywiresim/aircraft (GPL).
   - The overhead panel click "botaodepressao" by Amanda Santos, https://freesound.org/people/amandasantos/sounds/392148/ (CC0).
