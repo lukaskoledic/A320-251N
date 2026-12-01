@@ -14,6 +14,8 @@
 *   deceleration, rising in about 1 s); MAX brakes fully.
 *   Disarmed (level 1): brake pedal / key input above 30 % while braking or armed on the ground
 *   after touchdown, the ground spoilers retracted after braking started, A/SKID & N/W STRG off.
+*   MAX is for takeoff only: it disarms 1 s after liftoff, and it cannot be armed in flight (the MAX button only
+*   moves, A333.switches; if MAX gets set in flight anyway, it disarms the same way). LO and MED stay armed in flight (armed for landing).
 * laminar/A333/autobrake/active (1 braking), decel (m/s2, measured), cmd (brake force 0..1).
 *****************************************************************************************
 --]]
@@ -38,7 +40,8 @@ AB_level = 1
 
 local TARGET = {[4] = 1.7, [5] = 3.0}		-- m/s2
 local DELAY = {[4] = 4.0, [5] = 2.0, [0] = 0.0}
-local ab = {spoiler_time = 0, gs_prev = nil, decel = 0, started = false, wrote = false}
+local MAX_AIR_TIME = 1.0			-- s airborne before MAX disarms (not on a bounce)
+local ab = {air_time = 0, spoiler_time = 0, gs_prev = nil, decel = 0, started = false, wrote = false}
 
 function after_physics()
 	local dt = SIM_PERIOD
@@ -65,6 +68,8 @@ function after_physics()
 	if lvl ~= 1 and ground and pedals > 0.3 and (ab.started or spoilers) then lvl = 1 end
 	if lvl ~= 1 and ab.started and not spoilers then lvl = 1 end
 	if not ground then ab.started = false end
+	ab.air_time = ground and 0 or (ab.air_time + dt)
+	if lvl == 0 and ab.air_time > MAX_AIR_TIME then lvl = 1 end			-- MAX: takeoff only
 	AB_level = lvl
 
 	local braking = lvl ~= 1 and spoilers and ab.spoiler_time >= (DELAY[lvl] or 0) and gs > 0.5
@@ -98,5 +103,5 @@ end
 
 function flight_start()
 	AB_level = 1
-	ab.started, ab.gs_prev, ab.decel = false, nil, 0
+	ab.started, ab.gs_prev, ab.decel, ab.air_time = false, nil, 0, 0
 end
