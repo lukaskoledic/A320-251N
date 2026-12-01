@@ -233,15 +233,19 @@ A320_op_kv				= create_dataref("laminar/A333/fmgc/op_kv", "number", A320_op_gain
 A320_op_amax			= create_dataref("laminar/A333/fmgc/op_amax", "number", A320_op_gain_written)
 A320_op_g				= create_dataref("laminar/A333/fmgc/op_g", "number", A320_op_gain_written)
 A320_op_jmax			= create_dataref("laminar/A333/fmgc/op_jmax", "number", A320_op_gain_written)
-A320_op_alag			= create_dataref("laminar/A333/fmgc/op_alag", "number", A320_op_gain_written)
+A320_op_tg				= create_dataref("laminar/A333/fmgc/op_tg", "number", A320_op_gain_written)
 A320_op_cmd				= create_dataref("laminar/A333/fmgc/op_pitch_cmd", "number")		-- 0 when not flying it
 A320_op_tgt				= create_dataref("laminar/A333/fmgc/op_pitch_target", "number")
--- The airspeed trend lags the pitch by about 1.8 s (fitted, r2 0.99) and 1 deg of pitch is 0.21 .. 0.24 kt/s: the
--- pitch in the thrust estimate is taken op_alag s late and smoothed as the trend is (with the present pitch against a
--- late trend the target ran ahead whenever the pitch moved, and the aircraft pitched to and fro). Flown (FL190 -> 210,
--- with the faster AP pitch loop of the acf): 2.8 -> 7.0 -> 5.4 deg, 2 570 then a steady 1 600 ft/min, 1.10 g; X-Plane's
--- own level change in the same case: 3.4 -> 10.2 -> 4.0 -> 7.2 deg, 3 550 / 490 / 2 017 ft/min, 1.20 / 0.80 g.
-A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_alag = 1, 0.22, 0.10, 0.6, 0.10, 0.5, 1.8
+-- The pitch reaches the airspeed trend through a chain of lags: the flight path follows the pitch (about 2 .. 3 s), the
+-- trend is X-Plane's smoothed acceleration (0.6 s) and op_acc smooths it again (1 s). The pitch in the thrust estimate
+-- goes through the same chain (op_tg s, 0.6 s, 1 s), so the estimate does not move when only the pitch moves. Before, it
+-- was the pitch 1.8 s late with ka 0.22 kt/s per deg; an OP CLB at 10 000 ft, 230 kt (2026-12-01) pitched 2.9 -> 8.4
+-- -> 5.9 -> 6.7 deg (V/S 2 900 / 1 600 / 1 900 ft/min) as the reviewers reported. Fitted on that climb: 1 deg of pitch
+-- is about 0.36 kt/s (as g sin 1 deg), the AP follows the FD pitch about 1 s late with a 1.7 s lag, the flight path
+-- follows the pitch with 2.1 s. On that model, also with the AP, path and thrust 30 % off, the pitch now settles without
+-- swinging (0.4 deg at most, from 4 deg) on OP CLB / OP DES entry and on speed changes; op_kv 0.06 (from 0.10) and the
+-- faster pitch change (op_g 0.15 g) are part of it.
+A320_op_enable, A320_op_ka, A320_op_kv, A320_op_amax, A320_op_g, A320_op_jmax, A320_op_tg = 1, 0.33, 0.06, 0.6, 0.15, 0.5, 3.0
 -- op_amax 0.6 kt/s (it was 0.3: a 250 -> 300 kt change in OP CLB took about 3 min, the speed crept up; the A320
 -- trades more of the climb to accelerate)
 -- EXP DES accelerates harder toward its 340 kt / M .80 (op_amax_exp kt/s, about 1 kt/s as on the A320): with 0.3 kt/s
@@ -257,9 +261,8 @@ A320_op_ki				= 0.10
 simDR_f_exped			= find_dataref("laminar/A333/autopilot/exped_on")
 local op_active = false
 local op_cmd, op_rate, op_ref, op_acc = 0, 0, 0, 0
-local op_hist = {}				-- {time, pitch}: the pitch some seconds back
-local op_time = 0
-local op_thf = 0				-- the late pitch, smoothed as the trend
+local op_f1, op_f2 = 0, 0		-- the pitch through the flight path lag (op_tg) and X-Plane's trend smoothing (0.6 s)
+local op_thf = 0				-- and smoothed as op_acc is
 local op_climb = true
 local op_spd_prev, op_spd_rate = 0, 0	-- the speed target's own rate (M .78 as an IAS rises in a descent)
 local op_int = 0						-- deg, the integral term
@@ -278,7 +281,7 @@ local function A320_op_pitch()
 	if not op_active then
 		op_active = true
 		op_cmd, op_rate, op_ref, op_acc = simDR_f_pitch, 0, simDR_f_pitch, simDR_f_accel
-		op_hist, op_time, op_thf = {}, 0, simDR_f_pitch
+		op_f1, op_f2, op_thf = simDR_f_pitch, simDR_f_pitch, simDR_f_pitch
 		op_climb = simDR_f_alt_dial > simDR_f_press_alt
 		op_spd_prev, op_spd_rate = -1, 0
 		op_int = 0
@@ -294,12 +297,9 @@ local function A320_op_pitch()
 	op_spd_prev = spd
 	op_spd_rate = op_spd_rate + (math.max(-1, math.min(1, r)) - op_spd_rate) * math.min(1, dt / 3.0)
 	op_acc = op_acc + (simDR_f_accel - op_acc) * math.min(1, dt / 1.0)
-	op_time = op_time + dt
-	op_hist[#op_hist + 1] = {op_time, simDR_f_pitch}
-	local th_late = op_hist[1][2]
-	while #op_hist > 1 and op_hist[2][1] <= op_time - A320_op_alag do table.remove(op_hist, 1) end
-	if op_hist[1][1] <= op_time - A320_op_alag then th_late = op_hist[1][2] else th_late = op_ref end
-	op_thf = op_thf + (th_late - op_thf) * math.min(1, dt / 1.0)
+	op_f1 = op_f1 + (simDR_f_pitch - op_f1) * math.min(1, dt / math.max(0.1, A320_op_tg))
+	op_f2 = op_f2 + (op_f1 - op_f2) * math.min(1, dt / 0.6)
+	op_thf = op_thf + (op_f2 - op_thf) * math.min(1, dt / 1.0)
 	local ka = math.max(0.05, A320_op_ka)
 	local a_thrust = op_acc + ka * (op_thf - op_ref)				-- what the thrust gives at the engagement pitch
 	local amax = A320_op_amax
