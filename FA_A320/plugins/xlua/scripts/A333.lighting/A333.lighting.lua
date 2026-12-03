@@ -545,7 +545,8 @@ end
 -- Tablet buttons, one set per tablet so each one moves (objects/FDOther.obj). There is only
 -- one AviTab: power and brightness are shared by both tablets. USB 1 plugs that tablet's charger in / out (the
 -- tablet battery, below); the lower key (usb2, labelled IRS) runs the IRS fast alignment (laminar/A333/adirs/
--- fast_align, A333.adirs).
+-- fast_align, A333.adirs). The GPU key above it (not on the real tablet) connects / disconnects the ground power unit
+-- (laminar/A333/ground/GPU_connect_toggle, A333.switches: only while parked; then EXT PWR on the overhead).
 -- Tablet battery (one, as there is one AviTab): full at load, it runs down in TAB_RUN_TIME while the tablet is on and
 -- charges in TAB_CHARGE_TIME while a charger is plugged in (USB 1) and the aircraft has power. Empty, the tablet
 -- switches off and cannot be switched on until it has some charge. The LEDs below each tablet's USB 1 key: amber
@@ -565,7 +566,7 @@ A320DR_tab_battery = 1
 
 A333_tablet_button_pos = {}
 for _, side in ipairs({"capt", "fo"}) do
-	for _, btn in ipairs({"power", "brt", "dim", "usb1", "usb2"}) do
+	for _, btn in ipairs({"power", "brt", "dim", "usb1", "usb2", "gpu"}) do
 		A333_tablet_button_pos[side .. btn] = create_dataref("laminar/A333/buttons/tablet_" .. side .. "_" .. btn .. "_pos", "number")
 	end
 end
@@ -584,6 +585,9 @@ local function tablet_button(side, btn, phase)
 			A320DR_tab_charger[side] = 1 - A320DR_tab_charger[side]
 		elseif btn == "usb2" then
 			A333CMD_tablet_fast_align:once()
+		elseif btn == "gpu" then
+			A333CMD_tablet_gpu = A333CMD_tablet_gpu or find_command("laminar/A333/ground/GPU_connect_toggle")	-- made in A333.switches
+			A333CMD_tablet_gpu:once()
 		end
 	elseif phase == 2 then
 		A333_tablet_button_pos[side .. btn] = 0
@@ -601,6 +605,8 @@ for _, side in ipairs({"capt", "fo"}) do
 		create_command("laminar/A333/buttons/tablet_" .. side .. "_usb" .. n, (side == "capt" and "Captain" or "F/O") .. (n == 2 and " Tablet IRS key (IRS fast alignment)" or " Tablet USB 1 (charger in / out)"),
 			function(phase) tablet_button(side, "usb" .. n, phase) end)
 	end
+	create_command("laminar/A333/buttons/tablet_" .. side .. "_gpu", (side == "capt" and "Captain" or "F/O") .. " Tablet GPU key (ground power unit connect / disconnect)",
+		function(phase) tablet_button(side, "gpu", phase) end)
 end
 
 function A333_standby_brightness_up_CMDhandler(phase, duration)

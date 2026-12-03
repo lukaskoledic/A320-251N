@@ -36492,7 +36492,7 @@ P acf/_face_rocket 0.000000000
 P acf/_fadec_EQ_mixture 0
 P acf/_fadec_EQ_rpm_limit 0
 P acf/_fadec_parameter 1
-P acf/_fadec_prevents_overboost 1
+P acf/_fadec_prevents_overboost 0
 P acf/_fadec_prevents_temp_EGT 0
 P acf/_fadec_prevents_temp_ITT 0
 P acf/_fadec_target/0 83.800000000
@@ -36963,8 +36963,8 @@ P acf/_lock_n2 30.000000000
 P acf/_lock_with_elev_EQ 0
 P acf/_m_displaced 0.000000000
 P acf/_m_displaced_Y 0.000000000
-P acf/_m_empty 9.39E4
-P acf/_m_fuel_max_tot 4.108535E4
+P acf/_m_empty 97665.000000000
+P acf/_m_fuel_max_tot 41290.000000000
 P acf/_m_fuel_xfer_start 61.200000763
 P acf/_m_fuel_xfer_stop 1.000000000
 P acf/_m_jett 0.000000000

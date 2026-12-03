@@ -8,6 +8,16 @@ This is a repository for the A320 for X-Plane 12.
 
 To install, download `A320-<version>.zip` from the project's **Releases** page, unpack it into your X-Plane `Aircraft` directory (it contains the `FA_A320` aircraft folder) and start X-Plane to fly.
 
+**Put `FA_A320` directly in `Aircraft`** (`X-Plane 12/Aircraft/FA_A320`), not in a subfolder such as `Aircraft/Laminar Research`. The Airbus aural alerts are played from the default A330's sound bank, which the aircraft finds by a path relative to its own folder; one level deeper, X-Plane shows "Couldn't load the sound bank! ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank" and the aural alerts stay silent. The default A330 (`Aircraft/Laminar Research/Airbus A330-300`) must be installed.
+
+**macOS:** the bundled AviTab plugin is not notarized by Apple, so macOS may block it ("Avitab.xpl" Not Opened, "Apple could not verify..."). Click **Done** (not Move to Trash), quit X-Plane and run once in Terminal, with your own X-Plane path:
+
+```sh
+xattr -dr com.apple.quarantine "/path/to/X-Plane 12/Aircraft/FA_A320"
+```
+
+This removes the download quarantine flag from the aircraft folder; the next time X-Plane starts, AviTab loads. (The XLua plugin is signed by Laminar Research and is not affected.)
+
 **Cockpit tablets:** they run AviTab, which comes with the aircraft (`FA_A320/plugins/Avitab`), so nothing else has to be installed. If you already have AviTab installed in `X-Plane 12/Resources/plugins`, X-Plane keeps using yours and skips the bundled copy (Log.txt notes that AviTab is already loaded); the tablets work either way.
 
 **First flight from cold & dark:** see [`docs/startup-checklist.md`](docs/startup-checklist.md). In short: the IRS only finish aligning once FROM/TO is entered on the MCDU INIT page (ALIGN flashes otherwise), and the nose wheel steers on yellow hydraulics, so start engine 2 first.
