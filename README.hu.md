@@ -8,6 +8,16 @@ Ez az X-Plane 12-höz készült A320 repója.
 
 A telepítéshez töltsd le az `A320-<verzió>.zip` fájlt a projekt **Releases** oldaláról, csomagold ki az X-Plane `Aircraft` mappájába (a `FA_A320` gép mappát tartalmazza), majd indítsd el az X-Plane-t.
 
+**Az `FA_A320` közvetlenül az `Aircraft` mappába kerüljön** (`X-Plane 12/Aircraft/FA_A320`), ne almappába, például az `Aircraft/Laminar Research`-be. Az Airbus hangjelzéseket a gép a gyári A330 hangbankjából játssza le, amit a saját mappájához viszonyított útvonalon talál meg; eggyel mélyebben az X-Plane azt írja ki, hogy "Couldn't load the sound bank! ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank", és a hangjelzések nem szólnak. A gyári A330-nak (`Aircraft/Laminar Research/Airbus A330-300`) telepítve kell lennie.
+
+**macOS:** a mellékelt AviTab plugint az Apple nem hitelesítette (notarizálta), ezért a macOS letilthatja ("Avitab.xpl" Not Opened, "Apple could not verify..."). Kattints a **Done** gombra (ne a Move to Trash-re), lépj ki az X-Plane-ből, és futtasd egyszer a Terminálban, a saját X-Plane-útvonaladdal:
+
+```sh
+xattr -dr com.apple.quarantine "/útvonal/X-Plane 12/Aircraft/FA_A320"
+```
+
+Ez leveszi a letöltési karantén-jelölést a gép mappájáról; az X-Plane következő indításakor az AviTab betöltődik. (Az XLua plugint a Laminar Research aláírta, arra ez nem vonatkozik.)
+
 **Tabletek a pilótafülkében:** az AviTabot futtatják, ami a géppel együtt érkezik (`FA_A320/plugins/Avitab`), így semmit nem kell külön telepíteni. Ha az `X-Plane 12/Resources/plugins` mappában már van telepített AviTabod, az X-Plane azt használja, a mellékeltet pedig kihagyja (a Log.txt jelzi, hogy az AviTab már be van töltve); a tabletek mindkét esetben működnek.
 
 **Első repülés cold & dark állapotból:** lásd [`docs/startup-checklist.md`](docs/startup-checklist.md) (angolul). Röviden: az IRS-ek csak akkor fejezik be a beállást, ha az MCDU INIT oldalán beírod a FROM/TO-t (különben villog az ALIGN), az orrkerék-kormányzás pedig a sárga hidraulikáról megy, ezért a 2-es hajtóművet indítsd először.

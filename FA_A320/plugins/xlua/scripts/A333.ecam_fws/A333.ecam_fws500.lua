@@ -87,10 +87,10 @@ local eng2failActVL01 = newVariableText('eng2failActVL01', 10.0, 0.0, 1.0, 'dn',
 
 local toMemoSRR01 = newSRlatchResetPriority('toMemoSRR01')
 
-local eng1OilTmpThreshold01 = newThreshold('eng1OilTmpThreshold01', '<', 50.0)
+local eng1OilTmpThreshold01 = newThreshold('eng1OilTmpThreshold01', '<', 19.0)	-- LEAP-1A: oil at least 19 °C before take-off (the A330's engines: 50)
 local eng1OilTmpThreshold02 = newThreshold('eng1OilTmpThreshold02', '<', -10.0)
 
-local eng2OilTmpThreshold01 = newThreshold('eng2OilTmpThreshold01', '<', 50.0)
+local eng2OilTmpThreshold01 = newThreshold('eng2OilTmpThreshold01', '<', 19.0)	-- LEAP-1A: oil at least 19 °C before take-off (the A330's engines: 50)
 local eng2OilTmpThreshold02 = newThreshold('eng2OilTmpThreshold02', '<', -10.0)
 
 local fwdCargoSmkConf01 = newLeadingEdgeDelayedConfirmation('fwdCargoSmkConf01', 5.0)

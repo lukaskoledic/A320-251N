@@ -171,12 +171,12 @@ logic.spdBrkCfgSRS01 = newSRlatchSetPriority('spdBrkCfgSRS01')
 
 logic.prkBrkCfgSRS01 = newSRlatchSetPriority('prkBrkCfgSRS01')
 
-logic.eng1OilTmpThreshold01 = newThreshold('eng1OilTmpThreshold01', '<', 50.0)
+logic.eng1OilTmpThreshold01 = newThreshold('eng1OilTmpThreshold01', '<', 19.0)	-- LEAP-1A: oil at least 19 °C before take-off (the A330's engines: 50)
 logic.eng1OilTmpThreshold02 = newThreshold('eng1OilTmpThreshold02', '<', -10.0)
 logic.eng1OilTmpConf01 = newLeadingEdgeDelayedConfirmation('eng1OilTmpConf01', 60.0)
 logic.eng1OilTmpSRS01 = newSRlatchResetPriority('eng1OilTmpSRS01')
 
-logic.eng2OilTmpThreshold01 = newThreshold('eng2OilTmpThreshold01', '<', 50.0)
+logic.eng2OilTmpThreshold01 = newThreshold('eng2OilTmpThreshold01', '<', 19.0)	-- LEAP-1A: oil at least 19 °C before take-off (the A330's engines: 50)
 logic.eng2OilTmpThreshold02 = newThreshold('eng2OilTmpThreshold02', '<', -10.0)
 logic.eng2OilTmpConf01 = newLeadingEdgeDelayedConfirmation('eng2OilTmpConf01', 60.0)
 logic.eng2OilTmpSRS01 = newSRlatchResetPriority('eng2OilTmpSRS01')
@@ -2009,8 +2009,8 @@ end
 
 function A333_ewd_msg.ENG_2_OIL_LO_TEMP.WarningMonitor()
 
-	logic.eng2OilTmpThreshold01:update(JR1OT)
-	logic.eng2OilTmpThreshold02:update(JR1OT)
+	logic.eng2OilTmpThreshold01:update(JR2OT)
+	logic.eng2OilTmpThreshold02:update(JR2OT)
 
 	local a = { E1 = JR2OT_INV, E2 = JR2OT_NCD }
 	a.S = bOR(a.E1, a.E2)

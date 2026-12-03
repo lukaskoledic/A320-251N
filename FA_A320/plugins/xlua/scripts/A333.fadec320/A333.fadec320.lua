@@ -115,6 +115,80 @@ function A320_fadec320_run()
 	end
 end
 
+-- Manual thrust (A/THR not active), as on the A320: the N1 follows the levers, idle to the CLB limit up to CL, the
+-- CLB to the MCT limit from CL to FLX/MCT (n1_tla, above). X-Plane's FADEC does not do this with the A/THR off: below
+-- FLX/MCT it gave a thrust of its own whatever the lever (measured on the ground: lever 0.30 / 0.53 / 0.60 gave
+-- 55 / 54 / 58 % N1, the CL limit being 81 %). So while the A/THR is not active, both levers are below FLX/MCT, out of
+-- reverse and THR LK is not on, the throttles are overridden and each engine's throttle is set for its N1: a feed-forward
+-- from the N1 the throttle gave X-Plane's engine on the ground (corrected N1), and an integral trim for the rest
+-- (altitude, speed), only once the N1 has settled near its target (it wound up while spooling: overshoot). Otherwise X-Plane's FADEC has the engines (FLX, MCT, TOGA,
+-- the A/THR, THR LK, reverse).
+simDR_f320_athr_on		= find_dataref("sim/cockpit2/autopilot/autothrottle_on")
+simDR_f320_override		= find_dataref("sim/operation/override/override_throttles")
+simDR_f320_thro_use		= find_dataref("sim/flightmodel/engine/ENGN_thro_use")
+simDR_f320_used			= find_dataref("sim/flightmodel2/engines/throttle_used_ratio")
+simDR_f320_prop_mode	= find_dataref("sim/cockpit2/engine/actuators/prop_mode")	-- 3 reverse
+A333DR_f320_thr_lk		= find_dataref("laminar/A333/autopilot/thr_lk")
+F320_manual				= create_dataref("laminar/A333/engine/manual_thrust", "number")	-- 1 while it sets the throttles
+-- corrected N1 -> throttle (X-Plane's engine, steady, on the ground at 14 °C)
+local F320_FF = {{0, 0}, {23.2, 0}, {54.6, 0.202}, {58.4, 0.243}, {75.1, 0.478}, {82.3, 0.607}, {83.1, 0.621}, {100, 0.95}}
+local f320_trim = {0, 0}
+local f320_n1_prev = {0, 0}
+local f320_overriding = false
+
+local function f320_ff(n1c)
+	for k = 2, #F320_FF do
+		local a, b = F320_FF[k - 1], F320_FF[k]
+		if n1c <= b[1] then return a[2] + (b[2] - a[2]) * (n1c - a[1]) / (b[1] - a[1]) end
+	end
+	return F320_FF[#F320_FF][2]
+end
+
+local function A320_manual_thrust()
+	local dt = math.max(simDR_f320_period, 0.001)
+	local manual = simDR_f320_athr_on ~= 1 and A333DR_f320_thr_lk ~= 1
+	for i = 0, 1 do
+		if simDR_f320_throttle[i] >= 0.75 or simDR_f320_prop_mode[i] == 3 then manual = false end
+	end
+	if not manual then
+		if f320_overriding then
+			simDR_f320_override = 0
+			f320_overriding = false
+		end
+		f320_trim[1], f320_trim[2] = 0, 0
+		F320_manual = 0
+		return
+	end
+	local st = sqrt_theta(simDR_f320_oat, simDR_f320_mach)
+	for i = 0, 1 do
+		local n1 = simDR_f320_n1[i]
+		local rate = math.abs(n1 - f320_n1_prev[i + 1]) / dt
+		f320_n1_prev[i + 1] = n1
+		local u = 0
+		if simDR_f320_running[i] == 1 and simDR_f320_throttle[i] > 0.005 then
+			local want = F320_n1_tla[i]
+			if rate < 1.5 and math.abs(want - n1) < 4 then		-- settled near the target: trim the rest
+				f320_trim[i + 1] = math.max(-0.3, math.min(0.3, f320_trim[i + 1] + 0.004 * (want - n1) * dt))
+			end
+			u = f320_ff(want / st) + f320_trim[i + 1]
+		else
+			f320_trim[i + 1] = 0
+		end
+		if not f320_overriding then
+			u = simDR_f320_used[i]			-- take over from where X-Plane had it
+		end
+		simDR_f320_thro_use[i] = math.max(0, math.min(1, u))
+	end
+	simDR_f320_override = 1
+	f320_overriding = true
+	F320_manual = 1
+end
+
 function after_physics()
 	A320_fadec320_run()
+	A320_manual_thrust()
+end
+
+function aircraft_unload()
+	if f320_overriding then simDR_f320_override = 0 end
 end
