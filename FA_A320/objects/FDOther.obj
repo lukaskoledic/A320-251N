@@ -277562,11 +277562,9 @@ IDX10	243511	243506	243507	243508	243515	243516	243517	243512	243513	243514
 	ANIM_rotate_key	360	360
 	ANIM_rotate_end
 	ANIM_trans	0.00029	-1.01170	-2.06890	0.00029	-1.01170	-2.06890
-	ATTR_light_level	0	1	laminar/A333/lights/stby_compass_on
-	TRIS	79770 432
+	# the compass card (TRIS 79770 432) is drawn by StbyCompassCard.obj, with its own sharper texture
 	ATTR_light_level	0	1	laminar/A333/annun/legend_off
 	ANIM_end
-	LIGHT_PARAM	airplane_generic_sp 0 1.012 2.125 1 0.9 0.7 23 0.12 0.7
 	ANIM_end
 	TRIS	80202 12
 	TRIS	80214 3210
