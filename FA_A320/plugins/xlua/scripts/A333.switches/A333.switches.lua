@@ -303,6 +303,7 @@ simDR_bus1_volts					= find_dataref("sim/cockpit2/electrical/bus_volts[0]")
 simDR_bus2_volts					= find_dataref("sim/cockpit2/electrical/bus_volts[1]")
 
 simDR_ext_a_status					= find_dataref("sim/cockpit/electrical/gpu_on")
+simDR_gpu_volts						= find_dataref("sim/cockpit2/electrical/GPU_generator_volts")	-- X-Plane's ground power unit, 115 V once it is there
 
 simDR_eng1_bleed					= find_dataref("sim/cockpit2/bleedair/actuators/engine_bleed_sov[0]")
 simDR_eng2_bleed					= find_dataref("sim/cockpit2/bleedair/actuators/engine_bleed_sov[1]")
@@ -1761,11 +1762,16 @@ function simCMD_fo_wiper_dn_CMDhandler(phase, duration)
 	end
 end
 
--- X-Plane ground services (Flight > Ground services) requesting / releasing ground power
+-- X-Plane ground services (Flight > Ground services, or A333_GPU_connect_toggle) requesting / releasing ground power:
+-- X-Plane brings its ground power unit (or takes it away); the GPU is connected once it supplies (A333_GPU_avail)
+A333_gpu_requested = nil			-- the GPU asked for from X-Plane (nil: not known yet, taken from X-Plane at the start)
+A333_gpu_seen = false				-- X-Plane's unit has supplied since it was asked for
+A333_gpu_on_pending = false			-- EXT PWR pressed while the GPU was on its way: on once it is there
 function sim_gpu_request_beforeCMDhandler(phase, duration) end
 function sim_gpu_request_afterCMDhandler(phase, duration)
 	if phase == 0 then
-		A333_GPU_connect_toggle()
+		A333_gpu_requested = not A333_gpu_requested
+		if not A333_gpu_requested then A333_gpu_on_pending = false end
 	end
 end
 
@@ -2429,7 +2435,8 @@ function A333_ext_powerA_toggle_CMDhandler(phase, duration)
 		if simDR_ext_a_status == 0 then
 			if A333_status_GPU_avail == 1 then
 				simCMD_gpu_on:once()
-			elseif A333_status_GPU_avail == 0 then
+			elseif A333_gpu_requested then
+				A333_gpu_on_pending = not A333_gpu_on_pending
 			end
 		elseif simDR_ext_a_status == 1 then
 			simCMD_gpu_off:once()
@@ -5379,38 +5386,19 @@ function A333_bus_tie_manager()
 	The three BUS TIE contactors open.
 	--]]
 
-	-- AUTO:
+	-- AUTO (A320): each AC bus has its own engine generator first, then EXT PWR, then the APU generator, then the
+	-- other engine generator. The bus tie closes when a side has no engine generator supplying it and another
+	-- source can feed it (one engine generator, the APU or the GPU alone), and stays open with both engine
+	-- generators supplying. "Supplying" is the generator working (pushbutton ON / line contactor closed, IDG
+	-- connected, engine running), not the pushbutton: before, the GEN pushbuttons ON (their normal position) with
+	-- the engines stopped kept the bus tie open, so on the GPU or the APU alone AC 2 stayed unpowered (FAC 2 FAULT,
+	-- the AC 2 equipment off) until engine 2's generator came on line.
 	if bus_tie_pos == 1 then
-		if (((((simDR_generator1 == 1 and simDR_IDG1_disconnect == 6) or (simDR_generator1 == 0 and simDR_IDG1_disconnect < 6)) and (simDR_generator2 == 1 and simDR_IDG2_disconnect < 6))
-			and (simDR_APU_generator == 0 or (simDR_APU_generator == 1 and simDR_fail_apu == 6) or (simDR_APU_generator == 1 and simDR_APU_running == 0))
-			and (simDR_ext_a_status == 0))
-			or
-			((((simDR_generator2 == 1 and simDR_IDG2_disconnect == 6) or (simDR_generator2 == 0 and simDR_IDG2_disconnect < 6)) and (simDR_generator1 == 1 and simDR_IDG1_disconnect < 6))
-			and (simDR_APU_generator == 0 or (simDR_APU_generator == 1 and simDR_fail_apu == 6) or (simDR_APU_generator == 1 and simDR_APU_running == 0))
-			and (simDR_ext_a_status == 0)))
-
-			 or
-
-			((simDR_APU_generator == 1 and simDR_fail_apu < 6) and simDR_ext_a_status == 0)
-			and ((simDR_generator1 == 0 or (simDR_generator1 == 1 and simDR_IDG1_disconnect == 6))
-			and (simDR_generator2 == 0 or (simDR_generator2 == 1 and simDR_IDG2_disconnect == 6)))
-
-			or
-
-			(simDR_ext_a_status == 1 and (simDR_APU_generator == 0 or (simDR_APU_generator == 1 and simDR_fail_apu == 6) or (simDR_APU_generator == 1 and simDR_APU_running == 0)))
-			and ((simDR_generator1 == 0 or (simDR_generator1 == 1 and simDR_IDG1_disconnect == 6))
-			and (simDR_generator2 == 0 or (simDR_generator2 == 1 and simDR_IDG2_disconnect == 6)))
-
-			or
-
-			-- A320: APU GEN on line (A333.apu) with one engine generator: the APU feeds the other side
-			(simDR_APU_generator == 1 and ((simDR_generator1 == 1 and simDR_IDG1_disconnect < 6) ~= (simDR_generator2 == 1 and simDR_IDG2_disconnect < 6)))
-
-		then
-			simDR_bus_tie = 1
-		else
-			simDR_bus_tie = 0
-		end
+		local gen1 = simDR_generator1 == 1 and simDR_IDG1_disconnect < 6 and simDR_idg_N2[0] >= 57
+		local gen2 = simDR_generator2 == 1 and simDR_IDG2_disconnect < 6 and simDR_idg_N2[1] >= 57
+		local apu = simDR_APU_generator == 1 and simDR_APU_running == 1 and simDR_fail_apu < 6
+		local ext = simDR_ext_a_status == 1 and simDR_gpu_volts > 100
+		simDR_bus_tie = ((not gen1 or not gen2) and (gen1 or gen2 or apu or ext)) and 1 or 0
 
 	-- OFF:
 	elseif bus_tie_pos == 0 then
@@ -5974,24 +5962,29 @@ function A333_aircraft_is_parked()
 	return simDR_gear_on_ground == 1 and simDR_aircraft_groundspeed < 0.05
 end
 
--- A GPU can only be connected while parked; it stays connected until it is
--- disconnected or the aircraft moves.
+-- GPU connect / disconnect (tablet GPU key, laminar/A333/ground/GPU_connect_toggle, the autostart): asks X-Plane's
+-- ground services for its ground power unit (only while parked) or sends it away. Only X-Plane's unit supplies the
+-- buses (before, this only set EXT PWR AVAIL: with EXT PWR on, the buses stayed on the batteries).
 function A333_GPU_connect_toggle()
-	if A333_status_GPU_connected == 1 then
-		A333_status_GPU_connected = 0
-	elseif A333_aircraft_is_parked() then
-		A333_status_GPU_connected = 1
+	if A333_gpu_requested or A333_aircraft_is_parked() then
+		simCMD_gpu_request:once()			-- sim_gpu_request_afterCMDhandler keeps A333_gpu_requested
 	end
-	A333_GPU_avail()
 end
 
+-- The GPU is connected (EXT PWR AVAIL) while X-Plane's ground power unit supplies, the aircraft parked.
 function A333_GPU_avail()
 
-	if not A333_aircraft_is_parked() then
-		A333_status_GPU_connected = 0
-	end
+	if A333_gpu_requested == nil then A333_gpu_requested = simDR_gpu_volts > 100 end
+	-- X-Plane took its unit away by itself (e.g. the aircraft moved): not asked for any more
+	if simDR_gpu_volts > 100 then A333_gpu_seen = true
+	elseif A333_gpu_seen then A333_gpu_seen, A333_gpu_requested, A333_gpu_on_pending = false, false, false end
+	A333_status_GPU_connected = (simDR_gpu_volts > 100 and A333_aircraft_is_parked()) and 1 or 0
 
 	A333_status_GPU_avail = A333_status_GPU_connected
+	if A333_status_GPU_avail == 1 and A333_gpu_on_pending then
+		A333_gpu_on_pending = false
+		if simDR_ext_a_status == 0 then simCMD_gpu_on:once() end
+	end
 
 	if A333_status_GPU_avail == 0 then
 		simDR_ext_a_status = 0
@@ -6317,7 +6310,9 @@ end
 function A333_set_switches_CD()
 
 	simDR_APU_generator = 0
-	A333_buttons_gen_apu_pos = 0
+	-- APU GEN ON: its normal position (it supplies only with the APU AVAIL; A333.apu)
+	A333_buttons_gen_apu_pos = 1
+	A333_apu_gen_sel = 1
 
 	A333_switches_engine1_start_pos = 0
 	A333_switches_engine2_start_pos = 0
@@ -6329,13 +6324,16 @@ function A333_set_switches_CD()
 	simDR_battery2 = 0
 	simDR_battery_apu = 0
 
-	simDR_generator1 = 0
-	simDR_generator2 = 0
-	A333_buttons_gen1_pos = 0
-	A333_buttons_gen2_pos = 0
+	-- GEN 1 / 2 ON and BUS TIE AUTO: their normal positions, left so on the A320 (the generators supply only with
+	-- the engines running; the bus tie closes for the APU or the GPU)
+	simDR_generator1 = 1
+	simDR_generator2 = 1
+	A333_gen_pb_target[1], A333_gen_pb_target[2] = true, true
+	A333_buttons_gen1_pos = 1
+	A333_buttons_gen2_pos = 1
 	simDR_bus_tie = 0
-	A333_buttons_bus_tie_pos = 0
-	bus_tie_pos = 0
+	A333_buttons_bus_tie_pos = 1
+	bus_tie_pos = 1
 
 
 	A333_switches_eng1_bleed_pos = 0
