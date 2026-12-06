@@ -59,4 +59,4 @@ This is a fork/rework of Forray Zoltán's freeware A320-251N, reworked by Lukas 
 
 ## Contributors wanted
 
-We're also looking for collaborators! If you're into X-Plane 12, Lua/XLua scripting, Airbus systems or 3D modelling and want to help improve this free, open-source A320, feel free to reach out or open an issue/MR on the GitLab repo.
+We're also looking for collaborators! If you're into X-Plane 12, Lua/XLua scripting, Airbus systems or 3D modelling and want to help improve this free, open-source A320, feel free to reach out or open an issue/MR on this or Zoltan's GitLab repo to support our ongoing efforts!
