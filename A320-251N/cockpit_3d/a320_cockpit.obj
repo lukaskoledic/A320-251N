@@ -207485,7 +207485,6 @@ IDX10	101370	101371	101372	101373	101374	101375	101376	101377	101378	101379
 	TRIS	30 6
 	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/altitude_knob_pull	laminar/A333/autopilot/altitude_knob_push	ALT: drag down to pull (OPEN CLB/DES), up to push (managed CLB/DES); wheel on the knob to set
 	TRIS	36 6
-	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/altitude_knob_pull	laminar/A333/autopilot/altitude_knob_push	ALT: drag down to pull (OPEN CLB/DES), up to push (managed CLB/DES); wheel on the knob to set
 	TRIS	42 6
 	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/speed_knob_pull	laminar/A333/autopilot/speed_knob_push	SPD: drag down to pull (selected), up to push (managed); wheel on the knob to set
 	TRIS	48 6
@@ -207499,9 +207498,7 @@ IDX10	101370	101371	101372	101373	101374	101375	101376	101377	101378	101379
 	TRIS	72 6
 	ATTR_manip_command_knob	rotate_medium	laminar/A333/autopilot/hdg_knob_up	laminar/A333/autopilot/hdg_knob_dn	HDG: wheel to set; drag the centre to pull / push
 	TRIS	78 6
-	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/heading_knob_pull	laminar/A333/autopilot/heading_knob_push	HDG: drag down to pull (selected HDG), up to push (managed NAV); wheel on the knob to set
 	TRIS	84 6
-	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/vertical_knob_pull	laminar/A333/autopilot/vertical_knob_push	V/S: drag down to pull (V/S), up to push (level off); wheel on the knob to set
 	TRIS	90 6
 	ATTR_manip_command	hand	laminar/A333/buttons/capt_EFIS_CSTR	CAPT CSTR
 	TRIS	77280 12
@@ -207547,7 +207544,6 @@ IDX10	101370	101371	101372	101373	101374	101375	101376	101377	101378	101379
 	TRIS	77520 12
 	ATTR_manip_command	hand	sim/autopilot/knots_mach_toggle	Knots / Mach mode
 	TRIS	96 6
-	ATTR_manip_command_axis	hand	0.00000	-0.00936	0.00352	laminar/A333/autopilot/speed_knob_pull	laminar/A333/autopilot/speed_knob_push	SPD: drag down to pull (selected), up to push (managed); wheel on the knob to set
 	TRIS	102 6
 	ATTR_manip_command	hand	sim/autopilot/approach	Approach Mode
 	TRIS	108 6
