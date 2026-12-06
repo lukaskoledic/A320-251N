@@ -1,5 +1,5 @@
 # Files left out of the release zip (git archive), see tools/build-release.sh.
-FA_A320/Paintkit export-ignore
+A320-251N/paintkit export-ignore
 
 # Hand-written files are LF, also on Windows checkouts with core.autocrlf=true
 # (the mixed-line-ending pre-commit hook enforces LF for the same file set).
@@ -15,7 +15,7 @@ Makefile text eol=lf
 # X-Plane text files (panels, config, EFIS maps, FMS data): LF + UTF-8 for Linux.
 *.txt text eol=lf
 # Vendored XLua files, kept as shipped (CRLF).
-FA_A320/plugins/xlua/init.lua -text
-FA_A320/plugins/xlua/StackTracePlus.lua -text
+A320-251N/plugins/xlua/init.lua -text
+A320-251N/plugins/xlua/StackTracePlus.lua -text
 # AviTab, vendored unmodified (AGPL-3.0): kept byte for byte as released.
-FA_A320/plugins/Avitab/** -text
+A320-251N/plugins/Avitab/** -text
