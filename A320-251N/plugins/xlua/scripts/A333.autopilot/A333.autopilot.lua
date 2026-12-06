@@ -785,10 +785,12 @@ function A333_vs_knob_dn_CMDhandler(phase, duration)
 end
 
 function A333_alt_knob_up_CMDhandler(phase, duration)
+	if simDR_exped_alt_dial >= 49000 then return end
 	A333_fcu_knob_turn(phase, duration, simCMD_altitude_up, A333_altitude_knob_pullCMDhandler)
 end
 
 function A333_alt_knob_dn_CMDhandler(phase, duration)
+	if simDR_exped_alt_dial <= 100 then return end
 	A333_fcu_knob_turn(phase, duration, simCMD_altitude_dn, A333_altitude_knob_pullCMDhandler)
 end
 
