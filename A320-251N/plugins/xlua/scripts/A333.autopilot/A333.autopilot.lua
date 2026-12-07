@@ -973,6 +973,8 @@ end
 -- (X-Plane's airspeed bug 2) is the target
 simDR_spd_bugs				= find_dataref("sim/cockpit2/gauges/actuators/airspeed_bugs")
 simDR_spd_dial				= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
+simDR_ias_kts				= find_dataref("sim/cockpit2/gauges/indicators/airspeed_kts_pilot")
+simDR_mach_no				= find_dataref("sim/flightmodel/misc/machno")
 local spd_prev_v2 = -1
 
 function A320_ground_managed_speed()
@@ -1496,6 +1498,14 @@ function after_physics()
 
 	A320_sidestick_disc()
 	A320_fcu_alt_limits()
+	-- Auto-convert speed dial between IAS and Mach when mode toggle doesn't
+	if simDR_ias_kts > 0 and simDR_mach_no > 0 then
+		if simDR_exped_is_mach == 1 and simDR_spd_dial > 1.0 then
+			simDR_spd_dial = simDR_spd_dial * simDR_mach_no / simDR_ias_kts
+		elseif simDR_exped_is_mach == 0 and simDR_spd_dial > 0 and simDR_spd_dial < 1.0 then
+			simDR_spd_dial = simDR_spd_dial * simDR_ias_kts / simDR_mach_no
+		end
+	end
 	A333_autopilot_monitor_AI()
 	A333_autopilot()
 	A320_nav_arm()

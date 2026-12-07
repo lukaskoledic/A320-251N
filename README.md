@@ -27,8 +27,8 @@ An Airbus A320neo for X-Plane 12: the airframe and 3D model are a fork of the fr
 ## Credits
 
 - **Airframe and 3D model**: the [FlightGear A320](https://github.com/legoboyvdlp/A320-family) project, by Josh Davidson, Jonathan Redpath and contributors (GPL v2; see `A320-251N` and `THANKS.md`).
-- **Original project**: Forray Zoltán's freeware A320-251N, the base this fork reworks (GPL v2).
-- **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them. Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
+- **Original aircraft**: Maudic (original A320), adapted by Forray Zoltán (freeware A320-251N). This is a separate aircraft authored by Lukas Koledic.
+- **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's written permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them (see `LAMINAR_PERMISSIONS.md`). Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
 - **Aural alerts**: played at runtime from the stock A330's own FMOD sound bank (`a320.snd` references `Laminar Research/Airbus A330-300/fmod/Master Bank.bank`; this requires that default aircraft to be installed). Nothing from it is copied into this repository.
 - **Tablet app**: [AviTab](https://github.com/TeamAvitab/avitab) 1.2.0 by Folke Will and TeamAvitab, bundled unmodified in `A320-251N` under the GNU Affero General Public License v3 (full text in `A320-251N`, third-party libraries in `LICENSING.md`). Its source code: https://github.com/TeamAvitab/avitab/tree/v1.2.0 (see `A320-251N`).
 - **Fonts and sounds**:
@@ -55,7 +55,7 @@ It's a fork of the A320 from Flightgear. You can find the Flightgear A320 at: ht
 
 ## Development
 
-This is a fork/rework of Forray Zoltán's freeware A320-251N, reworked by Lukas Koledic.
+This is a separate aircraft authored by Lukas Koledic. Upstream credits: Maudic (original aircraft), Forray Zoltán (adaptation), Laminar Research A330 assets (used under written permission).
 
 ## Contributors wanted
 

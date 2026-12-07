@@ -1,5 +1,7 @@
 Thank you to:
-Immersive Design Group for the aircraft this is based on
+Maudic for the original A320 aircraft this derives from
+Forray Zoltán for the adaptation this is cloned from
+Laminar Research for the A330 assets used under written permission (see LAMINAR_PERMISSIONS.md)
 
 Amanda Santos for the sound "botaodepressao", used for the overhead panel under the CC0 license:
 https://freesound.org/people/amandasantos/sounds/392148/

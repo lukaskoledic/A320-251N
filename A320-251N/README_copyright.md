@@ -1,5 +1,5 @@
-Copyright (C) 2022  Josh Davidson, Jonathan Redpath, merspieler, Matthew Maring, Thorsten Herrmann, Semir Gebran
-Copyright (C) 2026  Forray Zoltán (original A320-251N project), Lukas Koledic (rework)
+Copyright (C) 2026  Lukas Koledic (author of this separate A320-251N aircraft)
+Upstream credits: Maudic (original aircraft), Forray Zoltán (adaptation), Laminar Research A330 assets (used under written permission; see LAMINAR_PERMISSIONS.md).
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of version 2 of the GNU General Public License
