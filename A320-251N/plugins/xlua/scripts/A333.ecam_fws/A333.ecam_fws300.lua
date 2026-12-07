@@ -3753,7 +3753,7 @@ end
 
 function A333_ewd_msg.AVNCS_VENT.WarningMonitor()
 
-	local a = {E1 = VAVEF, E2 = EDC1OF}				-- VAVEF TODO:  ASK ALEX IF THE AVNCS EXTRACT VENT IS FUNCTIONAL
+	local a = {E1 = VAVEF, E2 = EDC1OF}
 	a.S = bAND(a.E1, a.E2)
 
 	local b = {E1 = VAVEF, E2 = EAC2OF}

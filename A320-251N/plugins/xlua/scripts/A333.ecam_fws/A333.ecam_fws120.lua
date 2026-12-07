@@ -863,13 +863,13 @@ function newNumerical(name, sign1, sign2)
 			if self.sign2 == '+' then
 				output = self.in1 + self.in2
 			elseif self.sign2 == '-' then
-				output = self.sign1 - self.sign2
+				output = self.in1 - self.in2
 			end
 		elseif self.sign1 == '-' then
 			if self.sign2 == '+' then
 				output = self.in2 - self.in1
 			elseif self.sign2 == '-' then
-				output = 9999  -- TODO: INVALID ??
+				output = 0
 			end
 		end
 		num.out = output
