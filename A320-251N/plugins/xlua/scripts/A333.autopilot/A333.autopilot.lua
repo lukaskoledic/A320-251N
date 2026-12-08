@@ -156,7 +156,24 @@ A333DR_init_autopilot_CD           	= create_dataref("laminar/A333/init_CD/autop
 
 
 function A333_trkfpa_toggle_beforeCMDhandler(phase, duration) end
-function A333_spd_mach_toggle_beforeCMDhandler(phase, duration) end
+function A333_spd_mach_toggle_handler(phase, duration)
+    if phase == 0 then
+        local is_mach = simDR_exped_is_mach
+        local spd = simDR_spd_dial
+        local ias = simDR_ias_kts
+        local mach = simDR_mach_no
+        if ias > 0 and mach > 0 and spd > 0 then
+            local ratio = mach / ias
+            if is_mach == 0 then
+                simDR_spd_dial = spd * ratio
+            else
+                simDR_spd_dial = spd / ratio
+            end
+        end
+        simDR_exped_is_mach = is_mach == 0 and 1 or 0
+        simDR_exped_is_mach_legacy = simDR_exped_is_mach
+    end
+end
 function A333_ap1_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(1) end end
 function A333_ap2_toggle_beforeCMDhandler(phase, duration) if phase == 0 then A320_ap_before(2) end end
 function A333_loc_toggle_beforeCMDhandler(phase, duration) end
@@ -171,14 +188,6 @@ function A333_trkfpa_toggle_afterCMDhandler(phase, duration)
 		A333_hdgtrk_vsfpa_pos = 1
 	elseif phase == 2 then
 		A333_hdgtrk_vsfpa_pos = 0
-	end
-end
-
-function A333_spd_mach_toggle_afterCMDhandler(phase, duration)
-	if phase == 0 then
-		A333_spd_mach_pos = 1
-	elseif phase == 2 then
-		A333_spd_mach_pos = 0
 	end
 end
 
@@ -434,7 +443,7 @@ simCMD_vvi_up						= wrap_command("sim/autopilot/vertical_speed_up", simCMD_vert
 simCMD_vvi_dn						= wrap_command("sim/autopilot/vertical_speed_down", simCMD_vertical_dn_beforeCMDhandler, simCMD_vertical_dn_afterCMDhandler)
 
 simCMD_trkfpa_toggle				= wrap_command("sim/autopilot/trkfpa", A333_trkfpa_toggle_beforeCMDhandler, A333_trkfpa_toggle_afterCMDhandler)
-simCMD_spd_mach_toggle				= wrap_command("sim/autopilot/knots_mach_toggle", A333_spd_mach_toggle_beforeCMDhandler, A333_spd_mach_toggle_afterCMDhandler)
+simCMD_spd_mach_toggle				= replace_command("sim/autopilot/knots_mach_toggle", A333_spd_mach_toggle_handler)
 simCMD_ap1_toggle					= wrap_command("sim/autopilot/servos_toggle", A333_ap1_toggle_beforeCMDhandler, A333_ap1_toggle_afterCMDhandler)
 simCMD_ap2_toggle					= wrap_command("sim/autopilot/servos2_toggle", A333_ap2_toggle_beforeCMDhandler, A333_ap2_toggle_afterCMDhandler)
 simCMD_loc_toggle					= wrap_command("sim/autopilot/NAV", A333_loc_toggle_beforeCMDhandler, A333_loc_toggle_afterCMDhandler)
@@ -993,7 +1002,8 @@ end
 -- On exit the speed target goes back to the one before EXPED (selected value, kt / Mach, managed or selected): without
 -- it the EXP DES 340 kt stayed set and the aircraft kept accelerating level below FL100 after the capture.
 simDR_exped_spd_dial		= find_dataref("sim/cockpit2/autopilot/airspeed_dial_kts_mach")
-simDR_exped_is_mach			= find_dataref("sim/cockpit/autopilot/airspeed_is_mach")
+simDR_exped_is_mach			= find_dataref("sim/cockpit2/autopilot/airspeed_is_mach")
+simDR_exped_is_mach_legacy	= find_dataref("sim/cockpit/autopilot/airspeed_is_mach")
 simDR_exped_alt_dial		= find_dataref("sim/cockpit2/autopilot/altitude_dial_ft")
 simDR_exped_press_alt		= find_dataref("sim/flightmodel2/position/pressure_altitude")
 simDR_exped_mass			= find_dataref("sim/flightmodel/weight/m_total")

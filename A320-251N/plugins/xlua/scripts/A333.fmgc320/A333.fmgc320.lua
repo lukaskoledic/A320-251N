@@ -484,19 +484,19 @@ local function A320_managed_speed()
 		end
 	end
 	if want_mach then
-		if not mgd_mach or simDR_f_is_mach == 0 then simDR_f_is_mach, mgd_mach = 1, true end
-		if math.abs(simDR_f_spd_dial - 0.78) > 0.001 then simDR_f_spd_dial = 0.78 end
+		if not mgd_mach or simDR_f_is_mach == 0 then XLuaSetNumber(simDR_f_is_mach, 1); mgd_mach = true end
+		if math.abs(simDR_f_spd_dial - 0.78) > 0.001 then XLuaSetNumber(simDR_f_spd_dial, 0.78) end
 		return
 	elseif mgd_mach then
-		simDR_f_is_mach, mgd_mach = 0, false
-		simDR_f_spd_dial = base
+		XLuaSetNumber(simDR_f_is_mach, 0); mgd_mach = false
+		XLuaSetNumber(simDR_f_spd_dial, base)
 	end
 	if A320_appr_phase == 1 then
 		local t = appr_target()
 		if t and t > 0 then base = t end
 	end
 	local want = cap and math.min(base, cap - 5) or base
-	if math.abs(simDR_f_spd_dial - want) > 0.5 then simDR_f_spd_dial = want end
+	if math.abs(simDR_f_spd_dial - want) > 0.5 then XLuaSetNumber(simDR_f_spd_dial, want) end
 end
 
 -- THS reset (A320 flight controls, ground mode): after touchdown the trimmable horizontal stabiliser runs back to 0

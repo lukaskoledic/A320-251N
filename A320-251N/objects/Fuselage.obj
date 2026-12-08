@@ -7,7 +7,7 @@ TEXTURE	Fuse-default.png
 TEXTURE_NORMAL	fuselage-default_NRM.png
 NORMAL_METALNESS
 GLOBAL_specular	1
-POINT_COUNTS	119589	0	0	119589
+POINT_COUNTS	119592	0	0	119592
 
 VT	-1.9709696	-0.051745236	7.6898136	-0.00000008	1	-0	0.97288901	0.98574197
 VT	-1.9709696	-0.051745236	7.7289629	-0.00000008	1	-0	0.97463101	0.98574197
@@ -6759,7 +6759,7 @@ VT	-1.9110492	-0.3616752	4.9516335	-0.99560696	-0.086123012	-0.036736686	0.13531
 VT	-1.1078897	1.7607348	5.446373	-0.52468711	0.84526789	-0.10112195	0.14831901	0.934986
 VT	-1.1693296	1.7109246	5.5062227	-0.54363698	0.83542836	-0.080735505	0.14990599	0.93277597
 VT	-1.0083697	1.7164149	4.5484533	-0.54218209	0.83601046	-0.084409416	0.124705	0.93355501
-VT	-0.92138964	1.761045	4.6052132	-0.52330691	0.84611762	-0.10116801	0.13172202	0.93592298
+VT	-0.92138964	1.761045	4.6052132	-0.52330691	0.84611762	-0.10116801	0.1261276	0.93532699
 VT	-1.1078897	1.7607348	5.446373	-0.52468711	0.84526789	-0.10112195	0.14831901	0.934986
 VT	-1.0083697	1.7164149	4.5484533	-0.54218209	0.83601046	-0.084409416	0.124705	0.93355501
 VT	-1.0895996	1.6781349	4.5276728	-0.6354714	0.76779711	-0.081631333	0.124178	0.93146598
@@ -6769,11 +6769,11 @@ VT	-1.2334497	1.6539049	5.5269928	-0.65033323	0.75508553	-0.083141133	0.150438	0
 VT	-1.0895996	1.6781349	4.5276728	-0.6354714	0.76779711	-0.081631333	0.124178	0.93146598
 VT	-1.1693296	1.7109246	5.5062227	-0.54363698	0.83542836	-0.080735505	0.14990599	0.93277597
 VT	-1.1078897	1.7607348	5.446373	-0.52468711	0.84526789	-0.10112195	0.14831901	0.934986
-VT	-0.92138964	1.761045	4.6052132	-0.52330691	0.84611762	-0.10116801	0.13172202	0.93592298
-VT	-0.91141963	1.7742348	4.6827536	-0.4606818	0.88157529	-0.10294338	0.13361202	0.93639803
+VT	-0.92138964	1.761045	4.6052132	-0.52330691	0.84611762	-0.10116801	0.1261276	0.93532699
+VT	-0.91141963	1.7742348	4.6827536	-0.4606818	0.88157529	-0.10294338	0.12711401	0.93595588
 VT	-1.0584797	1.778935	5.371913	-0.4606818	0.88157529	-0.10294338	0.14636201	0.93613899
 VT	-1.1078897	1.7607348	5.446373	-0.52468711	0.84526789	-0.10112195	0.14831901	0.934986
-VT	-0.91141963	1.7742348	4.6827536	-0.4606818	0.88157529	-0.10294338	0.13361202	0.93639803
+VT	-0.91141963	1.7742348	4.6827536	-0.4606818	0.88157529	-0.10294338	0.12711401	0.93595588
 VT	-1.1866007	1.6033549	30.140404	-0.69478744	0.717628	0.047753777	0.797221	0.92885101
 VT	-1.2473307	1.6099048	29.184553	-0.69912916	0.71338397	0.047975421	0.77210402	0.92902303
 VT	-1.0730907	1.7426448	29.184553	-0.60795742	0.79281121	0.042873394	0.77210402	0.932944
@@ -75684,6 +75684,9 @@ VT	-1.8286504	-0.28439522	28.127094	-0.94549429	-0.31009439	0.099408202	0.744315
 VT	-1.6645703	-0.34610522	29.098913	-0.92378777	-0.35745817	0.13725802	0.76977903	0.87722898
 VT	-1.5919003	-0.53800517	29.098913	-0.88291055	-0.44787046	0.14100002	0.76977903	0.87218702
 VT	-1.8286504	-0.28439522	28.127094	-0.94549429	-0.31009439	0.099408202	0.74431598	0.878851
+VT	-0.92138964	1.7610800	4.6052227	-0.39399233	0.91210818	-0.11326376	0.12602392	0.57439709
+VT	-1.0083697	1.7164600	4.5484629	-0.39399233	0.91210818	-0.11326376	0.12453193	0.57215095
+VT	-0.86605966	1.7755900	4.5296030	-0.39399233	0.91210818	-0.11326376	0.12403706	0.57585108
 VT	0.13866104	-1.797075	2.4895039	0.096069112	-0.98507899	-0.14279395	0.070620999	0.77991199
 VT	0.15980104	-1.817065	2.6412735	0.095545456	-0.98509139	-0.14305948	0.074608997	0.77935702
 VT	0.15980104	-1.7980549	2.5105228	0.096725456	-0.98495519	-0.14320433	0.071172997	0.77935702
@@ -131557,32 +131560,26 @@ IDX10	119540	119541	119542	119543	119544	119545	119546	119547	119548	119549
 IDX10	119550	119551	119552	119553	119554	119555	119556	119557	119558	119559
 IDX10	119560	119561	119562	119563	119564	119565	119566	119567	119568	119569
 IDX10	119570	119571	119572	119573	119574	119575	119576	119577	119578	119579
-IDX	119580
-IDX	119581
-IDX	119582
-IDX	119583
-IDX	119584
-IDX	119585
-IDX	119586
-IDX	119587
-IDX	119588
+IDX10	119580	119581	119582	119583	119584	119585	119586	119587	119588	119589
+IDX	119590
+IDX	119591
 
 	TRIS	0 54
 	TRIS	54 54
 	TRIS	108 54
 	ANIM_begin
 	ANIM_trans	-14.78671	0.35337001	20.77342	-14.78671	0.35337001	20.77342
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_aileron_L_deg
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[0]
 	ANIM_rotate_key	25	19.694278
 	ANIM_rotate_key	0	19.694278
 	ANIM_rotate_key	-25	19.694278
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_aileron_L_deg
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[0]
 	ANIM_rotate_key	25	5.3325182
 	ANIM_rotate_key	0	5.3325182
 	ANIM_rotate_key	-25	5.3325182
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_aileron_L_deg
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[0]
 	ANIM_rotate_key	25	26.905526
 	ANIM_rotate_key	0	1.9050847
 	ANIM_rotate_key	-25	-23.094782
@@ -131591,17 +131588,17 @@ IDX	119588
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	14.7843	0.38154	20.771441	14.7843	0.38154	20.771441
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_aileron_R_deg
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/wing/aileron1_deg[1]
 	ANIM_rotate_key	25	-19.611199
 	ANIM_rotate_key	0	-19.611199
 	ANIM_rotate_key	-25	-19.611199
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_aileron_R_deg
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/aileron1_deg[1]
 	ANIM_rotate_key	25	-5.2694927
 	ANIM_rotate_key	0	-5.2694927
 	ANIM_rotate_key	-25	-5.2694927
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_aileron_R_deg
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/aileron1_deg[1]
 	ANIM_rotate_key	25	26.874585
 	ANIM_rotate_key	0	1.874145
 	ANIM_rotate_key	-25	-23.125723
@@ -131809,69 +131806,57 @@ IDX	119588
 	ANIM_rotate_end
 		TRIS	21180 228
 	ANIM_end
-	TRIS	22188 53487
-	TRIS	75675 108
+	TRIS	22188 53490
+	TRIS	75678 108
 	ANIM_begin
 	ANIM_trans	-0.29401001	-1.8456	16.39756	-0.29401001	-1.8456	16.39756
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[1]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[1]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-8.0025015
 	ANIM_rotate_key	0.19999999	-25.047422
 	ANIM_rotate_key	0.89999998	-8.0471923
 	ANIM_rotate_key	1	-0.047555496
 	ANIM_rotate_end
-	ATTR_no_cull
-	TRIS	75783 84
-	ATTR_cull
+	TRIS	75786 84
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.29190001	-1.8456	16.39756	0.29190001	-1.8456	16.39756
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[2]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[2]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.10000002	8.00021
 	ANIM_rotate_key	0.2	24.999867
 	ANIM_rotate_key	0.89999998	8.00021
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
-	ATTR_no_cull
-	TRIS	75867 84
-	ATTR_cull
+	TRIS	75870 84
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.25020999	-2.16431	17.12072	-0.25020999	-2.16431	17.12072
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[1]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[1]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-57.000135
 	ANIM_rotate_key	0.2	-90.000207
 	ANIM_rotate_key	0.89999998	-57.000135
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
-			ATTR_no_cull
-			TRIS	75951 84
-			ATTR_cull
-			ATTR_no_cull
-			TRIS	80367 378
-			ATTR_cull
+			TRIS	75954 84
+			TRIS	80370 378
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.24811	-2.16431	17.12072	0.24811	-2.16431	17.12072
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[2]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[2]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	56.966329
 	ANIM_rotate_key	0.2	90.035731
 	ANIM_rotate_key	0.89999998	57.035655
 	ANIM_rotate_key	1	0.036096342
 	ANIM_rotate_end
-			ATTR_no_cull
-			TRIS	76035 84
-			ATTR_cull
-			ATTR_no_cull
-			TRIS	80745 378
-			ATTR_cull
+			TRIS	76038 84
+			TRIS	80748 378
 	ANIM_end
-	TRIS	76119 3552
-	TRIS	79671 348
-	TRIS	80019 348
+	TRIS	76122 3552
+	TRIS	79674 348
+	TRIS	80022 348
 	ANIM_begin
 	ANIM_trans	-3.957	-1.05844	17.25178	-3.957	-1.05844	17.25178
 	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/deploy_ratio[1]
@@ -131889,8 +131874,8 @@ IDX	119588
 	ANIM_rotate_key	0.99000001	-53.397374
 	ANIM_rotate_key	1	-53.397374
 	ANIM_rotate_end
-		TRIS	81123 24
-		TRIS	81147 132
+		TRIS	81126 24
+		TRIS	81150 132
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	3.9539599	-1.05689	17.25178	3.9539599	-1.05689	17.25178
@@ -131909,8 +131894,8 @@ IDX	119588
 	ANIM_rotate_key	0.99000001	-50.596184
 	ANIM_rotate_key	1	-50.596184
 	ANIM_rotate_end
-		TRIS	81303 132
-			TRIS	81279 24
+		TRIS	81306 132
+			TRIS	81282 24
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.51955998	-1.95684	5.4010801	-0.51955998	-1.95684	5.4010801
@@ -131919,7 +131904,7 @@ IDX	119588
 	ANIM_rotate_key	0.1	38.00028
 	ANIM_rotate_key	1	45.000104
 	ANIM_rotate_end
-			TRIS	81435 33
+			TRIS	81438 33
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.51686001	-1.95684	5.4010801	0.51686001	-1.95684	5.4010801
@@ -131928,7 +131913,7 @@ IDX	119588
 	ANIM_rotate_key	0.1	-38.00028
 	ANIM_rotate_key	1	-45.000104
 	ANIM_rotate_end
-			TRIS	81468 33
+			TRIS	81471 33
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.00046000001	-1.76544	5.4735298	-0.00046000001	-1.76544	5.4735298
@@ -131936,82 +131921,78 @@ IDX	119588
 	ANIM_rotate_key	1	0
 	ANIM_rotate_key	0	87.749059
 	ANIM_rotate_end
-			TRIS	81501 54
-			TRIS	81747 120
+			TRIS	81504 54
+			TRIS	81750 120
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.5201	-1.86382	4.0454702	-0.5201	-1.86382	4.0454702
-	ANIM_rotate_begin	0	1	-0	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	8.0580787
 	ANIM_rotate_key	0.25	16.964134
 	ANIM_rotate_key	0.80000001	12.657211
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	-0
 	ANIM_rotate_key	0.1	59.669543
 	ANIM_rotate_key	0.25	74.300594
 	ANIM_rotate_key	0.80000001	69.479724
 	ANIM_rotate_key	1	0
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	4.6885138
 	ANIM_rotate_key	0.1	9.3151477
 	ANIM_rotate_key	0.25	17.581783
 	ANIM_rotate_key	0.80000001	13.483989
 	ANIM_rotate_key	1	4.6885138
 	ANIM_rotate_end
-			ATTR_no_cull
-			TRIS	81555 96
-			ATTR_cull
+			TRIS	81558 96
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.51740998	-1.86382	4.0454702	0.51740998	-1.86382	4.0454702
-	ANIM_rotate_begin	0	1	-0	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.1	-8.2207986
 	ANIM_rotate_key	0.25	-17.291293
 	ANIM_rotate_key	0.80000001	-12.908166
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	-0
 	ANIM_rotate_key	0.1	-59.655794
 	ANIM_rotate_key	0.25	-74.271948
 	ANIM_rotate_key	0.80000001	-69.45853
 	ANIM_rotate_key	1	-0
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/gear/door_ratio[0]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/gear/deploy_ratio[0]
 	ANIM_rotate_key	0	4.7847703
 	ANIM_rotate_key	0.1	9.5036507
 	ANIM_rotate_key	0.25	17.922119
 	ANIM_rotate_key	0.80000001	13.752133
 	ANIM_rotate_key	1	4.7847703
 	ANIM_rotate_end
-			ATTR_no_cull
-			TRIS	81651 96
-			ATTR_cull
+			TRIS	81654 96
 	ANIM_end
 	TRIS	81867 180
 	TRIS	82047 60
 	ANIM_begin
 	ANIM_trans	-1.75457	-1.99183	15.74095	-1.75457	-1.99183	15.74095
-	ANIM_rotate_begin	0	0	-1	laminar/A333/hyd/rat_deploy
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/hydraulics/actuators/ram_air_turbine_on
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.19999999	50.020935
 	ANIM_rotate_key	1	74.604831
 	ANIM_rotate_end
-	TRIS	82107 174
+	TRIS	82110 174
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-1.53283	-2.1385601	15.74102	-1.53283	-2.1385601	15.74102
-	ANIM_rotate_begin	0	0	-1	laminar/A333/hyd/rat_deploy
+	ANIM_rotate_begin	0	0	-1	sim/cockpit2/hydraulics/actuators/ram_air_turbine_on
 	ANIM_rotate_key	0	0
 	ANIM_rotate_key	0.2	-73.099102
 	ANIM_rotate_key	1	-80.593965
 	ANIM_rotate_end
-	TRIS	82281 174
+	TRIS	82284 174
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-0.00039999999	5.03649	34.83894	-0.00039999999	5.03649	34.83894
@@ -132030,16 +132011,16 @@ IDX	119588
 	ANIM_rotate_key	0	22.831796
 	ANIM_rotate_key	-25	20.885458
 	ANIM_rotate_end
-		TRIS	82455 1623
+		TRIS	82458 1623
 	ANIM_end
-	TRIS	84078 10503
+	TRIS	84081 10503
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel2/controls/slat1_deploy_ratio
 	ANIM_trans_key	0	-3.7713101	-0.73865002	13.87802
 	ANIM_trans_key	0.80000001	-3.7713101	-0.73865002	13.80802
 	ANIM_trans_key	1	-3.7713101	-0.73865002	13.78802
 	ANIM_trans_end
-	TRIS	94581 882
+	TRIS	94584 882
 	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel2/controls/slat1_deploy_ratio
@@ -132047,7 +132028,7 @@ IDX	119588
 	ANIM_trans_key	0.80000001	-11.16591	0.01243	17.654949
 	ANIM_trans_key	1	-11.16591	0.01243	17.634951
 	ANIM_trans_end
-	TRIS	95463 1998
+	TRIS	95466 1998
 	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel2/controls/slat1_deploy_ratio
@@ -132055,7 +132036,7 @@ IDX	119588
 	ANIM_trans_key	0.80000019	0	-0.65088999	-0.07
 	ANIM_trans_key	1	0	-0.65088999	-0.090000004
 	ANIM_trans_end
-	TRIS	97461 882
+	TRIS	97464 882
 	ANIM_end
 	ANIM_begin
 	ANIM_trans_begin	sim/flightmodel2/controls/slat1_deploy_ratio
@@ -132063,102 +132044,76 @@ IDX	119588
 	ANIM_trans_key	0.80000001	0	0	-0.07
 	ANIM_trans_key	1	0	0	-0.090000004
 	ANIM_trans_end
-	TRIS	98343 1998
+	TRIS	98346 1998
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	5.3290901	-0.49397001	17.58362	5.3290901	-0.49397001	17.58362
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/speedbrake1_deg[1]
-	ANIM_rotate_key	0	-8.68031
-	ANIM_rotate_key	60	-8.68031
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	-8.6803107
+	ANIM_rotate_key	0.75	-8.6803107
+	ANIM_rotate_key	1	-8.6803107
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/speedbrake1_deg[1]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
 	ANIM_rotate_key	0	0
-	ANIM_rotate_key	60	-60
+	ANIM_rotate_key	0.75	-39.999903
+	ANIM_rotate_key	1	-60.000138
 	ANIM_rotate_end
-		TRIS	106455 1230
+		TRIS	106458 1230
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler1_L_deg
-	ANIM_rotate_key	0	19.8003
-	ANIM_rotate_key	60	19.8003
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	19.800276
+	ANIM_rotate_key	1	19.800276
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler1_L_deg
-	ANIM_rotate_key	0	5.05521
-	ANIM_rotate_key	60	5.05521
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	5.0552066
+	ANIM_rotate_key	1	5.0552066
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler1_L_deg
-	ANIM_rotate_key	0	1.81685
-	ANIM_rotate_key	60	-58.1832
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	1.8168491
+	ANIM_rotate_key	1	-58.182721
 	ANIM_rotate_end
-		TRIS	101571 1224
-		TRIS	102795 1224
-		TRIS	104019 1218
-	ANIM_end
-	ANIM_begin
-	ANIM_trans	-9.9726896	-0.00211	18.904119	-9.9726896	-0.00211	18.904119
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler2_L_deg
-	ANIM_rotate_key	0	19.8003
-	ANIM_rotate_key	60	19.8003
-	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler2_L_deg
-	ANIM_rotate_key	0	5.05521
-	ANIM_rotate_key	60	5.05521
-	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler2_L_deg
-	ANIM_rotate_key	0	1.81685
-	ANIM_rotate_key	60	-58.1832
-	ANIM_rotate_end
-		TRIS	105237 1218
+		TRIS	101574 1224
+		TRIS	102798 1224
+		TRIS	104022 1218
+		TRIS	105240 1218
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	-5.33217	-0.49831	17.582951	-5.33217	-0.49831	17.582951
-	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/wing/speedbrake1_deg[0]
-	ANIM_rotate_key	0	8.66656
-	ANIM_rotate_key	60	8.66656
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	8.6665598
+	ANIM_rotate_key	0.75	8.6665598
+	ANIM_rotate_key	60	8.6665598
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/wing/speedbrake1_deg[0]
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
 	ANIM_rotate_key	0	0
-	ANIM_rotate_key	60	-60
+	ANIM_rotate_key	0.75	-39.999903
+	ANIM_rotate_key	60	-60.000138
 	ANIM_rotate_end
-		TRIS	100341 1230
+		TRIS	100344 1230
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler1_R_deg
-	ANIM_rotate_key	0	-20.0415
-	ANIM_rotate_key	60	-20.0415
+	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	-20.041491
+	ANIM_rotate_key	1	-20.041491
 	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler1_R_deg
-	ANIM_rotate_key	0	-5.2122
-	ANIM_rotate_key	60	-5.2122
+	ANIM_rotate_begin	0	0	-1	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	-5.2121972
+	ANIM_rotate_key	1	-5.2121972
 	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler1_R_deg
-	ANIM_rotate_key	0	1.89821
-	ANIM_rotate_key	60	-58.1018
+	ANIM_rotate_begin	1	0	-0	sim/flightmodel2/controls/speedbrake_ratio
+	ANIM_rotate_key	0	1.8982092
+	ANIM_rotate_key	1	-58.101933
 	ANIM_rotate_end
-		TRIS	107685 1224
-		TRIS	108909 1224
-		TRIS	110133 1218
+		TRIS	107688 1224
+		TRIS	108912 1224
+		TRIS	110136 1218
+		TRIS	111354 1218
 	ANIM_end
-	ANIM_begin
-	ANIM_trans	9.9702997	-0.00211	18.904131	9.9702997	-0.00211	18.904131
-	ANIM_rotate_begin	0	1	-0	laminar/A333/fctl/vis_spoiler2_R_deg
-	ANIM_rotate_key	0	-20.0415
-	ANIM_rotate_key	60	-20.0415
-	ANIM_rotate_end
-	ANIM_rotate_begin	0	0	-1	laminar/A333/fctl/vis_spoiler2_R_deg
-	ANIM_rotate_key	0	-5.2122
-	ANIM_rotate_key	60	-5.2122
-	ANIM_rotate_end
-	ANIM_rotate_begin	1	0	-0	laminar/A333/fctl/vis_spoiler2_R_deg
-	ANIM_rotate_key	0	1.89821
-	ANIM_rotate_key	60	-58.1018
-	ANIM_rotate_end
-		TRIS	111351 1218
-	ANIM_end
-	TRIS	112569 30
-	TRIS	113067 6522
+	TRIS	112572 30
+	TRIS	113070 6522
 	ANIM_begin
 	ANIM_trans	-0.12113	0.50836003	1.3719701	-0.12113	0.50836003	1.3719701
 	ANIM_rotate_begin	0	1	-0	sim/flightmodel2/misc/wiper_angle_deg[0]
@@ -132173,7 +132128,7 @@ IDX	119588
 	ANIM_rotate_key	0	-49.289268
 	ANIM_rotate_key	90	-36.657267
 	ANIM_rotate_end
-		TRIS	112599 234
+		TRIS	112602 234
 	ANIM_end
 	ANIM_begin
 	ANIM_trans	0.1244	0.50836003	1.37344	0.1244	0.50836003	1.37344
@@ -132189,7 +132144,7 @@ IDX	119588
 	ANIM_rotate_key	0	41.675803
 	ANIM_rotate_key	90	53.742295
 	ANIM_rotate_end
-		TRIS	112833 234
+		TRIS	112836 234
 	ANIM_end
 
-# Build with Blender 2.83.20 (build b'a56e2faeb7a9'). Exported with XPlane2Blender 4.2.0-rc.3+117.20230225221007
+# Build with Blender 3.1.2 (build b'cc66d1020c3b'). Exported with XPlane2Blender 4.2.0-alpha.1+101.20211103174028
