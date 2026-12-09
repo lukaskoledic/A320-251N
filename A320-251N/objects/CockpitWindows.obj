@@ -2,8 +2,11 @@ I
 800
 OBJ
 
-GLOBAL_cockpit_lit
 TEXTURE	glass_ext.png
+TEXTURE_NORMAL glass_NRM.png
+NORMAL_METALNESS
+GLOBAL_specular 1
+BLEND_GLASS
 RAIN_scale	0.5
 THERMAL_texture	glass_thermal_gradient.png
 WIPER_texture	glass_wiper_gradient.png
