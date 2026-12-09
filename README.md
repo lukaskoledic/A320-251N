@@ -26,7 +26,7 @@ An Airbus A320neo for X-Plane 12: the airframe and 3D model are a fork of the fr
 
 ## Credits
 
-- **Airframe and 3D model**: the [FlightGear A320](https://github.com/legoboyvdlp/A320-family) project, by Josh Davidson, Jonathan Redpath and contributors (GPL v2; see `A320-251N` and `THANKS.md`).
+- **Airframe and 3D model**: the [FlightGear A320](https://github.com/legoboyvdlp/A320-family) project, by Josh Davidson, Jonathan Redpath and contributors (GPL v2; see `A320-251N` and `THANKS.md`). Also, thank you to Jude Kim (Heroes) for the L1 door vertex and UV mapping patch!
 - **Original aircraft**: Maudic (original A320), adapted by Forray Zoltán (freeware A320-251N). This is a separate aircraft authored by Lukas Koledic.
 - **Systems logic (XLua scripts) and instrument graphics**: these come from the default Airbus A330 that ships with X-Plane 12, by **Laminar Research**. They are used and modified here with Laminar Research's written permission, on condition that the aircraft stays free, stays open source, and credits Laminar Research for them (see `LAMINAR_PERMISSIONS.md`). Their copyright headers stay in the files. They follow the default A330's logic, which Laminar updates with the simulator.
 - **Aural alerts**: played at runtime from the stock A330's own FMOD sound bank (`a320.snd` references `Laminar Research/Airbus A330-300/fmod/Master Bank.bank`; this requires that default aircraft to be installed). Nothing from it is copied into this repository.
