@@ -36134,7 +36134,7 @@ P acf/_default_livery_name Lufthansa
 P acf/_deg_psi_per_deg_def 10.000000000
 P acf/_deg_the_per_deg_def 6.000000000
 P acf/_delta3 0.000000000
-P acf/_descrip Airbus A320-253N
+P acf/_descrip Airbus A320-251N
 P acf/_diff_coll_with_hdng 0.000000000
 P acf/_diff_coll_with_ptch 0.000000000
 P acf/_diff_coll_with_roll 0.000000000
@@ -37583,7 +37583,7 @@ P acf/_throt_time_jet 2.500000000
 P acf/_throt_time_prop 2.500000000
 P acf/_throttle_drives_EPR 0
 P acf/_throttle_drives_N2 0
-P acf/_thrust_max_limit 1.029E5
+P acf/_thrust_max_limit 54240.000000000
 P acf/_thrust_rev_dep_time 2.200000048
 P acf/_tip_AOA_des 0.000000000
 P acf/_tip_mach_des_100 0.000000000
