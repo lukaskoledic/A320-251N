@@ -1,5 +1,12 @@
 # A320
 
+![GitHub stars](https://shields.io/github/stars/lukaskoledic/A320-251N?style=for-the-badge)
+![GitHub issues](https://shields.io/github/issues/lukaskoledic/A320-251N?style=for-the-badge)
+![GitHub pull requests](https://shields.io/github/issues-pr/lukaskoledic/A320-251N?style=for-the-badge)
+![Last commit](https://shields.io/github/last-commit/lukaskoledic/A320-251N?style=for-the-badge)
+![Contributors](https://shields.io/github/contributors/lukaskoledic/A320-251N?style=for-the-badge)
+![License](https://shields.io/github/license/lukaskoledic/A320-251N?style=for-the-badge)
+
 This is a repository for the A320 for X-Plane 12.
 
 ## Installation
