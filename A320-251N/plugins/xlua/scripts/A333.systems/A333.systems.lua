@@ -1818,8 +1818,8 @@ function A333_ADIRS()
 			IR1_mode = 1                            -- STBY
 		elseif A333DR_adirs_ir1_knob == 1 then
 			IR1_mode = 2                            -- NAV
-		elseif A333DR_adirs_ir1_knob == 1 then
-			IR1_mode = 3                            -- ATT
+		--elseif A333DR_adirs_ir1_knob == 1 then    -- ATT: duplicate condition, unreachable
+		--	IR1_mode = 3
 		end
 	end
 
@@ -1830,8 +1830,8 @@ function A333_ADIRS()
 			IR2_mode = 1
 		elseif A333DR_adirs_ir2_knob == 1 then
 			IR2_mode = 2
-		elseif A333DR_adirs_ir2_knob == 1 then
-			IR2_mode = 3
+		--elseif A333DR_adirs_ir2_knob == 1 then    -- ATT: duplicate condition, unreachable
+		--	IR2_mode = 3
 		end
 	end
 

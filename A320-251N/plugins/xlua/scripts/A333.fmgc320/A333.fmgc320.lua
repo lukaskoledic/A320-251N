@@ -484,12 +484,19 @@ local function A320_managed_speed()
 		end
 	end
 	if want_mach then
-		if not mgd_mach or simDR_f_is_mach == 0 then XLuaSetNumber(simDR_f_is_mach, 1); mgd_mach = true end
-		if math.abs(simDR_f_spd_dial - 0.78) > 0.001 then XLuaSetNumber(simDR_f_spd_dial, 0.78) end
+		if not mgd_mach then
+			mgd_mach = true
+			XLuaSetNumber(simDR_f_is_mach, 1)	-- switch to MACH mode first
+		elseif simDR_f_is_mach == 1 then		-- mode is now MACH: set the Mach value
+			if math.abs(simDR_f_spd_dial - 0.78) > 0.001 then
+				XLuaSetNumber(simDR_f_spd_dial, 0.78)
+			end
+		end
 		return
 	elseif mgd_mach then
-		XLuaSetNumber(simDR_f_is_mach, 0); mgd_mach = false
-		XLuaSetNumber(simDR_f_spd_dial, base)
+		mgd_mach = false
+		XLuaSetNumber(simDR_f_is_mach, 0)		-- switch back to IAS mode first
+		return									-- next frame: restore the IAS value
 	end
 	if A320_appr_phase == 1 then
 		local t = appr_target()
