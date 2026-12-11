@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+# Zombie Studios EFB - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## WebSocket Client (separate folder)
+- Location: `frontend/src/ws-client/` — clearly separated from `pages/`, `components/`, `assets/`
+- No Zustand — uses React Context API + built-in hooks only
+- Connects to `ws://127.0.0.1:8087` (C++ WebSocket server inside the X-Plane plugin)
+- Auto-connects on mount, auto-reconnects with exponential backoff on disconnect
+- Runs embedded inside the plugin's browser window — no separate browser needed
 
-Currently, two official plugins are available:
+### Files
+```
+ws-client/
+├── types.ts        # TypeScript interfaces for the JSON protocol
+├── client.ts       # Raw WebSocket connection manager (no React)
+├── context.tsx     # React Context provider + hooks
+└── index.ts        # Public exports
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Hooks
+- `useWebSocket()` — connection state (`connected`, `connecting`, `error`, `url`) + actions (`send`, `subscribe`, `unsubscribe`, `set`, `getDataref`)
+- `useDataref(dataref, { rate_hz })` — reactive subscription to a single dataref; returns `{ value, timestamp_ms, subscribed, connected, error }`
+- `<WsProvider>` — wraps the app; manages one shared WebSocketClient instance
 
-## React Compiler
+### Usage example
+```tsx
+import { useDataref } from './ws-client'
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+function AltitudeDisplay() {
+  const { value, connected, error } = useDataref('sim/cockpit2/gauges/indicators/altitude_ft_pilot', { rate_hz: 4 })
+  return <div>{connected ? value : error}</div>
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build
+- Dev: `pnpm run dev` (Vite on `localhost:5173`)
+- Production: `pnpm run build` → outputs to `dist/` (copied into plugin bundle's `Resources/www/` by deploy script)
+
+## Connection
+- URL: `ws://127.0.0.1:8087`
+- JSON message schema: see `../docs/WEBSOCKET_PROTOCOL.md`
+
+## Getting Started (Frontend) - FOR DEVS ONLY
+```bash
+cd frontend
+pnpm install
+pnpm run dev
+```
+
+## Contributors (Discord)
+* **FirstLastName99**
+* **lkoledic**

@@ -1,0 +1,58 @@
+/* Dark theme — overrides CSS variables defined in index.css.
+   App.tsx adds `dark` class to both body and .efb-app, so these variables
+   take effect automatically. No layout duplication needed since every
+   component color uses var(--efb-*). */
+body.dark {
+    --efb-fg: #e2e8f0;
+    --efb-fg-dim: #94a3b8;
+    --efb-active: #3b82f6;
+    --efb-inactive: #475569;
+    --efb-bg: #001022;
+
+    --efb-toggle-bg: #0a1e33;
+    --efb-toggle-bg-checked: #1e3a8a;
+    --efb-range-bg: #0a1e33;
+    --efb-range-thumb: #1e3a8a;
+    --efb-row-bg: rgba(14, 30, 52, 0.6);
+    --efb-row-border: rgba(30, 58, 138, 0.35);
+    --efb-row-border-hover: rgba(30, 58, 138, 0.6);
+    --efb-row-hover-bg: rgba(30, 58, 138, 0.1);
+    --efb-row-active-bg: rgba(30, 58, 138, 0.18);
+
+    --efb-icon-active: #ffffff;
+    --efb-icon-inactive: #ffffff;
+}
+
+body.dark .top-status-strip,
+body.dark .bottom-strip,
+body.dark .efb-box {
+    background: #001022 !important;
+    border-color: #0f2b4d !important;
+    box-shadow: none !important;
+    color: var(--efb-fg) !important;
+}
+
+body.dark .efb-content {
+    background: #001022 !important;
+}
+
+body.dark .box {
+    background: transparent !important;
+}
+
+body.dark .home-grid {
+    background: transparent !important;
+}
+
+body.dark .strip-btn:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+
+body.dark .efb-row-hover-bg {
+    background: rgba(30, 58, 138, 0.1) !important;
+}
+
+body.dark input[type=range]::-webkit-slider-thumb,
+body.dark input[type=range]::-moz-range-thumb {
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.45) !important;
+}

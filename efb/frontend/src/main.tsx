@@ -1,10 +1,16 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
+import { WsProvider } from './ws-client'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+const rootElement = document.getElementById('root')
+
+if (!rootElement) {
+    throw new Error('Unable to mount app: #root element not found')
+}
+
+createRoot(rootElement).render(
+    <WsProvider>
+        <App />
+    </WsProvider>
 )
